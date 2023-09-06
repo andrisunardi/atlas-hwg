@@ -1,0 +1,276 @@
+@use "../utils/grid";
+
+.navbar {
+  display: block;
+  padding: 0;
+  color: var(--white);
+  transition: var(--transition-base);
+  &.is-scrolled {
+    background-color: var(--white);
+    color: var(--dark);
+    .navbar-top {
+      border-bottom: 1px solid var(--primary);
+      .container {
+        .col-right {
+          border-left: 1px solid var(--primary);
+        }
+      }
+    }
+    .navbar-container {
+      .col-left {
+        .nav-list {
+          .nav-item {
+            .nav-button {
+              color: var(--dark);
+              &:hover {
+                color: var(--primary);
+              }
+            }
+          }
+        }
+      }
+      .col-right {
+        .btn-navbar {
+          border-color: var(--dark);
+          color: var(--dark);
+        }
+      }
+      &.mobile {
+        .col-right {
+          .burger-menu {
+            .btn-line {
+              background-color: var(--primary);
+            }
+          }
+        }
+      }
+    }
+  }
+  .navbar-top {
+    border-bottom: 1px solid var(--white);
+    .container {
+      display: block;
+      width: 100%;
+      @media (max-width: grid.$xl) {
+        padding-left: 0;
+        padding-right: 0;
+        max-width: unset;
+      }
+      .col-left {
+        padding-top: 8px;
+        padding-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 25px;
+        border-right: 1px solid var(--white);
+        @media (max-width: grid.$xl) {
+          display: none;
+        }
+        p {
+          @media (max-width: grid.$xl) {
+            font-size: 14px;
+          }
+          font-size: 14px;
+          margin-bottom: 0;
+        }
+      }
+      .col-right {
+        padding-top: 8px;
+        padding-bottom: 8px;
+        padding-left: 0;
+        .marquee-text-wrap {
+          width: 200%;
+          .marquee-text-content {
+            .marquee-text-text {
+              text-transform: uppercase;
+              padding-right: 0.5rem;
+              font-size: 14px;
+              margin-bottom: 0;
+              @media (max-width: grid.$xl) {
+                font-size: 12px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  .navbar-container {
+    display: block;
+    &.desktop {
+      @media (max-width: grid.$xl) {
+        display: none;
+      }
+      .col-left {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        .nav-list {
+          list-style: none;
+          padding-left: 0;
+          display: flex;
+          gap: 40px;
+          margin-bottom: 0;
+          .nav-button {
+            padding: 0;
+            font-weight: 400;
+            color: var(--white);
+            text-transform: capitalize;
+            &:hover {
+              color: var(--primary);
+            }
+            &::before {
+              bottom: -0.25rem;
+            }
+          }
+        }
+      }
+      .col-middle {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        display: flex;
+        justify-content: center;
+        .navbar-img {
+          max-width: 115px;
+          object-fit: contain;
+        }
+      }
+      .col-right {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        .nav-dropdown {
+          list-style: none;
+          padding-left: 0;
+          display: flex;
+          align-items: center;
+          gap: 24px;
+          margin-bottom: 0;
+        }
+      }
+    }
+    &.mobile {
+      @media (min-width: grid.$xl) {
+        display: none;
+      }
+      display: flex;
+      justify-content: space-between;
+      .col-left {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        .navbar-img {
+          max-width: 80px;
+          object-fit: contain;
+        }
+      }
+      .col-right {
+        .burger-menu {
+          position: relative;
+          padding: 1rem 0;
+          transform: rotateY(180deg);
+          border-radius: 0;
+          z-index: 1000;
+          .btn-line {
+            transition: 0.25s all ease-in-out;
+            background-color: var(--white);
+            border-radius: 2px;
+            height: 2px;
+            margin-bottom: 0.25rem;
+            &.first {
+              width: 16px;
+            }
+            &.second {
+              width: 16px;
+            }
+            &.third {
+              width: 16px;
+            }
+          }
+          &:focus {
+            outline: none;
+            box-shadow: none;
+          }
+          &.open {
+            .btn-line {
+              &.first {
+                transform: rotate(45deg);
+              }
+              &.second {
+                width: 0;
+              }
+              &.third {
+                // width: 19px;
+                margin-top: -12px;
+                transform: rotate(135deg);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.mobile-menu {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--secondary);
+  padding-top: 100px;
+  opacity: 1;
+  transition: 1s opacity cubic-bezier(0.46, 0.03, 0.52, 0.96);
+  @media (min-width: grid.$xl) {
+    pointer-events: none;
+    display: none;
+  }
+  &.hide {
+    pointer-events: none;
+    opacity: 0;
+  }
+  .nav-list {
+    list-style: none;
+    padding-left: 1rem;
+    .nav-item {
+      font-size: 1.5rem;
+      padding: 0.75rem 0;
+      a {
+        color: var(--white);
+      }
+    }
+  }
+  .bottom-menu {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    .menu-button {
+      margin-left: 1rem;
+      margin-bottom: 1.5rem;
+      text-transform: capitalize;
+      font-size: 1.25rem;
+      &::after {
+        display: inline-block;
+        content: "";
+        margin-left: 0.75rem;
+        width: 6px;
+        height: 12px;
+        clip-path: polygon(100% 50%, 0% 100%, 0 0);
+        background-color: var(--primary);
+      }
+    }
+    .social-list {
+      padding-left: 1rem;
+    }
+  }
+  .img-menu {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+}

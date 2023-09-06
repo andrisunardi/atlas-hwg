@@ -1,0 +1,32 @@
+{
+  "name": "nuxt-app",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "build:anti-scss": "sass assets/scss/node-sass/main.scss assets/scss/node-sass/anti.css --style compressed"
+  },
+  "devDependencies": {
+    "@nuxt/devtools": "latest",
+    "@nuxt/image": "^1.0.0-rc.1",
+    "@nuxtjs/eslint-module": "^4.1.0",
+    "@types/node": "^18.16.19",
+    "nuxt": "^3.6.2"
+  },
+  "dependencies": {
+    "@nuxt/image-edge": "^1.0.0-rc.1-28143901.afe4120",
+    "@pinia/nuxt": "^0.4.11",
+    "@vueuse/core": "^10.2.1",
+    "bootstrap": "^4.6.2",
+    "node-sass": "^9.0.0",
+    "pinia": "^2.1.4",
+    "sass": "^1.63.6",
+    "sass-loader": "^13.3.2",
+    "swiper": "^10.0.4",
+    "v-switch-case": "^1.0.3",
+    "vue-marquee-text-component": "^2.0.1"
+  }
+}

@@ -1,0 +1,154 @@
+/*
+ * Antikode main.scss
+ * Version - 3.0.1
+ * Bootstrap - 4.5.0
+ * 2021 Antikode
+ */
+
+// ========================================================================================================================================
+// Import
+// ========================================================================================================================================
+
+// ==========================================================================
+// Bootstrap Base & Custom Variables
+// ==========================================================================
+
+// Required functions / mixins used in variables config
+@import "../../../node_modules/bootstrap/scss/functions"; // DO NOT EDIT
+@import "functions/strip-sass"; // e.g. strip unit in SASS
+@import "mixins/fonts-custom"; // DO NOT EDIT
+
+// Custom variables
+// EDIT THESE VARIABLES
+@import "variables/color"; // Set base color variables
+@import "variables/options"; // Enable base rounded / shadows
+@import "variables/spacing-grid";
+@import "variables/border-shadow-modal"; // Set base border, box shadow, and modal variables
+@import "variables/typography"; // Set custom fonts and base typography variables
+@import "variables/buttons-forms"; // Set buttons / forms base padding and other variables
+@import "variables/breadcrumbs";
+@import "variables/transitions";
+@import "variables/animations"; // Set general animation duration
+@import "variables/navbar"; // Set navbar height, animation duration, and other variables
+
+// Base styles
+@import "base/bootstrap.scss"; // Bootstrap 4 base variables, mixins, and styles
+
+// ==========================================================================
+// Optional Plugins
+// ==========================================================================
+
+// Font Awesome 5.13.0
+// @import "../plugins/fontawesome-pro/css/all.min.css";
+// @import "../plugins/fontawesome-pro/scss/fontawesome.scss";
+
+// Anti Icons 1.0.0
+@import "../../plugins/anti-icons/variables";
+@import "../../plugins/anti-icons/light/style.css";
+@import "../../plugins/anti-icons/regular/style.css";
+@import "../../plugins/anti-icons/solid/style.css";
+@import "../../plugins/anti-icons/brands/style.css";
+
+// // Icomoon
+// @import "../plugins/icomoon/style.css";
+
+// Slick Carousel
+// @import "../../../node_modules/slick-carousel/slick/slick.css";
+// @import "../../../node_modules/slick-carousel/slick/slick-theme.css";
+
+// ==========================================================================
+// Antikode Custom Mixins, Utilities, Overriders, and Base
+// ==========================================================================
+
+// Custom Mixins
+@import "mixins/gradients"; // Gradients mixns
+@import "mixins/icons"; // Font awesome mixins
+@import "mixins/prefix"; // Vendor-prefixed CSS helper
+@import "mixins/position"; // Shorthandizes position declarations
+@import "mixins/text-truncate"; // Text truncate multiline
+
+// Plugin Style Overrider
+@import "overrider/datatable";
+@import "overrider/select2";
+
+// Utilities
+@import "utilities/background"; // e.g. .bg-overlay
+@import "utilities/buttons"; // e.g. .btn-block-mw-100px, .btn-block-mw-200px, etc.
+@import "utilities/grid"; // e.g. .row-0, .row-1, .row-10px, .row-20px, etc.
+@import "utilities/position"; // e.g. .center-both, etc.
+@import "utilities/sizing"; // e.g. .h-50px, .w-md-100-px, etc.
+@import "utilities/spacing"; // e.g. .py-main, .mb-sm-down-1, etc.
+@import "utilities/text"; // e.g. .text-truncate-twoline, etc.
+
+// SCSS base component
+@import "base/alert";
+@import "base/animations";
+@import "base/background";
+@import "base/dropdown";
+@import "base/forms";
+@import "base/nav";
+@import "base/post";
+@import "base/reboot";
+@import "base/table";
+
+// ==========================================================================
+// Anti Components
+// ==========================================================================
+@import "../node-sass/anti/Button/button";
+@import "../node-sass/anti/Button/button-custom";
+@import "../node-sass/anti/Card/card";
+@import "../node-sass/anti/Card/card-custom";
+// @import "../../../../src/components/anti/Link/link";
+// @import "../../../../src/components/anti/Link/link-custom";
+// @import "../../../../src/components/anti/Image/image";
+// @import "../../../../src/components/anti/Image/image-custom";
+// @import "../../../../src/components/anti/Card/card";
+// @import "../../../../src/components/anti/Card/card-custom";
+@import "../node-sass/anti/Cover/cover";
+@import "../node-sass/anti/Cover/cover-custom";
+@import "../node-sass/anti/Carousel/carousel";
+@import "../node-sass/anti/Carousel/carousel-custom";
+// @import "../../../../src/components/anti/Forms/forms";
+// @import "../../../../src/components/anti/Forms/forms-custom";
+// @import "../../../../src/components/anti/Timeline/timeline";
+// @import "../../../../src/components/anti/Timeline/timeline-custom";
+// @import "../../../../src/components/anti/Modal/modal";
+// @import "../../../../src/components/anti/Modal/modal-custom";
+// @import "../../../../src/components/anti/Slider/Slick/slider-slick";
+// @import "../../../../src/components/anti/Slider/Slick/slider-slick-custom";
+// @import "../../../../src/components/anti/Skeleton/skeleton";
+// @import "../../../../src/components/anti/Skeleton/skeleton-custom";
+// @import "../../../../src/components/anti/Breadcrumb/breadcrumb";
+// @import "../../../../src/components/anti/Breadcrumb/breadcrumb-custom";
+// @import "../../../../src/components/anti/Slider/Slick/slider-slick";
+// @import "../../../../src/components/anti/Slider/Slick/slider-slick-custom";
+// @import "../../../../src/components/anti/Stats/stats";
+// @import "../../../../src/components/anti/Stats/stats-custom";
+@import "../node-sass/anti/Social/social";
+@import "../node-sass/anti/Social/social-custom";
+@import "../node-sass/anti/Tabs/tabs";
+@import "../node-sass/anti/Tabs/tabs-custom";
+@import "../node-sass/anti/PageIndicator/page-indicator";
+@import "../node-sass/anti/PageIndicator/page-indicator-custom";
+
+// ==========================================================================
+// Section Styles
+// ==========================================================================
+
+@import "../node-sass/section/card-list";
+@import "../node-sass/section/general";
+@import "../node-sass/section/news";
+
+// ==========================================================================
+// Pages Styles
+// ==========================================================================
+
+// ========================================================================================================================================
+// Custom Styles
+// ========================================================================================================================================
+
+// ==========================================================================
+// General
+// ==========================================================================
+
+// Insert custom style here

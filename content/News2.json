@@ -1,0 +1,58 @@
+{
+  "type": "thumbnail-with-images",
+  "args": {
+    "sectionName": "sc-home-news-2",
+    "data": {
+      "title": "Latest Update",
+      "buttonLabel": "DISCOVER ALL",
+      "buttonLink": "/",
+      "list": [
+        {
+          "img": "/img/dummy/img_dummy.jpg",
+          "imgRatio": "r-3-4",
+          "variant": "boxless",
+          "title": "Exciting News Update",
+          "text": "Read More",
+          "published_date": "28 Aug 2023",
+          "category": "Technology"
+        },
+        {
+          "img": "/img/dummy/img_dummy.jpg",
+          "imgRatio": "r-3-4",
+          "variant": "boxless",
+          "title": "Breaking News Alert",
+          "text": "Read More",
+          "published_date": "28 Aug 2023",
+          "category": "Science"
+        },
+        {
+          "img": "/img/dummy/img_dummy.jpg",
+          "imgRatio": "r-3-4",
+          "variant": "boxless",
+          "title": "Latest Developments",
+          "text": "Read More",
+          "published_date": "28 Aug 2023",
+          "category": "Health"
+        },
+        {
+          "img": "/img/dummy/img_dummy.jpg",
+          "imgRatio": "r-3-4",
+          "variant": "boxless",
+          "title": "Incredible Discovery",
+          "text": "Read More",
+          "published_date": "28 Aug 2023",
+          "category": "Entertainment"
+        },
+        {
+          "img": "/img/dummy/img_dummy.jpg",
+          "imgRatio": "r-3-4",
+          "variant": "boxless",
+          "title": "Important Announcement",
+          "text": "Read More",
+          "published_date": "28 Aug 2023",
+          "category": "Sports"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "type": "left-alignment-grid",
+  "args": {
+    "sectionName": "sofa-daybeds-&-venues",
+    "title": "Daybeds, sofas, and venues.",
+    "text": "Book ahead to save. Price shown is for non-event days. Payment is 100% included as credits for your purchases while you visit.",
+    "colLeft": "col-md-4",
+    "colRight": "col-md-8",
+    "cardPerView": "3",
+    "data": [
+      {
+        "img": "/img/dummy/img_dummy.jpg",
+        "imgRatio": "r-3-4",
+        "variant": "boxless",
+        "title": "GROUND DAYBED",
+        "text": ""
+      },
+      {
+        "img": "/img/dummy/img_dummy.jpg",
+        "imgRatio": "r-3-4",
+        "variant": "boxless",
+        "title": "GROUND DAYBED",
+        "text": ""
+      },
+      {
+        "img": "/img/dummy/img_dummy.jpg",
+        "imgRatio": "r-3-4",
+        "variant": "boxless",
+        "title": "GROUND DAYBED",
+        "text": ""
+      },
+      {
+        "img": "/img/dummy/img_dummy.jpg",
+        "imgRatio": "r-3-4",
+        "variant": "boxless",
+        "title": "GROUND DAYBED",
+        "text": ""
+      }
+    ]
+  }
+}

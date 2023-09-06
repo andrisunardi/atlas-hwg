@@ -1,0 +1,104 @@
+<script setup lang="ts">
+import { useScrollAnim } from "@/hooks/useScrollAnim"
+
+type DataTabsProps = {
+  name: string
+  target: string
+}
+
+type DataProps = {
+  id: string
+  list: Array<any>
+}
+
+type Props = {
+  sectionName: string
+  variant: "thumbnail" | "full-width"
+  tabsVariant: "" | "underline" | "capsule"
+  title: string
+  text: string
+  dataTabs: DataTabsProps[]
+  data: DataProps[]
+  imgRatio?: string
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  title: "Title",
+  text: "Description for this section",
+  imgRatio: "r-9-16",
+})
+
+const [trigger, anim] = useScrollAnim()
+const activeTab = ref("tab-1")
+const isFullWidth = ref(false)
+
+onMounted(() => {
+  if (props.variant === "full-width") {
+    isFullWidth.value = true
+  }
+})
+
+const setActiveTab = (newActiveTab: string) => {
+  activeTab.value = newActiveTab
+}
+</script>
+
+<template>
+  <div
+    :id="`four-column-${variant}-${sectionName}`"
+    :class="`sc-four-column ${variant}`"
+    ref="trigger"
+  >
+    <div class="py-main">
+      <div :class="!isFullWidth ? 'container' : ''">
+        <h1 class="title" :class="anim(1)">{{ title }}</h1>
+        <p class="description" :class="anim(2)">{{ text }}</p>
+        <AntiTabsNav
+          :data="dataTabs"
+          :activeTab="activeTab"
+          :setActiveTab="setActiveTab"
+          :variant="tabsVariant"
+          wrapperClassName="four-column-tabs-wrapper"
+          :class="`four-column-tabs ${anim(3)}`"
+          :idPrefix="sectionName"
+        />
+        <AntiTabsContent class="four-column-tabs-content">
+          <AntiTabsPane
+            v-for="(item, index) in data"
+            :key="item.id"
+            :id="item.id"
+            :activeTab="activeTab"
+            class="four-column-tabs-content__item"
+          >
+            <div
+              :class="`row ${
+                isFullWidth ? 'row-0' : ''
+              } four-column-tabs-content__list`"
+            >
+              <div
+                v-for="(itemList, i) in item.list"
+                :key="`four-column-tabs-content__list-item-${i}`"
+                :class="`col-6 col-md-3 four-column-tabs-content__list-item ${anim(
+                  4 + i
+                )}`"
+              >
+                <AntiCard
+                  v-bind="itemList"
+                  :id="`${sectionName}__four-column-tabs-content__list-item-${i}`"
+                  :title="itemList.title"
+                  :text="itemList.text"
+                  :variant="isFullWidth ? 'overlay' : 'boxless'"
+                  :imgRatio="imgRatio"
+                />
+              </div>
+            </div>
+          </AntiTabsPane>
+        </AntiTabsContent>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+/* Add your component-specific styles here */
+</style>

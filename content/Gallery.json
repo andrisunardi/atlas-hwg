@@ -1,0 +1,41 @@
+{
+  "type": "type-3",
+  "args": {
+    "sectionName": "sc-home-gallery",
+    "title": "Lorem Ipsum",
+    "colLeft": "col-md-12",
+    "colRight": "col-md-12",
+    "cardPerView": 3,
+    "showArrow": true,
+    "data": [
+      {
+        "imgRatio": "r-2-3",
+        "variant": "overlay",
+        "title": "",
+        "text": "",
+        "imgOverlay": "none"
+      },
+      {
+        "imgRatio": "r-2-3",
+        "variant": "overlay",
+        "title": "",
+        "text": "",
+        "imgOverlay": "none"
+      },
+      {
+        "imgRatio": "r-2-3",
+        "variant": "overlay",
+        "title": "",
+        "text": "",
+        "imgOverlay": "none"
+      },
+      {
+        "imgRatio": "r-2-3",
+        "variant": "overlay",
+        "title": "",
+        "text": "",
+        "imgOverlay": "none"
+      }
+    ]
+  }
+}

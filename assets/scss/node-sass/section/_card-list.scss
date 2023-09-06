@@ -1,0 +1,137 @@
+.sc-cardlist {
+  &.cardlist-type-1 {
+    .cardlist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .cardlist-title {
+        font-weight: $font-weight-semibold;
+        color: lighten($primary, 0.5);
+      }
+    }
+
+    .swiper {
+      overflow: visible;
+
+      @include media-breakpoint-up(md) {
+        overflow: hidden;
+      }
+    }
+  }
+
+  &.cardlist-type-2 {
+    .swiper {
+      overflow: visible;
+    }
+
+    .cardlist-body {
+      clip-path: inset(-100vw -100vw -100vw -100vw);
+
+      @include media-breakpoint-up(md) {
+        clip-path: inset(-100vw -100vw -100vw 0);
+      }
+
+      .card-title {
+        font-size: 1rem;
+
+        @include media-breakpoint-up(md) {
+          font-size: 1.5rem;
+        }
+      }
+
+      .card-text {
+        font-size: 12px;
+
+        @include media-breakpoint-up(md) {
+          font-size: 14px;
+        }
+      }
+    }
+
+    .cardlist-head {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 0rem;
+
+      @include media-breakpoint-up(md) {
+        gap: 8rem;
+      }
+
+      .custom-swiper-navigation {
+        gap: 1.5rem;
+
+        i {
+          font-size: 1rem;
+          border: 1px solid #9a968d;
+          padding: 1rem;
+          border-radius: 100%;
+        }
+      }
+    }
+  }
+
+  &.cardlist-type-3 {
+    .cardlist-body {
+      .cardlist-title,
+      .cardlist-text {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        font-weight: 300;
+        text-align: center;
+      }
+      .cardlist-title {
+        font-size: 5rem;
+        @include media-breakpoint-down(sm) {
+          font-size: 3.5rem;
+        }
+      }
+      .custom-swiper-navigation {
+        position: absolute;
+        width: 100%;
+        justify-content: space-between;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2;
+        .custom-swiper-navigation__item {
+          background: rgba($white, 0.4);
+          border-radius: 100%;
+          padding: 0.5rem 1rem;
+          i {
+            font-size: 1.75rem;
+            color: $white;
+          }
+        }
+      }
+      .page-indicator-number-line {
+        display: flex;
+        justify-content: center;
+        margin-top: 1.5rem;
+      }
+      .swiper {
+        overflow: visible;
+      }
+    }
+  }
+
+  .custom-swiper-navigation {
+    display: flex;
+    gap: 2rem;
+
+    i {
+      font-size: 1.5rem;
+      color: #9a968d;
+    }
+
+    .custom-swiper-navigation__item {
+      &.custom-swiper-navigation__item--disabled {
+        opacity: 0.5;
+        pointer-events: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "type": "four-column-default",
+  "args": {
+    "sectionName": "sc-home-four-column",
+    "title": "UPCOMING EVENTS",
+    "text": "",
+    "buttons": {
+      "text": "View All",
+      "link": "#",
+      "variant": "link",
+      "className": "hover-underline"
+    },
+    "cardVariant": "boxless",
+    "imgRatio": "r-1-1",
+    "data": [
+      {
+        "img": "/img/dummy/img_dummy.jpg",
+        "title": "PEGGY GOU",
+        "label": "Sat, 6 Aug 2023",
+        "text": ""
+      },
+      {
+        "img": "/img/dummy/img_dummy.jpg",
+        "title": "ALAN WALKER",
+        "label": "Sat, 6 Aug 2023"
+      },
+      {
+        "img": "/img/dummy/img_dummy.jpg",
+        "title": "R3HAB",
+        "label": "Sat, 6 Aug 2023",
+        "text": ""
+      },
+      {
+        "img": "/img/dummy/img_dummy.jpg",
+        "title": "BLEU CLAIR",
+        "label": "Sat, 6 Aug 2023",
+        "text": ""
+      }
+    ]
+  }
+}
