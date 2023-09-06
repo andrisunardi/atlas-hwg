@@ -1,0 +1,68 @@
+{
+  "page": "contactus",
+  "section": [
+    {
+      "section_component": "SectionCardList",
+      "type": "type-1",
+      "args": {
+        "sectionName": "sc-home-events",
+        "title": "Card List Type 1",
+        "colLeft": "col-12",
+        "colRight": "col-12",
+        "cardPerView": 4,
+        "showArrow": true,
+        "buttons": {
+          "text": "Learn More",
+          "link": "#",
+          "variant": "link",
+          "className": "hover-underline"
+        },
+        "data": [
+          {
+            "img": "/img/dummy/img_dummy.jpg",
+            "imgRatio": "r-2-3",
+            "variant": "overlay",
+            "title": "The quick brown fox jumps over the lazy dog",
+            "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+          },
+          {
+            "img": "/img/dummy/img_dummy.jpg",
+            "imgRatio": "r-2-3",
+            "variant": "overlay",
+            "title": "The quick brown fox jumps over the lazy dog",
+            "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+          },
+          {
+            "img": "/img/dummy/img_dummy.jpg",
+            "imgRatio": "r-2-3",
+            "variant": "overlay",
+            "title": "The quick brown fox jumps over the lazy dog",
+            "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+          },
+          {
+            "img": "/img/dummy/img_dummy.jpg",
+            "imgRatio": "r-2-3",
+            "variant": "overlay",
+            "title": "The quick brown fox jumps over the lazy dog",
+            "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+          },
+          {
+            "img": "/img/dummy/img_dummy.jpg",
+            "imgRatio": "r-2-3",
+            "variant": "overlay",
+            "title": "The quick brown fox jumps over the lazy dog",
+            "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+          },
+          {
+            "img": "/img/dummy/img_dummy.jpg",
+            "imgRatio": "r-2-3",
+            "variant": "overlay",
+            "title": "The quick brown fox jumps over the lazy dog",
+            "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+          }
+        ]
+      },
+      "section_name": "social_media_section"
+    }
+  ]
+}
