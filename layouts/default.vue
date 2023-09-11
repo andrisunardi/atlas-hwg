@@ -1,7 +1,7 @@
 <template>
   <NuxtLoadingIndicator />
   <GlobalLoader />
-  <div :class="!loaderState ? '' : 'd-none'">
+  <div v-if="!loaderState">
     <GlobalNavbar />
     <slot></slot>
     <GlobalFooter />

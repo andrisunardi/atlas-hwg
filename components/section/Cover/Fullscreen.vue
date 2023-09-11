@@ -63,6 +63,8 @@ const props = defineProps<Props>()
 </script>
 <template>
   <div class="sc-cover-fullscreen">
-    <AntiCarousel v-bind="props" />
+    <AntiCarousel v-bind="props">
+      <slot></slot>
+    </AntiCarousel>
   </div>
 </template>

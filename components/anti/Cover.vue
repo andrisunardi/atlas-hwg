@@ -15,6 +15,7 @@ type ButtonProps = {
   link: { url: string }
   className?: string
   text: string
+  size: "sm" | "lg" | ""
 }
 type Props = {
   variant?: "basic" | "responsive" | "fluid"
@@ -65,10 +66,17 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const coverTheme = () => `cover-${props.theme}`
 const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
+console.log("props", props)
 </script>
 <template>
   <div
-    :class="['cover', `cover-${props.variant}`, coverTheme(), props.className]"
+    :class="[
+      'cover',
+      `cover-${props.variant}`,
+      coverTheme(),
+      `${props.revealEffect ? 'with-reveal-effect' : ''}`,
+      props.className,
+    ]"
   >
     <div v-if="breadcrumb" class="breadcrumb-wrapper">
       {{ props.breadcrumb }}
@@ -82,7 +90,10 @@ const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
       </div>
       <div :class="`cover-bg ${props.imgHeight} d-none d-md-block`">
         <div :class="`bg-overlay ${bgOverlay()}`"></div>
-        <AntiVideo v-if="props.videoMd || props.video" :videoSrc="props.videoMd || props.video" />
+        <AntiVideo
+          v-if="props.videoMd || props.video"
+          :videoSrc="props.videoMd || props.video"
+        />
         <AntiImage
           v-else
           :src="(props.imgMd && props.imgMd) || props.img"
@@ -108,7 +119,7 @@ const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
             {{ label }}
           </p>
           <h1
-            v-if="props.title"
+            v-if="props.title && !titleLine1 && !titleLine2"
             :class="[
               props.titleClassName,
               { 'overflow-hidden': props.revealEffect },
@@ -122,16 +133,17 @@ const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
             :class="[
               props.titleClassName,
               { 'overflow-hidden': props.revealEffect },
+              'cover-title',
             ]"
           >
             <div v-if="props.revealEffect" class="overflow-hidden mb-1">
               <span class="d-block">{{ props.titleLine1 }}</span>
             </div>
+            <span v-else class="d-block">{{ props.titleLine1 }}</span>
             <div v-if="props.revealEffect" class="overflow-hidden">
               <span class="d-block">{{ props.titleLine2 }}</span>
             </div>
-            <span class="d-block">{{ props.titleLine1 }}</span>
-            <span class="d-block">{{ props.titleLine2 }}</span>
+            <span v-else class="d-block">{{ props.titleLine2 }}</span>
           </h1>
           <div v-if="props.text" :class="[`cover-text ${props.textClassName}`]">
             <div v-if="props.revealEffect" class="overflow-hidden">
@@ -142,22 +154,25 @@ const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
           <div v-if="props.buttons" class="btn-group">
             <div v-for="(button, i) in buttons" :key="i">
               <div v-if="revealEffect" class="overflow-hidden">
-                <Button
+                <AntiButton
                   :variant="button.variant || 'primary'"
                   :link="button.link.url"
                   :class="button.className || ''"
+                  :size="button.size"
                 >
                   {{ button.text }}
-                </Button>
+                </AntiButton>
               </div>
-              <Button
+              <AntiButton
+                v-else
                 :variant="button.variant || 'primary'"
                 :link="button.link.url"
                 :class="button.className || ''"
+                :size="button.size"
                 :key="i"
               >
                 {{ button.text }}
-              </Button>
+              </AntiButton>
             </div>
           </div>
           <slot></slot>

@@ -36,17 +36,35 @@ $btn-hover-bg-darken-custom: $btn-hover-bg-darken; // EDIT THIS AS NEEDED (Defau
   @include hover-blockRight;
 }
 
+.btn {
+  font-weight: bold;
+  text-transform: uppercase;
+  @include media-breakpoint-down(sm) {
+    font-size: 12px;
+  }
+}
 // Toggle hover underline effect for link buttons
 
 .btn-link {
   @include hover-underline;
-  color: $dark;
+  color: $royal-blue;
   font-weight: 700;
+  padding: 0;
   &:before {
-    bottom: 0.5rem; // underline effect position (default: 0)
+    bottom: -0.25rem; // underline effect position (default: 0)
   }
 }
 
-.btn {
-  text-transform: uppercase;
+.btn-link-alt {
+  @extend .btn-link;
+  &:after {
+    content: "";
+    clip-path: polygon(0 0, 100% 100%, 100% 0);
+    background-color: var(--primary);
+    width: 9px;
+    height: 9px;
+    position: absolute;
+    right: -1rem;
+    top: 4px;
+  }
 }

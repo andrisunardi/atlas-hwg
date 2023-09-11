@@ -71,7 +71,9 @@ const props = defineProps<Props>()
     :class="`sc-cover-${props.type}`"
   >
     <div v-if="props.type === 'fullscreen'">
-      <SectionCoverFullscreen v-bind="props.args" />
+      <SectionCoverFullscreen v-bind="props.args">
+        <slot></slot>
+      </SectionCoverFullscreen>
     </div>
   </div>
 </template>

@@ -1,6 +1,7 @@
 <template>
   <AntiSeo />
   <PagesHomeBanner />
+  <PagesHomeAbout />
   <PagesHomeUpcomingEvents />
   <PagesHomeSpecialOffers />
   <PagesHomeSofasDaybedsVenues />

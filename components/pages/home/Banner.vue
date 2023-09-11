@@ -1,9 +1,31 @@
 <script setup lang="ts">
 import data from "../../data/home/Banner.json"
+const scrollClick = () => {
+  const targetElement = document.getElementById("home-about")
+
+  if (targetElement) {
+    // Get the bounding client rectangle of the target element
+    const targetRect = targetElement.getBoundingClientRect()
+    // Calculate the scroll position that includes the desired margin (50px in this example)
+    const scrollTopPosition = window.scrollY + targetRect.top - 98
+    // Scroll to the new position
+    window.scrollTo({ top: scrollTopPosition, behavior: "smooth" })
+  }
+}
 </script>
 <template>
-  <section class="sc-home-banner">
-    <SectionCover v-bind="data" />
+  <section :class="data.args.sectionName">
+    <SectionCover v-bind="data">
+      <div class="scroll-hint">
+        <AntiButton variant="hint" @click="scrollClick">
+          <span class="hint-text">Follow the wave</span>
+          <div class="hint-chevron">
+            <span class="chevron-1" />
+            <span class="chevron-2" />
+          </div>
+        </AntiButton>
+      </div>
+    </SectionCover>
   </section>
 </template>
 

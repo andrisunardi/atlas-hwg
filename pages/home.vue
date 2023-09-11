@@ -1,10 +1,10 @@
 <template>
   <PagesHomeBanner />
-	<PagesHomeExperienceAtlasBeachFest />
-	<PagesHomeUpcomingEvents />
-	<PagesHomeSpecialOffers />
-	<PagesHomeSofasDaybedsVenues />
-	<PagesHomeSpotlightEvent />
+  <PagesHomeExperienceAtlasBeachFest />
+  <PagesHomeUpcomingEvents />
+  <PagesHomeSpecialOffers />
+  <PagesHomeSofasDaybedsVenues />
+  <PagesHomeSpotlightEvent />
 </template>
 
 <script>

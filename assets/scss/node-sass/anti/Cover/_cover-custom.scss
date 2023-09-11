@@ -25,6 +25,21 @@
   .scroll-hint {
     animation: fadeInDown 1s 0.4s ease-in-out both;
   }
+  &.with-reveal-effect {
+    .cover-title {
+      span {
+        animation: slideInUp 1s 0.5s ease-in-out both;
+      }
+    }
+    .cover-text {
+      > div > div {
+        animation: slideInUp 1s 0.75s ease-in-out both;
+      }
+    }
+    .btn {
+      animation: slideInUp 1s 1s ease-in-out both;
+    }
+  }
 }
 
 // ==========================================================================

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { Autoplay, EffectFade, Navigation, Pagination } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/vue";
-import { ref } from "vue";
+import { Autoplay, EffectFade, Navigation, Pagination } from "swiper/modules"
+import { Swiper, SwiperSlide } from "swiper/vue"
+import { ref } from "vue"
 
 type ButtonProps = {
   variant?:
@@ -91,6 +91,7 @@ const slideToNextSlide = () => {
 const slideToPrevSlide = () => {
   swiperRef.value.slidePrev()
 }
+console.log("data", props.data)
 </script>
 <template>
   <div
@@ -138,7 +139,10 @@ const slideToPrevSlide = () => {
           :scrollHintText="item.scrollHintText"
           :contentPosition="props.variant"
           :theme="props.theme"
-        />
+          :reveal-effect="item.revealEffect"
+        >
+          <slot></slot>
+        </AntiCover>
       </SwiperSlide>
       <template v-if="props.data?.length > 1">
         <div class="container container-pagination">
