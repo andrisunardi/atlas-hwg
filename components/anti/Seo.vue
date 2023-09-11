@@ -4,8 +4,8 @@ type Props = {
   description: string
 }
 const props = withDefaults(defineProps<Props>(), {
-  title: "Digital experience design & development agency",
-  description: "Digital experience design & development agency",
+  title: "Atlas Beach Club | World's Biggest Beach Club & Night Club in Bali",
+  description: "Escape to paradise at Atlas Beach Club, the ultimate coastal experience with pristine sands, exclusive loungers, & tropical cocktails. Unwind & embrace pure bliss at the world's biggest beach club. Plan your visit now!",
 })
 </script>
 
@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<Props>(), {
       <Meta name="language" content="english" />
       <Meta httpEquiv="content-type" content="text/html" />
 
-      <Title>{{ title }} | Antikode</Title>
+      <Title>{{ title }}</Title>
       <Meta name="description" :content="props.description" />
       <!-- <Meta name="robots" content="index,follow" /> -->
 
@@ -27,7 +27,7 @@ const props = withDefaults(defineProps<Props>(), {
 
       <Meta property="og:title" :content="props.title" />
       <Meta property="og:description" :content="props.description" />
-      <Meta name="og:image" content="/favicon/richlink.jpg" />
+      <Meta name="og:image" content="/favicon/richlink.png" />
 
       <Meta property="twitter:card" content="summary_large_image" />
 

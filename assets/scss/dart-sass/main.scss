@@ -1,2 +1,7 @@
+// Global Styles
 @use "global/navbar";
+@use "global/footer";
+@use "global/loader";
+
+// Page Styles
 @use "pages/home";

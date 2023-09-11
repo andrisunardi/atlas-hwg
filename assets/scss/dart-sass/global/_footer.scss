@@ -1,0 +1,104 @@
+@use "../utils/grid";
+
+.footer {
+  .footer-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gray-400);
+    text-transform: uppercase;
+  }
+  .col-left {
+    .footer-text {
+      @media (max-width: grid.$md) {
+        font-size: 14px;
+      }
+    }
+    .footer-logo {
+      max-width: 140px;
+      margin-bottom: 1.5rem;
+    }
+    .footer-contact {
+      margin-bottom: 1.5rem;
+      p {
+        margin-bottom: 0;
+        b {
+          color: var(--primary);
+        }
+      }
+      .contact-link {
+        font-weight: normal;
+        color: var(--dark);
+      }
+    }
+  }
+  .col-middle {
+    .footer-link {
+      list-style: none;
+      padding-left: 0;
+      @media (min-width: grid.$md) {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Two equal-width columns */
+        grid-gap: 10px; /* Gap between the columns */
+      }
+      .link-item {
+        position: relative;
+        margin-bottom: 0.5rem;
+        @media (min-width: grid.$lg) {
+          font-size: 24px;
+        }
+        &::after {
+          display: inline-block;
+          content: "";
+          margin-left: 0.75rem;
+          width: 6px;
+          height: 12px;
+          clip-path: polygon(100% 50%, 0% 100%, 0 0);
+          background-color: var(--primary);
+          transition: var(--transition-base);
+        }
+        &:hover {
+          &::after {
+            margin-left: 1rem;
+          }
+        }
+        a {
+          color: var(--secondary);
+        }
+      }
+    }
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    a {
+      font-weight: normal;
+      text-transform: capitalize;
+      color: var(--dark);
+      top: -1px;
+      &:before {
+        bottom: 0;
+      }
+    }
+    @media (max-width: grid.$md) {
+      justify-content: flex-start;
+      margin-top: 1.5rem;
+      p {
+        font-size: 12px;
+      }
+      .social-list {
+        display: none;
+      }
+    }
+  }
+  .footer-line {
+    .first-line {
+      height: 1.25rem;
+      background-color: var(--secondary);
+    }
+    .second-line {
+      height: 0.5rem;
+      background-color: var(--orange);
+    }
+  }
+}

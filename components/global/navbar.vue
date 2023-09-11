@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import GlobalMobileMenu from "@/components/global/mobile-menu.vue"
 import { useGlobalStore } from "@/store/global"
+import moment from "moment-timezone"
 
 const store = useGlobalStore()
 
@@ -10,8 +11,14 @@ const navState = computed(() => {
   return store.navbarScrolled // Access the global state
 })
 
+const time = ref("")
+const marqueeText = ref(
+  "The Biggest Beachclub in The World & The Biggest Nightclub in Bali. A Single Journey of Multiple Wonders."
+)
+
 onMounted(() => {
   window.addEventListener("scroll", handleScroll)
+  handleTimeInterval()
 })
 
 function handleScroll() {
@@ -25,52 +32,126 @@ function handleScroll() {
 function toggleMobileNav() {
   mobileNav.value = !mobileNav.value
 }
+
+function handleTimeInterval() {
+  setInterval(() => {
+    time.value = moment.tz("Asia/Makassar").format("HH:mm A")
+  }, 1000)
+}
 </script>
 
 <template>
   <nav :class="['navbar', 'fixed-top', navState ? 'is-scrolled' : '']">
+    <div class="navbar-top">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 col-xxl-3 col-left">
+            <p class="invisible">23°C</p>
+            <p>{{ time }} (GMT+8)</p>
+            <p>-8.665, 115.139</p>
+          </div>
+          <div class="col-md-8 col-xxl-9 col-right">
+            <MarqueeText>
+              {{ marqueeText }}
+            </MarqueeText>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="container navbar-container desktop">
       <div class="row">
+        <!-- <div class="col-5 col-left">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <AntiButton
+                variant="link"
+                class="nav-button"
+                link="https://atlasbeachfest.com/"
+              >
+                About
+              </AntiButton>
+            </li>
+            <li class="nav-item">
+              <AntiButton
+                variant="link"
+                class="nav-button"
+                link="https://atlasbeachfest.com/news-article/"
+              >
+                What's On
+              </AntiButton>
+            </li>
+            <li class="nav-item">
+              <AntiButton
+                variant="link"
+                class="nav-button"
+                link="https://atlasbeachfest.com/private-event/"
+              >
+                Private Events & VIP
+              </AntiButton>
+            </li>
+            <li class="nav-item">
+              <AntiButton variant="link" class="nav-button">Offers</AntiButton>
+            </li>
+          </ul>
+        </div> -->
         <div class="col-2 col-middle">
           <img
             v-if="navState"
-            src="/img/common/img_brand-antikode-dark.png"
+            src="/img/navbar/img_navbar-primary.png"
             class="img-fluid navbar-img"
             alt="Navbar"
           />
           <img
             v-else
-            src="/img/common/img_brand-antikode-dark.png"
+            src="/img/navbar/img_navbar-white-2.png"
             class="img-fluid navbar-img"
             alt="Navbar"
           />
         </div>
         <div class="col-10 col-left col-right">
           <ul class="nav-list nav-dropdown">
-            <li
-              v-for="(item, i) in store.listMenu"
-              :key="i"
-              :class="['nav-item', `anim-${i + 1}`]"
-            >
+            <li class="nav-item">
               <AntiButton
                 variant="link"
                 size=""
-                :id="`nav-link-${item.title.toLowerCase()}`"
+                id="nav-link-event"
                 class-name="nav-button"
-                :link="item.link"
+                link="https://atlasbeachfest.com/news-article/"
               >
-                {{ item.title }}
+                What's On
+              </AntiButton>
+            </li>
+            <li class="nav-item">
+              <AntiButton
+                variant="link"
+                size=""
+                id="nav-link-privateevents"
+                class-name="nav-button"
+                link="https://atlasbeachfest.com/private-event/"
+              >
+                Private Events & VIP
+              </AntiButton>
+            </li>
+            <li class="nav-item">
+              <AntiButton
+                variant="link"
+                size=""
+                id="nav-link-offers"
+                class-name="nav-button"
+                link="https://atlasbeachfest.com/party-and-stay/"
+              >
+                Offers
               </AntiButton>
             </li>
             <li class="nav-item">
               <AntiButton
                 variant=""
                 size=""
-                id="nav-link-button"
+                id="nav-link-rsvp"
                 class-name="btn-outline-light btn-navbar"
-                link="/"
+                link="https://reservation.atlasbeachfest.com/"
               >
-                Button
+                Reserve
               </AntiButton>
             </li>
           </ul>
@@ -89,13 +170,13 @@ function toggleMobileNav() {
       <div class="col-left">
         <img
           v-if="navState"
-          src="/img/common/img_brand-antikode-dark.png"
+          src="/img/navbar/img_navbar-primary.svg"
           class="img-fluid navbar-img"
           alt="Navbar"
         />
         <img
           v-else
-          src="/img/common/img_brand-antikode-dark.png"
+          src="/img/navbar/img_navbar-white.svg"
           class="img-fluid navbar-img"
           alt="Navbar"
         />

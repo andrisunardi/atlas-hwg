@@ -21,6 +21,8 @@
     "@pinia/nuxt": "^0.4.11",
     "@vueuse/core": "^10.2.1",
     "bootstrap": "^4.6.2",
+    "lottie-web-vue": "^2.0.7",
+    "moment-timezone": "^0.5.43",
     "node-sass": "^9.0.0",
     "pinia": "^2.1.4",
     "sass": "^1.63.6",

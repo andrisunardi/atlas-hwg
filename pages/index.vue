@@ -1,5 +1,5 @@
 <template>
-  <AntiSeo title="Home" />
+  <AntiSeo />
   <PagesHomeBanner />
   <PagesHomeUpcomingEvents />
   <PagesHomeSpecialOffers />
