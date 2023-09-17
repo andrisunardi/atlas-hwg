@@ -20,6 +20,7 @@ type Props = {
   dataTabs: DataTabsProps[]
   data: DataProps[]
   imgRatio?: string
+  cardVariant?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -29,7 +30,7 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const [trigger, anim] = useScrollAnim()
-const activeTab = ref("tab-1")
+const activeTab = ref(props.dataTabs[0].target)
 const isFullWidth = ref(false)
 
 onMounted(() => {
@@ -78,7 +79,7 @@ const setActiveTab = (newActiveTab: string) => {
               <div
                 v-for="(itemList, i) in item.list"
                 :key="`four-column-tabs-content__list-item-${i}`"
-                :class="`col-6 col-md-3 four-column-tabs-content__list-item ${anim(
+                :class="`col-6 col-md-3 four-column-tabs-content__list-item mb-3 ${anim(
                   4 + i
                 )}`"
               >
@@ -87,7 +88,7 @@ const setActiveTab = (newActiveTab: string) => {
                   :id="`${sectionName}__four-column-tabs-content__list-item-${i}`"
                   :title="itemList.title"
                   :text="itemList.text"
-                  :variant="isFullWidth ? 'overlay' : 'boxless'"
+                  :variant="cardVariant || isFullWidth ? 'overlay' : 'boxless'"
                   :imgRatio="imgRatio"
                 />
               </div>

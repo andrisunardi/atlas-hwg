@@ -1,6 +1,7 @@
 <template>
+  <AntiSeo />
   <PagesWhatsonBanner />
-	<PagesWhatsonEventList />
+  <PagesWhatsonEventList />
 </template>
 
 <script>

@@ -1,6 +1,6 @@
 <template>
   <PagesOffersBanner />
-	<PagesOffersPromos />
+  <PagesOffersPromos />
 </template>
 
 <script>
