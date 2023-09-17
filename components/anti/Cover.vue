@@ -66,7 +66,6 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const coverTheme = () => `cover-${props.theme}`
 const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
-console.log("props", props)
 </script>
 <template>
   <div

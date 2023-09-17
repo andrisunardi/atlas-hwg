@@ -81,7 +81,6 @@ const colMapper = (colType: string) => {
   }
 }
 const [trigger, anim] = useScrollAnim()
-console.log("Data", props.data)
 </script>
 <template>
   <div

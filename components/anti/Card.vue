@@ -42,7 +42,6 @@ const cardVariant = computed(() => {
   }
   return ""
 })
-console.log("props", props)
 </script>
 
 <template>

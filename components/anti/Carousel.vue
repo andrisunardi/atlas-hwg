@@ -91,7 +91,6 @@ const slideToNextSlide = () => {
 const slideToPrevSlide = () => {
   swiperRef.value.slidePrev()
 }
-console.log("data", props.data)
 </script>
 <template>
   <div

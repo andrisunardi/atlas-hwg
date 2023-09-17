@@ -9,6 +9,13 @@ export default defineNuxtConfig({
   pinia: {
     autoImports: ["defineStore", ["defineStore", "definePiniaStore"]],
   },
+  runtimeConfig: {
+    version: "0.9.0",
+    enviroment: "DEVELOPMENT",
+    public: {
+      baseUrl: "https://panelcustomer.atlasbeachfest.com",
+    },
+  },
   image: {
     domains: ["**i.pcmag.com"],
   },
@@ -20,11 +27,11 @@ export default defineNuxtConfig({
   ],
   app: {
     head: {
-      title: "Antikode",
+      title: "Atlas",
       meta: [
         { charset: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale-1" },
-        { hid: "description", name: "description", content: "Antikode" },
+        { hid: "description", name: "description", content: "Atlas" },
       ],
     },
   },

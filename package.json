@@ -21,6 +21,7 @@
     "@nuxt/image-edge": "^1.0.0-rc.1-28143901.afe4120",
     "@pinia/nuxt": "^0.4.11",
     "@vueuse/core": "^10.2.1",
+    "axios": "^1.5.0",
     "bootstrap": "^4.6.2",
     "lottie-web-vue": "^2.0.7",
     "moment-timezone": "^0.5.43",
