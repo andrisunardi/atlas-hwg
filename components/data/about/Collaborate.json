@@ -1,1 +1,31 @@
-{"section_component":"SectionGeneral","type":"left-alignment-grid","args":{"sectionName":"sofa-daybeds-&-venues","title":"Daybeds, sofas, and venues.","text":"Book ahead to save. Price shown is for non-event days. Payment is 100% included as credits for your purchases while you visit.","colLeft":"col-md-4","colRight":"col-md-8","cardPerView":"3","data":[{"img":"/img/dummy/img_dummy.jpg","imgRatio":"r-3-4","variant":"boxless","title":"GROUND DAYBED","text":""},{"img":"/img/dummy/img_dummy.jpg","imgRatio":"r-3-4","variant":"boxless","title":"GROUND DAYBED","text":""},{"img":"/img/dummy/img_dummy.jpg","imgRatio":"r-3-4","variant":"boxless","title":"GROUND DAYBED","text":""},{"img":"/img/dummy/img_dummy.jpg","imgRatio":"r-3-4","variant":"boxless","title":"GROUND DAYBED","text":""}]},"section_name":"collaborate"}
+{
+  "section_component": "SectionGeneral",
+  "type": "three-column-grid-image",
+  "args": {
+    "sectionName": "sc-about-collaborate",
+    "title": "BE A PART OF THE PARTY",
+    "text": "",
+    "cardPerView": "3",
+    "fullWidth": true,
+    "imgRatio": "r-1-1",
+    "cardVariant": "overlay",
+    "data": [
+      {
+        "img": "/img/about/img_about-collaborate-1.jpg",
+        "title": "BECOME A PARTNER",
+        "text": "Catch the wave of success together, shall we?"
+      },
+      {
+        "img": "/img/about/img_about-collaborate-2.jpg",
+        "title": "WORK WITH ATLAS",
+        "text": "Join a team that shares mutual passion for hospitality"
+      },
+      {
+        "img": "/img/about/img_about-collaborate-1.jpg",
+        "title": "CONTACT US",
+        "text": "We’re always open for new opportunities!"
+      }
+    ]
+  },
+  "section_name": "collaborate"
+}

@@ -1,0 +1,41 @@
+.splitting-wrapper {
+  .splitting-reference {
+    display: flex;
+    flex-wrap: wrap;
+
+    span.word {
+      position: relative;
+      overflow: hidden;
+      color: transparent;
+      line-height: 1;
+      padding: 0.05em 0.15em;
+
+      &::before {
+        content: attr(data-word);
+        position: absolute;
+        top: 100%;
+        transform: translate(-50%, -50%);
+        left: 50%;
+        opacity: 0;
+        padding: inherit;
+        display: block;
+        animation: slidingUp 1.5s $reveal-ease both;
+        animation-delay: calc(
+          (0.1s * var(--line-index)) + (0.01s * var(--word-index))
+        );
+      }
+    }
+  }
+}
+
+@keyframes slidingUp {
+  from {
+    top: 150%;
+    opacity: 0;
+  }
+
+  to {
+    top: 50%;
+    opacity: 1;
+  }
+}

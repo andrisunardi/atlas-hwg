@@ -7,6 +7,13 @@
 
 // Page Styles
 @use "pages/home";
+@use "pages/about";
+@use "pages/contactus";
+@use "pages/hotelpartners";
+@use "pages/news";
+@use "pages/offers";
+@use "pages/privateevents";
+@use "pages/whatson";
 
 .section-title {
   color: var(--royal-blue);

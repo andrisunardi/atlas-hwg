@@ -122,6 +122,7 @@ const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
             :class="[
               props.titleClassName,
               { 'overflow-hidden': props.revealEffect },
+              'cover-title',
             ]"
           >
             <span v-if="props.revealEffect" class="d-block">{{ title }}</span>

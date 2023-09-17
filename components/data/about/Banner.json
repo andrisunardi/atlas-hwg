@@ -1,1 +1,22 @@
-{"section_component":"SectionCover","type":"fullscreen","args":{"sectionName":"sc-home-cover","variant":"middle-left","showArrow":true,"data":[{"img":"/img/dummy/img_dummy.jpg","label":"27 Aug 2022","variant":"basic","title":"1 Steps to Ensure a Successful UT","text":"Antikode is a digital experience agency specializing in Web3, UI/UX design, research and development."},{"img":"/img/dummy/img_dummy.jpg","label":"27 Aug 2022","variant":"basic","title":"2 Steps to Ensure a Successful UT","text":"Antikode is a digital experience agency specializing in Web3, UI/UX design, research and development."},{"img":"/img/dummy/img_dummy.jpg","label":"27 Aug 2022","variant":"basic","title":"3 Steps to Ensure a Successful UT","text":"Antikode is a digital experience agency specializing in Web3, UI/UX design, research and development."}]},"section_name":"banner"}
+{
+  "section_component": "SectionCover",
+  "type": "fullscreen",
+  "args": {
+    "sectionName": "sc-home-cover",
+    "variant": "middle-center",
+    "showArrow": true,
+    "data": [
+      {
+        "img": "/img/home/about/Atlas-Beach-Fest.jpg",
+        "imgHeight": "h-vh-100",
+        "contentMaxWidth": "w-100",
+        "imgOverlay": 30,
+        "variant": "basic",
+        "label": "",
+        "title": "TAKE A BREAK FROM THE ORDINARY",
+        "text": "FIND MULTIPLE WONDERS IN A SINGLE JOURNEY"
+      }
+    ]
+  },
+  "section_name": "banner"
+}

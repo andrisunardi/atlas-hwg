@@ -1,10 +1,10 @@
 <template>
   <PagesAboutBanner />
-	<PagesAboutEntertainmentDestination />
-	<PagesAboutExperienceView />
-	<PagesAboutMap />
-	<PagesAboutExperienceOfBeachClubNightClub />
-	<PagesAboutCollaborate />
+  <PagesAboutEntertainmentDestination />
+  <PagesAboutExperienceView />
+  <PagesAboutMap />
+  <PagesAboutExperienceOfBeachClubNightClub />
+  <PagesAboutCollaborate />
 </template>
 
 <script>

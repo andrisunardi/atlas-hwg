@@ -1,0 +1,59 @@
+@use "../utils/grid";
+
+.sc-about-banner {
+  .cover-title {
+    margin-bottom: 0;
+    font-size: 42px;
+    @media (min-width: grid.$lg) {
+      line-height: 0.85;
+      font-size: 100px;
+    }
+    @media (max-width: grid.$sm) {
+      line-height: 1.1;
+    }
+  }
+  .cover-text {
+    margin-bottom: 0;
+    @media (max-width: grid.$sm) {
+      font-size: 12px;
+    }
+  }
+}
+
+.sc-about-entertainment-destination {
+  background: var(--white);
+  .about-entertainment-destination__title {
+    text-align: center;
+    .splitting-wrapper {
+      .splitting-reference {
+        justify-content: center;
+        h1 {
+          color: var(--primary);
+          font-size: 42px;
+          text-align: center;
+          @media (min-width: grid.$lg) {
+            line-height: 0.85;
+            font-size: 100px;
+          }
+          span.word {
+            &::before {
+              color: var(--primary);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.sc-about-experience-view {
+}
+
+.sc-about-360-map {
+}
+
+.sc-about-experience-of-beach-club--night-club {
+}
+
+.sc-about-collaborate {
+}
