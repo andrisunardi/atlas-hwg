@@ -1,6 +1,7 @@
 <template>
+  <AntiSeo title="News" />
   <PagesNewsBanner />
-	<PagesNewsNewsForYou />
+  <PagesNewsForYou />
 </template>
 
 <script>

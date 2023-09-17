@@ -1,1 +1,20 @@
-{"section_component":"SectionCover","type":"fullscreen","args":{"sectionName":"sc-home-cover","variant":"middle-left","showArrow":true,"data":[{"img":"/img/dummy/img_dummy.jpg","label":"27 Aug 2022","variant":"basic","title":"1 Steps to Ensure a Successful UT","text":"Antikode is a digital experience agency specializing in Web3, UI/UX design, research and development."},{"img":"/img/dummy/img_dummy.jpg","label":"27 Aug 2022","variant":"basic","title":"2 Steps to Ensure a Successful UT","text":"Antikode is a digital experience agency specializing in Web3, UI/UX design, research and development."},{"img":"/img/dummy/img_dummy.jpg","label":"27 Aug 2022","variant":"basic","title":"3 Steps to Ensure a Successful UT","text":"Antikode is a digital experience agency specializing in Web3, UI/UX design, research and development."}]},"section_name":"banner"}
+{
+  "section_component": "SectionCover",
+  "type": "fullscreen",
+  "args": {
+    "sectionName": "sc-privateevents-banner",
+    "variant": "bottom-left",
+    "showArrow": true,
+    "data": [
+      {
+        "img": "/img/dummy/bg_private-events-banner.jpg",
+        "imgOverlay": 30,
+        "label": "",
+        "variant": "basic",
+        "title": "CELEBRATE WITH ATLAS",
+        "text": "live up your special moments THROUGH EXCEPTIONAL EXPERIENCE"
+      }
+    ]
+  },
+  "section_name": "banner"
+}

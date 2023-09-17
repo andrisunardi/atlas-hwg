@@ -1,1 +1,20 @@
-{"section_component":"SectionCover","type":"fullscreen","args":{"sectionName":"sc-home-cover","variant":"middle-left","showArrow":true,"data":[{"img":"/img/dummy/img_dummy.jpg","label":"27 Aug 2022","variant":"basic","title":"1 Steps to Ensure a Successful UT","text":"Antikode is a digital experience agency specializing in Web3, UI/UX design, research and development."},{"img":"/img/dummy/img_dummy.jpg","label":"27 Aug 2022","variant":"basic","title":"2 Steps to Ensure a Successful UT","text":"Antikode is a digital experience agency specializing in Web3, UI/UX design, research and development."},{"img":"/img/dummy/img_dummy.jpg","label":"27 Aug 2022","variant":"basic","title":"3 Steps to Ensure a Successful UT","text":"Antikode is a digital experience agency specializing in Web3, UI/UX design, research and development."}]},"section_name":"banner"}
+{
+  "section_component": "SectionCover",
+  "type": "fullscreen",
+  "args": {
+    "sectionName": "sc-news-banner",
+    "variant": "bottom-left",
+    "showArrow": false,
+    "data": [
+      {
+        "img": "/img/dummy/bg_news.jpg",
+        "label": "",
+        "imgOverlay": 30,
+        "variant": "basic",
+        "title": "UNVEILING SUN, SAND, AND STORIES",
+        "text": "EXPLORE ATlAS beach fest through our updates"
+      }
+    ]
+  },
+  "section_name": "banner"
+}

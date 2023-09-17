@@ -1,4 +1,5 @@
 <template>
+  <AntiSeo />
   <PagesHotelpartnersBanner />
 </template>
 

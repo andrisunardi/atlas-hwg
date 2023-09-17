@@ -1,4 +1,5 @@
 <template>
+  <AntiSeo title="Contact Us" />
   <PagesContactusSocialMediaSection />
 </template>
 

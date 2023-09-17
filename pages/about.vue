@@ -1,4 +1,5 @@
 <template>
+  <AntiSeo title="About" />
   <PagesAboutBanner />
   <PagesAboutEntertainmentDestination />
   <PagesAboutExperienceView />

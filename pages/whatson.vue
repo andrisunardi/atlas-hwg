@@ -1,5 +1,5 @@
 <template>
-  <AntiSeo />
+  <AntiSeo title="Whats On Atlas?" />
   <PagesWhatsonBanner />
   <PagesWhatsonEventList />
 </template>
