@@ -254,12 +254,12 @@ const swiperConfig = () => {
               </AntiCard>
             </SwiperSlide>
           </AntiSwiper>
-          <AntiPageIndicator
+          <!-- <AntiPageIndicator
             variant="number-line"
             :length="4"
             :active-page="currentSlide"
             :set-active-page="onSlideChange"
-          />
+          /> -->
         </div>
       </div>
     </div>

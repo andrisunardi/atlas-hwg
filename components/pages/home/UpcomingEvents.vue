@@ -2,7 +2,7 @@
 import data from "../../data/home/UpcomingEvents.json"
 </script>
 <template>
-  <section class="sc-home-upcoming-events">
+  <section :class="data.args.sectionName">
     <SectionGeneral v-bind="data" />
   </section>
 </template>

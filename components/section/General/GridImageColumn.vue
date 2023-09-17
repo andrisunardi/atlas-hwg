@@ -22,7 +22,6 @@ type ButtonProps = {
   size?: string
 }
 
-
 type CardProps = {
   colLeft?: string
   colRight?: string
@@ -54,6 +53,8 @@ type Props = {
   type: "two-column" | "three-column" | "four-column"
   title?: string
   text?: string
+  titleClassName: string
+  textClassName: string
   imgRatio: string
   data?: CardProps[]
   cardVariant?: "basic" | "overlay" | "boxless"
@@ -80,6 +81,7 @@ const colMapper = (colType: string) => {
   }
 }
 const [trigger, anim] = useScrollAnim()
+console.log("Data", props.data)
 </script>
 <template>
   <div
@@ -89,19 +91,21 @@ const [trigger, anim] = useScrollAnim()
   >
     <div class="py-main">
       <div class="container">
-        <h1 :class="`title ${anim(1)}`">{{ title }}</h1>
-        <p :class="`description ${anim(2)}`">{{ text }}</p>
-        <AntiButton
-          v-if="props.buttons"
-          :id="`${props.sectionName}__button`"
-          :link="props.buttons.link"
-          :variant="props.buttons.variant"
-          :iconRight="props.buttons.iconRight"
-          :iconLeft="props.buttons.iconLeft"
-          :class="['mb-3', props.buttons.className, anim(3, 'fadeInUp')]"
-        >
-          {{ props.buttons.text }}
-        </AntiButton>
+        <div class="grid-image-column__heading">
+          <h1 :class="`title ${titleClassName} ${anim(1)}`">{{ title }}</h1>
+          <p :class="`description ${textClassName} ${anim(2)}`">{{ text }}</p>
+          <AntiButton
+            v-if="props.buttons"
+            :id="`${props.sectionName}__button`"
+            :link="props.buttons.link"
+            :variant="props.buttons.variant"
+            :iconRight="props.buttons.iconRight"
+            :iconLeft="props.buttons.iconLeft"
+            :class="['mb-3', props.buttons.className, anim(3, 'fadeInUp')]"
+          >
+            {{ props.buttons.text }}
+          </AntiButton>
+        </div>
         <div
           :class="`row grid-image-column__row mt-4 ${
             props.fullWidth ? 'row-0' : ''
@@ -110,7 +114,7 @@ const [trigger, anim] = useScrollAnim()
           <div
             v-for="(item, i) in props.data"
             :key="`grid-image-column__item-${i}`"
-            :class="`${colMapper(props.type)} ${anim(i + 3)}`"
+            :class="`${colMapper(props.type)}`"
           >
             <AntiCard
               v-bind="item"
@@ -119,7 +123,7 @@ const [trigger, anim] = useScrollAnim()
               :title="item.title"
               :text="item.text"
               :variant="props.cardVariant"
-              :class="`grid-image-column__item ${item?.className || ''}`"
+              :class="`grid-image-column__item ${item?.className || ''} ${anim(i + 3, 'revealBlockInUp')}`"
             />
           </div>
         </div>

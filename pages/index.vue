@@ -4,13 +4,9 @@
   <PagesHomeAbout />
   <PagesHomeUpcomingEvents />
   <PagesHomeSpecialOffers />
-  <PagesHomeSofasDaybedsVenues />
-  <PagesHomeExperience />
+  <!-- <PagesHomeSofasDaybedsVenues /> -->
+  <PagesHomeRsvp />
   <PagesHomeGallery />
-  <PagesHomeNews />
-  <PagesHomeNews2 />
-  <PagesHomeNews3 />
-  <PagesHomeNews4 />
 </template>
 
 <script setup lang="ts"></script>
