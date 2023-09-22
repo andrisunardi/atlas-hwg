@@ -50,53 +50,53 @@ const setActiveTab = (newActiveTab: string) => {
     :class="`sc-four-column ${variant}`"
     ref="trigger"
   >
-    <div class="py-main">
-      <div :class="!isFullWidth ? 'container' : ''">
-        <h1 class="title" :class="anim(1)">{{ title }}</h1>
-        <p class="description" :class="anim(2)">{{ text }}</p>
-        <AntiTabsNav
-          :data="dataTabs"
+    <!-- <div class=""> -->
+    <div :class="!isFullWidth ? 'container' : ''">
+      <h1 class="title" :class="anim(1)">{{ title }}</h1>
+      <p class="description" :class="anim(2)">{{ text }}</p>
+      <AntiTabsNav
+        :data="dataTabs"
+        :activeTab="activeTab"
+        :setActiveTab="setActiveTab"
+        :variant="tabsVariant"
+        wrapperClassName="four-column-tabs-wrapper"
+        :class="`four-column-tabs ${anim(3)}`"
+        :idPrefix="sectionName"
+      />
+      <AntiTabsContent class="four-column-tabs-content">
+        <AntiTabsPane
+          v-for="(item, index) in data"
+          :key="item.id"
+          :id="item.id"
           :activeTab="activeTab"
-          :setActiveTab="setActiveTab"
-          :variant="tabsVariant"
-          wrapperClassName="four-column-tabs-wrapper"
-          :class="`four-column-tabs ${anim(3)}`"
-          :idPrefix="sectionName"
-        />
-        <AntiTabsContent class="four-column-tabs-content">
-          <AntiTabsPane
-            v-for="(item, index) in data"
-            :key="item.id"
-            :id="item.id"
-            :activeTab="activeTab"
-            class="four-column-tabs-content__item"
+          class="four-column-tabs-content__item"
+        >
+          <div
+            :class="`row ${
+              isFullWidth ? 'row-0' : ''
+            } four-column-tabs-content__list`"
           >
             <div
-              :class="`row ${
-                isFullWidth ? 'row-0' : ''
-              } four-column-tabs-content__list`"
+              v-for="(itemList, i) in item.list"
+              :key="`four-column-tabs-content__list-item-${i}`"
+              :class="`col-6 col-md-3 four-column-tabs-content__list-item mb-3 ${anim(
+                4 + i
+              )}`"
             >
-              <div
-                v-for="(itemList, i) in item.list"
-                :key="`four-column-tabs-content__list-item-${i}`"
-                :class="`col-6 col-md-3 four-column-tabs-content__list-item mb-3 ${anim(
-                  4 + i
-                )}`"
-              >
-                <AntiCard
-                  v-bind="itemList"
-                  :id="`${sectionName}__four-column-tabs-content__list-item-${i}`"
-                  :title="itemList.title"
-                  :text="itemList.text"
-                  :variant="cardVariant || isFullWidth ? 'overlay' : 'boxless'"
-                  :imgRatio="imgRatio"
-                />
-              </div>
+              <AntiCard
+                v-bind="itemList"
+                :id="`${sectionName}__four-column-tabs-content__list-item-${i}`"
+                :title="itemList.title"
+                :text="itemList.text"
+                :variant="cardVariant || isFullWidth ? 'overlay' : 'boxless'"
+                :imgRatio="imgRatio"
+              />
             </div>
-          </AntiTabsPane>
-        </AntiTabsContent>
-      </div>
+          </div>
+        </AntiTabsPane>
+      </AntiTabsContent>
     </div>
+    <!-- </div> -->
   </div>
 </template>
 

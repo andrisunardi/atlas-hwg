@@ -1,0 +1,17 @@
+.nav-capsule-wrapper {
+  .nav-capsule {
+    gap: 0.5rem;
+    background: rgba($color: $black, $alpha: 0);
+    .nav-item {
+      .nav-link {
+        border-radius: 1.5rem;
+        border: 1px solid $gray-350;
+        color: $gray-350;
+        font-weight: 500;
+        &.active {
+          border: 1px solid $primary;
+        }
+      }
+    }
+  }
+}

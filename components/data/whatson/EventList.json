@@ -16,37 +16,37 @@
       {
         "id": "all",
         "list": [
-          { "label": "tab 1", "title": "Title 1", "text": "Text 1" },
-          { "label": "tab 1", "title": "Title 2", "text": "Text 2" },
-          { "label": "tab 1", "title": "Title 3", "text": "Text 3" },
-          { "label": "tab 1", "title": "Title 4", "text": "Text 4" }
+          { "label": "tab 1", "title": "Title 1" },
+          { "label": "tab 1", "title": "Title 2" },
+          { "label": "tab 1", "title": "Title 3" },
+          { "label": "tab 1", "title": "Title 4" }
         ]
       },
       {
         "id": "beach-club",
         "list": [
-          { "label": "tab 2", "title": "Title 1", "text": "Text 1" },
-          { "label": "tab 2", "title": "Title 2", "text": "Text 2" },
-          { "label": "tab 2", "title": "Title 3", "text": "Text 3" },
-          { "label": "tab 2", "title": "Title 4", "text": "Text 4" }
+          { "label": "tab 2", "title": "Title 1" },
+          { "label": "tab 2", "title": "Title 2" },
+          { "label": "tab 2", "title": "Title 3" },
+          { "label": "tab 2", "title": "Title 4" }
         ]
       },
       {
         "id": "night-club",
         "list": [
-          { "label": "tab 3", "title": "Title 1", "text": "Text 1" },
-          { "label": "tab 3", "title": "Title 2", "text": "Text 2" },
-          { "label": "tab 3", "title": "Title 3", "text": "Text 3" },
-          { "label": "tab 3", "title": "Title 4", "text": "Text 4" }
+          { "label": "tab 3", "title": "Title 1" },
+          { "label": "tab 3", "title": "Title 2" },
+          { "label": "tab 3", "title": "Title 3" },
+          { "label": "tab 3", "title": "Title 4" }
         ]
       },
       {
         "id": "tab-4",
         "list": [
-          { "label": "tab 4", "title": "Title 1", "text": "Text 1" },
-          { "label": "tab 4", "title": "Title 2", "text": "Text 2" },
-          { "label": "tab 4", "title": "Title 3", "text": "Text 3" },
-          { "label": "tab 4", "title": "Title 4", "text": "Text 4" }
+          { "label": "tab 4", "title": "Title 1" },
+          { "label": "tab 4", "title": "Title 2" },
+          { "label": "tab 4", "title": "Title 3" },
+          { "label": "tab 4", "title": "Title 4" }
         ]
       }
     ]

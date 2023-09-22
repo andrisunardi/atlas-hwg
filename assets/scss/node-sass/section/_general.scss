@@ -23,10 +23,10 @@
   }
   .four-column-tabs-wrapper {
     width: fit-content;
-    margin-left: auto;
-    margin-right: auto;
+    // margin-left: auto;
+    // margin-right: auto;
     .four-column-tabs {
-      justify-content: center;
+      justify-content: flex-start;
     }
   }
 }
