@@ -9,8 +9,10 @@
       {
         "img": "/img/about/bg_about-experiences-view.jpg",
         "label": "",
+        "imgHeight": "h-750px",
+        "contentMaxWidth": "w-md-650px",
         "variant": "basic",
-        "imgOverlay": 10,
+        "imgOverlay": 30,
         "title": "Stunning views. Unbeatable deals. World-class services.",
         "text": "A nook of paradise of foods, beverages, and 24/7 experiences in the Island of Gods."
       }

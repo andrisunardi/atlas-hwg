@@ -54,7 +54,7 @@ export default {
     },
     quality: {
       type: Number,
-      default: 75,
+      default: 80,
     },
     fit: {
       type: String,
@@ -66,7 +66,7 @@ export default {
     },
     sizes: {
       type: String, // "sm:100vw md:50vw lg:400px"
-      default: "sm:100vw md:50vw lg:400px",
+      default: "sm:100vw md:50vw lg:1200px",
     },
     loading: {
       type: String,

@@ -18,7 +18,7 @@ const props = withDefaults(defineProps<Props>(), {
   alt: "Nuxt Image alt",
   className: "",
   format: "webp",
-  quality: 100,
+  quality: 80,
   loading: "lazy",
   fit: "cover",
   fill: false,

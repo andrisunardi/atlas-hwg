@@ -46,7 +46,7 @@ function handleTimeInterval() {
       <div class="container">
         <div class="row">
           <div class="col-md-4 col-xxl-3 col-left">
-            <p class="invisible">23°C</p>
+            <!-- <p class="invisible">23°C</p> -->
             <p>{{ time }} (GMT+8)</p>
             <p>-8.665, 115.139</p>
           </div>

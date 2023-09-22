@@ -57,14 +57,23 @@ $btn-hover-bg-darken-custom: $btn-hover-bg-darken; // EDIT THIS AS NEEDED (Defau
 
 .btn-link-alt {
   @extend .btn-link;
+  color: var(--white);
   &:after {
     content: "";
-    clip-path: polygon(0 0, 100% 100%, 100% 0);
-    background-color: var(--primary);
-    width: 9px;
-    height: 9px;
+    transition: $transition-base;
+    clip-path: polygon(100% 50%, 50% 100%, 50% 0);
+    background-color: var(--white);
+    width: 12px;
+    height: 12px;
     position: absolute;
     right: -1rem;
-    top: 4px;
+    top: 50%;
+    transform: translate(0, -50%);
+  }
+  &:hover {
+    &::after {
+      right: -1.25rem;
+      background-color: var(--primary);
+    }
   }
 }

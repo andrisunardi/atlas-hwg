@@ -4,7 +4,7 @@
   <PagesAboutEntertainmentDestination />
   <PagesAboutExperienceView />
   <PagesAboutMap />
-  <PagesAboutExperienceOfBeachClubNightClub />
+  <PagesAboutBeachClubNightClub />
   <PagesAboutCollaborate />
 </template>
 

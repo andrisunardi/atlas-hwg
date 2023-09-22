@@ -24,3 +24,7 @@
     font-size: 60px;
   }
 }
+
+.fullscreen {
+  min-height: calc(100vh - 126px);
+}
