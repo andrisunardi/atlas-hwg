@@ -1,0 +1,21 @@
+{
+  "section_component": "SectionCover",
+  "type": "fullscreen",
+  "args": {
+    "sectionName": "sc-privateevents-wedding-intimate",
+    "variant": "bottom-left",
+    "showArrow": true,
+    "data": [
+      {
+        "img": "/img/private-events/bg_wedding-3.jpg",
+        "imgOverlay": 0,
+        "imgHeight": "h-vh-100",
+        "label": "",
+        "variant": "basic",
+        "title": "SEAMLESS SUNSET SERENADE",
+        "text": "Escape to a coastal paradise, where love and nature intertwine in perfect harmony. With our all-in wedding package for 100 guests, which every detail is perfected for you."
+      }
+    ]
+  },
+  "section_name": "banner"
+}

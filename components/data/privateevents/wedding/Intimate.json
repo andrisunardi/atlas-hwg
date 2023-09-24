@@ -1,0 +1,20 @@
+{
+  "section_component": "SectionCover",
+  "type": "fullscreen",
+  "args": {
+    "sectionName": "sc-privateevents-wedding-intimate",
+    "variant": "bottom-left",
+    "showArrow": true,
+    "data": [
+      {
+        "img": "/img/private-events/bg_wedding-2.jpg",
+        "imgOverlay": 0,
+        "label": "",
+        "variant": "basic",
+        "title": "EXCLUSIVELY FOR INTIMATE WEDDINGS",
+        "text": "Our exquisite venues provide the perfect setting for your dream sunset nuptials. Our dedicated event team stands ready to bring your vision to life, ensuring that your special day is nothing short of perfection."
+      }
+    ]
+  },
+  "section_name": "banner"
+}

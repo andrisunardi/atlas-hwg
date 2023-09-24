@@ -7,3 +7,24 @@
     text-align: center;
   }
 }
+
+.sc-privateevents-wedding-sunset {
+  position: relative;
+  .cover-content {
+    margin-bottom: 1.5rem;
+  }
+  .cover-bottom {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    bottom: 0;
+    padding: 1rem 0;
+    z-index: 1;
+    border-top: 1px solid var(--white);
+    span {
+      color: var(--white);
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+  }
+}
