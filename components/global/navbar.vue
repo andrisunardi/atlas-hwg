@@ -8,7 +8,7 @@ const store = useGlobalStore()
 const mobileNav = ref(false)
 
 const navState = computed(() => {
-  return store.navbarScrolled // Access the global state
+  return store // Access the global state
 })
 
 const time = ref("")
@@ -41,7 +41,14 @@ function handleTimeInterval() {
 </script>
 
 <template>
-  <nav :class="['navbar', 'fixed-top', navState ? 'is-scrolled' : '']">
+  <nav
+    :class="[
+      'navbar',
+      'fixed-top',
+      navState.navbarAlt ? 'is-scrolled' : '',
+      navState.navbarScrolled ? 'is-scrolled' : '',
+    ]"
+  >
     <div class="navbar-top">
       <div class="container">
         <div class="row">
@@ -96,7 +103,7 @@ function handleTimeInterval() {
         </div> -->
         <div class="col-2 col-middle">
           <img
-            v-if="navState"
+            v-if="navState.navbarScrolled"
             src="/img/navbar/img_navbar-primary.png"
             class="img-fluid navbar-img"
             alt="Navbar"
@@ -169,7 +176,7 @@ function handleTimeInterval() {
     <div class="container navbar-container mobile">
       <div class="col-left">
         <img
-          v-if="navState"
+          v-if="navState.navbarScrolled"
           src="/img/navbar/img_navbar-primary.svg"
           class="img-fluid navbar-img"
           alt="Navbar"

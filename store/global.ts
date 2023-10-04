@@ -2,12 +2,14 @@ import { defineStore } from "pinia"
 
 interface GlobalState {
   loader: boolean
+  navbarAlt: boolean
   navbarScrolled: boolean
   listMenu: any[]
 }
 export const useGlobalStore = defineStore("global", {
   state: (): GlobalState => ({
     loader: true,
+    navbarAlt: false,
     navbarScrolled: false,
     listMenu: [
       {

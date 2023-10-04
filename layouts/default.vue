@@ -8,30 +8,26 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import "swiper/css"
 import "swiper/css/navigation"
 import GlobalNavbar from "@/components/global/navbar.vue"
 import GlobalFooter from "@/components/global/footer.vue"
 import GlobalLoader from "@/components/global/loader.vue"
-
+import { computed, onMounted } from "vue"
 import { useGlobalStore } from "@/store/global"
 
 const store = useGlobalStore()
 
-export default {
-  components: { GlobalNavbar, GlobalFooter, GlobalLoader },
-  computed: {
-    loaderState() {
-      return store.$state.loader // Access the global state
-    },
-  },
-  mounted() {
-    setTimeout(() => {
-      store.loader = false // Set the loader value to false after 1500ms
-    }, 1500)
-  },
-}
+const loaderState = computed(() => {
+  return store.loader
+})
+
+onMounted(() => {
+  setTimeout(() => {
+    store.loader = false
+  }, 1500)
+})
 </script>
 
 <style></style>
