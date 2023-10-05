@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useScrollAnim } from "@/hooks/useScrollAnim"
+import { useWindowSize } from "@vueuse/core"
 
 type DataTabsProps = {
   name: string
@@ -30,6 +31,7 @@ const props = withDefaults(defineProps<Props>(), {
   imgRatio: "r-9-16",
 })
 
+const { width } = useWindowSize()
 const [trigger, anim] = useScrollAnim()
 const activeTab = ref(props.dataTabs[0].target)
 const isFullWidth = ref(false)
@@ -90,7 +92,7 @@ const setActiveTab = (newActiveTab: string) => {
                 :title="itemList.title"
                 :text="itemList.text"
                 :variant="cardVariant || isFullWidth ? 'overlay' : 'boxless'"
-                :imgRatio="firstCardLarge && i === 0 ? 'r-2-1' : imgRatio"
+                :imgRatio="firstCardLarge && i === 0 && width > 576 ? 'r-2-1' : imgRatio"
               />
             </div>
           </div>
