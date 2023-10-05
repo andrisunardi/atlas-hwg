@@ -7,6 +7,7 @@
     "imgRatio": "r-1-1",
     "title": "",
     "text": "",
+    "firstCardLarge": true,
     "dataTabs": [
       { "name": "All", "target": "all" },
       { "name": "Beach Club", "target": "beach-club" },
@@ -19,7 +20,10 @@
           { "label": "tab 1", "title": "Title 1" },
           { "label": "tab 1", "title": "Title 2" },
           { "label": "tab 1", "title": "Title 3" },
-          { "label": "tab 1", "title": "Title 4" }
+          { "label": "tab 1", "title": "Title 4" },
+          { "label": "tab 1", "title": "Title 5" },
+          { "label": "tab 1", "title": "Title 6" },
+          { "label": "tab 1", "title": "Title 7" }
         ]
       },
       {
@@ -28,7 +32,10 @@
           { "label": "tab 2", "title": "Title 1" },
           { "label": "tab 2", "title": "Title 2" },
           { "label": "tab 2", "title": "Title 3" },
-          { "label": "tab 2", "title": "Title 4" }
+          { "label": "tab 2", "title": "Title 4" },
+          { "label": "tab 1", "title": "Title 5" },
+          { "label": "tab 1", "title": "Title 6" },
+          { "label": "tab 1", "title": "Title 7" }
         ]
       },
       {
@@ -37,7 +44,10 @@
           { "label": "tab 3", "title": "Title 1" },
           { "label": "tab 3", "title": "Title 2" },
           { "label": "tab 3", "title": "Title 3" },
-          { "label": "tab 3", "title": "Title 4" }
+          { "label": "tab 3", "title": "Title 4" },
+          { "label": "tab 1", "title": "Title 5" },
+          { "label": "tab 1", "title": "Title 6" },
+          { "label": "tab 1", "title": "Title 7" }
         ]
       },
       {
@@ -46,7 +56,10 @@
           { "label": "tab 4", "title": "Title 1" },
           { "label": "tab 4", "title": "Title 2" },
           { "label": "tab 4", "title": "Title 3" },
-          { "label": "tab 4", "title": "Title 4" }
+          { "label": "tab 4", "title": "Title 4" },
+          { "label": "tab 1", "title": "Title 5" },
+          { "label": "tab 1", "title": "Title 6" },
+          { "label": "tab 1", "title": "Title 7" }
         ]
       }
     ]

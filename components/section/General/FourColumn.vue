@@ -21,6 +21,7 @@ type Props = {
   data: DataProps[]
   imgRatio?: string
   cardVariant?: string
+  firstCardLarge?: Boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -79,9 +80,9 @@ const setActiveTab = (newActiveTab: string) => {
             <div
               v-for="(itemList, i) in item.list"
               :key="`four-column-tabs-content__list-item-${i}`"
-              :class="`col-6 col-md-3 four-column-tabs-content__list-item mb-3 ${anim(
-                4 + i
-              )}`"
+              :class="`${
+                firstCardLarge && i === 0 ? 'col-6' : 'col-6 col-md-3'
+              } four-column-tabs-content__list-item mb-3 ${anim(4 + i)}`"
             >
               <AntiCard
                 v-bind="itemList"
@@ -89,7 +90,7 @@ const setActiveTab = (newActiveTab: string) => {
                 :title="itemList.title"
                 :text="itemList.text"
                 :variant="cardVariant || isFullWidth ? 'overlay' : 'boxless'"
-                :imgRatio="imgRatio"
+                :imgRatio="firstCardLarge && i === 0 ? 'r-2-1' : imgRatio"
               />
             </div>
           </div>
