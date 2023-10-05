@@ -1,5 +1,5 @@
 <template>
-  <AntiSeo title="News" />
+  <AntiSeo title="News | Atlas Beach Club" />
   <PagesNewsBanner />
   <PagesNewsForYou />
 </template>
