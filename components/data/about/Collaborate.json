@@ -3,10 +3,11 @@
   "type": "three-column-grid-image",
   "args": {
     "sectionName": "sc-about-collaborate",
+    "label": "COLLABORATIVE",
     "title": "BE A PART OF THE PARTY",
     "text": "",
     "cardPerView": "3",
-    "fullWidth": true,
+    "fullWidth": false,
     "imgRatio": "r-1-1",
     "cardVariant": "overlay",
     "data": [
