@@ -1,9 +1,3 @@
-<template wew="asdasdas">
-  <AntiSeo title="Contact Us" />
-  <PagesContactusHeader />
-  <!-- <PagesContactusSocialMediaSection /> -->
-</template>
-
 <script setup lang="ts">
 import { useGlobalStore } from "@/store/global"
 
@@ -13,5 +7,11 @@ onMounted(() => {
   store.navbarAlt = true
 })
 </script>
+<template wew="asdasdas">
+  <AntiSeo title="Contact Us" />
+  <PagesContactusHeader />
+  <PagesContactusLocation />
+  <!-- <PagesContactusSocialMediaSection /> -->
+</template>
 
 <style></style>

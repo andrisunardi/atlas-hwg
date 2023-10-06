@@ -6,6 +6,7 @@
   <PagesAboutMap />
   <PagesAboutBeachClubNightClub />
   <PagesAboutCollaborate />
+  <PagesAboutPartOf />
 </template>
 
 <script>

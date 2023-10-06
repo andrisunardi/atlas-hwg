@@ -103,7 +103,7 @@ function handleTimeInterval() {
         </div> -->
         <div class="col-2 col-middle">
           <img
-            v-if="navState.navbarScrolled"
+            v-if="navState.navbarScrolled || navState.navbarAlt"
             src="/img/navbar/img_navbar-primary.png"
             class="img-fluid navbar-img"
             alt="Navbar"
