@@ -27,6 +27,7 @@
     position: relative;
     // padding-top: 2.5rem;
     // padding-bottom: 2.5rem;
+    color: var(--white);
     &::before {
       content: "";
       background-color: var(--secondary);
@@ -40,8 +41,13 @@
     .location-title {
       text-transform: uppercase;
       font-size: 60px;
-      color: var(--white);
       line-height: 60px;
+      margin-bottom: 10rem;
+    }
+    .location-gfx {
+      position: absolute;
+      right: 0;
+      bottom: 0;
     }
   }
   .location-map {
@@ -50,5 +56,53 @@
     top: 0;
     width: 50%;
     border: 0px solid black;
+  }
+}
+
+.sc-contactus-instagram {
+  .instagram-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .instagram-username {
+      // font-size: 48px;
+      color: var(--primary);
+    }
+  }
+}
+
+.sc-contactus-socials {
+  .socials-title {
+    font-weight: 500;
+    color: var(--secondary);
+  }
+  .socials-list {
+    padding-left: 0;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    .socials-item {
+      width: 100%;
+      border: 1px solid var(--gray-100);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      gap: 1rem;
+      .item-icon {
+        font-size: 2.5rem;
+        color: var(--secondary);
+      }
+      .item-body {
+        .item-title {
+          color: var(--primary);
+          font-size: 14px;
+        }
+        .item-text {
+          font-size: 18px;
+        }
+      }
+    }
   }
 }

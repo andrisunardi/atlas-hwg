@@ -11,6 +11,16 @@
               THE HEART <br />
               OF CANGGU
             </h2>
+            <h6>ATLAS BEACH FEST</h6>
+            <p>
+              Jl. Pantai Berawa No.88, Tibubeneng, Kec. Kuta Utara, <br />
+              Kabupaten Badung, Bali 80361
+            </p>
+            <AntiImage
+              src="/img/contact-us/img_contact-gfx.png"
+              className="img-fluid location-gfx"
+              alt="gfx"
+            />
           </div>
         </div>
         <iframe

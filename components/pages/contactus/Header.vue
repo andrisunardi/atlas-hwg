@@ -18,7 +18,7 @@ function onSubmit(values: object) {
 }
 </script>
 <template>
-  <section class="sc-contactus-header">
+  <section class="sc-contactus-header py-main">
     <div class="container">
       <div class="row">
         <div class="col-md-5">

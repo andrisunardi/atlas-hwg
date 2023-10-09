@@ -11,7 +11,8 @@ onMounted(() => {
   <AntiSeo title="Contact Us" />
   <PagesContactusHeader />
   <PagesContactusLocation />
-  <!-- <PagesContactusSocialMediaSection /> -->
+  <PagesContactusInstagram />
+  <PagesContactusSocials />
 </template>
 
 <style></style>
