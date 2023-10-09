@@ -1,5 +1,21 @@
 <script lang="ts" setup>
-// import Social from "@/components/global/social.vue";
+import { Form } from "vee-validate"
+import { toTypedSchema } from "@vee-validate/yup"
+import * as yup from "yup"
+
+import Social from "@/components/global/social.vue"
+
+const validationSchema = toTypedSchema(
+  yup.object({
+    email: yup.string().email().required(),
+  })
+)
+
+// Submit handler
+function onSubmit(values: object) {
+  // Submit to API
+  console.log(values)
+}
 
 const footerLink = reactive([
   // {
@@ -26,26 +42,7 @@ const footerLink = reactive([
     title: "Articles",
     link: "https://atlasbeachfest.com/articles/",
   },
-]);
-
-const socialData = reactive([
-  {
-    type: "facebook",
-    title: "",
-    url: "https://www.facebook.com",
-  },
-  {
-    type: "instagram",
-    title: "",
-    url: "https://www.instagram.com",
-  },
-  { type: "twitter", title: "", url: "https://www.twitter.com" },
-  {
-    type: "whatsapp",
-    title: "",
-    url: "https://www.whatsapp.com",
-  },
-]);
+])
 </script>
 
 <template>
@@ -59,8 +56,8 @@ const socialData = reactive([
             alt="Atlas Logo"
           />
           <p class="footer-text">
-            Jalan Pantai Berawa No. 88, Desa Tibubeneng, Kec. Kuta Utara, Kab. Badung,
-            Bali 80361, Indonesia
+            Jalan Pantai Berawa No. 88, Desa Tibubeneng, Kec. Kuta Utara, Kab.
+            Badung, Bali 80361, Indonesia
           </p>
           <div class="footer-contact">
             <p>
@@ -71,7 +68,10 @@ const socialData = reactive([
             </p>
             <p>
               <b>EMAIL </b>
-              <a href="mailto:cs@atlasbeachfest.com" class="btn-link contact-link">
+              <a
+                href="mailto:cs@atlasbeachfest.com"
+                class="btn-link contact-link"
+              >
                 cs@atlasbeachfest.com
               </a>
             </p>
@@ -80,7 +80,7 @@ const socialData = reactive([
             <Social />
           </div>
         </div>
-        <div class="offset-lg-1 col-lg-5 col-middle pt-md-down-3">
+        <div class="offset-lg-1 col-lg-4 col-middle pt-md-down-3">
           <label class="footer-label">Other Links</label>
           <ul class="footer-link">
             <li v-for="(item, i) in footerLink" :key="i" class="link-item">
@@ -90,13 +90,34 @@ const socialData = reactive([
             </li>
           </ul>
         </div>
+        <div class="col-lg-4">
+          <label class="footer-label pb-2">Stay Updated with Us</label>
+          <Form
+            :validation-schema="validationSchema"
+            class="form-newsletter"
+            @submit="onSubmit"
+          >
+            <AntiVeeFormInput
+              name="email"
+              type="text"
+              placeholder="Input your email here"
+            />
+            <div class="btn-submit">
+              <AntiButton variant="" type="submit"> Submit </AntiButton>
+            </div>
+          </Form>
+        </div>
       </div>
       <div class="footer-bottom">
         <div class="bottom-text">
           <p class="mb-0">
             © 2023 Atlas Beach Fest. Site by
-            <a target="_blank" class="btn btn-link" href="https://www.antikode.com"
-              >Antikode</a
+            <a
+              target="_blank"
+              class="btn btn-link"
+              href="https://www.antikode.com"
+            >
+              Antikode </a
             >.
           </p>
         </div>
