@@ -16,7 +16,7 @@ const listGroup = [
     <div class="container">
       <div class="col-left">
         <p class="mb-0 text-uppercase">Part Of</p>
-        <img src="img/about/logo_about-hwg.svg" class="img-fluid" alt="hwg" />
+        <img src="/img/about/logo_about-hwg.svg" class="img-fluid" alt="hwg" />
       </div>
       <div class="col-right">
         <AntiImage
