@@ -1,6 +1,7 @@
 <template>
   <AntiSeo />
   <PagesHotelpartnersBanner />
+  <PagesHotelpartnersListHotel />
 </template>
 
 <script>
