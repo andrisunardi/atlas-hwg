@@ -1,8 +1,15 @@
-<script></script>
+<script setup lang="ts">
+import { useGlobalStore } from "@/store/global"
+
+const store = useGlobalStore()
+
+onMounted(() => {
+  store.navbarAlt = true
+})
+</script>
 <template>
   <AntiSeo
-    title="SANDIAGA UNO DECLARES ATLAS BEACH
-BEST AS THE LARGEST CLUB IN THE WORLD | Atlas Beach Club"
+    title="SANDIAGA UNO DECLARES ATLAS BEACH BEST AS THE LARGEST CLUB IN THE WORLD | Atlas Beach Club"
   />
   <PagesNewsDetailMain />
   <PagesNewsDetailOthers />
