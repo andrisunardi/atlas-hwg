@@ -14,6 +14,10 @@ const props = defineProps({
     type: String,
     default: "text",
   },
+  className: {
+    type: String,
+    default: "",
+  },
   value: {
     type: String,
     default: undefined,

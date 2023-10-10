@@ -54,3 +54,49 @@
     }
   }
 }
+
+.modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  .close {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    opacity: 1;
+    i {
+      font-size: 2.5rem;
+    }
+  }
+}
+
+.modal-events {
+  z-index: 10000 !important;
+  .modal-events-wrapper {
+    width: 100vw;
+
+    height: 100vh;
+    background-color: var(--white);
+    .col-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+    }
+    .col-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      .events-title {
+        color: var(--secondary);
+        font-size: 80px;
+        text-transform: uppercase;
+      }
+      .date-wrapper {
+        color: var(--secondary);
+        text-transform: uppercase;
+      }
+    }
+  }
+}

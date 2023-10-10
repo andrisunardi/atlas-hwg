@@ -18,8 +18,11 @@ type Props = {
     | "left-alignment-list"
     | "left-alignment-text-only"
   args?: any
+  onClick?: any
 }
 const props = defineProps<Props>()
+
+console.log("onclick", props)
 </script>
 <template>
   <div class="sc-general">
@@ -33,7 +36,11 @@ const props = defineProps<Props>()
       <GridImageColumn type="four-column" v-bind="props.args" />
     </div>
     <div v-if="props.type === 'four-column-thumbnail'">
-      <FourColumn variant="thumbnail" v-bind="props.args" />
+      <FourColumn
+        variant="thumbnail"
+        v-bind="props.args"
+        :onClick="props.onClick"
+      />
     </div>
     <div v-if="props.type === 'four-column-full-width'">
       <FourColumn variant="full-width" v-bind="props.args" />

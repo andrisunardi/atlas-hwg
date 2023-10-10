@@ -3,12 +3,15 @@
   <GlobalLoader />
   <div v-if="!loaderState">
     <GlobalNavbar />
-    <slot></slot>
+    <slot />
     <GlobalFooter />
   </div>
+  <ModalsContainer />
 </template>
 
 <script setup>
+import { ModalsContainer } from "vue-final-modal"
+
 import "swiper/css"
 import "swiper/css/navigation"
 import GlobalNavbar from "@/components/global/navbar.vue"

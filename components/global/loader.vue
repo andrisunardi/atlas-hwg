@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { LottieAnimation } from "lottie-web-vue";
-import assetsLottie from "@/assets/lottie/atlas-loader.json";
-import { useGlobalStore } from "@/store/global";
+import { LottieAnimation } from "lottie-web-vue"
+import assetsLottie from "@/assets/lottie/atlas-loader.json"
+import { useGlobalStore } from "@/store/global"
 
-const store = useGlobalStore();
+const store = useGlobalStore()
 
 const loaderState = computed(() => {
-  return store.loader;
-});
+  return store.loader
+})
 </script>
 
 <template>

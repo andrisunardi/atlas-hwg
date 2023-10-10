@@ -9,6 +9,7 @@
       {
         "img": "/img/home/about/Atlas-Night-Club.jpg",
         "label": "",
+        "imgHeight": "h-500px",
         "variant": "basic",
         "title": "MEMORIES THAT LAST A LIFETIME",
         "text": "Capture every smile, every dance move, and every unforgettable memories"

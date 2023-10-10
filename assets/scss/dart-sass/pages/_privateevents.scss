@@ -1,4 +1,7 @@
 .sc-privateevents-banner {
+  .cover-title {
+    font-size: 60px;
+  }
 }
 .sc-privateevents-wedding {
 }
@@ -27,4 +30,13 @@
       font-weight: 700;
     }
   }
+}
+
+.sc-privateevents-events {
+  background-image: url("/public/img/private-events/bg_events.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  min-height: calc(100vh - 114px);
+  filter: brightness(90%);
 }

@@ -1,6 +1,7 @@
 <template>
   <AntiSeo title="Private Events" />
   <PagesPrivateeventsBanner />
+  <PagesPrivateeventsEvents />
   <PagesPrivateeventsWedding />
   <PagesPrivateeventsStories />
   <PagesPrivateeventsContact />

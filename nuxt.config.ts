@@ -3,6 +3,7 @@ export default defineNuxtConfig({
   css: [
     "~/assets/scss/node-sass/anti.css",
     "~/assets/scss/dart-sass/main.scss",
+    "vue-final-modal/style.css",
   ],
   devtools: { enabled: true },
   modules: ["@nuxt/image", "@nuxt/image-edge", "@pinia/nuxt"],

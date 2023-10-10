@@ -23,6 +23,7 @@ type Props = {
   imgRatio?: string
   cardVariant?: string
   firstCardLarge?: Boolean
+  onClick: any
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -45,6 +46,8 @@ onMounted(() => {
 const setActiveTab = (newActiveTab: string) => {
   activeTab.value = newActiveTab
 }
+
+console.log("props", props)
 </script>
 
 <template>
@@ -92,7 +95,10 @@ const setActiveTab = (newActiveTab: string) => {
                 :title="itemList.title"
                 :text="itemList.text"
                 :variant="cardVariant || isFullWidth ? 'overlay' : 'boxless'"
-                :imgRatio="firstCardLarge && i === 0 && width > 576 ? 'r-2-1' : imgRatio"
+                :imgRatio="
+                  firstCardLarge && i === 0 && width > 576 ? 'r-2-1' : imgRatio
+                "
+                :onClick="props.onClick"
               />
             </div>
           </div>

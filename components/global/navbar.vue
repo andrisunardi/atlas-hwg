@@ -67,23 +67,15 @@ function handleTimeInterval() {
     </div>
     <div class="container navbar-container desktop">
       <div class="row">
-        <!-- <div class="col-5 col-left">
+        <div class="col-5 col-left">
           <ul class="nav-list">
             <li class="nav-item">
-              <AntiButton
-                variant="link"
-                class="nav-button"
-                link="https://atlasbeachfest.com/"
-              >
+              <AntiButton variant="link" class="nav-button" link="/about">
                 About
               </AntiButton>
             </li>
             <li class="nav-item">
-              <AntiButton
-                variant="link"
-                class="nav-button"
-                link="https://atlasbeachfest.com/news-article/"
-              >
+              <AntiButton variant="link" class="nav-button" link="/whats-on">
                 What's On
               </AntiButton>
             </li>
@@ -100,93 +92,54 @@ function handleTimeInterval() {
               <AntiButton variant="link" class="nav-button">Offers</AntiButton>
             </li>
           </ul>
-        </div> -->
-        <div class="col-2 col-middle">
-          <img
-            v-if="navState.navbarScrolled || navState.navbarAlt"
-            src="/img/navbar/img_navbar-primary.png"
-            class="img-fluid navbar-img"
-            alt="Navbar"
-          />
-          <img
-            v-else
-            src="/img/navbar/img_navbar-white-2.png"
-            class="img-fluid navbar-img"
-            alt="Navbar"
-          />
         </div>
-        <div class="col-10 col-left col-right">
-          <ul class="nav-list nav-dropdown">
+        <div class="col-2 col-middle">
+          <nuxt-link to="/">
+            <img
+              v-if="navState.navbarScrolled || navState.navbarAlt"
+              src="/img/navbar/img_navbar-primary.png"
+              class="img-fluid navbar-img"
+              alt="Navbar"
+            />
+            <img
+              v-else
+              src="/img/navbar/img_navbar-white-2.png"
+              class="img-fluid navbar-img"
+              alt="Navbar"
+            />
+          </nuxt-link>
+        </div>
+        <div class="col-5 col-right">
+          <ul class="nav-dropdown">
             <li class="nav-item">
-              <AntiButton
-                variant="link"
-                size=""
-                id="nav-link-event"
-                class-name="nav-button"
-                link="https://atlasbeachfest.com/news-article/"
-              >
-                What's On
-              </AntiButton>
+              Atlas Beach Fest
+              <i class="ais ai-chevron-down" />
             </li>
-            <li class="nav-item">
-              <AntiButton
-                variant="link"
-                size=""
-                id="nav-link-privateevents"
-                class-name="nav-button"
-                link="https://atlasbeachfest.com/private-event/"
-              >
-                Private Events & VIP
-              </AntiButton>
-            </li>
-            <li class="nav-item">
-              <AntiButton
-                variant="link"
-                size=""
-                id="nav-link-offers"
-                class-name="nav-button"
-                link="https://atlasbeachfest.com/party-and-stay/"
-              >
-                Offers
-              </AntiButton>
-            </li>
-            <li class="nav-item">
-              <AntiButton
-                variant=""
-                size=""
-                id="nav-link-rsvp"
-                class-name="btn-outline-light btn-navbar"
-                link="https://reservation.atlasbeachfest.com/"
-              >
-                Reserve
-              </AntiButton>
-            </li>
-          </ul>
-          <!-- <ul class="nav-dropdown">
-            <li class="nav-item">Atlas Beach Fest</li>
             <li class="nav-item">
               <AntiButton variant="outline-light" class="btn-navbar">
                 Reserve
               </AntiButton>
             </li>
-          </ul> -->
+          </ul>
         </div>
       </div>
     </div>
     <div class="container navbar-container mobile">
       <div class="col-left">
-        <img
-          v-if="navState.navbarScrolled"
-          src="/img/navbar/img_navbar-primary.svg"
-          class="img-fluid navbar-img"
-          alt="Navbar"
-        />
-        <img
-          v-else
-          src="/img/navbar/img_navbar-white.svg"
-          class="img-fluid navbar-img"
-          alt="Navbar"
-        />
+        <nuxt-link to="/">
+          <img
+            v-if="navState.navbarScrolled"
+            src="/img/navbar/img_navbar-primary.svg"
+            class="img-fluid navbar-img"
+            alt="Navbar"
+          />
+          <img
+            v-else
+            src="/img/navbar/img_navbar-white.svg"
+            class="img-fluid navbar-img"
+            alt="Navbar"
+          />
+        </nuxt-link>
       </div>
       <div class="col-right">
         <AntiButton
