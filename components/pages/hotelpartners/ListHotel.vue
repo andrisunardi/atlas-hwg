@@ -1,4 +1,16 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { useModal } from "vue-final-modal"
+import HotelModal from "./components/HotelModal.vue"
+
+const { open, close } = useModal({
+  component: HotelModal,
+  attrs: {
+    onConfirm() {
+      close()
+    },
+  },
+})
+</script>
 
 <template>
   <section class="sc-hotels-partners-list py-main">
@@ -21,7 +33,7 @@
               />
               <p class="mb-0 ml-2">Perfect for 4 people</p>
             </div>
-            <AntiButton variant="primary" className="btn-block">
+            <AntiButton variant="primary" className="btn-block" :onClick="open">
               See Detail
             </AntiButton>
           </AntiCard>

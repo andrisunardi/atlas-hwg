@@ -71,12 +71,12 @@
   }
 }
 
-.modal-events {
+.modal-atlas {
   z-index: 10000 !important;
-  .modal-events-wrapper {
+  .modal-atlas-wrapper {
     width: 100vw;
 
-    height: 100vh;
+    min-height: 100vh;
     background-color: var(--white);
     .col-left {
       display: flex;
@@ -89,6 +89,7 @@
       flex-direction: column;
       justify-content: center;
       .events-title {
+        line-height: 75px;
         color: var(--secondary);
         font-size: 80px;
         text-transform: uppercase;
@@ -96,6 +97,47 @@
       .date-wrapper {
         color: var(--secondary);
         text-transform: uppercase;
+      }
+      .list-benefit {
+        // padding-left: 2.5rem;
+        list-style: none;
+        .benefit-item {
+          padding-bottom: 0.5rem;
+          position: relative;
+          &::before {
+            content: url("/public/img/common/img_icon-check.svg");
+            position: absolute;
+            left: -2rem;
+            top: 0;
+          }
+        }
+      }
+    }
+  }
+}
+
+.atlas-switch-wrapper {
+  @media (max-width: grid.$lg) {
+    display: flex;
+    justify-content: center;
+  }
+  .atlas-switch {
+    margin-top: 1rem;
+    list-style: none;
+    padding-left: 0;
+    display: inline-flex;
+    background-color: var(--cyan-light);
+    border-radius: 50px;
+    .switch-item {
+      font-size: 12px;
+      padding: 12px 16px;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: var(--transition-base);
+      &.active {
+        color: var(--white);
+        background-color: var(--primary);
       }
     }
   }

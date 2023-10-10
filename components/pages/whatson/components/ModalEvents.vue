@@ -8,8 +8,8 @@ const emit = defineEmits<{
 
 <template>
   <VueFinalModal
-    class="modal modal-events"
-    content-class="modal-events-wrapper"
+    class="modal modal-atlas"
+    content-class="modal-atlas-wrapper"
     overlay-transition="vfm-fade"
     content-transition="vfm-fade"
   >
