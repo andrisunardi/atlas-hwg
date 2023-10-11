@@ -112,8 +112,9 @@ function handleTimeInterval() {
         <div class="col-5 col-right">
           <ul class="nav-dropdown">
             <li class="nav-item">
-              Atlas Beach Fest
-              <i class="ais ai-chevron-down" />
+              <AntiButton variant="" class="dropdown-button">
+                Atlas Beach Fest
+              </AntiButton>
             </li>
             <li class="nav-item">
               <AntiButton variant="outline-light" class="btn-navbar">
