@@ -266,6 +266,29 @@
   }
 }
 
+.sc-home-events {
+  .events-swiper {
+    overflow: visible;
+  }
+}
+
+.sc-home-offers {
+  overflow-x: hidden;
+  position: relative;
+  background-color: var(--cyan-light);
+  .offers-vector {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+  .offers-swiper {
+    overflow: visible;
+    .offers-item {
+      object-fit: contain;
+    }
+  }
+}
+
 .sc-home-rsvp {
   overflow-x: hidden;
   position: relative;
@@ -385,7 +408,13 @@
       font-size: 102px;
       line-height: 106px; /* 88.333% */
       text-transform: uppercase;
-      text-shadow: 0px 0px 20px rgba(0, 0, 0, 0.25);
+      text-shadow: 0px 0px 20px rgba(0, 0, 0, 0.75);
+    }
+    .gallery-desc {
+      color: var(--white);
+      text-align: center;
+      text-transform: uppercase;
+      text-shadow: 0px 0px 20px rgba(0, 0, 0, 0.75);
     }
     .button-gallery {
       font-weight: 600;

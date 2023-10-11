@@ -4,4 +4,17 @@
     color: var(--secondary);
     font-size: 80px;
   }
+  .faq-list {
+    list-style: none;
+    padding-left: 0;
+    .faq-item {
+      margin-bottom: 5rem;
+      .title {
+        font-weight: 700;
+        font-size: 48px;
+        text-transform: uppercase;
+        color: var(--secondary);
+      }
+    }
+  }
 }
