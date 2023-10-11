@@ -1,0 +1,38 @@
+<script setup lang="ts">
+const data = {
+  section_component: "SectionCover",
+  type: "fullscreen",
+  args: {
+    sectionName: "sc-privateevents-contact",
+    variant: "middle-center",
+    showArrow: false,
+    data: [
+      {
+        img: "/img/dummy/bg_private-events-contact.jpg",
+        imgHeight: "h-300px",
+        label: "",
+        variant: "basic",
+        title: "STILL NEED HELP?",
+        text: "Have a question, suggestion, or just want to say hi? We're all ears and ready to chat!",
+        buttons: [
+          {
+            text: "Contact Us",
+            link: {
+              url: "/contactus",
+            },
+            size: "lg",
+          },
+        ],
+      },
+    ],
+  },
+  section_name: "contact",
+}
+</script>
+<template>
+  <section class="sc-privateevents-contact">
+    <SectionCover v-bind="data" />
+  </section>
+</template>
+
+<style></style>

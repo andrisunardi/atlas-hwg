@@ -47,6 +47,10 @@ const [target, anim] = useScrollAnim()
       <div class="container">
         <h2 :class="['gallery-text', anim(3)]">LIFE IS BETTER</h2>
         <h2 :class="['gallery-text', anim(5)]">AT ATLAS</h2>
+        <p class="gallery-desc">
+          Discover Bali's beachfront gem, Atlas Beach Club. Your tropical
+          paradise awaits!
+        </p>
       </div>
       <AntiButton
         variant="primary"
