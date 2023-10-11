@@ -1,0 +1,49 @@
+stages:
+  - Pull
+  - Install Module
+  - Build
+  - Reload
+
+before_script:
+  - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+  - eval $(ssh-agent -s)
+  - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add - > /dev/null
+  - mkdir -p ~/.ssh
+  - chmod 700 ~/.ssh
+  - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+
+Pull:
+  stage: Pull
+  script:
+    - ssh $DEPLOY_USER@$DEPLOY_SERVER "cd $DEPLOY_PATH && git config --global --add safe.directory $DEPLOY_PATH && sudo git pull"
+  environment:
+    name: staging
+  only:
+    - release
+
+Install_Module:
+  stage: Install Module 
+  script:
+    - ssh $DEPLOY_USER@$DEPLOY_SERVER "cd $DEPLOY_PATH && sudo npm i"
+  environment:
+    name: staging
+  only:
+    - release
+
+Build:
+  stage: Build
+  script:
+    - ssh $DEPLOY_USER@$DEPLOY_SERVER "cd $DEPLOY_PATH && sudo npm run build"
+  environment:
+    name: staging
+  only:
+    - release
+
+Reload:
+  stage: Reload
+  script:
+    - ssh $DEPLOY_USER@$DEPLOY_SERVER "cd $DEPLOY_PATH && sudo pm2 reload $PROJECT_NAME"
+  environment:
+    name: staging
+  only:
+    - release
