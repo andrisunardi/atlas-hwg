@@ -8,9 +8,11 @@ onMounted(() => {
 })
 </script>
 <template>
-  <AntiSeo
-    title="SANDIAGA UNO DECLARES ATLAS BEACH BEST AS THE LARGEST CLUB IN THE WORLD | Atlas Beach Club"
-  />
-  <PagesNewsDetailMain />
-  <PagesNewsDetailOthers />
+  <div>
+    <AntiSeo
+      title="SANDIAGA UNO DECLARES ATLAS BEACH BEST AS THE LARGEST CLUB IN THE WORLD | Atlas Beach Club"
+    />
+    <PagesNewsDetailMain />
+    <PagesNewsDetailOthers />
+  </div>
 </template>

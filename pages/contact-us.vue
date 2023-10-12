@@ -7,12 +7,14 @@ onMounted(() => {
   store.navbarAlt = true
 })
 </script>
-<template wew="asdasdas">
-  <AntiSeo title="Contact Us" />
-  <PagesContactusHeader />
-  <PagesContactusLocation />
-  <PagesContactusInstagram />
-  <PagesContactusSocials />
+<template>
+  <div>
+    <AntiSeo title="Contact Us" />
+    <PagesContactusHeader />
+    <PagesContactusLocation />
+    <PagesContactusInstagram />
+    <PagesContactusSocials />
+  </div>
 </template>
 
 <style></style>

@@ -1,7 +1,9 @@
 <template>
-  <AntiSeo title="Whats On Atlas?" />
-  <PagesWhatsonBanner />
-  <PagesWhatsonEventList />
+  <div>
+    <AntiSeo title="Whats On Atlas?" />
+    <PagesWhatsonBanner />
+    <PagesWhatsonEventList />
+  </div>
 </template>
 
 <script>

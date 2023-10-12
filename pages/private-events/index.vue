@@ -1,10 +1,12 @@
 <template>
-  <AntiSeo title="Private Events" />
-  <PagesPrivateeventsBanner />
-  <PagesPrivateeventsEvents />
-  <PagesPrivateeventsWedding />
-  <PagesPrivateeventsStories />
-  <PagesPrivateeventsContact />
+  <div>
+    <AntiSeo title="Private Events" />
+    <PagesPrivateeventsBanner />
+    <PagesPrivateeventsEvents />
+    <PagesPrivateeventsWedding />
+    <PagesPrivateeventsStories />
+    <PagesPrivateeventsContact />
+  </div>
 </template>
 
 <script>
