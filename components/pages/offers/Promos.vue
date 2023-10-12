@@ -1,9 +1,28 @@
 <script setup lang="ts">
+import { useModal } from "vue-final-modal"
+import ModalPromo from "./components/ModalPromo.vue"
+
 import data from "../../data/offers/Promos.json"
+
+const { open, close } = useModal({
+  component: ModalPromo,
+  attrs: {
+    onConfirm() {
+      close()
+    },
+  },
+  slots: {
+    default: "<p>The content of the modal</p>",
+  },
+})
+
+const clickCard = () => {
+  open()
+}
 </script>
 <template>
-  <section class="sc-offers-promos">
-    <SectionGeneral v-bind="data" />
+  <section class="sc-offers-promos py-main">
+    <SectionGeneral v-bind="data" :onClick="clickCard" />
   </section>
 </template>
 

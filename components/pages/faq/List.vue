@@ -57,6 +57,7 @@ onMounted(() => {
 <template>
   <section class="sc-faq-content py-main">
     <div class="container">
+      <AntiBreadcrumb path="/faq" class="mb-5 px-0" />
       <div class="row row-5">
         <div class="col-md-4">
           <h1 class="faq-title">FAQ</h1>

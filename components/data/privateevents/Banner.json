@@ -7,8 +7,9 @@
     "showArrow": true,
     "data": [
       {
+        "breadcrumb": "/private-events",
         "img": "/img/dummy/bg_private-events-banner.jpg",
-        "imgOverlay": 30,
+        "imgOverlay": "radial",
         "label": "",
         "variant": "basic",
         "title": "CELEBRATE WITH ATLAS",

@@ -24,6 +24,20 @@
     z-index: 2;
     .breadcrumb {
       @extend .container;
+      padding-top: $navbar-height-desktop;
+      background-color: unset;
+      .breadcrumb-item {
+        .btn-link {
+          font-weight: normal;
+          color: rgba(White, 0.75);
+          &:hover {
+            color: $white;
+          }
+        }
+        &::before {
+          color: $white;
+        }
+      }
     }
     + .cover-body {
       top: 2rem;
@@ -135,7 +149,7 @@
     // prettier-ignore
     h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .cover-title { color: $white; }
     // prettier-ignore
-    p, ul, li, .cover-text { color: rgba($white, 0.75); }
+    p, ul, li, .cover-text { color: $white; }
     .btn-link {
       color: $white;
       &.hover-underline:before {

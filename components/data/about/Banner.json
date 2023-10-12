@@ -7,14 +7,17 @@
     "showArrow": true,
     "data": [
       {
+        "breadcrumb": "/about",
         "img": "/img/home/about/Atlas-Beach-Fest.jpg",
         "imgHeight": "h-vh-100",
         "contentMaxWidth": "w-100",
         "imgOverlay": 20,
         "variant": "basic",
+        "titleLine1": "TAKE A BREAK",
+        "titleLine2": "FROM THE ORDINARY",
         "label": "",
-        "title": "TAKE A BREAK FROM THE ORDINARY",
-        "text": "FIND MULTIPLE WONDERS IN A SINGLE JOURNEY"
+        "text": "FIND MULTIPLE WONDERS IN A SINGLE JOURNEY",
+        "textClassName": "text-white"
       }
     ]
   },

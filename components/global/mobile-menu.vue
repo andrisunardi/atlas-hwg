@@ -1,15 +1,49 @@
 <script setup lang="ts">
-import { useGlobalStore } from "@/store/global";
+import { LottieAnimation } from "lottie-web-vue"
+
+import { useGlobalStore } from "@/store/global"
+
+import vector from "@/assets/lottie/vector-menu.json"
 
 const props = defineProps<{
   open: boolean
 }>()
 
 const store = useGlobalStore()
+
+const animation = ref()
+const animationData = ref(vector)
+
+watch(
+  () => props.open,
+  (newValue) => {
+    playAnimation()
+  }
+)
+
+function playAnimation() {
+  if (animation) {
+    animation.value.play()
+  }
+}
+
+function playReverse() {
+  if (animation) {
+    animation.value.setDirection(-1)
+  }
+}
 </script>
 
 <template>
   <div :class="['mobile-menu py-main', props.open ? 'show' : 'hide']">
+    <LottieAnimation
+      :animation-data="animationData"
+      :speed="1"
+      :auto-play="false"
+      :reverse="!props.open"
+      class="img-menu"
+      ref="animation"
+    />
     <div class="container">
       <ul class="nav-list">
         <li

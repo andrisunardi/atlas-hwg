@@ -25,7 +25,7 @@ const emit = defineEmits<{
         <i class="ail ai-times" />
       </AntiButton>
     </div>
-    <div class="py-main h-100">
+    <div class="py-main h-vh-100">
       <div class="container h-100">
         <div class="row row-5 h-100">
           <div class="col-md-5 col-left">

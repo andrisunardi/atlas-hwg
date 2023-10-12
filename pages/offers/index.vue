@@ -1,4 +1,5 @@
 <template>
+  <AntiSeo title="Offers" />
   <PagesOffersBanner />
   <PagesOffersPromos />
 </template>

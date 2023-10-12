@@ -78,7 +78,7 @@ const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
     ]"
   >
     <div v-if="breadcrumb" class="breadcrumb-wrapper">
-      {{ props.breadcrumb }}
+      <AntiBreadcrumb :path="props.breadcrumb" />
     </div>
     <div class="cover-bg-wrapper">
       <!-- Image responsive for MD Up -->

@@ -99,6 +99,13 @@
         color: var(--secondary);
         text-transform: uppercase;
       }
+      .body-wrapper {
+        .label {
+          color: var(--primary);
+          text-transform: uppercase;
+          margin-bottom: 0;
+        }
+      }
       .list-benefit {
         // padding-left: 2.5rem;
         list-style: none;
@@ -227,6 +234,26 @@
     }
     .swiper-button-disabled {
       opacity: 0;
+    }
+  }
+}
+
+.breadcrumb {
+  background-color: unset;
+  padding-left: 0;
+  .breadcrumb-item {
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+
+    &::before {
+      font-family: "Anti Icons Regular";
+      content: "\e907";
+    }
+    &:first-child {
+      &::before {
+        content: "";
+      }
     }
   }
 }

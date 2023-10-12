@@ -3,9 +3,15 @@ import { useScrollAnim } from "@/hooks/useScrollAnim"
 const [target, anim] = useScrollAnim()
 </script>
 <template>
-  <section class="sc-news-detail-main" ref="target">
-    <div class="container py-main mw-lg">
-      <AntiImage src="/img/dummy/bg_news.jpg" class="img-fluid news-detail-main__cover" />
+  <section class="sc-news-detail-main py-main" ref="target">
+    <div class="container">
+      <AntiBreadcrumb class="pt-5 pb-3" path="/news/detail" />
+    </div>
+    <div class="container mw-lg">
+      <AntiImage
+        src="/img/dummy/bg_news.jpg"
+        class="img-fluid news-detail-main__cover"
+      />
       <h1 :class="['news-detail-main__title', anim(1)]">
         SANDIAGA UNO DECLARES ATLAS BEACH BEST AS THE LARGEST CLUB IN THE WORLD
       </h1>
