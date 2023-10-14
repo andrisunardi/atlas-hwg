@@ -1,7 +1,10 @@
+<script setup lang="ts">
+import homeBannerData from "@/components/data/home/Banner.json"
+</script>
 <template>
   <div>
     <AntiSeo />
-    <PagesHomeBanner />
+    <PagesHomeBanner :data="homeBannerData" />
     <PagesHomeAbout />
     <PagesHomeUpcomingEvents />
     <PagesHomeSpecialOffers />
@@ -10,7 +13,5 @@
     <PagesHomeGallery />
   </div>
 </template>
-
-<script setup lang="ts"></script>
 
 <style></style>

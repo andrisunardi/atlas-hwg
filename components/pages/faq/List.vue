@@ -53,6 +53,9 @@ function onSubmit(values: object) {
 onMounted(() => {
   store.navbarAlt = true
 })
+onUnmounted(() => {
+  store.navbarAlt = false
+})
 </script>
 <template>
   <section class="sc-faq-content py-main">

@@ -6,6 +6,9 @@ const store = useGlobalStore()
 onMounted(() => {
   store.navbarAlt = true
 })
+onUnmounted(() => {
+  store.navbarAlt = false
+})
 </script>
 <template>
   <div>

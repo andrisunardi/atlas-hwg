@@ -11,19 +11,6 @@ onMounted(() => {
   }, 5000)
 })
 
-// const checkSlideChange = () => {
-//   const sectionHeight = this.$refs.target.offsetHeight
-//   const halfSectionHeight = sectionHeight / 4
-//   const sectionTopOffset = this.$refs.target.offsetTop
-//   const scrollPosition = window.pageYOffset
-//   const middleOfSection = sectionTopOffset + halfSectionHeight
-//   const middleReached = scrollPosition >= middleOfSection
-
-//   if (middleReached) this.slide = 1
-//   else this.slide = 0
-// }
-// window.addEventListener("scroll", checkSlideChange)
-
 const [target, anim] = useScrollAnim()
 </script>
 
