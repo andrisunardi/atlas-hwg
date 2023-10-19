@@ -76,7 +76,7 @@ function switchTabClick(id) {
 </script>
 
 <template>
-  <section class="sc-home-rsvp py-main" ref="target">
+  <section class="sc-rsvp sc-home-rsvp py-main" ref="target">
     <div class="container">
       <div class="row row-3">
         <div class="col-xl-4 col-left">

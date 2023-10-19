@@ -6,6 +6,7 @@ interface GlobalState {
   navbarScrolled: boolean
   listMenu: any[]
 }
+
 export const useGlobalStore = defineStore("global", {
   state: (): GlobalState => ({
     loader: true,

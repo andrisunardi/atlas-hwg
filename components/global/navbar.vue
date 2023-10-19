@@ -2,14 +2,15 @@
 import GlobalMobileMenu from "@/components/global/mobile-menu.vue"
 import { useGlobalStore } from "@/store/global"
 import moment from "moment-timezone"
+import { listSuperClubMenu, defaultMenu } from "@/components/data"
 
+const router = useRouter()
 const store = useGlobalStore()
-
 const mobileNav = ref(false)
-
 const navState = computed(() => {
   return store // Access the global state
 })
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
 
 const time = ref("")
 const marqueeText = ref(
@@ -31,6 +32,14 @@ function handleScroll() {
 
 function toggleMobileNav() {
   mobileNav.value = !mobileNav.value
+}
+
+function filteredNavbarMenu() {
+  if (router.currentRoute.value.path.includes("super-club")) {
+    return listSuperClubMenu
+  }
+
+  return defaultMenu
 }
 
 function handleTimeInterval() {
@@ -69,34 +78,23 @@ function handleTimeInterval() {
       <div class="row">
         <div class="col-5 col-left">
           <ul class="nav-list">
-            <li class="nav-item">
-              <AntiButton variant="link" class="nav-button" link="/about">
-                About
+            <li
+              v-for="(item, i) in filteredNavbarMenu()"
+              :key="i"
+              class="nav-item"
+            >
+              <AntiButton variant="link" class="nav-button" :link="item.link">
+                {{ item.title }}
               </AntiButton>
-            </li>
-            <li class="nav-item">
-              <AntiButton variant="link" class="nav-button" link="/whats-on">
-                What's On
-              </AntiButton>
-            </li>
-            <li class="nav-item">
-              <AntiButton
-                variant="link"
-                class="nav-button"
-                link="https://atlasbeachfest.com/private-event/"
-              >
-                Private Events & VIP
-              </AntiButton>
-            </li>
-            <li class="nav-item">
-              <AntiButton variant="link" class="nav-button">Offers</AntiButton>
             </li>
           </ul>
         </div>
         <div class="col-2 col-middle">
           <nuxt-link to="/">
             <img
-              v-if="navState.navbarScrolled || navState.navbarAlt"
+              v-if="
+                (navState.navbarScrolled || navState.navbarAlt) && !isSuperClub
+              "
               src="/img/navbar/img_navbar-primary.png"
               class="img-fluid navbar-img"
               alt="Navbar"

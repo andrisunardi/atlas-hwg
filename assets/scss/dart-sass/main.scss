@@ -1,6 +1,8 @@
 @use "utils/grid";
 
 // Global Styles
+@use "global/body";
+@use "global/section";
 @use "global/navbar";
 @use "global/form";
 @use "global/footer";
@@ -16,6 +18,10 @@
 @use "pages/privateevents";
 @use "pages/whatson";
 @use "pages/faq";
+@use "pages/super-club";
+
+// components override
+@use "components/buttons";
 
 .section-title {
   color: var(--royal-blue);

@@ -31,6 +31,7 @@ type CoverProps = {
   title?: string
   titleLine1?: string
   titleLine2?: string
+  titleLine3?: string
   titleClassName?: string
   text?: string
   textClassName?: string

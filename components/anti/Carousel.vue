@@ -35,6 +35,7 @@ type CoverProps = {
   title?: string
   titleLine1?: string
   titleLine2?: string
+  titleLine3?: string
   titleClassName?: string
   text?: string
   textClassName?: string
@@ -124,6 +125,7 @@ const slideToPrevSlide = () => {
           :title="item.title"
           :titleLine1="item.titleLine1"
           :titleLine2="item.titleLine2"
+          :titleLine3="item.titleLine3"
           :titleClassName="item.titleClassName"
           :text="item.text"
           :textClassName="item.textClassName"

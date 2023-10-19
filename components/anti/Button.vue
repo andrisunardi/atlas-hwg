@@ -13,13 +13,14 @@ type Props = {
     | "success"
     | "outline-success"
     | "link"
+    | "outline-light"
   iconLeft?: string
   iconRight?: string
   link?: string
-  target?: ""| "_blank" | "_self" | "_parent" | "_top"
+  target?: "" | "_blank" | "_self" | "_parent" | "_top"
   size: "sm" | "lg" | ""
   className?: string | string[]
-  id: string
+  id?: string
   children?: string | string[] | Record<string, any>
   type?: "button" | "submit" | "reset"
   disabled?: boolean
@@ -30,7 +31,7 @@ const props = withDefaults(defineProps<Props>(), {
   variant: "primary",
   size: "",
   type: "button",
-  target: "_self"
+  target: "_self",
 })
 
 const emit = defineEmits(["click"])
