@@ -1,16 +1,17 @@
 <template>
   <div>
     <AntiSeo />
-    <PagesHomeBanner />
-    <PagesHomeAbout />
-    <PagesHomeUpcomingEvents />
-    <PagesHomeSpecialOffers />
-    <!-- <PagesHomeSofasDaybedsVenues /> -->
-    <PagesHomeRsvp />
-    <PagesHomeGallery />
+    <PagesBeachClubBanner :data="homeBannerData" />
+    <PagesBeachClubUpcomingEvents />
+    <PagesBeachClubSpecialOffers />
+    <!-- <PagesBeachClubSofasDaybedsVenues /> -->
+    <PagesBeachClubRsvp />
+    <PagesBeachClubGallery />
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import homeBannerData from "@/components/data/home/Banner.json"
+</script>
 
 <style></style>

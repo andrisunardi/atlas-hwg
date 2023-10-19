@@ -83,8 +83,7 @@
   z-index: 10000 !important;
   .modal-atlas-wrapper {
     width: 100vw;
-
-    min-height: 100vh;
+    height: 100vh;
     background-color: var(--white);
     .col-left {
       display: flex;
