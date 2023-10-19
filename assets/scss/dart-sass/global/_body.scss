@@ -60,4 +60,14 @@
       }
     }
   }
+
+  .footer {
+    background-color: #121212;
+
+    .link-item a,
+    .hwg-social i,
+    .contact-link {
+      color: var(--white) !important;
+    }
+  }
 }
