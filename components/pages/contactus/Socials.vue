@@ -23,7 +23,7 @@ const listSocial = [
       <div class="row">
         <div class="col-md-3">
           <h2 class="socials-title">
-            SEE YOU ON <br />
+            SEE YOU ON <br class="d-none d-md-block" />
             OTHER SOCIALS
           </h2>
         </div>

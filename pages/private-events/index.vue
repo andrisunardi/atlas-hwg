@@ -1,11 +1,11 @@
 <template>
   <div>
     <AntiSeo title="Private Events" />
-    <PagesPrivateeventsBanner />
-    <PagesPrivateeventsEvents />
-    <PagesPrivateeventsWedding />
-    <PagesPrivateeventsStories />
-    <PagesPrivateeventsContact />
+    <PagesPrivateEventsBanner />
+    <PagesPrivateEventsEvent />
+    <PagesPrivateEventsWedding />
+    <PagesPrivateEventsStories />
+    <PagesPrivateEventsContact />
   </div>
 </template>
 

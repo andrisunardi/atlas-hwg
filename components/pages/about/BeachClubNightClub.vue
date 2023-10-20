@@ -3,14 +3,13 @@ import data from "@/components/data/about/ExperienceOfBeachClub&NightClub.json"
 </script>
 <template>
   <section class="sc-about-beach-club-night-club">
-    <!-- <SectionGeneral v-bind="data" /> -->
     <div class="row row-0">
       <div class="col-md-6" v-for="(item, i) in data.args.data">
         <div class="col-card" :key="i">
           <AntiRatioImage
             :src="item.img"
-            class="fullscreen"
-            :ratio="item.imgRatio"
+            class="img-fluid"
+            ratio="r-2-3 r-md-3-2"
           />
           <div class="card-body">
             <div class="body-width">

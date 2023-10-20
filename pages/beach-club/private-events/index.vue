@@ -2,7 +2,7 @@
   <div>
     <AntiSeo title="Private Events" />
     <PagesBeachClubPrivateEventsBanner />
-    <PagesBeachClubPrivateEventsEvents />
+    <PagesBeachClubPrivateEventsEvent />
     <PagesBeachClubPrivateEventsWedding />
     <PagesBeachClubPrivateEventsStories />
     <PagesBeachClubPrivateEventsContact />

@@ -22,9 +22,10 @@ const emit = defineEmits<{
       <div class="container h-100">
         <div class="row row-5 h-100">
           <div class="col-md-5 col-left">
-            <AntiImage
+            <AntiRatioImage
               src="/img/whats-on/img_whason-detail.jpg"
               alt="Alan Walker"
+              ratio="r-1-1 r-md-9-16"
             />
           </div>
           <div class="col-md-6 col-right">

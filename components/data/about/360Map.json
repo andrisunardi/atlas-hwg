@@ -8,7 +8,8 @@
     "data": [
       {
         "img": "/img/about/bg_about-360-map.jpg",
-        "imgHeight": "h-250px h-md-400px",
+        "imgHeight": "h-350px h-md-400px",
+        "contentMaxWidth": "mw-md-550px",
         "variant": "basic",
         "imgOverlay": 10,
         "label": "",

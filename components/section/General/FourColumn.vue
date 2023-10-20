@@ -86,7 +86,7 @@ console.log("props", props)
               v-for="(itemList, i) in item.list"
               :key="`four-column-tabs-content__list-item-${i}`"
               :class="`${
-                firstCardLarge && i === 0 ? 'col-6' : 'col-6 col-md-3'
+                firstCardLarge && i === 0 ? 'col-md-6' : 'col-12 col-md-3'
               } four-column-tabs-content__list-item mb-3 ${anim(4 + i)}`"
             >
               <AntiCard

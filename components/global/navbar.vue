@@ -127,7 +127,9 @@ function handleTimeInterval() {
       <div class="col-left">
         <nuxt-link to="/">
           <img
-            v-if="navState.navbarScrolled"
+            v-if="
+              (navState.navbarScrolled || navState.navbarAlt) && !isSuperClub
+            "
             src="/img/navbar/img_navbar-primary.svg"
             class="img-fluid navbar-img"
             alt="Navbar"

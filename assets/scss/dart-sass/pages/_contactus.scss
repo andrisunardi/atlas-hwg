@@ -1,10 +1,18 @@
+@use "../utils/grid";
+
 .sc-contactus-social-media-section {
 }
 
 .sc-contactus-header {
-  padding-top: 10rem;
+  padding-top: 7rem;
+  @media (min-width: grid.$md) {
+    padding-top: 10rem;
+  }
   .contact-title {
-    font-size: 80px;
+    font-size: 48px;
+    @media (min-width: grid.$md) {
+      font-size: 80px;
+    }
     color: var(--secondary);
   }
   .row-contact {
@@ -25,8 +33,11 @@
   position: relative;
   .location-body {
     position: relative;
-    // padding-top: 2.5rem;
-    // padding-bottom: 2.5rem;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+    @media (max-width: grid.$md) {
+      padding: 1.25rem;
+    }
     color: var(--white);
     &::before {
       content: "";
@@ -40,34 +51,56 @@
     }
     .location-title {
       text-transform: uppercase;
-      font-size: 60px;
-      line-height: 60px;
-      margin-bottom: 10rem;
+      font-size: 36px;
+      margin-bottom: 5rem;
+      @media (min-width: grid.$md) {
+        line-height: 60px;
+        margin-bottom: 10rem;
+        font-size: 60px;
+      }
+    }
+    .location-address {
+      max-width: 250px;
+      @media (min-width: grid.$md) {
+        max-width: 400px;
+      }
     }
     .location-gfx {
       position: absolute;
       right: 0;
       bottom: 0;
+      @media (max-width: grid.$md) {
+        max-width: 100px;
+      }
     }
   }
   .location-map {
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: 50%;
     border: 0px solid black;
+    height: 350px;
+    @media (min-width: grid.$md) {
+      position: absolute;
+      width: 50%;
+      right: 0;
+      height: 100%;
+      top: 0;
+    }
   }
 }
 
 .sc-contactus-instagram {
   .instagram-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    @media (min-width: grid.$md) {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
     .instagram-username {
       // font-size: 48px;
       color: var(--primary);
     }
+  }
+  .instagram-slider {
+    overflow-x: visible;
   }
 }
 
@@ -79,9 +112,11 @@
   .socials-list {
     padding-left: 0;
     list-style: none;
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
+    @media (min-width: grid.$md) {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
     .socials-item {
       width: 100%;
       border: 1px solid var(--gray-100);
@@ -90,6 +125,7 @@
       align-items: center;
       padding: 0.5rem 1rem;
       gap: 1rem;
+      margin-bottom: 1rem;
       .item-icon {
         font-size: 2.5rem;
         color: var(--secondary);

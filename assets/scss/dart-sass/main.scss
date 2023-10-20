@@ -24,6 +24,13 @@
 @use "components/buttons";
 @use "components/forms";
 
+p,
+.cover-text {
+  @media (max-width: grid.$sm) {
+    font-size: 14px;
+  }
+}
+
 .section-title {
   color: var(--royal-blue);
   font-size: 42px;
@@ -70,11 +77,17 @@
   position: relative;
   .close {
     position: absolute;
-    right: 1rem;
+    right: 0rem;
     top: 1rem;
     opacity: 1;
+    @media (min-width: grid.$md) {
+      right: 1rem;
+    }
     i {
-      font-size: 2.5rem;
+      font-size: 1.5rem;
+      @media (min-width: grid.$md) {
+        font-size: 2.5rem;
+      }
     }
   }
 }
@@ -89,21 +102,31 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      height: 100%;
     }
     .col-right {
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      @media (min-width: grid.$md) {
+        justify-content: center;
+      }
       .events-title {
-        line-height: 75px;
         color: var(--secondary);
-        font-size: 80px;
         text-transform: uppercase;
+        font-size: 48px;
+        @media (min-width: grid.$md) {
+          line-height: 75px;
+          font-size: 80px;
+        }
       }
       .date-wrapper {
         color: var(--secondary);
         text-transform: uppercase;
+        .place {
+          font-size: 14px;
+          @media (min-width: grid.$md) {
+            font-size: 16px;
+          }
+        }
       }
       .body-wrapper {
         .label {
@@ -247,6 +270,9 @@
 .breadcrumb {
   background-color: unset;
   padding-left: 0;
+  @media (max-width: grid.$sm) {
+    display: none;
+  }
   .breadcrumb-item {
     text-transform: uppercase;
     display: flex;

@@ -16,12 +16,12 @@ const instagramDummy = [
   <section class="sc-contactus-instagram pt-main">
     <div class="container">
       <div class="instagram-header mb-3">
-        <h4 class="font-weight-normal mb-0">FOLLOW OUR INSTAGRAM</h4>
+        <p class="font-weight-normal mb-0">FOLLOW OUR INSTAGRAM</p>
         <h2 class="h1 instagram-username mb-0">@ATLASBEACHFEST</h2>
       </div>
       <swiper
-        :slides-per-view="1"
-        :space-between="0"
+        :slides-per-view="1.15"
+        :space-between="15"
         :modules="[Autoplay]"
         :loop="true"
         :autoplay="{
@@ -34,6 +34,7 @@ const instagramDummy = [
           '992': { slidesPerView: 3.25, spaceBetween: 5 },
           '1200': { slidesPerView: 4, spaceBetween: 5 },
         }"
+        class="instagram-slider"
       >
         <swiper-slide v-for="(item, i) in instagramDummy" :key="i">
           <AntiRatioImage

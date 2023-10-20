@@ -1,13 +1,75 @@
+@use "../utils/grid";
+
 .sc-privateevents-banner {
   .cover-title {
-    font-size: 60px;
+    font-size: 48px;
+    @media (min-width: grid.$md) {
+      font-size: 60px;
+    }
   }
+  // .cover-text {
+  //   @media (max-width: grid.$sm) {
+  //     font-size: 14px;
+  //   }
+  // }
 }
 .sc-privateevents-wedding {
+  .cover-title {
+    font-size: 48px;
+    @media (min-width: grid.$md) {
+      font-size: 60px;
+    }
+  }
 }
 .sc-privateevents-stories {
   .section-title {
-    text-align: center;
+    @media (min-width: grid.$md) {
+      text-align: center;
+    }
+  }
+  .card {
+    position: relative;
+    .card-body {
+      padding: 0.75rem;
+      @media (min-width: grid.$md) {
+        padding: 1.25rem;
+      }
+      .card-title {
+        text-transform: uppercase;
+        font-size: 18px;
+        @media (min-width: grid.$md) {
+          font-size: 36px;
+        }
+      }
+      .card-text {
+        z-index: 100;
+        font-size: 14px;
+        margin-bottom: 0;
+      }
+      .stories-detail {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        transition: var(--transition-base);
+        opacity: 0;
+        color: var(--white);
+        padding: 0.75rem;
+        @media (min-width: grid.$md) {
+          padding: 1.25rem;
+        }
+        &:hover {
+          background-color: rgba(black, 0.4);
+          opacity: 1;
+        }
+        .img-quation {
+          @media (max-width: grid.$md) {
+            max-width: 40px;
+          }
+        }
+      }
+    }
   }
 }
 
@@ -37,12 +99,14 @@
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
-  min-height: 700px;
-  height: calc(100vh - 114px);
   position: relative;
+  @media (min-width: grid.$md) {
+    min-height: 700px;
+    height: calc(100vh - 114px);
+  }
   &::before {
     content: "";
-    background-color: rgba(black, 0.15);
+    background-color: rgba(black, 0.35);
     position: absolute;
     left: 0;
     top: 0;
@@ -50,12 +114,19 @@
     height: 100%;
   }
   .container {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     color: var(--white);
-
+    @media (min-width: grid.$md) {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .events-title {
+      font-size: 36px;
+      @media (min-width: grid.$md) {
+        font-size: 48px;
+      }
+    }
     .button-wrapper {
       display: flex;
       gap: 1rem;
@@ -66,21 +137,37 @@
   }
   .events-list {
     width: 100%;
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    border-top: 1px solid var(--white);
-    .list-item {
-      padding: 1.5rem;
-      border-right: 1px solid var(--white);
-      &:last-child {
-        border-right: unset;
+    padding-top: 1rem;
+    @media (min-width: grid.$md) {
+      padding-top: 0;
+      border-top: 1px solid var(--white);
+      position: absolute;
+      left: 0;
+      bottom: 0;
+    }
+    .list-container {
+      @media (max-width: grid.$md) {
+        padding-left: 0;
+        padding-right: 0;
       }
-      .pricing-label {
-        color: var(--primary);
-        font-weight: bold;
-        text-transform: uppercase;
-        margin-bottom: 0;
+      .list-item {
+        padding-top: 1.5rem;
+        padding-bottom: 1.5rem;
+        border-top: 1px solid var(--white);
+        @media (min-width: grid.$md) {
+          padding: 1.5rem;
+          border-top: unset;
+          border-right: 1px solid var(--white);
+        }
+        &:last-child {
+          border-right: unset;
+        }
+        .pricing-label {
+          color: var(--primary);
+          font-weight: bold;
+          text-transform: uppercase;
+          margin-bottom: 0;
+        }
       }
     }
   }
