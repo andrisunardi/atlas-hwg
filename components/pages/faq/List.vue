@@ -64,7 +64,7 @@ onUnmounted(() => {
       <div class="row row-5">
         <div class="col-md-4">
           <h1 class="faq-title">FAQ</h1>
-          <Form class="form-newsletter" @submit="onSubmit">
+          <Form class="form-newsletter mb-5" @submit="onSubmit">
             <AntiVeeFormInput
               name="text"
               type="text"
@@ -85,7 +85,9 @@ onUnmounted(() => {
                 <CAccordionItem v-for="(item2, j) in item.list" :key="j">
                   <CAccordionHeader> {{ item2.title }} </CAccordionHeader>
                   <CAccordionBody>
-                    {{ item2.description }}
+                    <p>
+                      {{ item2.description }}
+                    </p>
                   </CAccordionBody>
                 </CAccordionItem>
               </CAccordion>
