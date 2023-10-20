@@ -1,6 +1,9 @@
 <template>
-  <PagesOffersBanner />
-  <PagesOffersPromos />
+  <div>
+    <AntiSeo title="Offers" />
+    <PagesOffersBanner />
+    <PagesOffersPromos />
+  </div>
 </template>
 
 <script>

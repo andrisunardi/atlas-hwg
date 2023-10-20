@@ -2,17 +2,17 @@
 
 <template>
   <section class="sc-contactus-location">
-    <div class="container">
+    <div class="container px-md-down-0">
       <div class="row row-0">
         <div class="col-md-6">
-          <div class="location-body py-5">
+          <div class="location-body">
             <h2 class="h1 location-title">
               RIGHT IN <br />
               THE HEART <br />
               OF CANGGU
             </h2>
             <h6>ATLAS BEACH FEST</h6>
-            <p>
+            <p class="location-address">
               Jl. Pantai Berawa No.88, Tibubeneng, Kec. Kuta Utara, <br />
               Kabupaten Badung, Bali 80361
             </p>

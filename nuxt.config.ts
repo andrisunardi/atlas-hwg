@@ -35,5 +35,6 @@ export default defineNuxtConfig({
         { hid: "description", name: "description", content: "Atlas" },
       ],
     },
+    pageTransition: { name: "page", mode: "out-in" },
   },
 })

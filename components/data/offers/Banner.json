@@ -7,11 +7,23 @@
     "showArrow": true,
     "data": [
       {
+        "breadcrumb": "/offers",
         "img": "/img/dummy/bg_offers-landing.jpg",
         "label": "",
         "variant": "basic",
-        "title": "TASTEBUDS, TIME TO FEAST",
-        "text": "HAPPY HOURS EVERYDAY AT 10AM - 5PM"
+        "titleLine1": "TASTEBUDS,",
+        "titleLine2": "TIME TO FEAST",
+        "text": "HAPPY HOURS EVERYDAY AT 10AM - 5PM",
+        "buttons": [
+          {
+            "text": "See Detail",
+            "variant": "link-alt",
+            "link": {
+              "url": "https://reservation.atlasbeachfest.com/"
+            },
+            "size": "lg"
+          }
+        ]
       }
     ]
   },

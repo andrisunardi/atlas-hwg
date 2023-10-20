@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import data from "../../data/about/EntertainmentDestination.json"
+import data from "@/components/data/about/EntertainmentDestination.json"
 </script>
 <template>
   <section class="sc-about-entertainment-destination container py-main">

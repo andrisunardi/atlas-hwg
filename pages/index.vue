@@ -1,14 +1,17 @@
+<script setup lang="ts">
+import homeBannerData from "@/components/data/home/Banner.json"
+</script>
 <template>
-  <AntiSeo />
-  <PagesHomeBanner />
-  <PagesHomeAbout />
-  <PagesHomeUpcomingEvents />
-  <PagesHomeSpecialOffers />
-  <!-- <PagesHomeSofasDaybedsVenues /> -->
-  <PagesHomeRsvp />
-  <PagesHomeGallery />
+  <div>
+    <AntiSeo />
+    <PagesHomeBanner :data="homeBannerData" />
+    <PagesHomeAbout />
+    <PagesHomeUpcomingEvents />
+    <PagesHomeSpecialOffers />
+    <!-- <PagesHomeSofasDaybedsVenues /> -->
+    <PagesHomeRsvp />
+    <PagesHomeGallery />
+  </div>
 </template>
-
-<script setup lang="ts"></script>
 
 <style></style>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import data from "../../data/news/Others.json"
+import data from "@/components/data/news/Others.json"
 </script>
 <template>
   <section :class="data.args.sectionName">

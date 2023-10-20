@@ -6,28 +6,23 @@ interface GlobalState {
   navbarScrolled: boolean
   listMenu: any[]
 }
+
 export const useGlobalStore = defineStore("global", {
   state: (): GlobalState => ({
     loader: true,
     navbarAlt: false,
     navbarScrolled: false,
     listMenu: [
+      { title: "Home", link: "/" },
       {
-        title: "Home",
-        link: "/",
+        title: "What's On",
+        link: "https://atlasbeachfest.com/news-article/",
       },
       {
-        title: "Menu 1",
-        link: "/",
+        title: "Private Events & VIP",
+        link: "https://atlasbeachfest.com/private-event/",
       },
-      {
-        title: "Menu 2",
-        link: "/",
-      },
-      {
-        title: "Menu 3",
-        link: "/",
-      },
+      { title: "Offers", link: "https://atlasbeachfest.com/party-and-stay/" },
     ],
   }),
 

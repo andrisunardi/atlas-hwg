@@ -5,47 +5,7 @@
   padding: 0;
   color: var(--white);
   transition: var(--transition-base);
-  &.is-scrolled {
-    background-color: var(--white);
-    color: var(--dark);
-    .navbar-top {
-      border-bottom: 1px solid var(--primary);
-      .container {
-        .col-right {
-          border-left: 1px solid var(--primary);
-        }
-      }
-    }
-    .navbar-container {
-      .col-left {
-        .nav-list {
-          .nav-item {
-            .nav-button {
-              color: var(--dark);
-              &:hover {
-                color: var(--primary);
-              }
-            }
-          }
-        }
-      }
-      .col-right {
-        .btn-navbar {
-          border-color: var(--dark);
-          color: var(--dark);
-        }
-      }
-      &.mobile {
-        .col-right {
-          .burger-menu {
-            .btn-line {
-              background-color: var(--primary);
-            }
-          }
-        }
-      }
-    }
-  }
+
   .navbar-top {
     border-bottom: 1px solid var(--white);
     .container {
@@ -150,6 +110,26 @@
           align-items: center;
           gap: 24px;
           margin-bottom: 0;
+          .dropdown-button {
+            position: relative;
+            padding: 0;
+            font-weight: 400;
+            color: var(--white);
+            text-transform: capitalize;
+            padding-right: 1.25rem;
+            &::after {
+              position: absolute;
+              right: 0;
+              top: 50%;
+              transform: translateY(-50%);
+              content: "";
+              width: 12.5px;
+              height: 7.5px;
+              background-color: var(--white);
+              clip-path: polygon(50% 100%, 0 0, 100% 0);
+              transition: var(--transition-base);
+            }
+          }
         }
       }
     }
@@ -207,6 +187,55 @@
                 margin-top: -12px;
                 transform: rotate(135deg);
               }
+            }
+          }
+        }
+      }
+    }
+  }
+  &.is-scrolled {
+    background-color: var(--white);
+    color: var(--dark);
+    .navbar-top {
+      border-bottom: 1px solid var(--primary);
+      .container {
+        .col-right {
+          border-left: 1px solid var(--primary);
+        }
+      }
+    }
+    .navbar-container {
+      .col-left {
+        .nav-list {
+          .nav-item {
+            .nav-button {
+              color: var(--dark);
+              &:hover {
+                color: var(--primary);
+              }
+            }
+          }
+        }
+      }
+      .col-right {
+        .btn-navbar {
+          border-color: var(--primary);
+          color: var(--dark);
+        }
+        .nav-dropdown {
+          .dropdown-button {
+            color: var(--dark);
+            &::after {
+              background-color: var(--primary);
+            }
+          }
+        }
+      }
+      &.mobile {
+        .col-right {
+          .burger-menu {
+            .btn-line {
+              background-color: var(--primary);
             }
           }
         }

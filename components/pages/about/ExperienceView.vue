@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import data from "../../data/about/ExperienceView.json"
+import data from "@/components/data/about/ExperienceView.json"
 </script>
 <template>
   <section class="sc-about-experience-view">

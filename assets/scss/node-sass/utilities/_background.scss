@@ -24,4 +24,12 @@
   &.bg-overlay-bottom {
     @include gradient-y-to-top(rgba($black, 0.75), rgba($black, 0), 0%, 50%);
   }
+  &.bg-overlay-radial {
+    background: rgb(0, 0, 0);
+    background: radial-gradient(
+      circle,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.85) 95%
+    );
+  }
 }

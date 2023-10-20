@@ -1,7 +1,9 @@
 <template>
-  <AntiSeo title="News | Atlas Beach Club" />
-  <PagesNewsBanner />
-  <PagesNewsForYou />
+  <div>
+    <AntiSeo title="News | Atlas Beach Club" />
+    <PagesNewsBanner />
+    <PagesNewsForYou />
+  </div>
 </template>
 
 <script>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useModal } from "vue-final-modal"
-import ModalEvents from "./components/ModalEvents.vue"
+import ModalEvents from "@/components/global/modal-events.vue"
 
 const data = {
   type: "four-column-thumbnail",

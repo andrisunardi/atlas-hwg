@@ -1,0 +1,73 @@
+.bd-dark {
+  background-color: var(--black);
+
+  p,
+  span,
+  small,
+  .marquee-text-text,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--white);
+  }
+
+  .btn-primary {
+    border-color: var(--primary) !important;
+
+    .el-block {
+      background-color: #c77c1b !important;
+    }
+
+    &:hover {
+      border-color: #c77c1b !important;
+    }
+  }
+
+  .body-wrapper p {
+    color: var(--white) !important;
+  }
+
+  .card-title {
+    color: var(--white) !important;
+  }
+
+  .btn-outline-light {
+    border-color: var(--white) !important;
+
+    &:hover {
+      span {
+        color: var(--black);
+      }
+    }
+  }
+
+  .navbar {
+    .dropdown-button::after {
+      background-color: var(--white) !important;
+    }
+    &.is-scrolled {
+      background-color: var(--black);
+
+      .nav-button {
+        color: var(--white) !important;
+      }
+
+      .navbar-top {
+        border-bottom: 1px solid var(--white);
+      }
+    }
+  }
+
+  .footer {
+    background-color: #121212;
+
+    .link-item a,
+    .hwg-social i,
+    .contact-link {
+      color: var(--white) !important;
+    }
+  }
+}

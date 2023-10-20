@@ -1,5 +1,7 @@
 <script setup lang="ts"></script>
 <template>
-  <PagesFaqList />
-  <PagesFaqContact />
+  <div>
+    <PagesFaqList />
+    <PagesFaqContact />
+  </div>
 </template>

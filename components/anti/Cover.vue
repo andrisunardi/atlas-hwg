@@ -15,7 +15,7 @@ type ButtonProps = {
   link: { url: string }
   className?: string
   text: string
-  size: "sm" | "lg" | ""
+  size?: "sm" | "lg" | ""
 }
 type Props = {
   variant?: "basic" | "responsive" | "fluid"
@@ -32,6 +32,7 @@ type Props = {
   title?: string
   titleLine1?: string
   titleLine2?: string
+  titleLine3?: string
   titleClassName?: string
   text?: string
   textClassName?: string
@@ -78,7 +79,7 @@ const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
     ]"
   >
     <div v-if="breadcrumb" class="breadcrumb-wrapper">
-      {{ props.breadcrumb }}
+      <AntiBreadcrumb :path="props.breadcrumb" />
     </div>
     <div class="cover-bg-wrapper">
       <!-- Image responsive for MD Up -->
@@ -112,10 +113,10 @@ const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
               { 'overflow-hidden': props.revealEffect },
             ]"
           >
-            <span v-if="props.revealEffect" class="d-block">{{
-              props.label
-            }}</span>
-            {{ label }}
+            <span v-if="props.revealEffect" class="d-block">{{ label }}</span>
+            <span v-else class="d-block">
+              {{ label }}
+            </span>
           </p>
           <h1
             v-if="props.title && !titleLine1 && !titleLine2"
@@ -144,6 +145,10 @@ const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
               <span class="d-block">{{ props.titleLine2 }}</span>
             </div>
             <span v-else class="d-block">{{ props.titleLine2 }}</span>
+            <div v-if="props.revealEffect" class="overflow-hidden">
+              <span class="d-block">{{ props.titleLine3 }}</span>
+            </div>
+            <span v-else class="d-block">{{ props.titleLine3 }}</span>
           </h1>
           <div v-if="props.text" :class="[`cover-text ${props.textClassName}`]">
             <div v-if="props.revealEffect" class="overflow-hidden">

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useScrollAnim } from "@/hooks/useScrollAnim"
-import data from "../../data/about/Collaborate.json"
+import data from "@/components/data/about/Collaborate.json"
 
 const [trigger, anim] = useScrollAnim()
 </script>
@@ -8,7 +8,11 @@ const [trigger, anim] = useScrollAnim()
   <section class="sc-about-collaborate pt-main" ref="trigger">
     <div class="container pb-3">
       <p class="text-muted text-uppercase mb-0">Collaborative</p>
-      <h2 class="collaborate-title">Be a Part of The Party</h2>
+      <h2 class="collaborate-title">
+        Be a Part <br class="d-md-none" />
+        of The <br class="d-md-none" />
+        Party
+      </h2>
     </div>
     <div class="row row-0">
       <div

@@ -23,17 +23,17 @@ function onSubmit(values: object) {
       <div class="row">
         <div class="col-md-5">
           <h1 class="contact-title">SAY HELLO</h1>
-          <p>
+          <p class="mb-0">
             We're delighted to connect with you! Whether you have questions,
             inquiries, or just want to share a sunny thought, our team is here
             to make your experience extraordinary.
           </p>
           <div class="row row-contact">
-            <div class="col-6">
+            <div class="col-md-6">
               <label>Hotline</label>
               <p>+62 361 3007 222</p>
             </div>
-            <div class="col-6">
+            <div class="col-md-6">
               <label>Email</label>
               <p>cs@atlasbeachfest.com</p>
             </div>

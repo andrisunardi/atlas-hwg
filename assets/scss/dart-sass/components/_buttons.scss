@@ -1,0 +1,22 @@
+.btn {
+  &.btn-primary {
+    background: var(--primary) !important;
+  }
+}
+
+.btn:focus,
+.btn.focus {
+  box-shadow: 0 0 0 0.1rem var(--primary);
+}
+
+.btn-link {
+  &::before {
+    background-color: var(--primary);
+  }
+
+  &:hover {
+    span {
+      color: var(--primary) !important;
+    }
+  }
+}

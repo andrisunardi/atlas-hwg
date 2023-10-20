@@ -1,19 +1,58 @@
 <script setup lang="ts">
-import { useGlobalStore } from "@/store/global";
+import { LottieAnimation } from "lottie-web-vue"
+import { listSuperClubMenu, defaultMenu } from "@/components/data"
+import { useGlobalStore } from "@/store/global"
+import vector from "@/assets/lottie/vector-menu.json"
 
+const router = useRouter()
 const props = defineProps<{
   open: boolean
 }>()
+const animation = ref()
+const animationData = ref(vector)
 
-const store = useGlobalStore()
+watch(
+  () => props.open,
+  (newValue) => {
+    playAnimation()
+  }
+)
+
+function playAnimation() {
+  if (animation) {
+    animation.value.play()
+  }
+}
+
+function playReverse() {
+  if (animation) {
+    animation.value.setDirection(-1)
+  }
+}
+
+function filteredNavbarMenu() {
+  if (router.currentRoute.value.path.includes("super-club")) {
+    return listSuperClubMenu
+  }
+
+  return defaultMenu
+}
 </script>
 
 <template>
   <div :class="['mobile-menu py-main', props.open ? 'show' : 'hide']">
+    <LottieAnimation
+      :animation-data="animationData"
+      :speed="1"
+      :auto-play="false"
+      :reverse="!props.open"
+      class="img-menu"
+      ref="animation"
+    />
     <div class="container">
       <ul class="nav-list">
         <li
-          v-for="(item, i) in store.listMenu"
+          v-for="(item, i) in filteredNavbarMenu()"
           :key="i"
           :class="['nav-item', `anim-${i + 1}`]"
         >

@@ -289,16 +289,37 @@
   }
 }
 
-.sc-home-rsvp {
+.sc-rsvp {
   overflow-x: hidden;
   position: relative;
+  &.sc-home-rsvp {
+    .col-left {
+      box-shadow: 10px -15px 20px 3px rgba(255, 255, 255, 1);
+      -webkit-box-shadow: 10px -15px 20px 3px rgba(255, 255, 255, 1);
+      -moz-box-shadow: 10px -15px 20px 3px rgba(255, 255, 255, 1);
+      background-color: var(--white);
+
+      &::before {
+        background-color: var(--white);
+      }
+    }
+  }
+
+  &.sc-super-club-rsvp {
+    .col-left {
+      box-shadow: 10px -15px 20px 3px rgba(0, 0, 0, 1);
+      -webkit-box-shadow: 10px -15px 20px 3px rgba(0, 0, 0, 1);
+      -moz-box-shadow: 10px -15px 20px 3px rgba(0, 0, 0, 1);
+      background-color: var(--black);
+
+      &::before {
+        background-color: var(--black);
+      }
+    }
+  }
   .col-left {
     position: relative;
-    background-color: var(--white);
     z-index: 10;
-    box-shadow: 10px -15px 20px 3px rgba(255, 255, 255, 1);
-    -webkit-box-shadow: 10px -15px 20px 3px rgba(255, 255, 255, 1);
-    -moz-box-shadow: 10px -15px 20px 3px rgba(255, 255, 255, 1);
     transition: opacity 0.15s ease-in-out;
     opacity: 1;
     @media (max-width: grid.$xl) {
@@ -306,7 +327,6 @@
     }
     &::before {
       content: "";
-      background-color: var(--white);
       height: 100%;
       width: 1000%;
       position: absolute;
@@ -385,6 +405,9 @@
       }
     }
   }
+}
+
+.sc-home-rsvp {
 }
 
 .sc-home-gallery {

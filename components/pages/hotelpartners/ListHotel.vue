@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import HotelModal from "@/components/global/hotel-modal.vue"
 import { useModal } from "vue-final-modal"
-import HotelModal from "./components/HotelModal.vue"
+// import HotelModal from "./components/HotelModal.vue"
 
 const { open, close } = useModal({
   component: HotelModal,

@@ -1,5 +1,13 @@
 <script setup lang="ts">
-import data from "../../data/home/Banner.json"
+const props = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
+
+const { data } = props
+
 const scrollClick = () => {
   const targetElement = document.getElementById("home-about")
 
