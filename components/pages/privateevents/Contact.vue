@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import data from "../../data/privateevents/Contact.json"
+import data from "@/components/data/privateevents/Contact.json"
 </script>
 <template>
   <section class="sc-privateevents-contact">

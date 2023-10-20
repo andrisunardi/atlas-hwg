@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useModal } from "vue-final-modal"
-import ModalPromo from "./components/ModalPromo.vue"
 
-import data from "../../data/offers/Promos.json"
+import data from "@/components/data/offers/Promos.json"
+import ModalPromo from "@/components/global/modal-promo.vue"
 
 const { open, close } = useModal({
   component: ModalPromo,

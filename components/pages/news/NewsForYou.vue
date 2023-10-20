@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import data from "../../data/news/NewsForYou.json"
+import data from "@/components/data/news/NewsForYou.json"
 </script>
 <template>
   <section class="sc-news-news-for-you py-5">

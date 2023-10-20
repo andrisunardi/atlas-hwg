@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useScrollAnim } from "@/hooks/useScrollAnim"
-import data from "../../data/about/Collaborate.json"
+import data from "@/components/data/about/Collaborate.json"
 
 const [trigger, anim] = useScrollAnim()
 </script>

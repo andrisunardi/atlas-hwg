@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import data from "../../data/about/ExperienceOfBeachClub&NightClub.json"
+import data from "@/components/data/about/ExperienceOfBeachClub&NightClub.json"
 </script>
 <template>
   <section class="sc-about-beach-club-night-club">

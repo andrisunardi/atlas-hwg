@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import data from "../../data/offers/Banner.json"
+import data from "@/components/data/offers/Banner.json"
 </script>
 <template>
   <section class="sc-offers-banner">

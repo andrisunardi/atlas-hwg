@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import data from "../../../data/privateevents/wedding/Sunset.json"
+import data from "@/components/data/privateevents/wedding/Sunset.json"
 </script>
 <template>
   <section class="sc-privateevents-wedding-sunset">

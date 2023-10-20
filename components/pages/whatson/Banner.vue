@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import data from "../../data/whatson/Banner.json"
+import data from "@/components/data/whatson/Banner.json"
 </script>
 <template>
   <section class="sc-whatson-banner">
