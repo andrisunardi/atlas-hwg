@@ -9,7 +9,7 @@ const props = defineProps({
 const { data } = props
 
 const scrollClick = () => {
-  const targetElement = document.getElementById("super-club-about")
+  const targetElement = document.getElementById("sc-super-club-events")
 
   if (targetElement) {
     // Get the bounding client rectangle of the target element

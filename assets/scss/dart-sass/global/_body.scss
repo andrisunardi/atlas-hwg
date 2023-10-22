@@ -62,12 +62,21 @@
   }
 
   .footer {
-    background-color: #121212;
+    background-color: #1e1e1e;
 
     .link-item a,
     .hwg-social i,
     .contact-link {
       color: var(--white) !important;
+    }
+
+    input {
+      background-color: #1e1e1e;
+      color: var(--white);
+    }
+
+    .form-newsletter .btn-submit {
+      top: 1.25rem;
     }
   }
 }

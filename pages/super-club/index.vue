@@ -1,7 +1,7 @@
 <template>
   <div>
     <AntiSeo />
-    <PagesSuperClubBanner :data="superClubBannerData" />
+    <PagesSuperClubBanner :data="bannerSuperClub" />
     <PagesSuperClubUpcomingEvents />
     <PagesSuperClubRsvp />
     <PagesSuperClubGallery />
@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-import superClubBannerData from "@/components/data/super-club/Banner.json"
+import { bannerSuperClub } from "@/components/data"
 
 useHead({
   bodyAttrs: {

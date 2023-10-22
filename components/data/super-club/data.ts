@@ -14,3 +14,29 @@ export const listSuperClubMenu = [
     link: "/",
   },
 ]
+
+export const bannerSuperClub = {
+  section_component: "SectionCover",
+  type: "fullscreen",
+  args: {
+    sectionName: "sc-home-cover",
+    variant: "middle-center",
+    showArrow: false,
+    data: [
+      {
+        video: "/video/home/video_home-cover.mp4",
+        label: "Welcome To",
+        variant: "basic",
+        imgHeight: "h-vh-100",
+        imgOverlay: 30,
+        contentMaxWidth: "w-100",
+        revealEffect: true,
+        titleLine1: "THE BIGGEST",
+        titleLine2: "NIGHT CLUB",
+        titleLine3: "IN BALI",
+        text: "<p></p> ",
+      },
+    ],
+  },
+  section_name: "banner",
+}
