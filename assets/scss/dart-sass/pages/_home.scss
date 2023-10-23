@@ -452,3 +452,16 @@
     }
   }
 }
+
+.sc-home-menu {
+  background-color: var(--cyan-light);
+  .menu-card {
+    .card-title {
+      font-size: 48px;
+      line-height: 3rem;
+    }
+    .card-text {
+      color: var(--white);
+    }
+  }
+}

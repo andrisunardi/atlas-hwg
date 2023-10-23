@@ -1,12 +1,12 @@
 <template>
   <div>
     <AntiSeo />
-    <PagesBeachClubBanner :data="homeBannerData" />
-    <PagesBeachClubUpcomingEvents />
-    <PagesBeachClubSpecialOffers />
-    <!-- <PagesBeachClubSofasDaybedsVenues /> -->
-    <PagesBeachClubRsvp />
-    <PagesBeachClubGallery />
+    <PagesHomeBanner :data="homeBannerData" />
+    <PagesHomeUpcomingEvents />
+    <PagesHomeSpecialOffers />
+    <PagesHomeRsvp />
+    <PagesHomeMenu />
+    <PagesHomeGallery />
   </div>
 </template>
 
