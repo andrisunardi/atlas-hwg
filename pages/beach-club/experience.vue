@@ -1,8 +1,8 @@
 <template>
   <div>
     <AntiSeo />
-    <PagesBeachClubExperienceBanner />
-    <PagesBeachClubExperienceListHotel />
+    <PagesHotelpartnersBanner />
+    <PagesHotelpartnersListHotel />
   </div>
 </template>
 

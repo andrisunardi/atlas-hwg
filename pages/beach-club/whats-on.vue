@@ -1,8 +1,8 @@
 <template>
   <div>
     <AntiSeo title="Whats On Atlas?" />
-    <PagesBeachClubWhatsonBanner />
-    <PagesBeachClubWhatsonEventList />
+    <PagesWhatsonBanner />
+    <PagesWhatsonEventList />
   </div>
 </template>
 

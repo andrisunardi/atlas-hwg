@@ -1,12 +1,12 @@
 <template>
   <div>
     <AntiSeo title="About" />
-    <PagesBeachClubAboutBanner />
-    <PagesBeachClubAboutEntertainmentDestination />
-    <PagesBeachClubAboutExperienceView />
-    <PagesBeachClubAboutMap />
-    <PagesBeachClubAboutCollaborate />
-    <PagesBeachClubAboutPartOf />
+    <PagesAboutBanner />
+    <PagesAboutEntertainmentDestination />
+    <PagesAboutExperienceView />
+    <PagesAboutMap />
+    <PagesAboutCollaborate />
+    <PagesAboutPartOf />
   </div>
 </template>
 

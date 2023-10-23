@@ -1,10 +1,10 @@
 <template>
   <div>
     <AntiSeo title="Wedding at Atlas" />
-    <PagesBeachClubPrivateEventsWeddingBanner />
-    <PagesBeachClubPrivateEventsWeddingIntimate />
-    <PagesBeachClubPrivateEventsWeddingSunset />
-    <PagesBeachClubPrivateEventsWeddingContact />
+    <PagesPrivateEventsWeddingBanner />
+    <PagesPrivateEventsWeddingIntimate />
+    <PagesPrivateEventsWeddingSunset />
+    <PagesPrivateEventsWeddingContact />
   </div>
 </template>
 
