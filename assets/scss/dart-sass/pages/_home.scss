@@ -465,3 +465,32 @@
     }
   }
 }
+
+.sc-home-access {
+  .cover-label {
+    margin-bottom: 0.5rem;
+  }
+  .cover-title {
+    @media (min-width: grid.$md) {
+      line-height: 60px;
+      font-size: 60px;
+    }
+  }
+  .access-price {
+    display: flex;
+    gap: 2.5rem;
+    .label {
+      margin-bottom: 0.25rem;
+      font-size: 12px;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+  }
+  .notes {
+    margin-bottom: 0;
+    font-size: 12px;
+    @media (min-width: grid.$md) {
+      font-size: 14px;
+    }
+  }
+}

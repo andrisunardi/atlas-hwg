@@ -1,5 +1,5 @@
 export const aboutBannerData = () => {
-  const data = {
+  return {
     section_component: "SectionCover",
     type: "fullscreen",
     args: {
@@ -24,12 +24,10 @@ export const aboutBannerData = () => {
     },
     section_name: "banner",
   }
-
-  return data
 }
 
 export const aboutExperienceData = () => {
-  const data = {
+  return {
     section_component: "SectionCover",
     type: "fullscreen",
     args: {
@@ -51,12 +49,10 @@ export const aboutExperienceData = () => {
     },
     section_name: "experience_view",
   }
-
-  return data
 }
 
 export const about360MapData = () => {
-  const data = {
+  return {
     section_component: "SectionCover",
     type: "fullscreen",
     args: {
@@ -87,11 +83,10 @@ export const about360MapData = () => {
     },
     section_name: "360_view",
   }
-  return data
 }
 
 export const aboutBeachClubNightClubData = () => {
-  const data = {
+  return {
     section_component: "SectionGeneral",
     type: "two-column-grid",
     args: {
@@ -118,12 +113,10 @@ export const aboutBeachClubNightClubData = () => {
     },
     section_name: "experience_of_beach_club_&_night_club",
   }
-
-  return data
 }
 
 export const aboutCollaborateData = () => {
-  const data = {
+  return {
     section_component: "SectionGeneral",
     type: "three-column-grid-image",
     args: {
@@ -155,5 +148,4 @@ export const aboutCollaborateData = () => {
     },
     section_name: "collaborate",
   }
-  return data
 }

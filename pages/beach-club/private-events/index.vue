@@ -1,16 +1,19 @@
+<script setup lang="ts">
+import {
+  privateEventsBannerData,
+  privateEventsWeddingData,
+  privateEventsStoriesData,
+  privateEventsContactData,
+} from "@/data/beach-club/private-events"
+</script>
+
 <template>
   <div>
     <AntiSeo title="Private Events" />
-    <PagesPrivateEventsBanner />
+    <PagesPrivateEventsBanner :data="privateEventsBannerData()" />
     <PagesPrivateEventsEvent />
-    <PagesPrivateEventsWedding />
-    <PagesPrivateEventsStories />
-    <PagesPrivateEventsContact />
+    <PagesPrivateEventsWedding :data="privateEventsWeddingData()" />
+    <PagesPrivateEventsStories :data="privateEventsStoriesData()" />
+    <PagesPrivateEventsContact :data="privateEventsContactData()" />
   </div>
 </template>
-
-<script>
-export default {}
-</script>
-
-<style></style>

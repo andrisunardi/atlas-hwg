@@ -4,13 +4,14 @@ import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { Swiper, SwiperSlide } from "swiper/vue"
 import "swiper/css"
 
-const _controller = useHome()
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
 
 const [target, anim] = useScrollAnim()
-
-onMounted(() => {
-  _controller.getFeatured()
-})
 </script>
 
 <template>
@@ -44,7 +45,7 @@ onMounted(() => {
           '1200': { slidesPerView: 4 },
         }"
       >
-        <swiper-slide v-for="(item, i) in _controller.events" :key="i">
+        <swiper-slide v-for="(item, i) in data.events" :key="i">
           <AntiCard
             variant="boxless"
             :class-name="['card-events', anim(4, 'revealBlockInUp')]"

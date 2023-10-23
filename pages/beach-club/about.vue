@@ -3,9 +3,8 @@ import {
   aboutBannerData,
   aboutExperienceData,
   about360MapData,
-  aboutBeachClubNightClubData,
   aboutCollaborateData,
-} from "@/data/beach-fest/about"
+} from "@/data/beach-club/about"
 </script>
 
 <template>
@@ -15,7 +14,6 @@ import {
     <PagesAboutEntertainmentDestination />
     <PagesAboutExperienceView :data="aboutExperienceData()" />
     <PagesAboutMap :data="about360MapData()" />
-    <PagesAboutBeachClubNightClub :data="aboutBeachClubNightClubData()" />
     <PagesAboutCollaborate :data="aboutCollaborateData()" />
     <PagesAboutPartOf />
   </div>

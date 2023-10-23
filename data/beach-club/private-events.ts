@@ -1,0 +1,126 @@
+export const privateEventsBannerData = () => {
+  return {
+    section_component: "SectionCover",
+    type: "fullscreen",
+    args: {
+      sectionName: "sc-privateevents-banner",
+      variant: "bottom-left",
+      showArrow: true,
+      data: [
+        {
+          breadcrumb: "/private-events",
+          img: "/img/dummy/bg_private-events-banner.jpg",
+          imgOverlay: "radial",
+          label: "",
+          variant: "basic",
+          title: "CELEBRATE WITH ATLAS",
+          contentMaxWidth: "mw-md-100",
+          text: "live up your special moments THROUGH EXCEPTIONAL EXPERIENCE",
+        },
+      ],
+    },
+    section_name: "banner",
+  }
+}
+
+export const privateEventsWeddingData = () => {
+  return {
+    section_component: "SectionCover",
+    type: "fullscreen",
+    args: {
+      sectionName: "sc-privateevents-wedding",
+      variant: "bottom-left",
+      showArrow: false,
+      data: [
+        {
+          img: "/img/dummy/bg_private-events-wedding.jpg",
+          imgOverlay: 30,
+          label: "WEDDING AT ATLAS",
+          variant: "basic",
+          title: "WHERE LUXURY MEETS BEAUTY",
+          text: "Our exquisite venues, created exclusively for intimate weddings, provide the perfect setting for your dream sunset nuptials.",
+          buttons: [
+            {
+              text: "See Detail",
+              link: {
+                url: "https://reservation.atlasbeachfest.com/",
+              },
+              variant: "link",
+            },
+          ],
+        },
+      ],
+    },
+    section_name: "wedding",
+  }
+}
+
+export const privateEventsStoriesData = () => {
+  return {
+    section_component: "SectionGeneral",
+    type: "four-column-default",
+    args: {
+      sectionName: "sc-home-special-offers",
+      title: "THEIR STORIES",
+      titleClassName: "section-title",
+      text: "",
+      cardVariant: "overlay",
+      imgRatio: "r-3-4",
+      data: [
+        {
+          img: "/img/dummy/img_patricia.jpg",
+          title: "Patricia, 26",
+          text: "Private Party",
+        },
+        {
+          img: "/img/dummy/img_jesslyn.jpg",
+          title: "Jesslyn, 27",
+          text: "Bachelor Party",
+        },
+        {
+          img: "/img/dummy/img_kevin.jpg",
+          title: "Kevin, 24",
+          text: "Wedding",
+        },
+        {
+          img: "/img/dummy/img_michael.jpg",
+          title: "Michael, 34",
+          text: "Corporate Events",
+        },
+      ],
+    },
+    section_name: "stories",
+  }
+}
+
+export const privateEventsContactData = () => {
+  return {
+    section_component: "SectionCover",
+    type: "fullscreen",
+    args: {
+      sectionName: "sc-privateevents-contact",
+      variant: "middle-center",
+      showArrow: false,
+      data: [
+        {
+          img: "/img/dummy/bg_private-events-contact.jpg",
+          imgHeight: "h-300px",
+          label: "",
+          variant: "basic",
+          title: "READY TO CELEBRATE WITH US?",
+          text: "Let’s plan your event together and make it a moment to remember.",
+          buttons: [
+            {
+              text: "Contact Us",
+              link: {
+                url: "/contactus",
+              },
+              size: "lg",
+            },
+          ],
+        },
+      ],
+    },
+    section_name: "contact",
+  }
+}
