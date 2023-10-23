@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import data from "@/components/data/offers/Banner.json"
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
 </script>
 <template>
   <section class="sc-offers-banner">

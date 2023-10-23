@@ -1,9 +1,16 @@
 <script setup lang="ts">
 import { useScrollAnim } from "@/hooks/useScrollAnim"
-import data from "@/components/data/about/Collaborate.json"
 
 const [trigger, anim] = useScrollAnim()
+
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
 </script>
+
 <template>
   <section class="sc-about-collaborate pt-main" ref="trigger">
     <div class="container pb-3">

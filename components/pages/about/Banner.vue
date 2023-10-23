@@ -1,6 +1,12 @@
 <script setup lang="ts">
-import data from "@/components/data/about/Banner.json"
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
 </script>
+
 <template>
   <section class="sc-about-banner">
     <SectionCover v-bind="data" />

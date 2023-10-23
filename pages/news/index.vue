@@ -1,13 +1,11 @@
+<script setup lang="ts">
+import { newsBannerData, newsListData } from "@/data/beach-fest/news"
+</script>
+
 <template>
   <div>
     <AntiSeo title="News | Atlas Beach Club" />
-    <PagesNewsBanner />
-    <PagesNewsForYou />
+    <PagesNewsBanner :data="newsBannerData()" />
+    <PagesNewsForYou :data="newsListData()" />
   </div>
 </template>
-
-<script>
-export default {}
-</script>
-
-<style></style>

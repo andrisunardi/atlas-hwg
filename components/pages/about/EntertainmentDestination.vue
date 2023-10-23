@@ -1,6 +1,4 @@
-<script setup lang="ts">
-import data from "@/components/data/about/EntertainmentDestination.json"
-</script>
+<script setup lang="ts"></script>
 <template>
   <section class="sc-about-entertainment-destination container py-main">
     <div class="about-entertainment-destination__title">

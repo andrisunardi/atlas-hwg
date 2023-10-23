@@ -1,12 +1,10 @@
 <script setup lang="ts">
-const props = defineProps({
+const { data } = defineProps({
   data: {
     type: Object,
     required: true,
   },
 })
-
-const { data } = props
 
 const scrollClick = () => {
   const targetElement = document.getElementById("home-about")
