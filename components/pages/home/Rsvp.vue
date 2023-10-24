@@ -94,8 +94,8 @@ function switchTabClick(id) {
     <div class="container">
       <div class="row row-3">
         <div class="col-xl-4 col-left">
-          <div class="rsvp-switch-wrapper mb-4">
-            <ul :class="['rsvp-switch', anim(1)]">
+          <div class="atlas-switch-wrapper mb-4">
+            <ul :class="['atlas-switch', anim(1)]">
               <li
                 :class="['switch-item', switchTab === 0 ? 'active' : '']"
                 @click="switchTabClick(0)"

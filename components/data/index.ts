@@ -1,5 +1,5 @@
 export const defaultMenu = [
-  { title: "Home", link: "/" },
+  { title: "About", link: "/about" },
   {
     title: "What's On",
     link: "https://atlasbeachfest.com/news-article/",
@@ -11,4 +11,15 @@ export const defaultMenu = [
   { title: "Offers", link: "https://atlasbeachfest.com/party-and-stay/" },
 ]
 
-export * from "./super-club/data"
+export const listSuperClubMenu = [
+  { title: "About", link: "/super-club/about" },
+  {
+    title: "What's On",
+    link: "/super-club/whats-on",
+  },
+  {
+    title: "Private Events & VIP",
+    link: "/super-club/private-events",
+  },
+  { title: "Offers", link: "/super-club/offers" },
+]

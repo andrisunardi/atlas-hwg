@@ -6,6 +6,11 @@ const [target, anim] = useScrollAnim()
 
 <template>
   <section class="sc-home-menu py-main" ref="target">
+    <img
+      src="/img/home/menu/img_menu-left-asset.svg"
+      class="img-fluid menu-asset"
+      alt="asset"
+    />
     <div class="container px-sm-down-0">
       <h2 :class="['section-title text-center mb-4', anim(1)]">Menu</h2>
       <div class="row">

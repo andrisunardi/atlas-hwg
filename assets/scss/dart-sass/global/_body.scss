@@ -35,6 +35,12 @@
     color: var(--white) !important;
   }
 
+  .card-bg {
+    &::after {
+      background-color: #c77c1b;
+    }
+  }
+
   .btn-outline-light {
     border-color: var(--white) !important;
 

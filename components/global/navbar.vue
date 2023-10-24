@@ -1,7 +1,8 @@
 <script lang="ts" setup>
+import moment from "moment-timezone"
+
 import GlobalMobileMenu from "@/components/global/mobile-menu.vue"
 import { useGlobalStore } from "@/store/global"
-import moment from "moment-timezone"
 import { listSuperClubMenu, defaultMenu } from "@/components/data"
 
 const router = useRouter()
@@ -11,6 +12,7 @@ const navState = computed(() => {
   return store // Access the global state
 })
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const isBeachClub = router.currentRoute.value.path.includes("beach-club")
 
 const time = ref("")
 const marqueeText = ref(
@@ -90,7 +92,11 @@ function handleTimeInterval() {
           </ul>
         </div>
         <div class="col-2 col-middle">
-          <nuxt-link to="/">
+          <nuxt-link
+            :to="
+              isSuperClub ? '/super-club' : isBeachClub ? '/beach-club' : '/'
+            "
+          >
             <img
               v-if="
                 (navState.navbarScrolled || navState.navbarAlt) && !isSuperClub
@@ -125,7 +131,9 @@ function handleTimeInterval() {
     </div>
     <div class="container navbar-container mobile">
       <div class="col-left">
-        <nuxt-link to="/">
+        <nuxt-link
+          :to="isSuperClub ? '/super-club' : isBeachClub ? '/beach-club' : '/'"
+        >
           <img
             v-if="
               (navState.navbarScrolled || navState.navbarAlt) && !isSuperClub

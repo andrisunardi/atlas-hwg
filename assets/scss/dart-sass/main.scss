@@ -175,7 +175,6 @@ p,
       border-radius: 50px;
       font-weight: bold;
       cursor: pointer;
-      color: var(--dark);
       transition: var(--transition-base);
       &.active {
         color: var(--white);
