@@ -4,6 +4,13 @@ import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { Swiper, SwiperSlide } from "swiper/vue"
 import { Navigation } from "swiper/modules"
 
+const { theme } = defineProps({
+  theme: {
+    type: String,
+    default: "",
+  },
+})
+
 const switchTab = ref(0)
 
 const data1 = ref([
@@ -75,8 +82,15 @@ function switchTabClick(id) {
 }
 </script>
 
+<!-- sc-super-club-rsvp -->
 <template>
-  <section class="sc-rsvp sc-home-rsvp py-main" ref="target">
+  <section
+    :class="[
+      'sc-rsvp py-main',
+      theme === 'dark' ? 'sc-super-club-rsvp' : 'sc-home-rsvp',
+    ]"
+    ref="target"
+  >
     <div class="container">
       <div class="row row-3">
         <div class="col-xl-4 col-left">

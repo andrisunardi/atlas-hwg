@@ -24,6 +24,10 @@
 @use "components/buttons";
 @use "components/forms";
 
+:root {
+  --modal-bg: #ffffff;
+}
+
 p,
 .cover-text {
   @media (max-width: grid.$sm) {
@@ -97,7 +101,7 @@ p,
   .modal-atlas-wrapper {
     width: 100vw;
     height: 100vh;
-    background-color: var(--white);
+    background-color: var(--modal-bg);
     .col-left {
       display: flex;
       flex-direction: column;
@@ -171,6 +175,7 @@ p,
       border-radius: 50px;
       font-weight: bold;
       cursor: pointer;
+      color: var(--dark);
       transition: var(--transition-base);
       &.active {
         color: var(--white);

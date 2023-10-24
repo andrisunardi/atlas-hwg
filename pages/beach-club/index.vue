@@ -11,10 +11,8 @@ onMounted(() => {
   <div>
     <AntiSeo />
     <PagesHomeBanner :data="homeBannerData()" />
-    <!-- <PagesHomeAbout /> -->
     <PagesHomeUpcomingEvents :data="_controller" />
     <PagesHomeSpecialOffers />
-    <!-- <PagesHomeSofasDaybedsVenues /> -->
     <PagesHomeRsvp />
     <PagesHomeMenu />
     <PagesHomeAccess />

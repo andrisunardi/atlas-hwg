@@ -1,0 +1,43 @@
+<template>
+  <NuxtLoadingIndicator />
+  <GlobalLoader />
+  <div v-if="!loaderState">
+    <GlobalNavbar />
+    <slot />
+    <GlobalFooter />
+  </div>
+  <ModalsContainer />
+</template>
+
+<script setup>
+import { ModalsContainer } from "vue-final-modal"
+
+import "swiper/css"
+import "swiper/css/navigation"
+import GlobalNavbar from "@/components/global/navbar.vue"
+import GlobalFooter from "@/components/global/footer.vue"
+import GlobalLoader from "@/components/global/loader.vue"
+import { computed, onMounted } from "vue"
+import { useGlobalStore } from "@/store/global"
+
+const store = useGlobalStore()
+
+const loaderState = computed(() => {
+  return store.loader
+})
+
+useHead({
+  bodyAttrs: {
+    class: `bd-dark`,
+  },
+})
+
+onMounted(() => {
+  document.documentElement.style.setProperty("--primary", "#EE9522")
+  document.documentElement.style.setProperty("--secondary", "#ffffff")
+  document.documentElement.style.setProperty("--modal-bg", "#000000")
+  setTimeout(() => {
+    store.loader = false
+  }, 1500)
+})
+</script>
