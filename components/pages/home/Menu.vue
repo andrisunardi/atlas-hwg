@@ -1,0 +1,46 @@
+<script setup lang="ts">
+import { useScrollAnim } from "@/hooks/useScrollAnim"
+
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
+
+const [target, anim] = useScrollAnim()
+</script>
+
+<template>
+  <section class="sc-home-menu py-main" ref="target">
+    <img
+      src="/img/home/menu/img_menu-left-asset.svg"
+      class="img-fluid menu-asset"
+      alt="asset"
+    />
+    <div class="container px-sm-down-0">
+      <h2 :class="['section-title text-center mb-4', anim(1)]">Menu</h2>
+      <div class="row">
+        <div
+          v-for="(item, i) in data?.list"
+          :class="`col-md-${data?.list?.length >= 3 ? '4' : '6'}`"
+          :key="i"
+        >
+          <AntiCard
+            variant="overlay"
+            :class-name="[
+              'menu-card text-uppercase',
+              anim(2 + i, 'revealBlockInUp'),
+            ]"
+            :img="item.img"
+            :img-ratio="data?.list?.length >= 3 ? 'r-4-3' : 'r-16-9'"
+            img-overlay="10"
+            :title="item.title"
+            :text="item.text"
+            :link="item.url"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</template>

@@ -1,13 +1,11 @@
+<script setup lang="ts">
+import { whatsonBannerData, whatsonEventData } from "@/data/beach-fest/whats-on"
+</script>
+
 <template>
   <div>
     <AntiSeo title="Whats On Atlas?" />
-    <PagesWhatsonBanner />
-    <PagesWhatsonEventList />
+    <PagesWhatsonBanner :data="whatsonBannerData()" />
+    <PagesWhatsonEventList :data="whatsonEventData()" />
   </div>
 </template>
-
-<script>
-export default {}
-</script>
-
-<style></style>

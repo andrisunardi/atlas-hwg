@@ -1,5 +1,6 @@
 .bd-dark {
   background-color: var(--black);
+  color: var(--white);
 
   p,
   span,
@@ -34,6 +35,12 @@
     color: var(--white) !important;
   }
 
+  .card-bg {
+    &::after {
+      background-color: #c77c1b;
+    }
+  }
+
   .btn-outline-light {
     border-color: var(--white) !important;
 
@@ -62,12 +69,21 @@
   }
 
   .footer {
-    background-color: #121212;
+    background-color: #1e1e1e;
 
     .link-item a,
     .hwg-social i,
     .contact-link {
       color: var(--white) !important;
+    }
+
+    input {
+      background-color: #1e1e1e;
+      color: var(--white);
+    }
+
+    .form-newsletter .btn-submit {
+      top: 1.25rem;
     }
   }
 }

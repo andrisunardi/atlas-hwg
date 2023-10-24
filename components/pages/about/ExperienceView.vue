@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import data from "@/components/data/about/ExperienceView.json"
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
 </script>
 <template>
   <section class="sc-about-experience-view">

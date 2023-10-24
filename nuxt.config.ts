@@ -28,7 +28,7 @@ export default defineNuxtConfig({
   ],
   app: {
     head: {
-      title: "Atlas",
+      title: "Atlas Beach Fest",
       meta: [
         { charset: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale-1" },

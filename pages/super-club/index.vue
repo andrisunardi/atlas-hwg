@@ -1,25 +1,31 @@
-<template>
-  <div>
-    <AntiSeo />
-    <PagesSuperClubBanner :data="superClubBannerData" />
-    <PagesSuperClubUpcomingEvents />
-    <PagesSuperClubRsvp />
-    <PagesSuperClubGallery />
-  </div>
-</template>
-
 <script setup lang="ts">
-import superClubBannerData from "@/components/data/super-club/Banner.json"
+import {
+  homeBannerData,
+  homeMenuData,
+  homeRsvpData,
+  homeAccessData,
+  homeGalleryData,
+} from "@/data/super-club"
 
-useHead({
-  bodyAttrs: {
-    class: `bd-dark`,
-  },
+definePageMeta({
+  layout: "dark",
 })
 
+const _controller = useHome()
+
 onMounted(() => {
-  document.documentElement.style.setProperty("--primary", "#EE9522")
+  _controller.getFeatured()
 })
 </script>
 
-<style></style>
+<template>
+  <div>
+    <AntiSeo />
+    <PagesHomeBanner :data="homeBannerData()" />
+    <PagesHomeUpcomingEvents :data="_controller" />
+    <PagesHomeRsvp :data="homeRsvpData()" theme="dark" />
+    <PagesHomeMenu :data="homeMenuData()" />
+    <PagesHomeAccess :data="homeAccessData()" />
+    <PagesHomeGallery :data="homeGalleryData()" />
+  </div>
+</template>

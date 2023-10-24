@@ -1,12 +1,10 @@
 <script setup lang="ts">
-const props = defineProps({
+const { data } = defineProps({
   data: {
     type: Object,
     required: true,
   },
 })
-
-const { data } = props
 
 const scrollClick = () => {
   const targetElement = document.getElementById("home-about")
@@ -25,7 +23,7 @@ const scrollClick = () => {
   <section :class="data.args.sectionName">
     <SectionCover v-bind="data">
       <div class="scroll-hint">
-        <AntiButton variant="hint" @click="scrollClick">
+        <AntiButton variant="" class="btn-hint" @click="scrollClick">
           <span class="hint-text">Follow the wave</span>
           <div class="hint-chevron">
             <span class="chevron-1" />

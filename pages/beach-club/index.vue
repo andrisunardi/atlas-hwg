@@ -1,17 +1,30 @@
+<script setup lang="ts">
+import {
+  homeBannerData,
+  homeOffersData,
+  homeRsvpData,
+  homeGalleryData,
+  homeAccessData,
+  homeMenuData,
+} from "@/data/beach-club"
+
+const _controller = useHome()
+
+onMounted(() => {
+  _controller.getFeatured()
+})
+</script>
 <template>
   <div>
     <AntiSeo />
-    <PagesBeachClubBanner :data="homeBannerData" />
-    <PagesBeachClubUpcomingEvents />
-    <PagesBeachClubSpecialOffers />
-    <!-- <PagesBeachClubSofasDaybedsVenues /> -->
-    <PagesBeachClubRsvp />
-    <PagesBeachClubGallery />
+    <PagesHomeBanner :data="homeBannerData()" />
+    <PagesHomeUpcomingEvents :data="_controller" />
+    <PagesHomeSpecialOffers :data="homeOffersData()" />
+    <PagesHomeRsvp :data="homeRsvpData()" />
+    <PagesHomeMenu :data="homeMenuData()" />
+    <PagesHomeAccess :data="homeAccessData()" />
+    <PagesHomeGallery :data="homeGalleryData()" />
   </div>
 </template>
-
-<script setup lang="ts">
-import homeBannerData from "@/components/data/home/Banner.json"
-</script>
 
 <style></style>

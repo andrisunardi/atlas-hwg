@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import data from "@/components/data/privateevents/wedding/Sunset.json"
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
 </script>
 <template>
   <section class="sc-privateevents-wedding-sunset">
@@ -7,8 +12,7 @@ import data from "@/components/data/privateevents/wedding/Sunset.json"
     <div class="cover-bottom">
       <div class="container">
         <span>
-          ALL-INCLUSIVE PACKAGE INCLUDES: BUFFET DINNER, DECORATION,
-          ACCOMMODATION, AFTER PARTY
+          {{ data.args.bottomText }}
         </span>
       </div>
     </div>

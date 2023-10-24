@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { useScrollAnim } from "@/hooks/useScrollAnim"
-import data from "@/components/data/privateevents/Stories.json"
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
 
 const [trigger, anim] = useScrollAnim()
 

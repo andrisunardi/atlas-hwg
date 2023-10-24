@@ -1,17 +1,22 @@
+<script setup lang="ts">
+import {
+  aboutBannerData,
+  aboutExperienceData,
+  about360MapData,
+  aboutCollaborateData,
+} from "@/data/beach-club/about"
+</script>
+
 <template>
   <div>
     <AntiSeo title="About" />
-    <PagesBeachClubAboutBanner />
-    <PagesBeachClubAboutEntertainmentDestination />
-    <PagesBeachClubAboutExperienceView />
-    <PagesBeachClubAboutMap />
-    <PagesBeachClubAboutCollaborate />
-    <PagesBeachClubAboutPartOf />
+    <PagesAboutBanner :data="aboutBannerData()" />
+    <PagesAboutEntertainmentDestination />
+    <PagesAboutExperienceView :data="aboutExperienceData()" />
+    <PagesAboutMap :data="about360MapData()" />
+    <PagesAboutCollaborate :data="aboutCollaborateData()" />
+    <PagesAboutPartOf />
   </div>
 </template>
-
-<script>
-export default {}
-</script>
 
 <style></style>

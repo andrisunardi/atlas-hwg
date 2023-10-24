@@ -1,15 +1,18 @@
+<script setup lang="ts">
+import {
+  weddingAtAtlasBannerData,
+  weddingAtAtlasIntimateData,
+  weddingAtAtlasSunsetData,
+  weddingAtAtlasContactData,
+} from "@/data/beach-fest/wedding-at-atlas"
+</script>
+
 <template>
   <div>
     <AntiSeo title="Wedding at Atlas" />
-    <PagesPrivateeventsWeddingBanner />
-    <PagesPrivateeventsWeddingIntimate />
-    <PagesPrivateeventsWeddingSunset />
-    <PagesPrivateeventsWeddingContact />
+    <PagesPrivateEventsWeddingBanner :data="weddingAtAtlasBannerData()" />
+    <PagesPrivateEventsWeddingIntimate :data="weddingAtAtlasIntimateData()" />
+    <PagesPrivateEventsWeddingSunset :data="weddingAtAtlasSunsetData()" />
+    <PagesPrivateEventsWeddingContact :data="weddingAtAtlasContactData()" />
   </div>
 </template>
-
-<script>
-export default {}
-</script>
-
-<style></style>
