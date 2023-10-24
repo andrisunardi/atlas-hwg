@@ -6,16 +6,23 @@ import { Autoplay } from "swiper/modules"
 
 import "swiper/css"
 
-const data = reactive([
-  "/img/home/gallery/img_home-gallery-1.jpg",
-  "/img/home/gallery/img_home-gallery-2.jpg",
-  "/img/home/gallery/img_home-gallery-3.jpg",
-  "/img/home/gallery/img_home-gallery-4.jpg",
-  "/img/home/gallery/img_home-gallery-1.jpg",
-  "/img/home/gallery/img_home-gallery-2.jpg",
-  "/img/home/gallery/img_home-gallery-3.jpg",
-  "/img/home/gallery/img_home-gallery-4.jpg",
-])
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
+
+// const data = reactive([
+//   "/img/home/gallery/img_home-gallery-1.jpg",
+//   "/img/home/gallery/img_home-gallery-2.jpg",
+//   "/img/home/gallery/img_home-gallery-3.jpg",
+//   "/img/home/gallery/img_home-gallery-4.jpg",
+//   "/img/home/gallery/img_home-gallery-1.jpg",
+//   "/img/home/gallery/img_home-gallery-2.jpg",
+//   "/img/home/gallery/img_home-gallery-3.jpg",
+//   "/img/home/gallery/img_home-gallery-4.jpg",
+// ])
 
 const [target, anim] = useScrollAnim()
 </script>
@@ -39,23 +46,22 @@ const [target, anim] = useScrollAnim()
         '1200': { slidesPerView: 4, spaceBetween: 5 },
       }"
     >
-      <swiper-slide v-for="(item, i) in data" :key="i">
+      <swiper-slide v-for="(item, i) in data.gallery" :key="i">
         <AntiRatioImage :src="item" :class="['img-fluid']" ratio="r-9-16" />
       </swiper-slide>
     </swiper>
     <div class="gallery-text-wrapper">
       <div class="container">
-        <h2 :class="['gallery-text', anim(3)]">LIFE IS BETTER</h2>
-        <h2 :class="['gallery-text', anim(5)]">AT ATLAS</h2>
+        <h2 :class="['gallery-text', anim(3)]">{{ data.title1 }}</h2>
+        <h2 :class="['gallery-text', anim(5)]">{{ data.title2 }}</h2>
         <p :class="['gallery-desc', anim(7)]">
-          Discover Bali's beachfront gem, Atlas Beach Club. Your tropical
-          paradise awaits!
+          {{ data.text }}
         </p>
       </div>
       <AntiButton
         variant="primary"
         :class="[anim(9), 'button-gallery']"
-        link="https://www.instagram.com/atlasbeachfest/"
+        :link="data.url"
         target="_blank"
       >
         <span>

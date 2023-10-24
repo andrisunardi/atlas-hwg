@@ -4,7 +4,11 @@ import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { Swiper, SwiperSlide } from "swiper/vue"
 import { Navigation } from "swiper/modules"
 
-const { theme } = defineProps({
+const { data, theme } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
   theme: {
     type: String,
     default: "",
@@ -13,68 +17,7 @@ const { theme } = defineProps({
 
 const switchTab = ref(0)
 
-const data1 = ref([
-  {
-    title: "VVIP & VIP Sofa",
-    img: "/img/home/rsvp/VIP-VVIP.jpg",
-    capacity: "8 - 12 Persons",
-    price: "IDR6.000.000",
-  },
-  {
-    title: "Ground Daybed",
-    img: "/img/home/rsvp/ground-daybed.jpg",
-    capacity: "4 Persons",
-    price: "IDR2.500.000",
-  },
-  {
-    title: "Island daybed",
-    img: "/img/home/rsvp/Island-Daybed.webp",
-    capacity: "4 Persons",
-    price: "IDR1.750.000",
-  },
-  {
-    title: "Backstage Area",
-    img: "/img/home/rsvp/Backstage-Area.webp",
-    capacity: "20 Persons",
-    price: "IDR9.000.000",
-  },
-  {
-    title: "Lagoon Daybed",
-    img: "/img/home/rsvp/lagoon-daybed.jpg",
-    capacity: "4 Persons",
-    price: "IDR2.000.000",
-  },
-  {
-    title: "Sliding Pool Daybed",
-    img: "/img/home/rsvp/Sliding-Pool-Daybed.webp",
-    capacity: "4 Persons",
-    price: "IDR2.000.000",
-  },
-])
-const data2 = ref([
-  {
-    title: "VIP Sofa",
-    img: "/img/home/rsvp/VIP-Sofa-min.jpeg",
-    capacity: "5 - 12 Persons",
-    price: "IDR7.500.000",
-  },
-  {
-    title: "1st Floor Sofa",
-    img: "/img/home/rsvp/1st-floor-sofa.jpeg",
-    capacity: "4 - 8 Persons",
-    price: "IDR6.000.000",
-  },
-  {
-    title: "2nd Floor Sofa",
-    img: "/img/home/rsvp/2nd-floor-sofa.jpeg",
-    capacity: "8 Persons",
-    price: "IDR5.000.000",
-  },
-])
-
-const selectedData = computed(() =>
-  switchTab.value === 0 ? data1.value : data2.value
-)
+const selectedData = computed(() => data.rsvp[switchTab.value].list)
 const [target, anim] = useScrollAnim()
 
 function switchTabClick(id) {
@@ -95,53 +38,47 @@ function switchTabClick(id) {
       <div class="row row-3">
         <div class="col-xl-4 col-left">
           <div class="atlas-switch-wrapper mb-4">
-            <ul :class="['atlas-switch', anim(1)]">
+            <ul
+              v-if="data?.rsvp?.length > 1"
+              :class="['atlas-switch', anim(1)]"
+            >
               <li
-                :class="['switch-item', switchTab === 0 ? 'active' : '']"
-                @click="switchTabClick(0)"
+                v-for="(item, i) in data?.rsvp"
+                :class="['switch-item', switchTab === i ? 'active' : '']"
+                @click="switchTabClick(i)"
+                :key="i"
               >
-                ATLAS BEACH CLUB
-              </li>
-              <li
-                :class="['switch-item', switchTab === 1 ? 'active' : '']"
-                @click="switchTabClick(1)"
-              >
-                ATLAS SUPER CLUB
+                {{ item.category }}
               </li>
             </ul>
           </div>
           <div class="overflow-hidden mb-2">
             <h2 :class="['section-title mb-0', anim(2, 'slideInUp')]">
-              Daybeds, sofas, and venues.
+              {{ data?.title }}
             </h2>
           </div>
           <p :class="['rsvp-text', anim(6)]">
-            Book ahead to save. Price shown is for non-event days. Payment is
-            100% included as credits for your purchases while you visit.
+            {{ data?.text }}
           </p>
           <div class="button-wrapper mb-4">
-            <div>
+            <div v-if="data?.buttonLeft">
               <AntiButton
                 variant="primary"
                 :class="[anim(7)]"
-                link="https://reservation.atlasbeachfest.com/"
+                :link="data?.buttonLeft?.text"
                 target="_blank"
               >
-                Reserve
+                {{ data?.buttonLeft?.text }}
               </AntiButton>
             </div>
-            <div>
+            <div v-if="data?.buttonRight">
               <AntiButton
                 variant="link"
                 :class="[anim(8)]"
                 target="_blank"
-                :link="
-                  switchTab === 0
-                    ? 'https://atlasbeachfest.com/beach-club/'
-                    : 'https://atlasbeachfest.com/night-club/'
-                "
+                :link="data?.buttonRight?.text"
               >
-                View All
+                {{ data?.buttonRight?.text }}
               </AntiButton>
             </div>
           </div>

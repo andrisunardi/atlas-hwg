@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { homeBannerData } from "@/data/beach-fest"
+import {
+  homeBannerData,
+  homeOffersData,
+  homeRsvpData,
+  homeGalleryData,
+} from "@/data/beach-fest"
 
 const _controller = useHome()
 
@@ -13,10 +18,10 @@ onMounted(() => {
     <PagesHomeBanner :data="homeBannerData()" />
     <PagesHomeAbout />
     <PagesHomeUpcomingEvents :data="_controller" />
-    <PagesHomeSpecialOffers />
+    <PagesHomeSpecialOffers :data="homeOffersData()" />
     <!-- <PagesHomeSofasDaybedsVenues /> -->
-    <PagesHomeRsvp />
-    <PagesHomeGallery />
+    <PagesHomeRsvp :data="homeRsvpData()" />
+    <PagesHomeGallery :data="homeGalleryData()" />
   </div>
 </template>
 

@@ -8,12 +8,13 @@ import "swiper/css"
 import vector from "@/assets/lottie/vector-offer.json"
 
 const animationData = ref(vector)
-const data = ref([
-  "/img/home/img_home-offer.jpg",
-  "/img/home/img_home-offer-2.jpg",
-  "/img/home/img_home-offer-3.jpg",
-  "/img/home/img_home-offer-4.jpg",
-])
+
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
 
 const [target, anim, targetIsVisble] = useScrollAnim()
 </script>

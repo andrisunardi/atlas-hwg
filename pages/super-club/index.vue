@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { homeBannerData } from "@/data/super-club"
+import {
+  homeBannerData,
+  homeMenuData,
+  homeRsvpData,
+  homeAccessData,
+  homeGalleryData,
+} from "@/data/super-club"
 
 definePageMeta({
   layout: "dark",
@@ -17,9 +23,9 @@ onMounted(() => {
     <AntiSeo />
     <PagesHomeBanner :data="homeBannerData()" />
     <PagesHomeUpcomingEvents :data="_controller" />
-    <PagesHomeRsvp theme="dark" />
-    <PagesHomeMenu />
-    <PagesHomeAccess />
-    <PagesHomeGallery />
+    <PagesHomeRsvp :data="homeRsvpData()" theme="dark" />
+    <PagesHomeMenu :data="homeMenuData()" />
+    <PagesHomeAccess :data="homeAccessData()" />
+    <PagesHomeGallery :data="homeGalleryData()" />
   </div>
 </template>
