@@ -130,6 +130,38 @@
               transition: var(--transition-base);
             }
           }
+          .dropdown-wrapper {
+            position: absolute;
+            left: 0;
+            top: 150%;
+            width: 125%;
+            background-color: var(--white);
+            opacity: 1;
+            transition: var(--transition-base);
+            &.hide {
+              pointer-events: none;
+              opacity: 0;
+            }
+            .dropdown-list {
+              padding-left: 0;
+              list-style: none;
+              padding-top: 0.25rem;
+              padding-bottom: 0.25rem;
+              .list-item {
+                padding-top: 0.5rem;
+                padding-bottom: 0.5rem;
+                color: var(--dark);
+                text-align: center;
+                transition: var(--transition-base);
+                background-color: var(--white);
+                display: block;
+                &:hover {
+                  filter: brightness(90%);
+                  color: var(--primary);
+                }
+              }
+            }
+          }
         }
       }
     }

@@ -40,8 +40,8 @@ export const homeOffersData = () => {
 
 export const homeRsvpData = () => {
   return {
-    title: "Daybeds, sofas, and venues.",
-    text: "Book ahead to save. Price shown is for non-event days. Payment is 100% included as credits for your purchases while you visit.",
+    title: "Plan Your Visit",
+    text: "Book daybeds, sofas, and venues today. Enjoy a hassle-free trip any time.",
     buttonLeft: {
       url: "https://reservation.atlasbeachfest.com/",
       text: "Reserve",
@@ -106,15 +106,15 @@ export const homeMenuData = () => {
         url: "",
       },
       {
-        img: "/img/home/menu/menu-1.jpg",
-        title: "Food & Beverages",
-        text: "Amazing Cuisine Selection",
+        img: "/img/home/menu/menu-2.jpg",
+        title: "Wellness",
+        text: "FINESt spa and massage",
         url: "",
       },
       {
-        img: "/img/home/menu/menu-1.jpg",
-        title: "Food & Beverages",
-        text: "Amazing Cuisine Selection",
+        img: "/img/home/menu/menu-3.jpg",
+        title: "Cigars",
+        text: "exquisite collection of cigars",
         url: "",
       },
     ],

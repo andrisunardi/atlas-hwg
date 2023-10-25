@@ -126,7 +126,12 @@
   }
   .card {
     .card-title {
-      font-size: 36px;
+      @media (max-width: grid.$md) {
+        font-size: 36px;
+      }
+      @media (min-width: grid.$lg) {
+        font-size: 36px;
+      }
     }
   }
 }

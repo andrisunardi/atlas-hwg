@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { LottieAnimation } from "lottie-web-vue"
-import { listSuperClubMenu, defaultMenu } from "@/components/data"
+import { superClubMenu, beachClubMenu, defaultMenu } from "@/components/data"
 import { useGlobalStore } from "@/store/global"
 import vector from "@/assets/lottie/vector-menu.json"
 
@@ -32,7 +32,9 @@ function playReverse() {
 
 function filteredNavbarMenu() {
   if (router.currentRoute.value.path.includes("super-club")) {
-    return listSuperClubMenu
+    return superClubMenu
+  } else if (router.currentRoute.value.path.includes("beach-club")) {
+    return beachClubMenu
   }
 
   return defaultMenu
