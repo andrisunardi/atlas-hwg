@@ -36,7 +36,7 @@ const footerLink = reactive([
   },
   {
     title: "News",
-    link: "https://atlasbeachfest.com/rilisan-pers/",
+    link: "/news",
   },
   {
     title: "Articles",
@@ -80,18 +80,8 @@ const footerLink = reactive([
             <Social />
           </div>
         </div>
-        <div class="offset-lg-1 col-lg-4 col-middle pt-md-down-3">
-          <label class="footer-label">Other Links</label>
-          <ul class="footer-link">
-            <li v-for="(item, i) in footerLink" :key="i" class="link-item">
-              <NuxtLink class="btn-link font-weight-normal" :to="item.link">
-                {{ item.title }}
-              </NuxtLink>
-            </li>
-          </ul>
-        </div>
-        <div class="col-lg-4">
-          <label class="footer-label pb-2">Stay Updated with Us</label>
+        <div class="col-lg-4 order-lg-3">
+          <label class="footer-label">Stay Updated with Us</label>
           <Form
             :validation-schema="validationSchema"
             class="form-newsletter"
@@ -106,6 +96,16 @@ const footerLink = reactive([
               <AntiButton variant="" type="submit"> Submit </AntiButton>
             </div>
           </Form>
+        </div>
+        <div class="offset-lg-1 col-lg-4 col-middle pt-md-down-3">
+          <label class="footer-label">Other Links</label>
+          <ul class="footer-link">
+            <li v-for="(item, i) in footerLink" :key="i" class="link-item">
+              <NuxtLink class="btn-link font-weight-normal" :to="item.link">
+                {{ item.title }}
+              </NuxtLink>
+            </li>
+          </ul>
         </div>
       </div>
       <div class="footer-bottom">

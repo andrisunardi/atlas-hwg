@@ -9,7 +9,7 @@ const { data } = defineProps({
 <template>
   <section class="sc-about-beach-club-night-club">
     <div class="row row-0">
-      <div class="col-md-6" v-for="(item, i) in data.args.data">
+      <div class="col-lg-6" v-for="(item, i) in data.args.data">
         <div class="col-card" :key="i">
           <AntiRatioImage
             :src="item.img"

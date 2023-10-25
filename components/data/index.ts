@@ -2,16 +2,29 @@ export const defaultMenu = [
   { title: "About", link: "/about" },
   {
     title: "What's On",
-    link: "https://atlasbeachfest.com/news-article/",
+    link: "/whats-on",
   },
   {
     title: "Private Events & VIP",
-    link: "https://atlasbeachfest.com/private-event/",
+    link: "/private-events",
   },
-  { title: "Offers", link: "https://atlasbeachfest.com/party-and-stay/" },
+  { title: "Offers", link: "/offers" },
 ]
 
-export const listSuperClubMenu = [
+export const beachClubMenu = [
+  { title: "About", link: "/beach-club/about" },
+  {
+    title: "What's On",
+    link: "/beach-club/whats-on",
+  },
+  {
+    title: "Private Events & VIP",
+    link: "/beach-club/private-events",
+  },
+  { title: "Offers", link: "/beach-club/offers" },
+]
+
+export const superClubMenu = [
   { title: "About", link: "/super-club/about" },
   {
     title: "What's On",

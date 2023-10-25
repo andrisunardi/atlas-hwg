@@ -80,6 +80,7 @@ p,
   align-items: center;
   position: relative;
   .close {
+    z-index: 1000;
     position: absolute;
     right: 0rem;
     top: 1rem;

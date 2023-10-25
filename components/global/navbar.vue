@@ -3,11 +3,13 @@ import moment from "moment-timezone"
 
 import GlobalMobileMenu from "@/components/global/mobile-menu.vue"
 import { useGlobalStore } from "@/store/global"
-import { listSuperClubMenu, defaultMenu } from "@/components/data"
+import { superClubMenu, beachClubMenu, defaultMenu } from "@/components/data"
 
 const router = useRouter()
 const store = useGlobalStore()
 const mobileNav = ref(false)
+const dropdownNav = ref(false)
+
 const navState = computed(() => {
   return store // Access the global state
 })
@@ -18,6 +20,21 @@ const time = ref("")
 const marqueeText = ref(
   "The Biggest Beachclub in The World & The Biggest Nightclub in Bali. A Single Journey of Multiple Wonders."
 )
+
+const dropdownList = [
+  {
+    title: "Beach Fest",
+    url: "/",
+  },
+  {
+    title: "Beach Club",
+    url: "/beach-club",
+  },
+  {
+    title: "Super Club",
+    url: "/super-club",
+  },
+]
 
 onMounted(() => {
   window.addEventListener("scroll", handleScroll)
@@ -36,12 +53,26 @@ function toggleMobileNav() {
   mobileNav.value = !mobileNav.value
 }
 
+function toggleDropdownNav() {
+  dropdownNav.value = !dropdownNav.value
+}
+
 function filteredNavbarMenu() {
   if (router.currentRoute.value.path.includes("super-club")) {
-    return listSuperClubMenu
+    return superClubMenu
+  } else if (router.currentRoute.value.path.includes("beach-club")) {
+    return beachClubMenu
   }
-
   return defaultMenu
+}
+
+function filteredNavbarTitle() {
+  if (router.currentRoute.value.path.includes("super-club")) {
+    return "Atlas Super Club"
+  } else if (router.currentRoute.value.path.includes("beach-club")) {
+    return "Atlas Beach Club"
+  }
+  return "Atlas Beach Fest"
 }
 
 function handleTimeInterval() {
@@ -115,13 +146,34 @@ function handleTimeInterval() {
         </div>
         <div class="col-5 col-right">
           <ul class="nav-dropdown">
-            <li class="nav-item">
-              <AntiButton variant="" class="dropdown-button">
-                Atlas Beach Fest
+            <li class="nav-item position-relative">
+              <AntiButton
+                variant=""
+                class="dropdown-button"
+                @click="toggleDropdownNav"
+              >
+                {{ filteredNavbarTitle() }}
               </AntiButton>
+              <div :class="['dropdown-wrapper', dropdownNav ? '' : 'hide']">
+                <ul class="dropdown-list">
+                  <li
+                    v-for="(item, i) in dropdownList"
+                    @click="toggleDropdownNav"
+                    :key="i"
+                  >
+                    <a class="list-item" :href="item.url">
+                      {{ item.title }}
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </li>
             <li class="nav-item">
-              <AntiButton variant="outline-light" class="btn-navbar">
+              <AntiButton
+                variant="outline-light"
+                class="btn-navbar"
+                link="https://reservation.atlasbeachfest.com/"
+              >
                 Reserve
               </AntiButton>
             </li>
