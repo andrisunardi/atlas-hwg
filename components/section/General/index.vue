@@ -31,7 +31,11 @@ const props = defineProps<Props>()
       <GridImageColumn type="three-column" v-bind="props.args" />
     </div>
     <div v-if="props.type === 'four-column-default'">
-      <GridImageColumn type="four-column" v-bind="props.args" />
+      <GridImageColumn
+        type="four-column"
+        v-bind="props.args"
+        :onClick="props.onClick"
+      />
     </div>
     <div v-if="props.type === 'four-column-thumbnail'">
       <FourColumn

@@ -62,6 +62,7 @@ type Props = {
   firstCardLarge?: Boolean
   fullWidth?: boolean
   buttons?: ButtonProps
+  onClick: any
 }
 const props = withDefaults(defineProps<Props>(), {
   title: "Title",
@@ -132,6 +133,7 @@ const [trigger, anim] = useScrollAnim()
               :class="`grid-image-column__item mb-3 ${
                 item?.className || ''
               } ${anim(i + 3, 'revealBlockInUp')}`"
+              :onClick="props.onClick"
             />
           </div>
         </div>

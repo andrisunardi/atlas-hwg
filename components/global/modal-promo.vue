@@ -18,16 +18,18 @@ const emit = defineEmits<{
         <i class="ail ai-times" />
       </AntiButton>
     </div>
-    <div class="py-main h-vh-100">
-      <div class="container h-100">
-        <div class="row row-5 h-100">
+    <div class="modal-body-wrapper">
+      <div class="container h-100 py-main">
+        <div class="row row-5">
           <div class="col-md-5 col-left">
-            <AntiImage
+            <AntiRatioImage
               src="/img/offers/img_offers-banner1.jpg"
               alt="blue pearl"
+              ratio="r-1-1 r-md-9-16"
+              class="img-fluid mb-4 mb-md-0"
             />
           </div>
-          <div class="col-md-6 col-right">
+          <div class="col-md-7 col-right">
             <h2 class="events-title mb-2">
               THE LOST <br />
               BLUE PEARL
@@ -63,7 +65,7 @@ const emit = defineEmits<{
                   time.
                 </li>
               </ol>
-              <AntiButton variant="primary" class="btn-block">
+              <AntiButton variant="primary" class="btn-block mb-5">
                 Book Now
               </AntiButton>
             </div>

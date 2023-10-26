@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
   homeBannerData,
+  homeEventsData,
   homeOffersData,
   homeRsvpData,
   homeGalleryData,
@@ -18,7 +19,7 @@ onMounted(() => {
   <div>
     <AntiSeo />
     <PagesHomeBanner :data="homeBannerData()" />
-    <PagesHomeUpcomingEvents :data="_controller" />
+    <PagesHomeUpcomingEvents :data="homeEventsData(_controller)" />
     <PagesHomeSpecialOffers :data="homeOffersData()" />
     <PagesHomeRsvp :data="homeRsvpData()" />
     <PagesHomeMenu :data="homeMenuData()" />

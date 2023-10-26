@@ -18,7 +18,7 @@ const [target, anim] = useScrollAnim()
       :style="`background-image: url(${data.imgBg})`"
     />
     <div :class="['events-list', anim(5)]">
-      <div class="container mb-5">
+      <div class="container py-main">
         <div class="row">
           <div class="col-md-5">
             <div class="overflow-hidden">

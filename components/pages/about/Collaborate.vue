@@ -9,7 +9,6 @@ const { data } = defineProps({
     required: true,
   },
 })
-console.log("data", data)
 </script>
 
 <template>

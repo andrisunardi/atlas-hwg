@@ -18,29 +18,21 @@ function onSubmit(values: object) {
 }
 
 const footerLink = reactive([
-  // {
-  //   title: "Manage Booking",
-  //   link: "#",
-  // },
   {
     title: "360° View",
     link: "https://360.atlasbeachfest.com/?_gl=1*eqrv1y*_ga*MTIwNjk2MzEwOC4xNjg3NTEwNjUw*_ga_1HE4F95LJY*MTY4OTIzMzI4NS44LjEuMTY4OTIzNDk0MS42MC4wLjA",
-  },
-  // {
-  //   title: "Tenants",
-  //   link: "https://atlasbeachfest.com/communal-area/",
-  // },
-  {
-    title: "Press Release",
-    link: "https://atlasbeachfest.com/press-release/",
   },
   {
     title: "News",
     link: "/news",
   },
   {
-    title: "Articles",
-    link: "https://atlasbeachfest.com/articles/",
+    title: "Contact",
+    link: "/contact-us",
+  },
+  {
+    title: "FAQ",
+    link: "/faq",
   },
 ])
 </script>

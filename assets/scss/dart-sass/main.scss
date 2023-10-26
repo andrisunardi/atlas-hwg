@@ -103,54 +103,59 @@ p,
     width: 100vw;
     height: 100vh;
     background-color: var(--modal-bg);
-    .col-left {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .col-right {
-      display: flex;
-      flex-direction: column;
-      @media (min-width: grid.$md) {
+    .modal-body-wrapper {
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      .col-left {
+        display: flex;
+        flex-direction: column;
         justify-content: center;
       }
-      .events-title {
-        color: var(--secondary);
-        text-transform: uppercase;
-        font-size: 48px;
-        @media (min-width: grid.$md) {
-          line-height: 75px;
-          font-size: 80px;
+      .col-right {
+        display: flex;
+        flex-direction: column;
+        @media (min-width: grid.$lg) {
+          justify-content: center;
         }
-      }
-      .date-wrapper {
-        color: var(--secondary);
-        text-transform: uppercase;
-        .place {
-          font-size: 14px;
-          @media (min-width: grid.$md) {
-            font-size: 16px;
+        .events-title {
+          color: var(--secondary);
+          text-transform: uppercase;
+          font-size: 48px;
+          @media (min-width: grid.$lg) {
+            line-height: 75px;
+            font-size: 64px;
           }
         }
-      }
-      .body-wrapper {
-        .label {
-          color: var(--primary);
+        .date-wrapper {
+          color: var(--secondary);
           text-transform: uppercase;
-          margin-bottom: 0;
+          .place {
+            font-size: 14px;
+            @media (min-width: grid.$lg) {
+              font-size: 16px;
+            }
+          }
         }
-      }
-      .list-benefit {
-        // padding-left: 2.5rem;
-        list-style: none;
-        .benefit-item {
-          padding-bottom: 0.5rem;
-          position: relative;
-          &::before {
-            content: url("/public/img/common/img_icon-check.svg");
-            position: absolute;
-            left: -2rem;
-            top: 0;
+        .body-wrapper {
+          .label {
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 0;
+          }
+        }
+        .list-benefit {
+          // padding-left: 2.5rem;
+          list-style: none;
+          .benefit-item {
+            padding-bottom: 0.5rem;
+            position: relative;
+            &::before {
+              content: url("/public/img/common/img_icon-check.svg");
+              position: absolute;
+              left: -2rem;
+              top: 0;
+            }
           }
         }
       }

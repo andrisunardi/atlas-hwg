@@ -22,6 +22,7 @@ const { open, close } = useModal({
 })
 
 const clickCard = () => {
+  console.log("r-316-499")
   open()
 }
 </script>

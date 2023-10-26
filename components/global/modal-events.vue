@@ -18,17 +18,18 @@ const emit = defineEmits<{
         <i class="ail ai-times" />
       </AntiButton>
     </div>
-    <div class="py-main h-100">
-      <div class="container h-100">
+    <div class="modal-body-wrapper">
+      <div class="container h-100 py-main">
         <div class="row row-5 h-100">
           <div class="col-md-5 col-left">
             <AntiRatioImage
               src="/img/whats-on/img_whason-detail.jpg"
               alt="Alan Walker"
               ratio="r-1-1 r-md-9-16"
+              class="img-fluid mb-4 mb-md-0"
             />
           </div>
-          <div class="col-md-6 col-right">
+          <div class="col-md-7 col-right">
             <h2 class="events-title mb-0">Alan Walker</h2>
             <div class="date-wrapper">
               <h4 class="date">Saturday, 6 July 2023</h4>

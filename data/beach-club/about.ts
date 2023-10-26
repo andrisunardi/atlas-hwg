@@ -91,7 +91,7 @@ export const about360MapData = () => {
 }
 
 export const aboutCollaborateData = () => {
-  const data = {
+  return {
     section_component: "SectionGeneral",
     type: "three-column-grid-image",
     args: {
@@ -123,5 +123,4 @@ export const aboutCollaborateData = () => {
     },
     section_name: "collaborate",
   }
-  return data
 }

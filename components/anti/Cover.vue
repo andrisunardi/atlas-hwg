@@ -152,16 +152,14 @@ const [target, anim] = useScrollAnim()
           </div>
           <div v-if="props.buttons" class="btn-group">
             <div v-for="(button, i) in buttons" :key="i">
-              <div class="overflow-hidden">
-                <AntiButton
-                  :variant="button.variant || 'primary'"
-                  :link="button.link.url"
-                  :class="[button.className, anim(10, '')] || ''"
-                  :size="button.size"
-                >
-                  {{ button.text }}
-                </AntiButton>
-              </div>
+              <AntiButton
+                :variant="button.variant || 'primary'"
+                :link="button.link.url"
+                :class="[button.className, anim(10, '')] || ''"
+                :size="button.size"
+              >
+                {{ button.text }}
+              </AntiButton>
             </div>
           </div>
           <slot></slot>
