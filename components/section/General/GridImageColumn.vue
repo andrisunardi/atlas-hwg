@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useScrollAnim } from "@/hooks/useScrollAnim"
+import { useWindowSize } from "@vueuse/core"
 
 type ButtonProps = {
   variant?:
@@ -58,6 +59,7 @@ type Props = {
   imgRatio: string
   data?: CardProps[]
   cardVariant?: "basic" | "overlay" | "boxless"
+  firstCardLarge?: Boolean
   fullWidth?: boolean
   buttons?: ButtonProps
 }
@@ -80,6 +82,7 @@ const colMapper = (colType: string) => {
       return "col"
   }
 }
+const { width } = useWindowSize()
 const [trigger, anim] = useScrollAnim()
 </script>
 <template>
@@ -113,16 +116,22 @@ const [trigger, anim] = useScrollAnim()
           <div
             v-for="(item, i) in props.data"
             :key="`grid-image-column__item-${i}`"
-            :class="`${colMapper(props.type)}`"
+            :class="`${colMapper(props.type)} ${
+              firstCardLarge && i === 0 ? 'col-md-6' : 'col-12 col-md-3'
+            }`"
           >
             <AntiCard
               v-bind="item"
               :id="`${props.sectionName}__grid-image-column__item-${i}`"
-              :imgRatio="props.imgRatio"
+              :imgRatio="
+                firstCardLarge && i === 0 && width > 576 ? 'r-2-1' : imgRatio
+              "
               :title="item.title"
               :text="item.text"
               :variant="props.cardVariant"
-              :class="`grid-image-column__item ${item?.className || ''} ${anim(i + 3, 'revealBlockInUp')}`"
+              :class="`grid-image-column__item mb-3 ${
+                item?.className || ''
+              } ${anim(i + 3, 'revealBlockInUp')}`"
             />
           </div>
         </div>

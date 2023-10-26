@@ -95,23 +95,31 @@
 }
 
 .sc-privateevents-events {
-  background-image: url("/public/img/private-events/bg_events.jpg");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
   position: relative;
+  overflow: hidden;
   @media (min-width: grid.$md) {
     min-height: 700px;
     height: calc(100vh - 114px);
   }
-  &::before {
-    content: "";
-    background-color: rgba(black, 0.35);
+  .cover-bg {
     position: absolute;
     left: 0;
     top: 0;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
     width: 100%;
     height: 100%;
+    z-index: -1;
+    &::before {
+      content: "";
+      background-color: rgba(black, 0.35);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+    }
   }
   .container {
     color: var(--white);
@@ -140,33 +148,35 @@
     padding-top: 1rem;
     @media (min-width: grid.$md) {
       padding-top: 0;
-      border-top: 1px solid var(--white);
       position: absolute;
       left: 0;
       bottom: 0;
     }
-    .list-container {
-      @media (max-width: grid.$md) {
-        padding-left: 0;
-        padding-right: 0;
-      }
-      .list-item {
-        padding-top: 1.5rem;
-        padding-bottom: 1.5rem;
-        border-top: 1px solid var(--white);
-        @media (min-width: grid.$md) {
-          padding: 1.5rem;
-          border-top: unset;
-          border-right: 1px solid var(--white);
+    .list-event {
+      border-top: 1px solid var(--white);
+      .list-container {
+        @media (max-width: grid.$md) {
+          padding-left: 0;
+          padding-right: 0;
         }
-        &:last-child {
-          border-right: unset;
-        }
-        .pricing-label {
-          color: var(--primary);
-          font-weight: bold;
-          text-transform: uppercase;
-          margin-bottom: 0;
+        .list-item {
+          padding-top: 1.5rem;
+          padding-bottom: 1.5rem;
+          border-top: 1px solid var(--white);
+          @media (min-width: grid.$md) {
+            padding: 1.5rem;
+            border-top: unset;
+            border-right: 1px solid var(--white);
+          }
+          &:last-child {
+            border-right: unset;
+          }
+          .pricing-label {
+            color: var(--primary);
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 0;
+          }
         }
       }
     }

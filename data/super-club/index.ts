@@ -14,7 +14,7 @@ export const homeBannerData = () => {
           imgHeight: "h-vh-100",
           imgOverlay: 30,
           contentMaxWidth: "w-100",
-          revealEffect: true,
+          // revealEffect: true,
           titleLine1: "THE BEST DAY", // editable
           titleLine2: "OF YOUR LIFE.", // editable
           text: "<p>Start your journey of multiple wonders in <br class='d-lg-none' /> the biggest beach club in the world.</p> ", // editable

@@ -26,7 +26,7 @@ const clickCard = () => {
 }
 </script>
 <template>
-  <section class="sc-offers-promos py-main">
+  <section class="sc-offers-promos">
     <SectionGeneral v-bind="data" :onClick="clickCard" />
   </section>
 </template>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
   privateEventsBannerData,
+  privateEventsEventsData,
   privateEventsWeddingData,
   privateEventsStoriesData,
   privateEventsContactData,
@@ -15,7 +16,7 @@ definePageMeta({
   <div>
     <AntiSeo title="Private Events" />
     <PagesPrivateEventsBanner :data="privateEventsBannerData()" />
-    <PagesPrivateEventsEvent />
+    <PagesPrivateEventsEvent :data="privateEventsEventsData()" />
     <PagesPrivateEventsWedding :data="privateEventsWeddingData()" />
     <PagesPrivateEventsStories :data="privateEventsStoriesData()" />
     <PagesPrivateEventsContact :data="privateEventsContactData()" />

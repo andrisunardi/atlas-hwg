@@ -21,8 +21,6 @@ type Props = {
   onClick?: any
 }
 const props = defineProps<Props>()
-
-console.log("onclick", props)
 </script>
 <template>
   <div class="sc-general">

@@ -46,8 +46,6 @@ onMounted(() => {
 const setActiveTab = (newActiveTab: string) => {
   activeTab.value = newActiveTab
 }
-
-console.log("props", props)
 </script>
 
 <template>

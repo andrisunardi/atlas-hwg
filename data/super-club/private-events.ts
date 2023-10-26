@@ -23,6 +23,45 @@ export const privateEventsBannerData = () => {
   }
 }
 
+export const privateEventsEventsData = () => {
+  return {
+    imgBg: "/public/img/private-events/bg_events.jpg",
+    title1: "MOMENTS",
+    title2: "YOU’LL NEVER",
+    title3: "FORGET",
+    text: "Celebrate your special moment at Bali’s most undeniably stylish and deeply rooted in local culture. Atlas Beach Fest is unlike anything else on the island.",
+    buttons: [
+      {
+        text: "Contact Us",
+        variant: "primary",
+        url: "/contact-us",
+      },
+      {
+        text: "Download Brochure",
+        variant: "link",
+        url: "/",
+      },
+    ],
+    listEvents: [
+      {
+        title: "Birthdays",
+        text: "Another year of awesomeness calls for a celebration!",
+        price: "IDR10.000.000",
+      },
+      {
+        title: "PRIVATE PARTY",
+        text: "Another year of awesomeness calls for a celebration!",
+        price: "IDR10.000.000",
+      },
+      {
+        title: "CORPORATE EVENTS",
+        text: "Another year of awesomeness calls for a celebration!",
+        price: "IDR10.000.000",
+      },
+    ],
+  }
+}
+
 export const privateEventsWeddingData = () => {
   return {
     section_component: "SectionCover",

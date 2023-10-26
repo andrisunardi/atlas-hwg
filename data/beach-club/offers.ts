@@ -34,7 +34,7 @@ export const offersBannerData = () => {
 
 export const offersPromoData = () => {
   return {
-    type: "four-column-thumbnail",
+    type: "four-column-default",
     section_component: "SectionGeneral",
     args: {
       sectionName: "sc-offers-promos",
@@ -50,76 +50,28 @@ export const offersPromoData = () => {
       ],
       data: [
         {
-          id: "all",
-          list: [
-            {
-              img: "/img/home/img_home-offer.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-2.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-3.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-4.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-3.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-2.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-4.jpg",
-            },
-          ],
+          img: "/img/home/img_home-offer.jpg",
         },
         {
-          id: "beach-club",
-          list: [
-            {
-              img: "/img/home/img_home-offer.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-2.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-3.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-4.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-3.jpg",
-            },
-          ],
+          img: "/img/home/img_home-offer-2.jpg",
         },
         {
-          id: "night-club",
-          list: [
-            {
-              img: "/img/home/img_home-offer.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-2.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-3.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-2.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-4.jpg",
-            },
-          ],
+          img: "/img/home/img_home-offer-3.jpg",
+        },
+        {
+          img: "/img/home/img_home-offer-4.jpg",
+        },
+        {
+          img: "/img/home/img_home-offer.jpg",
+        },
+        {
+          img: "/img/home/img_home-offer-3.jpg",
+        },
+        {
+          img: "/img/home/img_home-offer-2.jpg",
+        },
+        {
+          img: "/img/home/img_home-offer-4.jpg",
         },
       ],
     },
