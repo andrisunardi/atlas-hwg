@@ -26,7 +26,7 @@ export const privateEventsBannerData = () => {
 
 export const privateEventsEventsData = () => {
   return {
-    imgBg: "/public/img/private-events/bg_events.jpg",
+    imgBg: "/img/private-events/bg_events.jpg",
     title1: "MOMENTS",
     title2: "YOU’LL NEVER",
     title3: "FORGET",

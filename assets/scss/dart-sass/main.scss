@@ -104,6 +104,7 @@ p,
     height: 100vh;
     background-color: var(--modal-bg);
     .modal-body-wrapper {
+      position: relative;
       height: 100%;
       overflow-y: auto;
       overflow-x: hidden;
@@ -158,6 +159,11 @@ p,
             }
           }
         }
+      }
+      .img-gfx {
+        position: absolute;
+        right: 0;
+        bottom: 0;
       }
     }
   }

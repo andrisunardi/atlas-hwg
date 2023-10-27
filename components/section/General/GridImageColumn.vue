@@ -125,7 +125,7 @@ const [trigger, anim] = useScrollAnim()
               v-bind="item"
               :id="`${props.sectionName}__grid-image-column__item-${i}`"
               :imgRatio="
-                firstCardLarge && i === 0 && width > 576 ? 'r-2-1' : imgRatio
+                firstCardLarge && i === 0 && width > 576 ? 'r-126-61' : imgRatio
               "
               :title="item.title"
               :text="item.text"
