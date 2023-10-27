@@ -9,17 +9,57 @@ export const privateEventsBannerData = () => {
       data: [
         {
           breadcrumb: "/private-events",
-          img: "/img/dummy/bg_private-events-banner.jpg",
+          img: "/img/private-events/super-club/img_private-events-banner.jpg",
           imgOverlay: "radial",
           label: "",
           variant: "basic",
-          title: "CELEBRATE WITH ATLAS",
+          titleLine1: "CREATE YOUR",
+          titleLine2: "LUXURIOUS EXCLUSIVITY",
           contentMaxWidth: "mw-md-100",
-          text: "live up your special moments THROUGH EXCEPTIONAL EXPERIENCE",
+          text: "CELEBRATE AMIDST NIGHTCLUB HAVEN LIKE NO OTHER",
         },
       ],
     },
     section_name: "banner",
+  }
+}
+
+export const privateEventsEventsData = () => {
+  return {
+    imgBg: "/img/private-events/super-club/img_private-events-contact.jpg",
+    title1: "MOMENTS",
+    title2: "YOU’LL NEVER",
+    title3: "FORGET",
+    text: "Celebrate your special moment at Bali’s most undeniably stylish and deeply rooted in local culture. Atlas Beach Fest is unlike anything else on the island.",
+    buttons: [
+      {
+        text: "Contact Us",
+        variant: "primary",
+        url: "/contact-us",
+      },
+      {
+        text: "Download Brochure",
+        variant: "link",
+        url: "/",
+      },
+    ],
+    listEvents: [
+      {
+        title: "Birthdays",
+        text: "Another year of awesomeness calls for a celebration!",
+        price: "IDR10.000.000",
+      },
+      {
+        title: "PRIVATE PARTY",
+        text: "Another year of awesomeness calls for a celebration!",
+        price: "IDR10.000.000",
+      },
+      {
+        title: "CORPORATE EVENTS",
+        text: "Another year of awesomeness calls for a celebration!",
+        price: "IDR10.000.000",
+      },
+    ],
   }
 }
 
@@ -33,19 +73,21 @@ export const privateEventsWeddingData = () => {
       showArrow: false,
       data: [
         {
-          img: "/img/dummy/bg_private-events-wedding.jpg",
+          img: "/img/private-events/super-club/img_private-events-private.jpg",
           imgOverlay: 30,
-          label: "WEDDING AT ATLAS",
+          label: "PRIVATE ROOM",
           variant: "basic",
-          title: "WHERE LUXURY MEETS BEAUTY",
-          text: "Our exquisite venues, created exclusively for intimate weddings, provide the perfect setting for your dream sunset nuptials.",
+          contentMaxWidth: "mw-md-100",
+          titleLine1: "EXCLUSIVE",
+          titleLine2: "NIGHTLIFE EXPERIENCE",
+          text: "Prepare to experience nightlife at its most exclusive with our nightclub private room. Unlock the door to luxury, elegance, and indulgence.",
           buttons: [
             {
               text: "See Detail",
               link: {
                 url: "https://reservation.atlasbeachfest.com/",
               },
-              variant: "link",
+              variant: "link-alt",
             },
           ],
         },

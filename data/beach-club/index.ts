@@ -14,7 +14,7 @@ export const homeBannerData = () => {
           imgHeight: "h-vh-100",
           imgOverlay: 30,
           contentMaxWidth: "w-100",
-          revealEffect: true,
+          // revealEffect: true,
           titleLine1: "THE BIGGEST", // editable
           titleLine2: "BEACH CLUB", // editable
           titleLine3: "IN THE WORLD", // editable
@@ -27,6 +27,17 @@ export const homeBannerData = () => {
   }
 
   return data
+}
+
+export const homeEventsData = (data: any) => {
+  return {
+    title: "Upcoming Events",
+    button: {
+      text: "View All",
+      link: "https://reservation.atlasbeachfest.com/events?_gl=1*135bohl*_ga*MTIwNjk2MzEwOC4xNjg3NTEwNjUw*_ga_1HE4F95LJY*MTY4OTIzMzI4NS44LjEuMTY4OTIzNDAzNy4yOC4wLjA",
+    },
+    events: data.events,
+  }
 }
 
 export const homeOffersData = () => {

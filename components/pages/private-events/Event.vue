@@ -1,58 +1,66 @@
 <script setup lang="ts">
-const listEvents = [
-  {
-    title: "Birthdays",
-    text: "Another year of awesomeness calls for a celebration!",
-    price: "IDR10.000.000",
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
   },
-  {
-    title: "PRIVATE PARTY",
-    text: "Another year of awesomeness calls for a celebration!",
-    price: "IDR10.000.000",
-  },
-  {
-    title: "CORPORATE EVENTS",
-    text: "Another year of awesomeness calls for a celebration!",
-    price: "IDR10.000.000",
-  },
-]
+})
+
+import { useScrollAnim } from "@/hooks/useScrollAnim"
+
+const [target, anim] = useScrollAnim()
 </script>
 
 <template>
-  <section class="sc-privateevents-events pt-main">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-5">
-          <h2 class="h1 events-title">
-            MOMENTS <br class="d-md-none" />
-            YOU’LL NEVER <br class="d-md-none" />
-            FORGET
-          </h2>
-          <p>
-            Celebrate your special moment at Bali’s most undeniably stylish and
-            deeply rooted in local culture. Atlas Beach Fest is unlike anything
-            else on the island.
-          </p>
-          <div class="button-wrapper">
-            <AntiButton variant="primary"> Contact Us </AntiButton>
-            <AntiButton variant="link"> Download Brochure </AntiButton>
+  <section :class="['sc-privateevents-events', anim(1)]" ref="target">
+    <div
+      :class="['cover-bg', anim(1, 'zoomInSm')]"
+      :style="`background-image: url(${data.imgBg})`"
+    />
+    <div :class="['events-list', anim(5)]">
+      <div class="container py-main">
+        <div class="row">
+          <div class="col-md-5">
+            <div class="overflow-hidden">
+              <h2 :class="['h1 events-title', anim(1)]">
+                {{ data.title1 }} <br class="d-md-none" />
+                {{ data.title2 }} <br class="d-md-none" />
+                {{ data.title3 }}
+              </h2>
+            </div>
+            <div class="overflow-hidden">
+              <p :class="anim(2)">
+                {{ data.text }}
+              </p>
+            </div>
+            <div class="button-wrapper">
+              <AntiButton
+                v-for="(item, i) in data.buttons"
+                :variant="item.variant"
+                :class-name="anim(3 + i)"
+                :link="item.url"
+                :key="i"
+              >
+                {{ item.text }}
+              </AntiButton>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    <div class="events-list">
-      <div class="container list-container">
-        <div class="row row-0">
-          <div
-            v-for="(item, i) in listEvents"
-            class="col-12 col-md-4 list-item"
-            :key="i"
-          >
-            <div class="container">
-              <h2 class="text-uppercase mb-0">{{ item.title }}</h2>
-              <p>{{ item.text }}</p>
-              <label class="pricing-label">Pricing starts from</label>
-              <p class="mb-0">{{ item.price }}</p>
+      <div class="list-event">
+        <div class="container list-container">
+          <div class="row row-0">
+            <div
+              v-for="(item, i) in data.listEvents"
+              class="col-12 col-md-4 list-item"
+              :key="i"
+            >
+              <div class="container">
+                <h2 class="text-uppercase mb-0">{{ item.title }}</h2>
+                <p>{{ item.text }}</p>
+                <label class="pricing-label">Pricing starts from</label>
+                <p class="mb-0">{{ item.price }}</p>
+              </div>
             </div>
           </div>
         </div>

@@ -7,17 +7,51 @@ export const hotelPartnersBannerData = () => {
       variant: "bottom-left",
       data: [
         {
-          breadcrumb: "/offers/hotel-partners",
-          img: "/img/dummy/bg_hotel-partners.jpg",
+          breadcrumb: "/beach-club/experience",
+          img: "/img/home/access/img_home-access-banner.jpg",
           imgOverlay: 30,
           label: "",
           imgHeight: "h-500px",
           variant: "basic",
-          title: "PARTY, SLEEP, REPEAT.",
-          text: "save more by booking with our hotel partners. ALL PACKAGES ARE INCLUSIVE OF:",
+          // title: "PARTY, SLEEP, REPEAT.",
+          contentMaxWidth: "w-100",
+          titleLine1: "A new Way To",
+          titleLine2: "Experience Paradise",
+          titleClassName: "text-uppercase",
+          text: "WIND DOWN AND RELAX WITH US, YOUR WAY.",
         },
       ],
     },
     section_name: "banner",
+  }
+}
+
+export const hotelPartnersSocialHubsData = () => {
+  return {
+    section_component: "SectionGeneral",
+    type: "three-column-grid-image",
+    args: {
+      sectionName: "sc-about-collaborate",
+      label: "PUBLIC SPACE",
+      title: "CONNECT AT OUR SOCIAL HUBS",
+      text: "Gather with old friends and make new ones at our lively social hub. Our public spaces are open for everyone, also perfect for private events and group gatherings.",
+      cardPerView: "3",
+      fullWidth: false,
+      imgRatio: "r-1-1",
+      cardVariant: "overlay",
+      data: [
+        {
+          img: "/img/about/beach-club/img_about-collaborate.jpg",
+          title: "PAVILION",
+          text: "The perfect spot to turn strangers to good friends where you can also listen to music and eat good food for the rest of the day.",
+        },
+        {
+          img: "/img/about/beach-club/img_about-collaborate-2.jpg",
+          title: "POOLBAR",
+          text: "Immerse yourself in ultimate poolside experience as you dip in the pool and sip to our signature drinks",
+        },
+      ],
+    },
+    section_name: "collaborate",
   }
 }

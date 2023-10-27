@@ -7,39 +7,39 @@
 // ==========================================================================
 
 .cover {
-  .cover-bg {
-    animation: zoomInSm 1.5s ease(in-out-quart) forwards;
-  }
-  .cover-label {
-    animation: fadeInUp 1s ease-in-out both;
-  }
-  .cover-title {
-    animation: fadeInUp 1s 0.1s ease-in-out both;
-  }
-  .cover-text {
-    animation: fadeInUp 1s 0.2s ease-in-out both;
-  }
-  .btn-group {
-    animation: fadeInUp 1s 0.3s ease-in-out both;
-  }
-  .scroll-hint {
-    animation: fadeInDown 1s 0.4s ease-in-out both;
-  }
-  &.with-reveal-effect {
-    .cover-title {
-      span {
-        animation: slideInUp 1s 0.5s ease-in-out both;
-      }
-    }
-    .cover-text {
-      > div > div {
-        animation: slideInUp 1s 0.75s ease-in-out both;
-      }
-    }
-    .btn {
-      animation: slideInUp 1s 1s ease-in-out both;
-    }
-  }
+  // .cover-bg {
+  //   animation: zoomInSm 1.5s ease(in-out-quart) forwards;
+  // }
+  // .cover-label {
+  //   animation: fadeInUp 1s ease-in-out both;
+  // }
+  // .cover-title {
+  //   animation: fadeInUp 1s 0.1s ease-in-out both;
+  // }
+  // .cover-text {
+  //   animation: fadeInUp 1s 0.2s ease-in-out both;
+  // }
+  // .btn-group {
+  //   animation: fadeInUp 1s 0.3s ease-in-out both;
+  // }
+  // .scroll-hint {
+  //   animation: fadeInDown 1s 0.4s ease-in-out both;
+  // }
+  // &.with-reveal-effect {
+  //   .cover-title {
+  //     span {
+  //       animation: slideInUp 1s 0.5s ease-in-out both;
+  //     }
+  //   }
+  //   .cover-text {
+  //     > div > div {
+  //       animation: slideInUp 1s 0.75s ease-in-out both;
+  //     }
+  //   }
+  //   .btn {
+  //     animation: slideInUp 1s 1s ease-in-out both;
+  //   }
+  // }
 }
 
 // ==========================================================================

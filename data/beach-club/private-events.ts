@@ -9,17 +9,57 @@ export const privateEventsBannerData = () => {
       data: [
         {
           breadcrumb: "/private-events",
-          img: "/img/dummy/bg_private-events-banner.jpg",
-          imgOverlay: "radial",
+          img: "/img/private-events/bg_private-events-2.jpg",
+          imgOverlay: "0",
           label: "",
           variant: "basic",
           title: "CELEBRATE WITH ATLAS",
           contentMaxWidth: "mw-md-100",
           text: "live up your special moments THROUGH EXCEPTIONAL EXPERIENCE",
+          textClassName: "text-uppercase",
         },
       ],
     },
     section_name: "banner",
+  }
+}
+
+export const privateEventsEventsData = () => {
+  return {
+    imgBg: "/img/private-events/bg_events.jpg",
+    title1: "MOMENTS",
+    title2: "YOU’LL NEVER",
+    title3: "FORGET",
+    text: "Celebrate your special moment at Bali’s most undeniably stylish and deeply rooted in local culture. Atlas Beach Fest is unlike anything else on the island.",
+    buttons: [
+      {
+        text: "Contact Us",
+        variant: "primary",
+        url: "/contact-us",
+      },
+      {
+        text: "Download Brochure",
+        variant: "link",
+        url: "/",
+      },
+    ],
+    listEvents: [
+      {
+        title: "Birthdays",
+        text: "Another year of awesomeness calls for a celebration!",
+        price: "IDR10.000.000",
+      },
+      {
+        title: "PRIVATE PARTY",
+        text: "Another year of awesomeness calls for a celebration!",
+        price: "IDR10.000.000",
+      },
+      {
+        title: "CORPORATE EVENTS",
+        text: "Another year of awesomeness calls for a celebration!",
+        price: "IDR10.000.000",
+      },
+    ],
   }
 }
 
@@ -34,7 +74,7 @@ export const privateEventsWeddingData = () => {
       data: [
         {
           img: "/img/dummy/bg_private-events-wedding.jpg",
-          imgOverlay: 30,
+          imgOverlay: 0,
           label: "WEDDING AT ATLAS",
           variant: "basic",
           title: "WHERE LUXURY MEETS BEAUTY",
@@ -43,9 +83,9 @@ export const privateEventsWeddingData = () => {
             {
               text: "See Detail",
               link: {
-                url: "https://reservation.atlasbeachfest.com/",
+                url: "/beach-club/private-events/wedding-at-atlas",
               },
-              variant: "link",
+              variant: "link-alt",
             },
           ],
         },

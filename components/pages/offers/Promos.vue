@@ -22,11 +22,12 @@ const { open, close } = useModal({
 })
 
 const clickCard = () => {
+  console.log("r-316-499")
   open()
 }
 </script>
 <template>
-  <section class="sc-offers-promos py-main">
+  <section class="sc-offers-promos">
     <SectionGeneral v-bind="data" :onClick="clickCard" />
   </section>
 </template>

@@ -34,15 +34,19 @@ export const aboutExperienceData = () => {
       sectionName: "sc-about-experience-view",
       variant: "bottom-left",
       showArrow: false,
+      // revealEffect: true,
       data: [
         {
           img: "/img/about/bg_about-experiences-view.jpg",
           label: "",
           imgHeight: "h-750px",
+          // revealEffect: true,
           contentMaxWidth: "w-md-650px",
           variant: "basic",
           imgOverlay: 30,
-          title: "Stunning views. Unbeatable deals. World-class services.",
+          titleLine1: "Stunning views.",
+          titleLine2: "Unbeatable deals.",
+          titleLine3: "World-class services.",
           text: "A nook of paradise of foods, beverages, and 24/7 experiences in the Island of Gods.",
         },
       ],
@@ -67,7 +71,8 @@ export const about360MapData = () => {
           variant: "basic",
           imgOverlay: 10,
           label: "",
-          title: "EXPERIENCE ATLAS BEACH FEST ",
+          titleLine1: "EXPERIENCE",
+          titleLine2: "ATLAS BEACH FEST",
           text: "",
           buttons: [
             {

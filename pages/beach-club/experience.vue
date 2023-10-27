@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { hotelPartnersBannerData } from "@/data/beach-club/hotel-partners"
+import {
+  hotelPartnersBannerData,
+  hotelPartnersSocialHubsData,
+} from "@/data/beach-club/hotel-partners"
 </script>
 
 <template>
@@ -7,5 +10,6 @@ import { hotelPartnersBannerData } from "@/data/beach-club/hotel-partners"
     <AntiSeo />
     <PagesHotelpartnersBanner :data="hotelPartnersBannerData()" />
     <PagesHotelpartnersListHotel />
+    <PagesHotelpartnersSocialHubs :data="hotelPartnersSocialHubsData()" />
   </div>
 </template>

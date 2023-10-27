@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useScrollAnim } from "@/hooks/useScrollAnim"
+
 type ButtonProps = {
   variant?:
     | "primary"
@@ -52,7 +54,6 @@ type Props = {
   scrollHint?: boolean
   scrollHintLink?: string
   scrollHintText?: string
-  revealEffect?: boolean
 }
 const props = withDefaults(defineProps<Props>(), {
   variant: "basic",
@@ -67,28 +68,34 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const coverTheme = () => `cover-${props.theme}`
 const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
+
+const [target, anim] = useScrollAnim()
 </script>
 <template>
   <div
-    :class="[
-      'cover',
-      `cover-${props.variant}`,
-      coverTheme(),
-      `${props.revealEffect ? 'with-reveal-effect' : ''}`,
-      props.className,
-    ]"
+    :class="['cover', `cover-${props.variant}`, coverTheme(), props.className]"
+    ref="target"
   >
     <div v-if="breadcrumb" class="breadcrumb-wrapper">
       <AntiBreadcrumb :path="props.breadcrumb" />
     </div>
-    <div class="cover-bg-wrapper">
+    <div :class="['cover-bg-wrapper', anim(1)]">
       <!-- Image responsive for MD Up -->
-      <div :class="`cover-bg ${imgHeight} d-block d-md-none`">
+      <div
+        :class="`cover-bg ${anim(
+          2,
+          'zoomInSm'
+        )} ${imgHeight} d-block d-md-none`"
+      >
         <div :class="`bg-overlay ${bgOverlay()}`"></div>
         <AntiVideo v-if="video" :videoSrc="props.video" />
         <AntiImage v-else :src="props.img" alt="img-cover-alt" />
       </div>
-      <div :class="`cover-bg ${props.imgHeight} d-none d-md-block`">
+      <div
+        :class="`cover-bg ${anim(2, 'zoomInSm')} ${
+          props.imgHeight
+        } d-none d-md-block`"
+      >
         <div :class="`bg-overlay ${bgOverlay()}`"></div>
         <AntiVideo
           v-if="props.videoMd || props.video"
@@ -108,73 +115,48 @@ const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
         <div :class="['cover-content', props.contentMaxWidth]">
           <p
             v-if="props.label"
-            :class="[
-              props.labelClassName,
-              { 'overflow-hidden': props.revealEffect },
-            ]"
+            :class="[props.labelClassName, 'overflow-hidden', anim(4, '')]"
           >
-            <span v-if="props.revealEffect" class="d-block">{{ label }}</span>
-            <span v-else class="d-block">
-              {{ label }}
-            </span>
+            <span class="d-block">{{ label }}</span>
           </p>
           <h1
             v-if="props.title && !titleLine1 && !titleLine2"
-            :class="[
-              props.titleClassName,
-              { 'overflow-hidden': props.revealEffect },
-              'cover-title',
-            ]"
+            :class="[props.titleClassName, 'overflow-hidden', 'cover-title']"
           >
-            <span v-if="props.revealEffect" class="d-block">{{ title }}</span>
-            {{ title }}
+            <span :class="['d-block', anim(5, '')]">{{ title }}</span>
           </h1>
           <h1
             v-if="titleLine1 && titleLine2"
-            :class="[
-              props.titleClassName,
-              { 'overflow-hidden': props.revealEffect },
-              'cover-title',
-            ]"
+            :class="[props.titleClassName, 'cover-title overflow-hidden']"
           >
-            <div v-if="props.revealEffect" class="overflow-hidden mb-1">
-              <span class="d-block">{{ props.titleLine1 }}</span>
+            <div class="overflow-hidden mb-1">
+              <span :class="['d-block', anim(6, '')]">{{
+                props.titleLine1
+              }}</span>
             </div>
-            <span v-else class="d-block">{{ props.titleLine1 }}</span>
-            <div v-if="props.revealEffect" class="overflow-hidden">
-              <span class="d-block">{{ props.titleLine2 }}</span>
+            <div class="overflow-hidden">
+              <span :class="['d-block', anim(7, '')]">{{
+                props.titleLine2
+              }}</span>
             </div>
-            <span v-else class="d-block">{{ props.titleLine2 }}</span>
-            <div v-if="props.revealEffect" class="overflow-hidden">
-              <span class="d-block">{{ props.titleLine3 }}</span>
+            <div class="overflow-hidden">
+              <span :class="['d-block', anim(8, '')]">{{
+                props.titleLine3
+              }}</span>
             </div>
-            <span v-else class="d-block">{{ props.titleLine3 }}</span>
           </h1>
           <div v-if="props.text" :class="[`cover-text ${props.textClassName}`]">
-            <div v-if="props.revealEffect" class="overflow-hidden">
-              <div v-html="props.text" />
+            <div class="overflow-hidden">
+              <div :class="`${anim(9, '')}`" v-html="props.text" />
             </div>
-            <div v-else v-html="props.text" />
           </div>
           <div v-if="props.buttons" class="btn-group">
             <div v-for="(button, i) in buttons" :key="i">
-              <div v-if="revealEffect" class="overflow-hidden">
-                <AntiButton
-                  :variant="button.variant || 'primary'"
-                  :link="button.link.url"
-                  :class="button.className || ''"
-                  :size="button.size"
-                >
-                  {{ button.text }}
-                </AntiButton>
-              </div>
               <AntiButton
-                v-else
                 :variant="button.variant || 'primary'"
                 :link="button.link.url"
-                :class="button.className || ''"
+                :class="[button.className, anim(10, '')] || ''"
                 :size="button.size"
-                :key="i"
               >
                 {{ button.text }}
               </AntiButton>
@@ -184,9 +166,5 @@ const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
         </div>
       </div>
     </div>
-    <!-- <div v-if="scrollHint" class="scroll-hint w-text">
-      <Image :src="imgArrowDown" alt="Scroll hint" class="img-fluid" />
-      <p>{{ scrollHintText }}</p>
-    </div> -->
   </div>
 </template>

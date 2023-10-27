@@ -24,14 +24,15 @@ const [target, anim] = useScrollAnim()
           </h2>
         </div>
         <AntiButton
+          v-if="data.button"
           variant="link"
           :id="`btn-view-events`"
           size=""
           :class-name="['py-0', anim(2)]"
-          link="https://reservation.atlasbeachfest.com/events?_gl=1*135bohl*_ga*MTIwNjk2MzEwOC4xNjg3NTEwNjUw*_ga_1HE4F95LJY*MTY4OTIzMzI4NS44LjEuMTY4OTIzNDAzNy4yOC4wLjA"
+          :link="data.button.link"
           target="_blank"
         >
-          View All
+          {{ data.button.text }}
         </AntiButton>
       </div>
       <swiper

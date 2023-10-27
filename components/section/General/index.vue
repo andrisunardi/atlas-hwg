@@ -21,8 +21,6 @@ type Props = {
   onClick?: any
 }
 const props = defineProps<Props>()
-
-console.log("onclick", props)
 </script>
 <template>
   <div class="sc-general">
@@ -33,7 +31,11 @@ console.log("onclick", props)
       <GridImageColumn type="three-column" v-bind="props.args" />
     </div>
     <div v-if="props.type === 'four-column-default'">
-      <GridImageColumn type="four-column" v-bind="props.args" />
+      <GridImageColumn
+        type="four-column"
+        v-bind="props.args"
+        :onClick="props.onClick"
+      />
     </div>
     <div v-if="props.type === 'four-column-thumbnail'">
       <FourColumn

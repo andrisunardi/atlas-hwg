@@ -9,24 +9,17 @@ export const homeBannerData = () => {
       data: [
         {
           video: "/video/home/video_home-cover.mp4", // editable
-          label: "",
+          label: "Welcome To",
           variant: "basic",
           imgHeight: "h-vh-100",
           imgOverlay: 30,
           contentMaxWidth: "w-100",
-          revealEffect: true,
-          titleLine1: "THE BEST DAY", // editable
-          titleLine2: "OF YOUR LIFE.", // editable
-          text: "<p>Start your journey of multiple wonders in <br class='d-lg-none' /> the biggest beach club in the world.</p> ", // editable
-          buttons: [
-            {
-              text: "Reserve",
-              link: {
-                url: "https://reservation.atlasbeachfest.com/",
-              },
-              size: "lg",
-            },
-          ], // editable
+          // revealEffect: true,
+          titleLine1: "THE BIGGEST", // editable
+          titleLine2: "NIGHT CLUB", // editable
+          titleLine3: "IN BALI",
+          text: "", // editable
+          buttons: [], // editable
         },
       ],
     },
@@ -36,10 +29,21 @@ export const homeBannerData = () => {
   return data
 }
 
+export const homeEventsData = (data: any) => {
+  return {
+    title: "Upcoming Events",
+    button: {
+      text: "View All",
+      link: "https://reservation.atlasbeachfest.com/events?_gl=1*135bohl*_ga*MTIwNjk2MzEwOC4xNjg3NTEwNjUw*_ga_1HE4F95LJY*MTY4OTIzMzI4NS44LjEuMTY4OTIzNDAzNy4yOC4wLjA",
+    },
+    events: data.events,
+  }
+}
+
 export const homeRsvpData = () => {
   return {
-    title: "Daybeds, sofas, and venues.",
-    text: "Book ahead to save. Price shown is for non-event days. Payment is 100% included as credits for your purchases while you visit.",
+    title: "BOOK YOUR TABLE AND MORE",
+    text: "Help us help you save a spot for the best night of your life.",
     buttonLeft: {
       url: "https://reservation.atlasbeachfest.com/",
       text: "Reserve",
@@ -80,15 +84,15 @@ export const homeMenuData = () => {
   return {
     list: [
       {
-        img: "/img/home/menu/menu-1.jpg",
+        img: "/img/home/menu/menu-super-1.jpg",
         title: "Food & Beverages",
-        text: "Amazing Cuisine Selection",
+        text: "CURATED DELICACIES, EXPERTLY PREPARED",
         url: "",
       },
       {
-        img: "/img/home/menu/menu-1.jpg",
-        title: "Food & Beverages",
-        text: "Amazing Cuisine Selection",
+        img: "/img/home/menu/menu-super-2.jpg",
+        title: "Shisha",
+        text: "SILKY SMOOTH PUFFS",
         url: "",
       },
     ],
@@ -97,42 +101,42 @@ export const homeMenuData = () => {
 
 export const homeAccessData = () => {
   return {
-    background: "/img/home/access/img_home-access-banner.jpg",
-    label: "UNLIMITED ACCESS, NEVER ENDING FUN",
-    title1: "VISIT ANY TIME",
-    title2: "WITHOUT BOOKING",
+    background: "/img/home/access/img_home-access-banner-super.jpg",
+    label: "JOIN THE EXCITEMENT",
+    title1: "BEAT ALONG WITH",
+    title2: "THE HEART OF THE NIGHT",
     accessPrice: [
       {
-        label: "GENERAL ADMISSION*",
-        text: "IDR150.000",
+        label: "SUNDAY TO THURSDAY",
+        text: "IDR200.000",
       },
       {
-        label: "FIRST DRINK CHARGE*",
+        label: "FRIDAY TO SATURDAY",
         text: "IDR250.000",
       },
     ],
     notes: [
-      "*Free entry for children under 120cm. Children are not allowed on the beach club area after 9 PM.",
-      "**Includes a welcome drink (infused water), regular tumblr, brochure guide, and a redeemable for selected drink at Atlas Beach Club.",
+      "General admission fee applies for men, which includes a redeemable voucher",
+      "for a selected drink at Atlas Night Club. Free entry for women.",
     ],
   }
 }
 
 export const homeGalleryData = () => {
   return {
-    title1: "LIFE IS BETTER",
-    title2: "AT ATLAS",
+    title1: "NEVER STOP",
+    title2: "CELEBRATING",
     text: "Discover Bali's beachfront gem, Atlas Beach Club. Your tropical paradise awaits!",
-    url: "https://www.instagram.com/atlasbeachfest/",
+    url: "https://www.instagram.com/atlassuperclub/",
     gallery: [
-      "/img/home/gallery/img_home-gallery-1.jpg",
-      "/img/home/gallery/img_home-gallery-2.jpg",
-      "/img/home/gallery/img_home-gallery-3.jpg",
-      "/img/home/gallery/img_home-gallery-4.jpg",
-      "/img/home/gallery/img_home-gallery-1.jpg",
-      "/img/home/gallery/img_home-gallery-2.jpg",
-      "/img/home/gallery/img_home-gallery-3.jpg",
-      "/img/home/gallery/img_home-gallery-4.jpg",
+      "/img/home/gallery/gallery-super-1.jpg",
+      "/img/home/gallery/gallery-super-2.jpg",
+      "/img/home/gallery/gallery-super-3.jpg",
+      "/img/home/gallery/gallery-super-4.jpg",
+      "/img/home/gallery/gallery-super-1.jpg",
+      "/img/home/gallery/gallery-super-2.jpg",
+      "/img/home/gallery/gallery-super-3.jpg",
+      "/img/home/gallery/gallery-super-4.jpg",
     ],
   }
 }
