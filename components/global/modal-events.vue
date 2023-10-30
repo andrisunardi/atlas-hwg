@@ -5,6 +5,16 @@ const emit = defineEmits<{
   (e: "confirm"): void
 }>()
 
+defineProps<{
+  img?: string
+  title?: string
+  date?: string
+  place?: string
+  description?: string
+  buttonText?: string
+  buttonLink?: string
+}>()
+
 const router = useRouter()
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
 </script>
@@ -33,26 +43,29 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
         <div class="row row-5 h-100">
           <div class="col-md-5 col-left">
             <AntiRatioImage
-              src="/img/whats-on/img_whason-detail.jpg"
+              :src="img"
               alt="Alan Walker"
               ratio="r-1-1"
               class="img-fluid mb-4 mb-md-0"
             />
           </div>
           <div class="col-md-7 col-right">
-            <h2 class="events-title mb-0">Alan Walker</h2>
+            <h2 class="events-title mb-0">{{ title }}</h2>
             <div class="date-wrapper">
-              <h4 class="date">Saturday, 6 July 2023</h4>
-              <p class="place">Atlas Night Club</p>
+              <h4 class="date">{{ date }}</h4>
+              <p class="place">{{ place }}</p>
             </div>
             <div class="body-wrapper">
               <p>
-                Ain’t no comeback like the comeback of the phenomenon
-                world-class DJ, Alan Walker. Are you ready to witness his
-                comeback performance on paradise island?
+                {{ description }}
               </p>
-              <AntiButton variant="primary" class="btn-block">
-                Reserve
+              <AntiButton
+                v-if="buttonText"
+                variant="primary"
+                class="btn-block"
+                :link="buttonLink"
+              >
+                {{ buttonText }}
               </AntiButton>
             </div>
           </div>

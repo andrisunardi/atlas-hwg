@@ -2,14 +2,17 @@ import { link } from 'fs';
 <script setup lang="ts">
 import { VueFinalModal } from "vue-final-modal"
 
-const switchTab = ref(0)
-
-function switchTabClick(id) {
-  switchTab.value = id
-}
-
 const emit = defineEmits<{
   (e: "confirm"): void
+}>()
+
+defineProps<{
+  img?: string
+  title?: string
+  price?: string
+  description?: string
+  numberPeople?: string
+  inclusions?: any
 }>()
 
 const router = useRouter()
@@ -40,40 +43,33 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
         <div class="row row-5 h-100">
           <div class="col-md-5 col-left">
             <AntiRatioImage
-              src="/img/hotelspartners/img_hotelspartners-dummy-1.jpg"
+              :src="img"
               alt="Seminyak"
               ratio="r-1-1 r-md-9-16"
               class="img-fluid mb-4 mb-md-0"
             />
           </div>
           <div class="col-md-7 col-right">
-            <h2 class="events-title mb-0">JAMBULUWUK SEMINYAK</h2>
-            <div class="date-wrapper">
-              <h4 class="date">IDR8.500.000</h4>
+            <h2 class="events-title mb-0">{{ title }}</h2>
+            <div class="row row-0 header-content">
+              <div class="col-6">
+                <span>Start From</span>
+                <p class="mb-0">{{ price }}</p>
+              </div>
+              <div class="col-6">
+                <span>Perfect for</span>
+                <p class="mb-0">{{ numberPeople }}</p>
+              </div>
             </div>
             <div class="body-wrapper">
-              <div class="atlas-switch-wrapper">
-                <ul :class="['atlas-switch']">
-                  <li
-                    :class="['switch-item', switchTab === 0 ? 'active' : '']"
-                    @click="switchTabClick(0)"
-                  >
-                    HOTEL INCLUSIONS
-                  </li>
-                  <li
-                    :class="['switch-item', switchTab === 1 ? 'active' : '']"
-                    @click="switchTabClick(1)"
-                  >
-                    ATLAS BENEFITS
-                  </li>
-                </ul>
-              </div>
+              <p>{{ description }}</p>
               <ul class="list-benefit">
-                <li class="benefit-item">1 (one) night stay</li>
-                <li class="benefit-item">Welcome drink for 4 pax</li>
-                <li class="benefit-item">Early check-in and late check-out</li>
-                <li class="benefit-item">
-                  Free pick up from Ngurah Rai International Airport to hotel
+                <li
+                  v-for="(item, i) in inclusions"
+                  class="benefit-item"
+                  :key="i"
+                >
+                  {{ item }}
                 </li>
               </ul>
               <AntiButton variant="primary" class="btn-block mb-3">

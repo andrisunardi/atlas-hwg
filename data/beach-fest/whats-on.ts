@@ -44,31 +44,57 @@ export const whatsonEventData = () => {
           id: "all",
           list: [
             {
-              label: "tab 1",
-              title: "Title 1",
               img: "/img/whats-on/img_whatson-card.jpg",
+              label: "SAT, 6 AUG 2023",
+              title: "Alan Walker",
+              content: {
+                place: "ATLAS BEACH CLUB",
+                description:
+                  "Ain’t no comeback like the comeback of the phenomenon world-class DJ, Alan Walker. Are you ready to witness his comeback performance on paradise island?",
+                button: {
+                  text: "Reserve",
+                  link: "https://www.google.com",
+                },
+              },
             },
-            { label: "tab 1", title: "Title 2" },
           ],
         },
         {
           id: "beach-club",
           list: [
-            { label: "tab 2", title: "Title 1" },
-            { label: "tab 2", title: "Title 2" },
-            { label: "tab 2", title: "Title 3" },
+            {
+              img: "/img/whats-on/img_whatson-card.jpg",
+              label: "SAT, 6 AUG 2023",
+              title: "Alan Walker",
+              content: {
+                place: "ATLAS BEACH CLUB",
+                description:
+                  "Ain’t no comeback like the comeback of the phenomenon world-class DJ, Alan Walker. Are you ready to witness his comeback performance on paradise island?",
+                button: {
+                  text: "Reserve",
+                  link: "https://www.google.com",
+                },
+              },
+            },
           ],
         },
         {
           id: "night-club",
           list: [
-            { label: "tab 3", title: "Title 1" },
-            { label: "tab 3", title: "Title 2" },
-            { label: "tab 3", title: "Title 3" },
-            { label: "tab 3", title: "Title 4" },
-            { label: "tab 1", title: "Title 5" },
-            { label: "tab 1", title: "Title 6" },
-            { label: "tab 1", title: "Title 7" },
+            {
+              img: "/img/whats-on/img_whatson-card.jpg",
+              label: "SAT, 6 AUG 2023",
+              title: "Alan Walker 3",
+              content: {
+                place: "ATLAS BEACH CLUB",
+                description:
+                  "Ain’t no comeback like the comeback of the phenomenon world-class DJ, Alan Walker. Are you ready to witness his comeback performance on paradise island?",
+                button: {
+                  text: "Reserve",
+                  link: "https://www.google.com",
+                },
+              },
+            },
           ],
         },
       ],

@@ -128,6 +128,7 @@ p,
             font-size: 64px;
           }
         }
+
         .date-wrapper {
           color: var(--secondary);
           text-transform: uppercase;
@@ -136,6 +137,20 @@ p,
             @media (min-width: grid.$lg) {
               font-size: 16px;
             }
+          }
+        }
+        .header-content {
+          margin-bottom: 0.5rem;
+          span {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 0;
+          }
+          p {
+            color: var(--dark);
+            text-transform: uppercase;
           }
         }
         .body-wrapper {
