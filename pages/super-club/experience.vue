@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { hotelPartnersBannerData } from "@/data/super-club/hotel-partners"
+import { experienceBannerData } from "@/data/super-club/experience"
 
 definePageMeta({
   layout: "dark",
@@ -9,7 +9,8 @@ definePageMeta({
 <template>
   <div>
     <AntiSeo />
-    <PagesHotelpartnersBanner :data="hotelPartnersBannerData()" />
-    <PagesHotelpartnersListHotel />
+    <PagesExperienceBanner :data="experienceBannerData()" />
+    <PagesExperienceListHotel />
   </div>
 </template>
+data/super-club/experience

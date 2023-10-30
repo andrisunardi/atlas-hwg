@@ -1,4 +1,4 @@
-export const hotelPartnersBannerData = () => {
+export const experienceBannerData = () => {
   return {
     section_component: "SectionCover",
     type: "fullscreen",
@@ -26,7 +26,28 @@ export const hotelPartnersBannerData = () => {
   }
 }
 
-export const hotelPartnersSocialHubsData = () => {
+export const experienceListData = () => {
+  return {
+    type: "experience",
+    list: [
+      {
+        img: "/img/hotelspartners/img_hotelspartners-dummy-1.jpg",
+        title: "ALOFT BALI SEMINYAK",
+        price: "IDR9.500.000",
+        numberPeople: "8-12 Persons",
+        description:
+          "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+        inclusions: [
+          "Public pool access",
+          "Wi-Fi connection",
+          "Free towel 4pcs",
+        ],
+      },
+    ],
+  }
+}
+
+export const experienceSocialHubsData = () => {
   return {
     section_component: "SectionGeneral",
     type: "three-column-grid-image",

@@ -4,5 +4,19 @@
 .sc-hotels-partners-list {
   .card-hotel {
     color: var(--white);
+    .body-wrapper {
+      margin-bottom: 0.75rem;
+      width: 100%;
+      span {
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 0;
+      }
+      p {
+        text-transform: uppercase;
+      }
+    }
   }
 }

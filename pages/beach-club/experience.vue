@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import {
-  hotelPartnersBannerData,
-  hotelPartnersSocialHubsData,
-} from "@/data/beach-club/hotel-partners"
+  experienceBannerData,
+  experienceListData,
+  experienceSocialHubsData,
+} from "@/data/beach-club/experience"
 </script>
 
 <template>
   <div>
     <AntiSeo />
-    <PagesHotelpartnersBanner :data="hotelPartnersBannerData()" />
-    <PagesHotelpartnersListHotel />
-    <PagesHotelpartnersSocialHubs :data="hotelPartnersSocialHubsData()" />
+    <PagesExperienceBanner :data="experienceBannerData()" />
+    <PagesExperienceListExperience :data="experienceListData()" />
+    <PagesExperienceSocialHubs :data="experienceSocialHubsData()" />
   </div>
 </template>
