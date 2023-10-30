@@ -34,7 +34,7 @@ export const offersBannerData = () => {
 
 export const offersPromoData = () => {
   return {
-    type: "four-column-thumbnail",
+    type: "four-column-default",
     section_component: "SectionGeneral",
     args: {
       sectionName: "sc-offers-promos",
@@ -50,76 +50,58 @@ export const offersPromoData = () => {
       ],
       data: [
         {
-          id: "all",
-          list: [
-            {
-              img: "/img/home/img_home-offer.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-2.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-3.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-4.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-3.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-2.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-4.jpg",
-            },
-          ],
+          img: "/img/home/img_home-offer.jpg",
+          title: "The Lost Blue Pearl",
+          content: {
+            date: "31 December 2023",
+            place: "Atlas Night Club",
+            price: "IDR1.000.000",
+            numberPeople: "2 People",
+            description: "Pre-order your floating feast now for IDR500K off!",
+            tnc: [
+              "Orders must be placed in advance.",
+              "Default package will be for 2 pax for IDR 1,000,000 nett.",
+              "Additional package is available for IDR 750,000 nett.",
+              "Pre-order at least 30 days before your visit to get 500K off.",
+              "Floating feast will be delivered to your table at requested time.",
+            ],
+          },
         },
         {
-          id: "beach-club",
-          list: [
-            {
-              img: "/img/home/img_home-offer.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-2.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-3.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-4.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-3.jpg",
-            },
-          ],
+          img: "/img/home/img_home-offer-2.jpg",
+          title: "The Lost Blue Pearl 2",
+          content: {
+            date: "31 December 2023",
+            place: "Atlas Night Club",
+            price: "IDR1.000.000",
+            numberPeople: "2 People",
+            description: "Pre-order your floating feast now for IDR500K off!",
+            tnc: [
+              "Orders must be placed in advance.",
+              "Default package will be for 2 pax for IDR 1,000,000 nett.",
+              "Additional package is available for IDR 750,000 nett.",
+              "Pre-order at least 30 days before your visit to get 500K off.",
+              "Floating feast will be delivered to your table at requested time.",
+            ],
+          },
         },
         {
-          id: "night-club",
-          list: [
-            {
-              img: "/img/home/img_home-offer.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-2.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-3.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-2.jpg",
-            },
-            {
-              img: "/img/home/img_home-offer-4.jpg",
-            },
-          ],
+          img: "/img/home/img_home-offer-3.jpg",
+          title: "The Lost Blue Pearl 3",
+          content: {
+            date: "31 December 2023",
+            place: "Atlas Night Club",
+            price: "IDR1.000.000",
+            numberPeople: "2 People",
+            description: "Pre-order your floating feast now for IDR500K off!",
+            tnc: [
+              "Orders must be placed in advance.",
+              "Default package will be for 2 pax for IDR 1,000,000 nett.",
+              "Additional package is available for IDR 750,000 nett.",
+              "Pre-order at least 30 days before your visit to get 500K off.",
+              "Floating feast will be delivered to your table at requested time.",
+            ],
+          },
         },
       ],
     },

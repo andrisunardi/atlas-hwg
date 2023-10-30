@@ -5,6 +5,17 @@ const emit = defineEmits<{
   (e: "confirm"): void
 }>()
 
+defineProps<{
+  img?: string
+  title?: string
+  date?: string
+  place?: string
+  price?: string
+  numberPeople?: string
+  description?: string
+  tnc?: any
+}>()
+
 const router = useRouter()
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
 </script>
@@ -33,7 +44,7 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
         <div class="row row-5">
           <div class="col-md-5 col-left">
             <AntiRatioImage
-              src="/img/offers/img_offers-banner1.jpg"
+              :src="img"
               alt="blue pearl"
               ratio="r-1-1 r-md-9-16"
               class="img-fluid mb-4 mb-md-0"
@@ -41,39 +52,27 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
           </div>
           <div class="col-md-7 col-right">
             <h2 class="events-title mb-2">
-              THE LOST <br />
-              BLUE PEARL
+              {{ title }}
             </h2>
             <div class="date-wrapper">
-              <h4 class="date mb-0">VALID UNTIL 31 DECEMBER 2023</h4>
-              <p class="place">Atlas Night Club</p>
+              <h4 class="date mb-0">VALID UNTIL {{ date }}</h4>
+              <p class="place">{{ place }}</p>
             </div>
             <div class="body-wrapper">
               <div class="row mb-3">
                 <div class="col-md-6">
                   <h6 class="label">Start from</h6>
-                  <p class="mb-0">IDR1.000.000</p>
+                  <p class="mb-0">{{ price }}</p>
                 </div>
                 <div class="col-md-6">
                   <h6 class="label">Perfect for</h6>
-                  <p class="mb-0">2 People</p>
+                  <p class="mb-0">{{ numberPeople }}</p>
                 </div>
               </div>
-              <p>Pre-order your floating feast now for IDR500K off!</p>
+              <p>{{ description }}</p>
               <h6 class="text-muted text-uppercase">Terms & Conditions</h6>
               <ol class="pl-4">
-                <li>Orders must be placed in advance.</li>
-                <li>
-                  Default package will be for 2 pax for IDR 1,000,000 nett.
-                </li>
-                <li>Additional package is available for IDR 750,000 nett.</li>
-                <li>
-                  Pre-order at least 30 days before your visit to get 500K off.
-                </li>
-                <li>
-                  Floating feast will be delivered to your table at requested
-                  time.
-                </li>
+                <li v-for="(item, i) in tnc" :key="i">{{ item }}</li>
               </ol>
               <AntiButton variant="primary" class="btn-block mb-5">
                 Book Now
