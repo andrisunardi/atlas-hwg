@@ -1,5 +1,10 @@
-.sc-offers-banner { 
- }
+.sc-offers-banner {
+}
 
-.sc-offers-promos { 
- }
+.sc-offers-promos {
+  .card {
+    .card-title {
+      display: none;
+    }
+  }
+}
