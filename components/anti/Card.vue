@@ -25,6 +25,7 @@ type Props = {
   id?: string
   onClick?: () => void
   forwardRef?: string
+  content: any
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -56,7 +57,7 @@ const cardVariant = computed(() => {
       props.link ? 'hover-anim' : '',
     ]"
     :ref="props.forwardRef"
-    @click="onClick"
+    @click="() => onClick(props)"
   >
     <div class="row row-0">
       <div v-if="props.icon || props.img" :class="[`col-bg`, props.colLeft]">

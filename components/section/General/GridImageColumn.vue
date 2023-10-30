@@ -48,6 +48,7 @@ type CardProps = {
   id?: string
   onClick?: () => void
   forwardRef?: string
+  content: any
 }
 type Props = {
   sectionName: string
@@ -133,6 +134,7 @@ const [trigger, anim] = useScrollAnim()
               :class="`grid-image-column__item mb-3 ${
                 item?.className || ''
               } ${anim(i + 3, 'revealBlockInUp')}`"
+              :content="item.content"
               :onClick="props.onClick"
             />
           </div>

@@ -4,7 +4,7 @@ import { VueFinalModal } from "vue-final-modal"
 
 const switchTab = ref(0)
 
-function switchTabClick(id) {
+function switchTabClick(id: any) {
   switchTab.value = id
 }
 

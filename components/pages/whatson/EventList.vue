@@ -9,22 +9,44 @@ const { data } = defineProps({
   },
 })
 
+const selectedData = ref(null)
+
 const { open, close } = useModal({
   component: ModalEvents,
-  attrs: {
-    onConfirm() {
-      close()
-    },
-  },
+  attrs: computed(() => {
+    return {
+      img: selectedData.value?.img,
+      title: selectedData.value?.title,
+      date: selectedData.value?.date,
+      place: selectedData.value?.place,
+      description: selectedData.value?.description,
+      buttonText: selectedData.value?.buttonText,
+      buttonLink: selectedData.value?.buttonLink,
+      onConfirm() {
+        close()
+      },
+    }
+  }),
   slots: {
     default: "<p>The content of the modal</p>",
   },
 })
 
-const clickCard = () => {
+const clickCard = (data: any) => {
+  const dataModal = {
+    img: data.img || "empty",
+    title: data.title || "empty",
+    date: data.label || "empty",
+    place: data.content.place || "empty",
+    description: data.content.description || "empty",
+    buttonText: data.content.button?.text || "empty",
+    buttonLink: data.content.button?.link || "empty",
+  }
+  selectedData.value = dataModal
   open()
 }
 </script>
+
 <template>
   <section class="sc-whatson-event-list">
     <SectionGeneral v-bind="data" :onClick="clickCard" />
