@@ -113,53 +113,61 @@ const [target, anim] = useScrollAnim()
         :class="['container', props.containerClassName, props.contentPosition]"
       >
         <div :class="['cover-content', props.contentMaxWidth]">
-          <p
-            v-if="props.label"
-            :class="[props.labelClassName, 'overflow-hidden', anim(4, '')]"
-          >
-            <span class="d-block">{{ label }}</span>
-          </p>
+          <div class="overflow-hidden">
+            <p
+              v-if="props.label"
+              :class="[
+                props.labelClassName,
+                'overflow-hidden',
+                anim(4, 'slideInUp'),
+              ]"
+            >
+              <span class="d-block">{{ label }}</span>
+            </p>
+          </div>
           <h1
             v-if="props.title && !titleLine1 && !titleLine2"
             :class="[props.titleClassName, 'overflow-hidden', 'cover-title']"
           >
-            <span :class="['d-block', anim(5, '')]">{{ title }}</span>
+            <span :class="['d-block', anim(5, 'slideInUp')]">{{ title }}</span>
           </h1>
           <h1
             v-if="titleLine1 && titleLine2"
             :class="[props.titleClassName, 'cover-title overflow-hidden']"
           >
             <div class="overflow-hidden mb-1">
-              <span :class="['d-block', anim(6, '')]">{{
+              <span :class="['d-block', anim(6, 'slideInUp')]">{{
                 props.titleLine1
               }}</span>
             </div>
             <div class="overflow-hidden">
-              <span :class="['d-block', anim(7, '')]">{{
+              <span :class="['d-block', anim(7, 'slideInUp')]">{{
                 props.titleLine2
               }}</span>
             </div>
             <div class="overflow-hidden">
-              <span :class="['d-block', anim(8, '')]">{{
+              <span :class="['d-block', anim(8, 'slideInUp')]">{{
                 props.titleLine3
               }}</span>
             </div>
           </h1>
           <div v-if="props.text" :class="[`cover-text ${props.textClassName}`]">
             <div class="overflow-hidden">
-              <div :class="`${anim(9, '')}`" v-html="props.text" />
+              <div :class="`${anim(9, 'slideInUp')}`" v-html="props.text" />
             </div>
           </div>
           <div v-if="props.buttons" class="btn-group">
             <div v-for="(button, i) in buttons" :key="i">
-              <AntiButton
-                :variant="button.variant || 'primary'"
-                :link="button.link.url"
-                :class="[button.className, anim(10, '')] || ''"
-                :size="button.size"
-              >
-                {{ button.text }}
-              </AntiButton>
+              <div class="overflow-hidden">
+                <AntiButton
+                  :variant="button.variant || 'primary'"
+                  :link="button.link.url"
+                  :class="[button.className, anim(10, 'slideInUp')] || ''"
+                  :size="button.size"
+                >
+                  {{ button.text }}
+                </AntiButton>
+              </div>
             </div>
           </div>
           <slot></slot>
