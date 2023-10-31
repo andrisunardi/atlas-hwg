@@ -92,7 +92,7 @@ const [target, anim] = useScrollAnim()
             :id="`btn-about-night-club`"
             size=""
             :className="anim(8)"
-            link="/night-club/"
+            link="/super-club/"
           >
             Atlas Super Club
           </AntiButton>

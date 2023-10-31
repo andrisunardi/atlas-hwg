@@ -14,17 +14,17 @@ const { data } = defineProps({
 <template>
   <section class="sc-about-collaborate pt-main" ref="trigger">
     <div class="container pb-3">
-      <div class="overflow-hidden">
+      <div v-if="data?.args?.label" class="overflow-hidden mb-2">
         <p :class="['text-muted text-uppercase mb-0', anim(1, 'slideInUp')]">
           {{ data?.args?.label }}
         </p>
       </div>
-      <div class="overflow-hidden">
+      <div v-if="data?.args?.title" class="overflow-hidden mb-2">
         <h2 :class="['collaborate-title mb-0', anim(2, 'slideInUp')]">
           {{ data?.args?.title }}
         </h2>
       </div>
-      <div class="overflow-hidden">
+      <div v-if="data?.args?.text" class="overflow-hidden mb-2">
         <p :class="['text-muted text-uppercase mb-0', anim(3, 'slideInUp')]">
           {{ data?.args?.text }}
         </p>
