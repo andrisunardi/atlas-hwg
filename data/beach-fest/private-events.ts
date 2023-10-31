@@ -152,7 +152,7 @@ export const privateEventsContactData = () => {
             {
               text: "Contact Us",
               link: {
-                url: "/contactus",
+                url: "/contact-us",
               },
               size: "lg",
             },

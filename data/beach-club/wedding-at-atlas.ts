@@ -111,7 +111,7 @@ export const weddingAtAtlasContactData = () => {
             {
               text: "Contact Us",
               link: {
-                url: "/contactus",
+                url: "/beach-club/contact-us",
               },
               size: "lg",
             },

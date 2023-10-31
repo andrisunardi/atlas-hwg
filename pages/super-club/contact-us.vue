@@ -1,4 +1,11 @@
 <script setup lang="ts">
+import {
+  contactUsHeaderData,
+  contactUsLocationData,
+  contactUsInstagramData,
+  contactUsListData,
+} from "@/data/super-club/contact-us"
+
 import { useGlobalStore } from "@/store/global"
 
 const store = useGlobalStore()
@@ -18,10 +25,10 @@ definePageMeta({
 <template>
   <div>
     <AntiSeo title="Contact Us" />
-    <PagesContactusHeader />
-    <PagesContactusLocation />
-    <PagesContactusInstagram />
-    <PagesContactusSocials />
+    <PagesContactusHeader :data="contactUsHeaderData()" />
+    <PagesContactusLocation :data="contactUsLocationData()" />
+    <PagesContactusInstagram :data="contactUsInstagramData()" />
+    <PagesContactusSocials :data="contactUsListData()" />
   </div>
 </template>
 

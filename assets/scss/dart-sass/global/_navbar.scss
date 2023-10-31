@@ -145,8 +145,6 @@
             .dropdown-list {
               padding-left: 0;
               list-style: none;
-              padding-top: 0.25rem;
-              padding-bottom: 0.25rem;
               .list-item {
                 padding-top: 0.5rem;
                 padding-bottom: 0.5rem;
@@ -155,9 +153,15 @@
                 transition: var(--transition-base);
                 background-color: var(--white);
                 display: block;
+                border-bottom: 1px solid var(--gray-100);
                 &:hover {
                   filter: brightness(90%);
                   color: var(--primary);
+                }
+                &.active {
+                  background-color: var(--primary);
+                  color: var(--white);
+                  font-weight: bold;
                 }
               }
             }
