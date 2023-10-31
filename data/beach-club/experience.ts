@@ -31,8 +31,8 @@ export const experienceListData = () => {
     type: "experience",
     list: [
       {
-        img: "/img/hotelspartners/img_hotelspartners-dummy-1.jpg",
-        title: "ALOFT BALI SEMINYAK",
+        img: "/img/experience/img_experience-list-1.jpg",
+        title: "VIP & VVIP SOFA",
         price: "IDR9.500.000",
         numberPeople: "8-12 Persons",
         description:

@@ -8,7 +8,7 @@ export const homeBannerData = () => {
       showArrow: false,
       data: [
         {
-          video: "/video/home/video_home-cover.mp4", // editable
+          video: "/video/home/video_home-cover-2.mp4", // editable
           label: "Welcome To",
           variant: "basic",
           imgHeight: "h-vh-100",
