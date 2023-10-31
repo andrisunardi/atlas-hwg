@@ -45,6 +45,9 @@ function filteredNavbarMenu() {
 watch(
   () => props.open,
   (newValue) => {
+    if (props.open) {
+      toggleDropdownNav()
+    }
     playAnimation()
   }
 )
@@ -74,7 +77,7 @@ watch(
           class="dropdown-button"
           @click="toggleDropdownNav"
         >
-          Atlas {{ filteredNavbarTitle() }}
+          {{ filteredNavbarTitle() }}
         </AntiButton>
         <div :class="['dropdown-wrapper', dropdownNav ? '' : 'hide']">
           <ul class="dropdown-list">

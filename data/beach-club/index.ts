@@ -58,7 +58,7 @@ export const homeRsvpData = () => {
       text: "Reserve",
     },
     buttonRight: {
-      url: "https://atlasbeachfest.com/beach-club/",
+      url: "/beach-club/experience",
       text: "View All",
     },
     rsvp: [
