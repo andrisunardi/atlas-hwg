@@ -20,7 +20,7 @@ const [target, anim] = useScrollAnim()
     />
     <div class="container px-sm-down-0">
       <h2 :class="['section-title text-center', anim(1)]">Menu</h2>
-      <div class="d-flex justify-content-center mb-4">
+      <div v-if="data.button" class="d-flex justify-content-center mb-4">
         <AntiButton
           variant="link"
           :id="`btn-view-events`"
@@ -49,6 +49,7 @@ const [target, anim] = useScrollAnim()
             :title="item.title"
             :text="item.text"
             :link="item.url"
+            target="_blank"
           />
         </div>
       </div>
