@@ -231,7 +231,12 @@ function handleTimeInterval() {
         </AntiButton>
       </div>
     </div>
-    <GlobalMobileMenu :open="mobileNav" />
+    <GlobalMobileMenu
+      :open="mobileNav"
+      :dropdownList="dropdownList"
+      :filteredNavbarTitle="filteredNavbarTitle"
+      :toggleMobileNav="toggleMobileNav"
+    />
   </nav>
 </template>
 

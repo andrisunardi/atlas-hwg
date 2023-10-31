@@ -1,22 +1,20 @@
 <script setup lang="ts">
 import { LottieAnimation } from "lottie-web-vue"
 import { superClubMenu, beachClubMenu, defaultMenu } from "@/components/data"
-import { useGlobalStore } from "@/store/global"
 import vector from "@/assets/lottie/vector-menu.json"
 
-const router = useRouter()
+const route = useRoute()
+const path = route.path
+const currentPath = ref(route.path)
 const props = defineProps<{
   open: boolean
+  dropdownList: any
+  filteredNavbarTitle: Function
+  toggleMobileNav: Function
 }>()
 const animation = ref()
 const animationData = ref(vector)
-
-watch(
-  () => props.open,
-  (newValue) => {
-    playAnimation()
-  }
-)
+const dropdownNav = ref(false)
 
 function playAnimation() {
   if (animation) {
@@ -30,15 +28,33 @@ function playReverse() {
   }
 }
 
+function toggleDropdownNav() {
+  dropdownNav.value = !dropdownNav.value
+}
+
 function filteredNavbarMenu() {
-  if (router.currentRoute.value.path.includes("super-club")) {
+  if (path.includes("super-club")) {
     return superClubMenu
-  } else if (router.currentRoute.value.path.includes("beach-club")) {
+  } else if (path.includes("beach-club")) {
     return beachClubMenu
   }
 
   return defaultMenu
 }
+
+watch(
+  () => props.open,
+  (newValue) => {
+    playAnimation()
+  }
+)
+
+watch(
+  () => route.path,
+  (newValue) => {
+    currentPath.value = route.path
+  }
+)
 </script>
 
 <template>
@@ -51,17 +67,55 @@ function filteredNavbarMenu() {
       class="img-menu"
       ref="animation"
     />
-    <div class="container">
+    <div class="container position-relative">
+      <div class="dropdown-position">
+        <AntiButton
+          variant=""
+          class="dropdown-button"
+          @click="toggleDropdownNav"
+        >
+          Atlas {{ filteredNavbarTitle() }}
+        </AntiButton>
+        <div :class="['dropdown-wrapper', dropdownNav ? '' : 'hide']">
+          <ul class="dropdown-list">
+            <li
+              v-for="(item, i) in dropdownList"
+              @click="toggleDropdownNav"
+              :key="i"
+            >
+              <a
+                :class="[
+                  'list-item',
+                  filteredNavbarTitle() === item.title ? 'active' : '',
+                ]"
+                :href="item.url"
+              >
+                {{ item.title }}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
       <ul class="nav-list">
-        <li :class="['nav-item active', `anim-${1}`]">
-          <nuxt-link to="/"> Home </nuxt-link>
+        <li
+          :class="[
+            'nav-item',
+            currentPath === '/' ? 'active' : '',
+            `anim-${1}`,
+          ]"
+        >
+          <nuxt-link @click="toggleMobileNav" to="/"> Home </nuxt-link>
         </li>
         <li
           v-for="(item, i) in filteredNavbarMenu()"
           :key="i"
-          :class="['nav-item', `anim-${i + 2}`]"
+          :class="[
+            'nav-item',
+            currentPath.includes(item.link) ? 'active' : '',
+            `anim-${i + 2}`,
+          ]"
         >
-          <nuxt-link :to="item.link">
+          <nuxt-link @click="toggleMobileNav" :to="item.link">
             {{ item.title }}
           </nuxt-link>
         </li>
