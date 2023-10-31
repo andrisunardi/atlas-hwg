@@ -5,6 +5,7 @@ import {
   about360MapData,
   aboutBeachClubNightClubData,
   aboutCollaborateData,
+  aboutEntertainmentData,
 } from "@/data/beach-fest/about"
 </script>
 
@@ -12,7 +13,7 @@ import {
   <div>
     <AntiSeo title="About" />
     <PagesAboutBanner :data="aboutBannerData()" />
-    <!-- <PagesAboutEntertainmentDestination /> -->
+    <PagesAboutEntertainmentDestination :data="aboutEntertainmentData()" />
     <PagesAboutExperienceView :data="aboutExperienceData()" />
     <PagesAboutMap :data="about360MapData()" />
     <PagesAboutBeachClubNightClub :data="aboutBeachClubNightClubData()" />

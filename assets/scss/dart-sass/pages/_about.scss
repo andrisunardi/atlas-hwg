@@ -28,27 +28,23 @@
 }
 
 .sc-about-entertainment-destination {
-  background: var(--white);
   .about-entertainment-destination__title {
     text-align: center;
-    .splitting-wrapper {
-      .splitting-reference {
-        justify-content: center;
-        h1 {
-          color: var(--primary);
-          font-size: 42px;
-          text-align: center;
-          @media (min-width: grid.$lg) {
-            line-height: 0.85;
-            font-size: 100px;
-          }
-          span.word {
-            &::before {
-              color: var(--primary);
-            }
-          }
-        }
+    h2 {
+      color: var(--primary);
+      font-size: 42px;
+      text-align: center;
+      margin-bottom: 0;
+      @media (min-width: grid.$lg) {
+        line-height: 6.5rem;
+        font-size: 100px;
       }
+    }
+  }
+  .about-swiper {
+    overflow: visible;
+    .swiper-wrapper {
+      align-items: center;
     }
   }
 }

@@ -18,3 +18,7 @@ section.sc-dark {
     background: var(--primary);
   }
 }
+
+.revealBlockInUp:not(.card)::after {
+  background: var(--primary);
+}
