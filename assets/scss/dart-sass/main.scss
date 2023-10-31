@@ -28,6 +28,10 @@
   --modal-bg: #ffffff;
 }
 
+html {
+  scroll-behavior: unset;
+}
+
 p,
 .cover-text {
   @media (max-width: grid.$sm) {
