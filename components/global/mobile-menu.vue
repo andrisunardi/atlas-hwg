@@ -53,10 +53,13 @@ function filteredNavbarMenu() {
     />
     <div class="container">
       <ul class="nav-list">
+        <li :class="['nav-item active', `anim-${1}`]">
+          <nuxt-link to="/"> Home </nuxt-link>
+        </li>
         <li
           v-for="(item, i) in filteredNavbarMenu()"
           :key="i"
-          :class="['nav-item', `anim-${i + 1}`]"
+          :class="['nav-item', `anim-${i + 2}`]"
         >
           <nuxt-link :to="item.link">
             {{ item.title }}

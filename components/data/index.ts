@@ -36,3 +36,60 @@ export const superClubMenu = [
   },
   { title: "Offers", link: "/super-club/offers" },
 ]
+
+export const defaultFooter = [
+  {
+    title: "360° View",
+    link: "https://360.atlasbeachfest.com/?_gl=1*eqrv1y*_ga*MTIwNjk2MzEwOC4xNjg3NTEwNjUw*_ga_1HE4F95LJY*MTY4OTIzMzI4NS44LjEuMTY4OTIzNDk0MS42MC4wLjA",
+  },
+  {
+    title: "News",
+    link: "/news",
+  },
+  {
+    title: "Contact",
+    link: "/contact-us",
+  },
+  {
+    title: "FAQ",
+    link: "/faq",
+  },
+]
+
+export const beachClubFooter = [
+  {
+    title: "360° View",
+    link: "https://360.atlasbeachfest.com/?_gl=1*eqrv1y*_ga*MTIwNjk2MzEwOC4xNjg3NTEwNjUw*_ga_1HE4F95LJY*MTY4OTIzMzI4NS44LjEuMTY4OTIzNDk0MS42MC4wLjA",
+  },
+  {
+    title: "News",
+    link: "/beach-club/news",
+  },
+  {
+    title: "Contact",
+    link: "/beach-club/contact-us",
+  },
+  {
+    title: "FAQ",
+    link: "/beach-club/faq",
+  },
+]
+
+export const superClubFooter = [
+  {
+    title: "360° View",
+    link: "https://360.atlasbeachfest.com/?_gl=1*eqrv1y*_ga*MTIwNjk2MzEwOC4xNjg3NTEwNjUw*_ga_1HE4F95LJY*MTY4OTIzMzI4NS44LjEuMTY4OTIzNDk0MS42MC4wLjA",
+  },
+  {
+    title: "News",
+    link: "/super-club/news",
+  },
+  {
+    title: "Contact",
+    link: "/super-club/contact-us",
+  },
+  {
+    title: "FAQ",
+    link: "/super-club/faq",
+  },
+]

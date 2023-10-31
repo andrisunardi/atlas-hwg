@@ -43,7 +43,7 @@ const [target, anim] = useScrollAnim()
           '576': { slidesPerView: 1.85 },
           '768': { slidesPerView: 2.5 },
           '992': { slidesPerView: 3.25 },
-          '1200': { slidesPerView: 4 },
+          '1200': { slidesPerView: 3 },
         }"
       >
         <swiper-slide v-for="(item, i) in data.events" :key="i">

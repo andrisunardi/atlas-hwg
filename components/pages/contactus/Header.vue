@@ -3,6 +3,13 @@ import { Form } from "vee-validate"
 import { toTypedSchema } from "@vee-validate/yup"
 import * as yup from "yup"
 
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
+
 const validationSchema = toTypedSchema(
   yup.object({
     name: yup.string().required(),
@@ -22,20 +29,18 @@ function onSubmit(values: object) {
     <div class="container">
       <div class="row">
         <div class="col-md-5">
-          <h1 class="contact-title">SAY HELLO</h1>
+          <h1 class="contact-title">{{ data.title }}</h1>
           <p class="mb-0">
-            We're delighted to connect with you! Whether you have questions,
-            inquiries, or just want to share a sunny thought, our team is here
-            to make your experience extraordinary.
+            {{ data.text }}
           </p>
           <div class="row row-contact">
-            <div class="col-md-6">
-              <label>Hotline</label>
-              <p>+62 361 3007 222</p>
-            </div>
-            <div class="col-md-6">
-              <label>Email</label>
-              <p>cs@atlasbeachfest.com</p>
+            <div
+              v-for="(item, i) in data.contactList"
+              class="col-md-6"
+              :key="i"
+            >
+              <label>{{ item.label }}</label>
+              <p>{{ item.text }}</p>
             </div>
           </div>
         </div>

@@ -1,21 +1,10 @@
 <script setup lang="ts">
-const listSocial = [
-  {
-    title: "Facebook",
-    username: "/atlasbeachfest",
-    icon: "facebook",
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
   },
-  {
-    title: "Whatsapp",
-    username: "+62 8111 9088 2168",
-    icon: "whatsapp",
-  },
-  {
-    title: "Line",
-    username: "@atlasbeachfest",
-    icon: "line",
-  },
-]
+})
 </script>
 <template>
   <section class="sc-contactus-socials py-5">
@@ -29,7 +18,7 @@ const listSocial = [
         </div>
         <div class="col-md-9">
           <ul class="socials-list">
-            <li v-for="(item, i) in listSocial" class="socials-item" :key="i">
+            <li v-for="(item, i) in data.list" class="socials-item" :key="i">
               <div class="item-icon">
                 <i :class="`aib ai-${item.icon}`" />
               </div>

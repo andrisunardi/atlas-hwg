@@ -69,7 +69,9 @@ p,
     top: 50%;
     transform: translateY(-50%);
     button {
-      color: var(--primary);
+      span {
+        color: var(--primary) !important;
+      }
     }
   }
 }
@@ -217,7 +219,7 @@ p,
     border-bottom: 1px solid var(--gray-200);
     .accordion-header {
       .accordion-button {
-        background-color: var(--white);
+        background-color: unset;
         position: relative;
         display: flex;
         justify-content: space-between;
@@ -225,7 +227,6 @@ p,
         width: 100%;
         padding: 1rem 0;
         font-size: 1rem;
-        color: var(--dark);
         text-align: left;
         border: 0;
         border-radius: 0;

@@ -244,6 +244,9 @@ $ratios: "1-1", "1-2", "2-1", "2-3", "3-2", "3-4", "4-3", "4-5", "5-4", "16-9",
 .r-126-61 {
   @include aspect-ratio(126, 61);
 }
+.r-97-133 {
+  @include aspect-ratio(97, 133);
+}
 
 @include media-breakpoint-up(sm) {
   .r-sm-1-1 {

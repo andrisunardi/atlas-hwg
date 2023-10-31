@@ -6,6 +6,7 @@ import { useGlobalStore } from "@/store/global"
 import { superClubMenu, beachClubMenu, defaultMenu } from "@/components/data"
 
 const router = useRouter()
+const path = router.currentRoute.value.path
 const store = useGlobalStore()
 const mobileNav = ref(false)
 const dropdownNav = ref(false)
@@ -13,8 +14,8 @@ const dropdownNav = ref(false)
 const navState = computed(() => {
   return store // Access the global state
 })
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
-const isBeachClub = router.currentRoute.value.path.includes("beach-club")
+const isSuperClub = path.includes("super-club")
+const isBeachClub = path.includes("beach-club")
 
 const time = ref("")
 const marqueeText = ref(
@@ -58,21 +59,21 @@ function toggleDropdownNav() {
 }
 
 function filteredNavbarMenu() {
-  if (router.currentRoute.value.path.includes("super-club")) {
+  if (path.includes("super-club")) {
     return superClubMenu
-  } else if (router.currentRoute.value.path.includes("beach-club")) {
+  } else if (path.includes("beach-club")) {
     return beachClubMenu
   }
   return defaultMenu
 }
 
 function filteredNavbarTitle() {
-  if (router.currentRoute.value.path.includes("super-club")) {
-    return "Atlas Super Club"
-  } else if (router.currentRoute.value.path.includes("beach-club")) {
-    return "Atlas Beach Club"
+  if (path.includes("super-club")) {
+    return "Super Club"
+  } else if (path.includes("beach-club")) {
+    return "Beach Club"
   }
-  return "Atlas Beach Fest"
+  return "Beach Fest"
 }
 
 function handleTimeInterval() {
@@ -138,7 +139,11 @@ function handleTimeInterval() {
             />
             <img
               v-else
-              src="/img/navbar/img_navbar-white-2.png"
+              :src="
+                !isSuperClub
+                  ? '/img/navbar/img_navbar-white-2.png'
+                  : '/img/navbar/img_navbar-super.png'
+              "
               class="img-fluid navbar-img"
               alt="Navbar"
             />
@@ -152,7 +157,7 @@ function handleTimeInterval() {
                 class="dropdown-button"
                 @click="toggleDropdownNav"
               >
-                {{ filteredNavbarTitle() }}
+                Atlas {{ filteredNavbarTitle() }}
               </AntiButton>
               <div :class="['dropdown-wrapper', dropdownNav ? '' : 'hide']">
                 <ul class="dropdown-list">
@@ -161,7 +166,13 @@ function handleTimeInterval() {
                     @click="toggleDropdownNav"
                     :key="i"
                   >
-                    <a class="list-item" :href="item.url">
+                    <a
+                      :class="[
+                        'list-item',
+                        filteredNavbarTitle() === item.title ? 'active' : '',
+                      ]"
+                      :href="item.url"
+                    >
                       {{ item.title }}
                     </a>
                   </li>
@@ -196,7 +207,11 @@ function handleTimeInterval() {
           />
           <img
             v-else
-            src="/img/navbar/img_navbar-white.svg"
+            :src="
+              !isSuperClub
+                ? '/img/navbar/img_navbar-white-2.png'
+                : '/img/navbar/img_navbar-super.png'
+            "
             class="img-fluid navbar-img"
             alt="Navbar"
           />

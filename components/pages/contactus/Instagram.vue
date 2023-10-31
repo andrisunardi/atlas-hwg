@@ -10,6 +10,13 @@ const instagramDummy = [
   "/img/contact-us/img_contactus-instagram-3.jpg",
   "/img/contact-us/img_contactus-instagram-4.jpg",
 ]
+
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
 </script>
 
 <template>
@@ -17,7 +24,7 @@ const instagramDummy = [
     <div class="container">
       <div class="instagram-header mb-3">
         <p class="font-weight-normal mb-0">FOLLOW OUR INSTAGRAM</p>
-        <h2 class="h1 instagram-username mb-0">@ATLASBEACHFEST</h2>
+        <h2 class="h1 instagram-username mb-0">{{ data.username }}</h2>
       </div>
       <swiper
         :slides-per-view="1.15"
@@ -36,7 +43,7 @@ const instagramDummy = [
         }"
         class="instagram-slider"
       >
-        <swiper-slide v-for="(item, i) in instagramDummy" :key="i">
+        <swiper-slide v-for="(item, i) in data.gallery" :key="i">
           <AntiRatioImage
             ratio="r-1-1"
             :src="item"

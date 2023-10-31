@@ -4,6 +4,13 @@ import { toTypedSchema } from "@vee-validate/yup"
 import * as yup from "yup"
 
 import Social from "@/components/global/social.vue"
+import {
+  superClubFooter,
+  beachClubFooter,
+  defaultFooter,
+} from "@/components/data"
+
+const router = useRouter()
 
 const validationSchema = toTypedSchema(
   yup.object({
@@ -17,24 +24,14 @@ function onSubmit(values: object) {
   console.log(values)
 }
 
-const footerLink = reactive([
-  {
-    title: "360° View",
-    link: "https://360.atlasbeachfest.com/?_gl=1*eqrv1y*_ga*MTIwNjk2MzEwOC4xNjg3NTEwNjUw*_ga_1HE4F95LJY*MTY4OTIzMzI4NS44LjEuMTY4OTIzNDk0MS42MC4wLjA",
-  },
-  {
-    title: "News",
-    link: "/news",
-  },
-  {
-    title: "Contact",
-    link: "/contact-us",
-  },
-  {
-    title: "FAQ",
-    link: "/faq",
-  },
-])
+function filteredFooterMenu() {
+  if (router.currentRoute.value.path.includes("super-club")) {
+    return superClubFooter
+  } else if (router.currentRoute.value.path.includes("beach-club")) {
+    return beachClubFooter
+  }
+  return defaultFooter
+}
 </script>
 
 <template>
@@ -92,7 +89,11 @@ const footerLink = reactive([
         <div class="offset-lg-1 col-lg-4 col-middle pt-md-down-3">
           <label class="footer-label">Other Links</label>
           <ul class="footer-link">
-            <li v-for="(item, i) in footerLink" :key="i" class="link-item">
+            <li
+              v-for="(item, i) in filteredFooterMenu()"
+              :key="i"
+              class="link-item"
+            >
               <NuxtLink class="btn-link font-weight-normal" :to="item.link">
                 {{ item.title }}
               </NuxtLink>
