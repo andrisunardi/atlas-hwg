@@ -66,7 +66,6 @@ function switchTabClick(id) {
                 variant="primary"
                 :class="[anim(7)]"
                 :link="data?.buttonLeft?.url"
-                target="_blank"
               >
                 {{ data?.buttonLeft?.text }}
               </AntiButton>
@@ -75,7 +74,6 @@ function switchTabClick(id) {
               <AntiButton
                 variant="link"
                 :class="[anim(8)]"
-                target="_blank"
                 :link="data?.buttonRight?.url"
               >
                 {{ data?.buttonRight?.text }}
