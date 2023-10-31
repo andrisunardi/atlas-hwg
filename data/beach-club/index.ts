@@ -109,10 +109,14 @@ export const homeRsvpData = () => {
 
 export const homeMenuData = () => {
   return {
+    button: {
+      title: "View All",
+      link: "https://menu.atlasbeachfest.com",
+    },
     list: [
       {
         img: "/img/home/menu/menu-1.jpg",
-        title: "Food & Beverages",
+        title: "Food",
         text: "Amazing Cuisine Selection",
         url: "",
       },

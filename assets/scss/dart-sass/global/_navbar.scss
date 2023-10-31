@@ -110,6 +110,12 @@
           align-items: center;
           gap: 24px;
           margin-bottom: 0;
+          .dropdown-button {
+            color: var(--white);
+            &::after {
+              background-color: var(--primary);
+            }
+          }
         }
       }
     }

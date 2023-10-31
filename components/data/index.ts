@@ -54,6 +54,10 @@ export const defaultFooter = [
     title: "FAQ",
     link: "/faq",
   },
+  {
+    title: "Partnership",
+    link: "/partnership",
+  },
 ]
 
 export const beachClubFooter = [
@@ -73,6 +77,10 @@ export const beachClubFooter = [
     title: "FAQ",
     link: "/beach-club/faq",
   },
+  {
+    title: "Partnership",
+    link: "/beach-club/partnership",
+  },
 ]
 
 export const superClubFooter = [
@@ -91,5 +99,9 @@ export const superClubFooter = [
   {
     title: "FAQ",
     link: "/super-club/faq",
+  },
+  {
+    title: "Partnership",
+    link: "/super-club/partnership",
   },
 ]
