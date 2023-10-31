@@ -83,8 +83,7 @@ const [target, anim] = useScrollAnim()
             :id="`btn-about-beach-club`"
             size=""
             :class-name="anim(7)"
-            link="https://atlasbeachfest.com/beach-club/"
-            target="_blank"
+            link="/beach-club/"
           >
             Atlas Beach Club
           </AntiButton>
@@ -93,8 +92,7 @@ const [target, anim] = useScrollAnim()
             :id="`btn-about-night-club`"
             size=""
             :className="anim(8)"
-            link="https://atlasbeachfest.com/night-club/"
-            target="_blank"
+            link="/night-club/"
           >
             Atlas Super Club
           </AntiButton>

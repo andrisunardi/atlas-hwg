@@ -166,7 +166,7 @@ function handleTimeInterval() {
                     @click="toggleDropdownNav"
                     :key="i"
                   >
-                    <a
+                    <nuxt-link
                       :class="[
                         'list-item',
                         filteredNavbarTitle() === item.title ? 'active' : '',
@@ -174,7 +174,7 @@ function handleTimeInterval() {
                       :href="item.url"
                     >
                       {{ item.title }}
-                    </a>
+                    </nuxt-link>
                   </li>
                 </ul>
               </div>

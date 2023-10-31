@@ -39,7 +39,7 @@ export const offersPromoData = () => {
     args: {
       sectionName: "sc-offers-promos",
       tabsVariant: "capsule",
-      imgRatio: "r-9-16",
+      imgRatio: "r-316-499",
       cardVariant: "overlay",
       title: "",
       text: "",
