@@ -1,4 +1,7 @@
 .btn {
+  &:focus {
+    box-shadow: unset !important;
+  }
   &.btn-primary {
     background: var(--primary) !important;
   }

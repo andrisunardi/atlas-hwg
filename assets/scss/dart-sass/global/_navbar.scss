@@ -110,62 +110,6 @@
           align-items: center;
           gap: 24px;
           margin-bottom: 0;
-          .dropdown-button {
-            position: relative;
-            padding: 0;
-            font-weight: 400;
-            color: var(--white);
-            text-transform: capitalize;
-            padding-right: 1.25rem;
-            &::after {
-              position: absolute;
-              right: 0;
-              top: 50%;
-              transform: translateY(-50%);
-              content: "";
-              width: 12.5px;
-              height: 7.5px;
-              background-color: var(--white);
-              clip-path: polygon(50% 100%, 0 0, 100% 0);
-              transition: var(--transition-base);
-            }
-          }
-          .dropdown-wrapper {
-            position: absolute;
-            left: 0;
-            top: 150%;
-            width: 125%;
-            background-color: var(--white);
-            opacity: 1;
-            transition: var(--transition-base);
-            &.hide {
-              pointer-events: none;
-              opacity: 0;
-            }
-            .dropdown-list {
-              padding-left: 0;
-              list-style: none;
-              .list-item {
-                padding-top: 0.5rem;
-                padding-bottom: 0.5rem;
-                color: var(--dark);
-                text-align: center;
-                transition: var(--transition-base);
-                background-color: var(--white);
-                display: block;
-                border-bottom: 1px solid var(--gray-100);
-                &:hover {
-                  filter: brightness(90%);
-                  color: var(--primary);
-                }
-                &.active {
-                  background-color: var(--primary);
-                  color: var(--white);
-                  font-weight: bold;
-                }
-              }
-            }
-          }
         }
       }
     }
@@ -286,7 +230,7 @@
   top: 0;
   width: 100vw;
   height: 100vh;
-  background-color: var(--secondary);
+  background-color: #374299;
   padding-top: 100px;
   opacity: 1;
   transition: 1s opacity cubic-bezier(0.46, 0.03, 0.52, 0.96);
@@ -298,12 +242,45 @@
     pointer-events: none;
     opacity: 0;
   }
+  .dropdown-position {
+    position: relative;
+    margin-top: -4rem;
+    .dropdown-button {
+      font-size: 1.25rem;
+      font-weight: bold;
+      &:hover {
+        color: var(--white);
+      }
+    }
+    .dropdown-wrapper {
+      z-index: 10000;
+      .dropdown-list {
+        margin-bottom: 0;
+      }
+    }
+  }
   .nav-list {
     list-style: none;
     padding-left: 1rem;
     .nav-item {
+      position: relative;
       font-size: 1.5rem;
       padding: 0.75rem 0;
+      font-weight: bold;
+      &.active {
+        padding-left: 1.25rem;
+        &::before {
+          content: "";
+          background-color: var(--primary);
+          width: 9px;
+          height: 17.5px;
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          clip-path: polygon(0 0, 0 100%, 100% 50%);
+        }
+      }
       a {
         color: var(--white);
       }
@@ -331,11 +308,73 @@
     }
     .social-list {
       padding-left: 1rem;
+      i {
+        font-size: 2rem;
+        color: var(--white);
+      }
     }
   }
   .img-menu {
     position: absolute;
     bottom: 0;
     right: 0;
+  }
+}
+
+.dropdown-button {
+  position: relative;
+  padding: 0;
+  font-weight: 400;
+  color: var(--white);
+  text-transform: capitalize;
+  padding-right: 1.25rem;
+  &::after {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    content: "";
+    width: 12.5px;
+    height: 7.5px;
+    background-color: var(--white);
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+    transition: var(--transition-base);
+  }
+}
+
+.dropdown-wrapper {
+  position: absolute;
+  left: 0;
+  top: 150%;
+  width: 125%;
+  background-color: var(--white);
+  opacity: 1;
+  transition: var(--transition-base);
+  &.hide {
+    pointer-events: none;
+    opacity: 0;
+  }
+  .dropdown-list {
+    padding-left: 0;
+    list-style: none;
+    .list-item {
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+      color: var(--dark);
+      text-align: center;
+      transition: var(--transition-base);
+      background-color: var(--white);
+      display: block;
+      border-bottom: 1px solid var(--gray-100);
+      &:hover {
+        filter: brightness(90%);
+        color: var(--primary);
+      }
+      &.active {
+        background-color: var(--primary);
+        color: var(--white);
+        font-weight: bold;
+      }
+    }
   }
 }
