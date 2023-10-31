@@ -19,7 +19,18 @@ const [target, anim] = useScrollAnim()
       alt="asset"
     />
     <div class="container px-sm-down-0">
-      <h2 :class="['section-title text-center mb-4', anim(1)]">Menu</h2>
+      <h2 :class="['section-title text-center', anim(1)]">Menu</h2>
+      <div class="d-flex justify-content-center mb-4">
+        <AntiButton
+          variant="link"
+          :id="`btn-view-events`"
+          size=""
+          :class-name="['py-0', anim(2)]"
+          :link="data.button.link"
+        >
+          {{ data.button.title }}
+        </AntiButton>
+      </div>
       <div class="row">
         <div
           v-for="(item, i) in data?.list"

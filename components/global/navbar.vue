@@ -24,15 +24,15 @@ const marqueeText = ref(
 
 const dropdownList = [
   {
-    title: "Beach Fest",
+    title: "Atlas Beach Fest",
     url: "/",
   },
   {
-    title: "Beach Club",
+    title: "Atlas Beach Club",
     url: "/beach-club",
   },
   {
-    title: "Super Club",
+    title: "Atlas Super Club",
     url: "/super-club",
   },
 ]
@@ -69,11 +69,11 @@ function filteredNavbarMenu() {
 
 function filteredNavbarTitle() {
   if (path.includes("super-club")) {
-    return "Super Club"
+    return "Atlas Super Club"
   } else if (path.includes("beach-club")) {
-    return "Beach Club"
+    return "Atlas Beach Club"
   }
-  return "Beach Fest"
+  return "Atlas Beach Fest"
 }
 
 function handleTimeInterval() {
@@ -157,7 +157,7 @@ function handleTimeInterval() {
                 class="dropdown-button"
                 @click="toggleDropdownNav"
               >
-                Atlas {{ filteredNavbarTitle() }}
+                {{ filteredNavbarTitle() }}
               </AntiButton>
               <div :class="['dropdown-wrapper', dropdownNav ? '' : 'hide']">
                 <ul class="dropdown-list">
