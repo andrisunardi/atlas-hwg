@@ -82,30 +82,33 @@ const [target, anim] = useScrollAnim()
     <div :class="['cover-bg-wrapper', anim(1)]">
       <!-- Image responsive for MD Up -->
       <div
+        v-if="!video"
         :class="`cover-bg ${anim(
           2,
           'zoomInSm'
         )} ${imgHeight} d-block d-md-none`"
       >
         <div :class="`bg-overlay ${bgOverlay()}`"></div>
-        <AntiVideo v-if="video" :videoSrc="props.video" />
-        <AntiImage v-else :src="props.img" alt="img-cover-alt" />
+        <AntiImage :src="props.img" alt="img-cover-alt" />
       </div>
       <div
+        v-if="!video"
         :class="`cover-bg ${anim(2, 'zoomInSm')} ${
           props.imgHeight
         } d-none d-md-block`"
       >
         <div :class="`bg-overlay ${bgOverlay()}`"></div>
-        <AntiVideo
-          v-if="props.videoMd || props.video"
-          :videoSrc="props.videoMd || props.video"
-        />
         <AntiImage
-          v-else
           :src="(props.imgMd && props.imgMd) || props.img"
           alt="img-cover-alt"
         />
+      </div>
+      <div
+        v-if="video"
+        :class="`cover-bg ${anim(2, 'zoomInSm')} ${props.imgHeight}`"
+      >
+        <div :class="`bg-overlay ${bgOverlay()}`"></div>
+        <AntiVideo v-if="video" :videoSrc="props.video" />
       </div>
     </div>
     <div class="cover-body">
