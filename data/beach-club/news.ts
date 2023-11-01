@@ -36,7 +36,7 @@ export const newsListData = () => {
       dataTabs: [
         { name: "All", target: "all" },
         { name: "Beach Club", target: "beach-club" },
-        { name: "Night Club", target: "night-club" },
+        { name: "Super Club", target: "night-club" },
       ],
       data: [
         {
@@ -45,8 +45,8 @@ export const newsListData = () => {
             {
               label: "SAT, 6 AUG 2023",
               img: "/img/dummy/img_news-1.jpg",
-              title: "LADY BEE BACK AGAIN TO ATLAS NIGHT CLUB",
-              text: "Atlas Night Club is proud to announce the presence of a famous DJ and music producer from the...",
+              title: "LADY BEE BACK AGAIN TO ATLAS Super Club",
+              text: "Atlas Super Club is proud to announce the presence of a famous DJ and music producer from the...",
               link: "/news/detail",
             },
             {
@@ -80,8 +80,8 @@ export const newsListData = () => {
             {
               label: "SAT, 6 AUG 2023",
               img: "/img/dummy/img_news-1.jpg",
-              title: "LADY BEE BACK AGAIN TO ATLAS NIGHT CLUB",
-              text: "Atlas Night Club is proud to announce the presence of a famous DJ and music producer from the...",
+              title: "LADY BEE BACK AGAIN TO ATLAS Super Club",
+              text: "Atlas Super Club is proud to announce the presence of a famous DJ and music producer from the...",
               link: "/news/detail",
             },
             {
@@ -94,8 +94,8 @@ export const newsListData = () => {
             {
               label: "SAT, 6 AUG 2023",
               img: "/img/dummy/img_dummy.jpg",
-              title: "LADY BEE BACK AGAIN TO ATLAS NIGHT CLUB",
-              text: "Atlas Night Club is proud to announce the presence of a famous DJ and music producer from the...",
+              title: "LADY BEE BACK AGAIN TO ATLAS Super Club",
+              text: "Atlas Super Club is proud to announce the presence of a famous DJ and music producer from the...",
               link: "/news/detail",
             },
           ],
@@ -146,8 +146,8 @@ export const newsListData = () => {
             {
               label: "SAT, 6 AUG 2023",
               img: "/img/dummy/img_news-1.jpg",
-              title: "LADY BEE BACK AGAIN TO ATLAS NIGHT CLUB",
-              text: "Atlas Night Club is proud to announce the presence of a famous DJ and music producer from the...",
+              title: "LADY BEE BACK AGAIN TO ATLAS Super Club",
+              text: "Atlas Super Club is proud to announce the presence of a famous DJ and music producer from the...",
               link: "/news/detail",
             },
             {
@@ -160,8 +160,8 @@ export const newsListData = () => {
             {
               label: "SAT, 6 AUG 2023",
               img: "/img/dummy/img_dummy.jpg",
-              title: "LADY BEE BACK AGAIN TO ATLAS NIGHT CLUB",
-              text: "Atlas Night Club is proud to announce the presence of a famous DJ and music producer from the...",
+              title: "LADY BEE BACK AGAIN TO ATLAS Super Club",
+              text: "Atlas Super Club is proud to announce the presence of a famous DJ and music producer from the...",
               link: "/news/detail",
             },
           ],

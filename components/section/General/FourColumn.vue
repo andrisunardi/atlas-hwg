@@ -94,8 +94,8 @@ const setActiveTab = (newActiveTab: string) => {
                 :text="itemList.text"
                 :variant="cardVariant || isFullWidth ? 'overlay' : 'boxless'"
                 :imgRatio="
-                  firstCardLarge && i === 0 && width > 576
-                    ? 'r-126-61'
+                  firstCardLarge && i === 0
+                    ? `${imgRatio} r-md-126-61`
                     : imgRatio
                 "
                 :onClick="props.onClick"

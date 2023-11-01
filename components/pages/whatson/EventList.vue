@@ -48,7 +48,7 @@ const clickCard = (data: any) => {
 </script>
 
 <template>
-  <section class="sc-whatson-event-list">
+  <section class="sc-whatson-event-list py-3">
     <SectionGeneral v-bind="data" :onClick="clickCard" />
   </section>
 </template>

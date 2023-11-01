@@ -4,8 +4,9 @@ type Props = {
   description: string
 }
 const props = withDefaults(defineProps<Props>(), {
-  title: "Atlas Beach Club | World's Biggest Beach Club & Night Club in Bali",
-  description: "Escape to paradise at Atlas Beach Club, the ultimate coastal experience with pristine sands, exclusive loungers, & tropical cocktails. Unwind & embrace pure bliss at the world's biggest beach club. Plan your visit now!",
+  title: "Atlas Beach Club | World's Biggest Beach Club & Super Club in Bali",
+  description:
+    "Escape to paradise at Atlas Beach Club, the ultimate coastal experience with pristine sands, exclusive loungers, & tropical cocktails. Unwind & embrace pure bliss at the world's biggest beach club. Plan your visit now!",
 })
 </script>
 

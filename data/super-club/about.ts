@@ -16,7 +16,7 @@ export const aboutBannerData = () => {
           variant: "basic",
           titleLine1: "ELECTRIC DANCEFLOOR",
           titleLine2: "BY NIGHT",
-          label: "EXPERIENCE ATLAS NIGHT CLUB",
+          label: "EXPERIENCE ATLAS SUPER CLUB",
           text: "",
           textClassName: "text-white",
         },

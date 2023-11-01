@@ -58,7 +58,7 @@ const [target, anim] = useScrollAnim()
                   : ' scroll-slideOutDown slideOutDown',
               ]"
             >
-              Night Club
+              Super Club
             </h2>
           </div>
           <div :class="['double-title mb-4', anim(5)]">
@@ -73,7 +73,7 @@ const [target, anim] = useScrollAnim()
         <p :class="['description', anim(6)]">
           By day, enjoy the sun by the poolside in the biggest beach club in the
           world; by night, immerse yourself in the electric atmosphere of the
-          biggest night club in Bali.
+          biggest Super Club in Bali.
         </p>
         <div class="about-button">
           <AntiButton

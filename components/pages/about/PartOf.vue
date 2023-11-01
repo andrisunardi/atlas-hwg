@@ -19,7 +19,7 @@ const listGroup = [
         <img src="/img/about/logo_about-hwg.svg" class="img-fluid" alt="hwg" />
       </div>
       <div class="col-right">
-        <AntiImage
+        <img
           v-for="(item, i) in listGroup"
           :src="item"
           class="img-fluid"

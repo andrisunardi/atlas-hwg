@@ -58,7 +58,7 @@ export const homeOffersData = () => {
         title: "The Lost Blue Pearl",
         content: {
           date: "31 December 2023",
-          place: "Atlas Night Club",
+          place: "Atlas Super Club",
           price: "IDR1.000.000",
           numberPeople: "2 People",
           description: "Pre-order your floating feast now for IDR500K off!",

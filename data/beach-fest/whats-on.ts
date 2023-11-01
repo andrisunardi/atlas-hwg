@@ -37,7 +37,8 @@ export const whatsonEventData = () => {
       dataTabs: [
         { name: "All", target: "all" },
         { name: "Beach Club", target: "beach-club" },
-        { name: "Night Club", target: "night-club" },
+        { name: "Super Club", target: "night-club" },
+        { name: "wew Club", target: "wew-club" },
       ],
       data: [
         {
