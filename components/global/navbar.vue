@@ -4,12 +4,14 @@ import moment from "moment-timezone"
 import GlobalMobileMenu from "@/components/global/mobile-menu.vue"
 import { useGlobalStore } from "@/store/global"
 import { superClubMenu, beachClubMenu, defaultMenu } from "@/components/data"
+import { onClickOutside } from "@vueuse/core"
 
 const router = useRouter()
 const path = router.currentRoute.value.path
 const store = useGlobalStore()
 const mobileNav = ref(false)
 const dropdownNav = ref(false)
+const dropdownRef = ref(null)
 
 const navState = computed(() => {
   return store // Access the global state
@@ -81,6 +83,8 @@ function handleTimeInterval() {
     time.value = moment.tz("Asia/Makassar").format("HH:mm A")
   }, 1000)
 }
+
+onClickOutside(dropdownRef, () => (dropdownNav.value = false))
 </script>
 
 <template>
@@ -151,7 +155,7 @@ function handleTimeInterval() {
         </div>
         <div class="col-5 col-right">
           <ul class="nav-dropdown">
-            <li class="nav-item position-relative">
+            <li ref="dropdownRef" class="nav-item position-relative">
               <AntiButton
                 variant=""
                 class="dropdown-button"

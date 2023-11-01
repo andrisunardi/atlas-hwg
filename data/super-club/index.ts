@@ -42,18 +42,18 @@ export const homeEventsData = (data: any) => {
 
 export const homeRsvpData = () => {
   return {
-    title: "BOOK YOUR TABLE AND MORE",
-    text: "Help us help you save a spot for the best night of your life.",
-    buttonLeft: {
-      url: "https://reservation.atlasbeachfest.com/",
-      text: "Reserve",
-    },
-    buttonRight: {
-      url: "/super-club/experience",
-      text: "View All",
-    },
     rsvp: [
       {
+        title: "BOOK YOUR TABLE AND MORE",
+        text: "Help us help you save a spot for the best night of your life.",
+        buttonLeft: {
+          url: "https://reservation.atlasbeachfest.com/",
+          text: "Reserve",
+        },
+        buttonRight: {
+          url: "/super-club/experience",
+          text: "View All",
+        },
         category: "Atlas Night Club",
         list: [
           {

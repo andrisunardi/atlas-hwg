@@ -62,7 +62,7 @@ export const aboutExperienceData = () => {
           // revealEffect: true,
           contentMaxWidth: "w-md-650px",
           variant: "basic",
-          imgOverlay: 30,
+          imgOverlay: 10,
           titleLine1: "Stunning views.",
           titleLine2: "Unbeatable deals.",
           titleLine3: "World-class services.",
@@ -97,7 +97,7 @@ export const about360MapData = () => {
             {
               text: "SEE 360° VIEW",
               link: {
-                url: "https://reservation.atlasbeachfest.com/",
+                url: "https://360.atlasbeachfest.com/?_gl=1*eqrv1y*_ga*MTIwNjk2MzEwOC4xNjg3NTEwNjUw*_ga_1HE4F95LJY*MTY4OTIzMzI4NS44LjEuMTY4OTIzNDk0MS42MC4wLjA",
               },
               size: "lg",
             },

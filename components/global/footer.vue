@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import moment from "moment-timezone"
+
 import { Form } from "vee-validate"
 import { toTypedSchema } from "@vee-validate/yup"
 import * as yup from "yup"
@@ -94,7 +96,7 @@ function filteredFooterMenu() {
               :key="i"
               class="link-item"
             >
-              <NuxtLink class="btn-link font-weight-normal" :to="item.link">
+              <NuxtLink class="btn-link" :to="item.link">
                 {{ item.title }}
               </NuxtLink>
             </li>
@@ -104,7 +106,8 @@ function filteredFooterMenu() {
       <div class="footer-bottom">
         <div class="bottom-text">
           <p class="mb-0">
-            © 2023 Atlas Beach Fest. Site by
+            © {{ moment().format("YYYY") }} Atlas Beach Fest — All rights
+            reserved. Site by
             <a
               target="_blank"
               class="btn btn-link"

@@ -6,17 +6,58 @@ import { Swiper, SwiperSlide } from "swiper/vue"
 import "swiper/css"
 
 import vector from "@/assets/lottie/vector-offer.json"
-
-const animationData = ref(vector)
+import { useModal } from "vue-final-modal"
+import ModalPromo from "@/components/global/modal-promo.vue"
 
 const { data } = defineProps({
   data: {
     type: Object,
+
     required: true,
   },
 })
 
+const selectedData = ref(null)
+const animationData = ref(vector)
+
 const [target, anim, targetIsVisble] = useScrollAnim()
+
+const { open, close } = useModal({
+  component: ModalPromo,
+  attrs: computed(() => {
+    return {
+      img: selectedData?.value?.img,
+      title: selectedData?.value?.title,
+      date: selectedData?.value?.date,
+      place: selectedData?.value?.place,
+      price: selectedData?.value?.price,
+      numberPeople: selectedData?.value?.numberPeople,
+      description: selectedData?.value?.description,
+      tnc: selectedData?.value?.tnc,
+      onConfirm() {
+        close()
+      },
+    }
+  }),
+  slots: {
+    default: "<p>The content of the modal</p>",
+  },
+})
+
+const clickCard = (data: any) => {
+  const dataModal = {
+    img: data.img || "empty",
+    title: data.title || "empty",
+    date: data.content.date || "empty",
+    place: data.content.place || "empty",
+    price: data.content.price || "empty",
+    numberPeople: data.content.numberPeople || "empty",
+    description: data.content.description || "empty",
+    tnc: data.content.tnc || "empty",
+  }
+  selectedData.value = dataModal
+  open()
+}
 </script>
 
 <template>
@@ -37,22 +78,18 @@ const [target, anim, targetIsVisble] = useScrollAnim()
       <div class="d-md-flex flex-column align-items-center mb-4">
         <div class="overflow-hidden">
           <h2 :class="['section-title', anim(1, 'slideInUp')]">
-            Special Offers
+            {{ data.title }}
           </h2>
         </div>
-        <div class="overflow-hidden">
+        <!-- <div class="overflow-hidden">
           <p :class="anim(2, 'slideInUp')">
             Maximize your Atlas Beach Club Bali experience with exclusive
             special offers.
           </p>
-        </div>
-        <!-- <AntiButton
-          variant="link"
-          :class="[anim(2)]"
-          link="https://atlasbeachfest.com/party-and-stay/"
-        >
-          View All
-        </AntiButton> -->
+        </div> -->
+        <AntiButton variant="link" :class="[anim(2)]" :link="data.button.link">
+          {{ data.button.text }}
+        </AntiButton>
       </div>
       <swiper
         :class="['offers-swiper', anim(3)]"
@@ -65,11 +102,12 @@ const [target, anim, targetIsVisble] = useScrollAnim()
           '1200': { slidesPerView: 4 },
         }"
       >
-        <swiper-slide v-for="(item, i) in data" :key="i">
+        <swiper-slide v-for="(item, i) in data.list" :key="i">
           <AntiRatioImage
-            :src="item"
+            :src="item.img"
             :class="['img-fluid offers-item', anim(4, 'revealBlockInUp')]"
             ratio="r-316-499"
+            @click="clickCard(item)"
           />
         </swiper-slide>
       </swiper>

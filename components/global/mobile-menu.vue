@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { onClickOutside } from "@vueuse/core"
 import { LottieAnimation } from "lottie-web-vue"
+
 import { superClubMenu, beachClubMenu, defaultMenu } from "@/components/data"
 import vector from "@/assets/lottie/vector-menu.json"
 
@@ -15,6 +17,7 @@ const props = defineProps<{
 const animation = ref()
 const animationData = ref(vector)
 const dropdownNav = ref(false)
+const dropdownRef = ref(null)
 
 function playAnimation() {
   if (animation) {
@@ -45,9 +48,6 @@ function filteredNavbarMenu() {
 watch(
   () => props.open,
   (newValue) => {
-    if (props.open) {
-      toggleDropdownNav()
-    }
     playAnimation()
   }
 )
@@ -58,6 +58,8 @@ watch(
     currentPath.value = route.path
   }
 )
+
+onClickOutside(dropdownRef, () => (dropdownNav.value = false))
 </script>
 
 <template>
@@ -71,7 +73,7 @@ watch(
       ref="animation"
     />
     <div class="container position-relative">
-      <div class="dropdown-position">
+      <div ref="dropdownRef" class="dropdown-position">
         <AntiButton
           variant=""
           class="dropdown-button"
