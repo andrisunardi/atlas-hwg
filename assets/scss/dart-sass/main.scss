@@ -187,11 +187,56 @@ p,
             }
           }
         }
+        .multiple-events {
+          .list-event {
+            padding-left: 0;
+            list-style: none;
+            .event-item {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 1rem;
+
+              .event-left {
+                display: flex;
+                gap: 1.5rem;
+                @media (min-width: grid.$md) {
+                  gap: 0.5rem;
+                }
+                .circle-date {
+                  background-color: var(--orange);
+                  border-radius: 50%;
+                  width: 48px;
+                  height: 48px;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  flex-direction: column;
+                  span {
+                    color: var(--white);
+                    display: block;
+                    line-height: 1rem;
+                    &.month {
+                      font-size: 12px;
+                    }
+                    &.date {
+                      font-weight: bold;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
       .img-gfx {
         position: absolute;
         right: 0;
         bottom: 0;
+        display: none;
+        @media (min-width: grid.$md) {
+          display: block;
+        }
       }
     }
   }

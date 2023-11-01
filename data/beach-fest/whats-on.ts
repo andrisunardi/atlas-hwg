@@ -49,6 +49,7 @@ export const whatsonEventData = () => {
               label: "SAT, 6 AUG 2023",
               title: "Alan Walker",
               content: {
+                type: "single-date",
                 place: "ATLAS BEACH CLUB",
                 description:
                   "Ain’t no comeback like the comeback of the phenomenon world-class DJ, Alan Walker. Are you ready to witness his comeback performance on paradise island?",
@@ -65,16 +66,35 @@ export const whatsonEventData = () => {
           list: [
             {
               img: "/img/whats-on/img_whatson-card.jpg",
-              label: "SAT, 6 AUG 2023",
+              label: "5 JULY 2023 - 6 JULY 2023",
               title: "Alan Walker",
               content: {
+                type: "multiple-date",
                 place: "ATLAS BEACH CLUB",
                 description:
                   "Ain’t no comeback like the comeback of the phenomenon world-class DJ, Alan Walker. Are you ready to witness his comeback performance on paradise island?",
-                button: {
-                  text: "Reserve",
-                  link: "https://www.google.com",
-                },
+                events: [
+                  {
+                    date: "FRIDAY, 5 JULY 2023",
+                    monthDate: "JUL",
+                    dayDate: "05",
+                    place: "Atlas Beach Club • Open gate at 21:00",
+                    button: {
+                      text: "Reserve",
+                      link: "https://www.google.comƒ",
+                    },
+                  },
+                  {
+                    date: "FRIDAY, 6 JULY 2023",
+                    monthDate: "JUL",
+                    dayDate: "06",
+                    place: "Atlas Beach Club • Open gate at 21:00",
+                    button: {
+                      text: "Reserve",
+                      link: "https://www.google.comƒ",
+                    },
+                  },
+                ],
               },
             },
           ],
