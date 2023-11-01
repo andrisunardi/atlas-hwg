@@ -111,10 +111,11 @@
 // Scrollable
 .nav-scrollable-wrapper {
   position: relative;
-  @include media-breakpoint-down(xs) {
-    margin-left: -$container-padding;
-    margin-right: -$container-padding;
-  }
+  width: 100% !important;
+  // @include media-breakpoint-down(xs) {
+  //   margin-left: -$container-padding;
+  //   margin-right: -$container-padding;
+  // }
   .nav-scrollable {
     overflow-x: scroll;
     overflow-y: hidden;

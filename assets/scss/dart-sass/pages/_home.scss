@@ -214,9 +214,9 @@
         }
       }
       .about-button {
-        display: flex;
-        gap: 1rem;
+        display: block;
         @media (min-width: grid.$md) {
+          display: flex;
           gap: 2rem;
         }
       }
@@ -261,6 +261,7 @@
   }
   .offers-list {
     .offers-item {
+      cursor: pointer;
       object-fit: contain;
     }
   }
@@ -284,6 +285,7 @@
   .offers-swiper {
     overflow: visible;
     .offers-item {
+      cursor: pointer;
       object-fit: contain;
     }
   }
@@ -401,17 +403,21 @@
     padding-bottom: 3rem;
     .gallery-text {
       color: #fff;
-      text-align: center;
       font-size: 102px;
       line-height: 106px; /* 88.333% */
       text-transform: uppercase;
       text-shadow: 0px 0px 20px rgba(0, 0, 0, 0.75);
+      @media (min-width: grid.$md) {
+        text-align: center;
+      }
     }
     .gallery-desc {
       color: var(--white);
-      text-align: center;
       text-transform: uppercase;
       text-shadow: 0px 0px 20px rgba(0, 0, 0, 0.75);
+      @media (min-width: grid.$md) {
+        text-align: center;
+      }
     }
     .button-gallery {
       font-weight: 600;

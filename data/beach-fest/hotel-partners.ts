@@ -42,7 +42,7 @@ export const hotelListData = () => {
           "Shuttle service to Atlas Beach Fest",
           "1 (one) bottle selected of wine",
           "Free fruit platter",
-          "Food and beverage credit IDR 5,000,000 to spend in Atlas Beach Club and Atlas Night Club",
+          "Food and beverage credit IDR 5,000,000 to spend in Atlas Beach Club and Atlas Super Club",
           "Priority food & beverage delivery and dedicated service staff",
         ],
       },

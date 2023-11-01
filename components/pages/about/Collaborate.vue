@@ -46,7 +46,15 @@ const { data } = defineProps({
           imgOverlay="10"
           :variant="data.args.cardVariant"
           :class="`grid-image-column__item  ${anim(i + 3, 'revealBlockInUp')}`"
-        />
+        >
+          <AntiButton
+            v-if="item.button"
+            variant="link-alt"
+            :link="item.button.link"
+          >
+            {{ item.button.text }}
+          </AntiButton>
+        </AntiCard>
       </div>
     </div>
   </section>

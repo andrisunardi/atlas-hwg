@@ -36,9 +36,7 @@ const [target, anim] = useScrollAnim()
     </Parallaxy>
     <div class="about-wrapper">
       <div class="container">
-        <h6 :class="['d-none d-md-block', anim(2)]">
-          EXPERIENCE ATLAS BEACH FEST
-        </h6>
+        <h6 :class="[anim(2)]">EXPERIENCE ATLAS BEACH FEST</h6>
         <div class="about-title">
           <h2 :class="['title', anim(3)]">The Biggest</h2>
           <div :class="['double-title', anim(4)]">
@@ -60,22 +58,22 @@ const [target, anim] = useScrollAnim()
                   : ' scroll-slideOutDown slideOutDown',
               ]"
             >
-              Night Club
+              Super Club
             </h2>
           </div>
           <div :class="['double-title mb-4', anim(5)]">
             <h2 :class="['title', slide === 0 ? 'fadeIn d3' : 'fadeOut']">
-              In the World
+              In the World.
             </h2>
             <h2 :class="['title', slide === 1 ? 'fadeIn d3' : 'fadeOut']">
-              In Bali
+              In Bali.
             </h2>
           </div>
         </div>
         <p :class="['description', anim(6)]">
           By day, enjoy the sun by the poolside in the biggest beach club in the
           world; by night, immerse yourself in the electric atmosphere of the
-          biggest night club in Bali.
+          biggest Super Club in Bali.
         </p>
         <div class="about-button">
           <AntiButton

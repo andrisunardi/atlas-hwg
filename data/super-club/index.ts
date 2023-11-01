@@ -16,7 +16,7 @@ export const homeBannerData = () => {
           contentMaxWidth: "w-100",
           // revealEffect: true,
           titleLine1: "THE BIGGEST", // editable
-          titleLine2: "NIGHT CLUB", // editable
+          titleLine2: "Super Club", // editable
           titleLine3: "IN BALI",
           text: "", // editable
           buttons: [], // editable
@@ -42,19 +42,19 @@ export const homeEventsData = (data: any) => {
 
 export const homeRsvpData = () => {
   return {
-    title: "BOOK YOUR TABLE AND MORE",
-    text: "Help us help you save a spot for the best night of your life.",
-    buttonLeft: {
-      url: "https://reservation.atlasbeachfest.com/",
-      text: "Reserve",
-    },
-    buttonRight: {
-      url: "/super-club/experience",
-      text: "View All",
-    },
     rsvp: [
       {
-        category: "Atlas Night Club",
+        title: "BOOK YOUR TABLE AND MORE",
+        text: "Help us help you save a spot for the best night of your life.",
+        buttonLeft: {
+          url: "https://reservation.atlasbeachfest.com/",
+          text: "Reserve",
+        },
+        buttonRight: {
+          url: "/super-club/experience",
+          text: "View All",
+        },
+        category: "Atlas Super Club",
         list: [
           {
             title: "VIP Sofa",
@@ -127,7 +127,7 @@ export const homeAccessData = () => {
     ],
     notes: [
       "General admission fee applies for men, which includes a redeemable voucher",
-      "for a selected drink at Atlas Night Club. Free entry for women.",
+      "for a selected drink at Atlas Super Club. Free entry for women.",
     ],
   }
 }

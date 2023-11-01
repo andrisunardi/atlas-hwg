@@ -39,6 +39,14 @@ p,
   }
 }
 
+.font-size-14px {
+  font-size: 14px;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
 .section-title {
   color: var(--royal-blue);
   font-size: 42px;
@@ -70,8 +78,7 @@ p,
   .btn-submit {
     position: absolute;
     right: 0rem;
-    top: 50%;
-    transform: translateY(-50%);
+    top: 0;
     button {
       span {
         color: var(--primary) !important;
@@ -180,21 +187,62 @@ p,
             }
           }
         }
+        .multiple-events {
+          .list-event {
+            padding-left: 0;
+            list-style: none;
+            .event-item {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 1rem;
+
+              .event-left {
+                display: flex;
+                gap: 1.5rem;
+                @media (min-width: grid.$md) {
+                  gap: 0.5rem;
+                }
+                .circle-date {
+                  background-color: var(--orange);
+                  border-radius: 50%;
+                  width: 48px;
+                  height: 48px;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  flex-direction: column;
+                  span {
+                    color: var(--white);
+                    display: block;
+                    line-height: 1rem;
+                    &.month {
+                      font-size: 12px;
+                    }
+                    &.date {
+                      font-weight: bold;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
       .img-gfx {
         position: absolute;
         right: 0;
         bottom: 0;
+        display: none;
+        @media (min-width: grid.$md) {
+          display: block;
+        }
       }
     }
   }
 }
 
 .atlas-switch-wrapper {
-  @media (max-width: grid.$lg) {
-    display: flex;
-    justify-content: center;
-  }
   .atlas-switch {
     margin-top: 1rem;
     list-style: none;
@@ -209,6 +257,7 @@ p,
       font-weight: bold;
       cursor: pointer;
       text-transform: uppercase;
+      color: var(--secondary);
       transition: var(--transition-base);
       &.active {
         color: var(--white);

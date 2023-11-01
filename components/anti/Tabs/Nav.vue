@@ -55,7 +55,7 @@ const props = withDefaults(defineProps<Props>(), {
           <div
             :id="idPrefix + '__' + item.target"
             :class="[
-              'nav-link',
+              'nav-link text-uppercase',
               item.target === props.activeTab ? 'active' : '',
             ]"
             :data-tab-target="'#' + item.target"

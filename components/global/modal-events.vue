@@ -5,11 +5,13 @@ const emit = defineEmits<{
   (e: "confirm"): void
 }>()
 
-defineProps<{
+const props = defineProps<{
   img?: string
   title?: string
   date?: string
   place?: string
+  type?: string
+  events?: any
   description?: string
   buttonText?: string
   buttonLink?: string
@@ -17,6 +19,8 @@ defineProps<{
 
 const router = useRouter()
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
+
+console.log("type", props.type)
 </script>
 
 <template>
@@ -46,10 +50,10 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
               :src="img"
               alt="Alan Walker"
               ratio="r-1-1"
-              class="img-fluid mb-4 mb-md-0"
+              class="img-fluid my-3 my-md-0"
             />
           </div>
-          <div class="col-md-7 col-right">
+          <div class="col-md-6 col-right">
             <h2 class="events-title mb-0">{{ title }}</h2>
             <div class="date-wrapper">
               <h4 class="date">{{ date }}</h4>
@@ -60,13 +64,49 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
                 {{ description }}
               </p>
               <AntiButton
-                v-if="buttonText"
+                v-if="props.type === 'single-date' && buttonText"
                 variant="primary"
                 class="btn-block"
                 :link="buttonLink"
               >
                 {{ buttonText }}
               </AntiButton>
+              <div
+                v-if="props.type === 'multiple-date'"
+                class="multiple-events"
+              >
+                <h6 class="text-muted mb-3">RESERVE YOUR TICKET</h6>
+                <ul class="list-event">
+                  <li v-for="(item, i) in events" class="event-item" :key="i">
+                    <div class="event-left">
+                      <div class="circle-date">
+                        <span class="month">{{ item.monthDate }}</span>
+                        <span class="date">{{ item.dayDate }}</span>
+                      </div>
+                      <div class="event-body">
+                        <h4 class="mb-1 text-secondary text-uppercase">
+                          {{ item.date }}
+                        </h4>
+                        <p class="font-size-14px mb-0">
+                          {{ item.place }}
+                        </p>
+                        <AntiButton
+                          variant="primary"
+                          class-name="d-md-none btn-block mt-2"
+                          :link="item.button.link"
+                        >
+                          {{ item.button.text }}
+                        </AntiButton>
+                      </div>
+                    </div>
+                    <div class="event-right d-none d-md-block">
+                      <AntiButton variant="primary" :link="item.button.link">
+                        {{ item.button.text }}
+                      </AntiButton>
+                    </div>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>

@@ -12,6 +12,8 @@ const { data } = defineProps({
 })
 
 const [target, anim] = useScrollAnim()
+
+console.log("data.events", data.events)
 </script>
 
 <template>
@@ -54,8 +56,8 @@ const [target, anim] = useScrollAnim()
             card-body-class-name="py-2"
             :title="item.title"
             title-class-name="text-uppercase text-secondary"
-            :label="item.date"
-            label-class-name="text-uppercase"
+            :label="item.label"
+            label-class-name="text-uppercase text-dark font-size-14px"
             img-ratio="r-1-1"
             :link="item.link"
           >

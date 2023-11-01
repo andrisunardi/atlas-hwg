@@ -18,6 +18,8 @@ const { open, close } = useModal({
       img: selectedData.value?.img,
       title: selectedData.value?.title,
       date: selectedData.value?.date,
+      type: selectedData.value?.type,
+      events: selectedData.value?.events,
       place: selectedData.value?.place,
       description: selectedData.value?.description,
       buttonText: selectedData.value?.buttonText,
@@ -38,6 +40,8 @@ const clickCard = (data: any) => {
     title: data.title || "empty",
     date: data.label || "empty",
     place: data.content.place || "empty",
+    type: data.content.type || "single-date",
+    events: data.content.events || "empty",
     description: data.content.description || "empty",
     buttonText: data.content.button?.text || "empty",
     buttonLink: data.content.button?.link || "empty",
@@ -48,7 +52,7 @@ const clickCard = (data: any) => {
 </script>
 
 <template>
-  <section class="sc-whatson-event-list">
+  <section class="sc-whatson-event-list py-3">
     <SectionGeneral v-bind="data" :onClick="clickCard" />
   </section>
 </template>

@@ -40,7 +40,11 @@ const [target, anim] = useScrollAnim()
                 </p>
               </div>
               <div class="overflow-hidden">
-                <AntiButton variant="link-alt" :class="anim(5, 'slideInUp')">
+                <AntiButton
+                  variant="link-alt"
+                  :link="item.link"
+                  :class="anim(5, 'slideInUp')"
+                >
                   Learn More
                 </AntiButton>
               </div>

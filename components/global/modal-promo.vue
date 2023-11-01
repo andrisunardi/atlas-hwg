@@ -46,8 +46,8 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
             <AntiRatioImage
               :src="img"
               alt="blue pearl"
-              ratio="r-1-1 r-md-9-16"
-              class="img-fluid mb-4 mb-md-0"
+              ratio="r-316-499"
+              class="img-fluid mb-4"
             />
           </div>
           <div class="col-md-7 col-right">

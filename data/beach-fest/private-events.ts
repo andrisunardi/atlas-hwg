@@ -13,7 +13,8 @@ export const privateEventsBannerData = () => {
           imgOverlay: "radial",
           label: "",
           variant: "basic",
-          title: "CELEBRATE WITH ATLAS",
+          titleLine1: "CELEBRATE",
+          titleLine2: "WITH ATLAS",
           contentMaxWidth: "mw-md-100",
           text: "live up your special moments THROUGH EXCEPTIONAL EXPERIENCE",
         },
@@ -39,7 +40,7 @@ export const privateEventsEventsData = () => {
       {
         text: "Download Brochure",
         variant: "link",
-        url: "/",
+        url: "https://atlasbeachfest.s3.ap-southeast-3.amazonaws.com/menu/8001/TENANT.pdf",
       },
     ],
     listEvents: [
@@ -73,7 +74,7 @@ export const privateEventsWeddingData = () => {
       data: [
         {
           img: "/img/dummy/bg_private-events-wedding.jpg",
-          imgOverlay: 30,
+          imgOverlay: 10,
           label: "WEDDING AT ATLAS",
           variant: "basic",
           title: "WHERE LUXURY MEETS BEAUTY",
@@ -82,9 +83,9 @@ export const privateEventsWeddingData = () => {
             {
               text: "See Detail",
               link: {
-                url: "https://reservation.atlasbeachfest.com/",
+                url: "/private-events/wedding-at-atlas",
               },
-              variant: "link",
+              variant: "link-alt",
             },
           ],
         },

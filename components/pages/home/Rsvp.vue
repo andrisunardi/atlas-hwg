@@ -17,7 +17,7 @@ const { data, theme } = defineProps({
 
 const switchTab = ref(0)
 
-const selectedData = computed(() => data.rsvp[switchTab.value].list)
+const selectedData = computed(() => data.rsvp[switchTab.value])
 const [target, anim] = useScrollAnim()
 
 function switchTabClick(id) {
@@ -54,29 +54,29 @@ function switchTabClick(id) {
           </div>
           <div class="overflow-hidden mb-2">
             <h2 :class="['section-title mb-0', anim(2, 'slideInUp')]">
-              {{ data?.title }}
+              {{ selectedData?.title }}
             </h2>
           </div>
           <p :class="['rsvp-text', anim(6)]">
-            {{ data?.text }}
+            {{ selectedData?.text }}
           </p>
           <div class="button-wrapper mb-4">
-            <div v-if="data?.buttonLeft">
+            <div v-if="selectedData?.buttonLeft">
               <AntiButton
                 variant="primary"
                 :class="[anim(7)]"
-                :link="data?.buttonLeft?.url"
+                :link="selectedData?.buttonLeft?.url"
               >
-                {{ data?.buttonLeft?.text }}
+                {{ selectedData?.buttonLeft?.text }}
               </AntiButton>
             </div>
-            <div v-if="data?.buttonRight">
+            <div v-if="selectedData?.buttonRight">
               <AntiButton
                 variant="link"
                 :class="[anim(8)]"
-                :link="data?.buttonRight?.url"
+                :link="selectedData?.buttonRight?.url"
               >
-                {{ data?.buttonRight?.text }}
+                {{ selectedData?.buttonRight?.text }}
               </AntiButton>
             </div>
           </div>
@@ -94,7 +94,7 @@ function switchTabClick(id) {
             }"
             :modules="[Navigation]"
           >
-            <swiper-slide v-for="(item, i) in selectedData" :key="item">
+            <swiper-slide v-for="(item, i) in selectedData.list" :key="item">
               <AntiCard
                 :className="['card-rsvp', anim(1 + i)]"
                 variant="boxless"

@@ -41,28 +41,49 @@ export const homeEventsData = (data: any) => {
 }
 
 export const homeOffersData = () => {
-  return [
-    "/img/home/img_home-offer.jpg",
-    "/img/home/img_home-offer-2.jpg",
-    "/img/home/img_home-offer-3.jpg",
-    "/img/home/img_home-offer-4.jpg",
-  ]
+  return {
+    title: "Special Offers",
+    button: {
+      text: "View All",
+      link: "/offers",
+    },
+    list: [
+      {
+        img: "/img/home/img_home-offer.jpg",
+        title: "The Lost Blue Pearl",
+        content: {
+          date: "31 December 2023",
+          place: "Atlas Super Club",
+          price: "IDR1.000.000",
+          numberPeople: "2 People",
+          description: "Pre-order your floating feast now for IDR500K off!",
+          tnc: [
+            "Orders must be placed in advance.",
+            "Default package will be for 2 pax for IDR 1,000,000 nett.",
+            "Additional package is available for IDR 750,000 nett.",
+            "Pre-order at least 30 days before your visit to get 500K off.",
+            "Floating feast will be delivered to your table at requested time.",
+          ],
+        },
+      },
+    ],
+  }
 }
 
 export const homeRsvpData = () => {
   return {
-    title: "Plan Your Visit",
-    text: "Book daybeds, sofas, and venues today. Enjoy a hassle-free trip any time.",
-    buttonLeft: {
-      url: "https://reservation.atlasbeachfest.com/",
-      text: "Reserve",
-    },
-    buttonRight: {
-      url: "/beach-club/experience",
-      text: "View All",
-    },
     rsvp: [
       {
+        title: "Plan Your Visit",
+        text: "Book daybeds, sofas, and venues today. Enjoy a hassle-free trip any time.",
+        buttonLeft: {
+          url: "https://reservation.atlasbeachfest.com/",
+          text: "Reserve",
+        },
+        buttonRight: {
+          url: "/beach-club/experience",
+          text: "View All",
+        },
         category: "Atlas Beach Club",
         list: [
           {
