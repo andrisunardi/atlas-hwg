@@ -50,7 +50,7 @@ export const homeOffersData = () => {
     title: "Special Offers",
     button: {
       text: "View All",
-      link: "/offers",
+      link: "/offers/hotel-partners",
     },
     list: [
       {

@@ -12,8 +12,6 @@ const { data } = defineProps({
 })
 
 const [target, anim] = useScrollAnim()
-
-console.log("data.events", data.events)
 </script>
 
 <template>

@@ -118,6 +118,7 @@ const slideToPrevSlide = () => {
           :variant="item.variant"
           :breadcrumb="item.breadcrumb"
           :img="item.img"
+          :imgMd="item.imgMd"
           :imgHeight="item.imgHeight"
           :imgOverlay="item.imgOverlay"
           :video="item.video"

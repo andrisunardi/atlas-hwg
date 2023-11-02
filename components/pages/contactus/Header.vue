@@ -25,8 +25,9 @@ function onSubmit(values: object) {
 }
 </script>
 <template>
-  <section class="sc-contactus-header py-main">
+  <section class="sc-contactus-header pb-main">
     <div class="container">
+      <AntiBreadcrumb class="pb-3" path="/contact-us" />
       <div class="row">
         <div class="col-md-5">
           <h1 class="contact-title">{{ data.title }}</h1>
@@ -50,14 +51,14 @@ function onSubmit(values: object) {
               <div class="col-12">
                 <AntiVeeFormInput name="name" type="text" placeholder="Name" />
               </div>
-              <div class="col-6">
+              <div class="col-md-6">
                 <AntiVeeFormInput
                   name="mobileNumber"
                   type="text"
                   placeholder="Mobile Number"
                 />
               </div>
-              <div class="col-6">
+              <div class="col-md-6">
                 <AntiVeeFormInput
                   name="email"
                   type="email"

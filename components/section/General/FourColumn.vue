@@ -33,7 +33,7 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const { width } = useWindowSize()
-const [trigger, anim] = useScrollAnim()
+const [trigger, anim] = useScrollAnim("fadeInUp", 0.05)
 const activeTab = ref(props.dataTabs[0].target)
 const isFullWidth = ref(false)
 

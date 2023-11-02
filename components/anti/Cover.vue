@@ -60,11 +60,12 @@ const props = withDefaults(defineProps<Props>(), {
   theme: "dark",
   imgHeight: "h-400px h-xs-500px h-md-600px",
   img: "/img/dummy/img_dummy.jpg",
+  imgMd: "",
   title: "Title",
   text: "Text",
   label: "Label",
   contentPosition: "middle-left",
-  contentMaxWidth: "mw-md-500px",
+  contentMaxWidth: "mw-md-550px",
 })
 const coverTheme = () => `cover-${props.theme}`
 const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
@@ -99,7 +100,7 @@ const [target, anim] = useScrollAnim()
       >
         <div :class="`bg-overlay ${bgOverlay()}`"></div>
         <AntiImage
-          :src="(props.imgMd && props.imgMd) || props.img"
+          :src="props.imgMd ? props.imgMd : props.img"
           alt="img-cover-alt"
         />
       </div>
@@ -161,7 +162,12 @@ const [target, anim] = useScrollAnim()
           </div>
           <div v-if="props.buttons" class="btn-group">
             <div v-for="(button, i) in buttons" :key="i">
-              <div class="overflow-hidden pr-5">
+              <div
+                :class="[
+                  'overflow-hidden',
+                  button.variant === 'link-alt' ? 'pr-5' : '',
+                ]"
+              >
                 <AntiButton
                   :variant="button.variant || 'primary'"
                   :link="button.link.url"

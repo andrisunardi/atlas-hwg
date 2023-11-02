@@ -6,6 +6,17 @@
 
 .sc-news-detail-main {
   padding-top: 5rem;
+  .breadcrumb {
+    .breadcrumb-item {
+      a {
+        color: var(--dark);
+        font-weight: normal;
+      }
+      &:last-child {
+        font-weight: bold;
+      }
+    }
+  }
   .news-detail-main__cover {
     margin-bottom: 1.5rem;
   }

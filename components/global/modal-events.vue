@@ -18,9 +18,10 @@ const props = defineProps<{
 }>()
 
 const router = useRouter()
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
-
-console.log("type", props.type)
+const isSuperClub = router.currentRoute.value.path.includes("super-club")(
+  "type",
+  props.type
+)
 </script>
 
 <template>
