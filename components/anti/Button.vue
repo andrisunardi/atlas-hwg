@@ -13,6 +13,7 @@ type Props = {
     | "success"
     | "outline-success"
     | "link"
+    | "link-alt"
     | "outline-light"
   iconLeft?: string
   iconRight?: string

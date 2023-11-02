@@ -114,7 +114,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
     </div>
     <div class="container navbar-container desktop">
       <div class="row">
-        <div class="col-5 col-left">
+        <div class="col-6 col-xl-5 col-left">
           <ul class="nav-list">
             <li
               v-for="(item, i) in filteredNavbarMenu()"
@@ -127,7 +127,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
             </li>
           </ul>
         </div>
-        <div class="col-2 col-middle">
+        <div class="col-1 col-xl-2 col-middle">
           <nuxt-link
             :to="
               isSuperClub ? '/super-club' : isBeachClub ? '/beach-club' : '/'
@@ -153,7 +153,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
             />
           </nuxt-link>
         </div>
-        <div class="col-5 col-right">
+        <div class="col-5 col-xl-5 col-right">
           <ul class="nav-dropdown">
             <li ref="dropdownRef" class="nav-item position-relative">
               <AntiButton

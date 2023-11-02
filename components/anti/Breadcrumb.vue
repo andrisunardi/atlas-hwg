@@ -23,7 +23,7 @@
           <span>{{ item.replace("-", " ") }}</span>
         </template>
         <template v-else>
-          <AntiButton variant="link" :link="item">{{
+          <AntiButton variant="link" :link="`/${item}`">{{
             item.replace("-", " ")
           }}</AntiButton>
         </template>

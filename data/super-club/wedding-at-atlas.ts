@@ -97,8 +97,9 @@ export const weddingAtAtlasContactData = () => {
       showArrow: false,
       data: [
         {
-          img: "/img/dummy/bg_private-events-contact.jpg",
-          imgHeight: "h-300px",
+          imgMd: "/img/dummy/bg_private-events-contact.jpg",
+          img: "/img/dummy/bg_private-events-contact-mobile.jpg",
+          imgHeight: "h-350px h-md-300px",
           contentMaxWidth: "w-md-650px",
           label: "",
           variant: "basic",

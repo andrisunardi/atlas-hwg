@@ -10,6 +10,7 @@ export const aboutBannerData = () => {
         {
           breadcrumb: "/about",
           img: "/img/home/about/Atlas-Beach-Fest.jpg",
+          imgMd: "/img/home/about/Atlas-Beach-Fest.jpg",
           imgHeight: "h-vh-100",
           contentMaxWidth: "w-100",
           imgOverlay: 20,

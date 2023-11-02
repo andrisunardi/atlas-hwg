@@ -59,7 +59,7 @@
   .navbar-container {
     display: block;
     &.desktop {
-      @media (max-width: grid.$xl) {
+      @media (max-width: grid.$lg) {
         display: none;
       }
       .col-left {
@@ -71,8 +71,11 @@
           list-style: none;
           padding-left: 0;
           display: flex;
-          gap: 40px;
+          gap: 25px;
           margin-bottom: 0;
+          @media (min-width: grid.$xl) {
+            gap: 40px;
+          }
           .nav-button {
             padding: 0;
             font-weight: 400;
@@ -120,7 +123,7 @@
       }
     }
     &.mobile {
-      @media (min-width: grid.$xl) {
+      @media (min-width: grid.$lg) {
         display: none;
       }
       display: flex;
@@ -249,8 +252,9 @@
     opacity: 0;
   }
   .dropdown-position {
-    position: relative;
-    margin-top: -4rem;
+    position: absolute;
+    left: 2.25rem;
+    top: -3rem;
     .dropdown-button {
       font-size: 1.25rem;
       font-weight: bold;

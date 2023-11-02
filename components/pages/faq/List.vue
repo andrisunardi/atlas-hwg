@@ -49,13 +49,6 @@ function onSubmit(values: object) {
   // Submit to API
   console.log(values)
 }
-
-onMounted(() => {
-  store.navbarAlt = true
-})
-onUnmounted(() => {
-  store.navbarAlt = false
-})
 </script>
 <template>
   <section class="sc-faq-content py-main">

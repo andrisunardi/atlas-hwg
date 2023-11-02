@@ -1,8 +1,7 @@
 import { ref, reactive, watch } from "vue"
 import { useIntersectionObserver } from "@vueuse/core"
 
-
-export function useScrollAnim(animation = "fadeInUp") {
+export function useScrollAnim(animation = "fadeInUp", threshold = 0.35) {
   const target = ref(null)
   const targetIsVisible = ref(false)
 
@@ -13,7 +12,7 @@ export function useScrollAnim(animation = "fadeInUp") {
         targetIsVisible.value = true
       }
     },
-    { threshold: 0.35 }
+    { threshold: threshold }
   )
 
   const animate = reactive({

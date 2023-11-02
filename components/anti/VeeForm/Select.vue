@@ -39,7 +39,7 @@ const {
 <template>
   <div class="field">
     <select :name="name" :id="id">
-      <option value="" disabled selected>Select Subject</option>
+      <option value="" disabled selected>Subject</option>
       <option value="Private events">Private events</option>
       <option value="Partnership">Partnership</option>
       <option value="Bulk booking">Bulk booking</option>

@@ -7,7 +7,7 @@ const [target, anim] = useScrollAnim()
     <div class="container">
       <AntiBreadcrumb class="pt-5 pb-3" path="/news/detail" />
     </div>
-    <div class="container mw-lg">
+    <div class="container pt-sm-down-5 mw-lg">
       <AntiImage
         src="/img/dummy/bg_news.jpg"
         class="img-fluid news-detail-main__cover"

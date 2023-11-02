@@ -85,7 +85,7 @@ const colMapper = (colType: string) => {
   }
 }
 const { width } = useWindowSize()
-const [trigger, anim] = useScrollAnim()
+const [trigger, anim] = useScrollAnim("fadeInUp", 0.05)
 </script>
 <template>
   <div

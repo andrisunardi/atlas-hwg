@@ -7,7 +7,7 @@ const { data } = defineProps({
 })
 </script>
 <template>
-  <section class="sc-news-news-for-you py-5">
+  <section class="sc-news-news-for-you">
     <SectionGeneral v-bind="data" />
   </section>
 </template>
