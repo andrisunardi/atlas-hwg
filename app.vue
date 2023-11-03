@@ -1,10 +1,15 @@
 <script setup>
 import "vue3-toastify/dist/index.css"
+import initSmoothScrolling from "@/hooks/useSmoothScrolling"
 
 const nuxtApp = useNuxtApp()
 
 nuxtApp.hook("page:finish", () => {
   window.scrollTo(0, 0)
+})
+
+onMounted(() => {
+  initSmoothScrolling()
 })
 </script>
 
