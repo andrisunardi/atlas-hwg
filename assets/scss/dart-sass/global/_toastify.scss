@@ -1,0 +1,21 @@
+@use "../utils/grid";
+
+:root {
+  --toastify-color-success: #00b252 !important;
+  @media (min-width: grid.$md) {
+    --toastify-toast-width: 500px !important;
+  }
+}
+
+.Toastify {
+  .Toastify__toast-container {
+    .Toastify__toast {
+      border-radius: 1rem;
+      .Toastify__toast-body {
+        .Toastify__toast-icon {
+          width: 32px;
+        }
+      }
+    }
+  }
+}

@@ -20,7 +20,9 @@ const validationSchema = toTypedSchema(
 
 // Submit handler
 function onSubmit(values: object) {
-  // Submit to API
+  useNuxtApp().$toast["success"](
+    "<b>MESSAGE SENT!</b>\nWe’re gonna get back to you as soon as possible."
+  )
   console.log(values)
 }
 </script>
