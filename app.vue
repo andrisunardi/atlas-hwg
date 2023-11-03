@@ -1,4 +1,6 @@
 <script setup>
+import "vue3-toastify/dist/index.css"
+
 const nuxtApp = useNuxtApp()
 
 nuxtApp.hook("page:finish", () => {
