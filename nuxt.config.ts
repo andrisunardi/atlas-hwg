@@ -25,6 +25,10 @@ export default defineNuxtConfig({
       src: "@/plugins/vue-marquee-text-component.js",
       mode: "client",
     },
+    {
+      src: "@/plugins/gtm.ts",
+      mode: "client",
+    },
   ],
   app: {
     head: {
@@ -36,5 +40,6 @@ export default defineNuxtConfig({
       ],
     },
     pageTransition: { name: "page", mode: "out-in" },
+    layoutTransition: { name: "layout", mode: "out-in" },
   },
 })

@@ -18,10 +18,16 @@ const props = defineProps<{
 }>()
 
 const router = useRouter()
-const isSuperClub = router.currentRoute.value.path.includes("super-club")(
-  "type",
-  props.type
-)
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
+
+const dataLayer = (data: object) => {
+  const { content_title, content_date } = data
+  window.dataLayer?.push({
+    event: "click_event_reserve",
+    content_title,
+    content_date,
+  })
+}
 </script>
 
 <template>
@@ -69,6 +75,12 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")(
                 variant="primary"
                 class="btn-block"
                 :link="buttonLink"
+                @click="
+                  dataLayer({
+                    content_title: title,
+                    content_date: date,
+                  })
+                "
               >
                 {{ buttonText }}
               </AntiButton>
@@ -95,13 +107,28 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")(
                           variant="primary"
                           class-name="d-md-none btn-block mt-2"
                           :link="item.button.link"
+                          @click="
+                            dataLayer({
+                              content_title: title,
+                              content_date: item.date,
+                            })
+                          "
                         >
                           {{ item.button.text }}
                         </AntiButton>
                       </div>
                     </div>
                     <div class="event-right d-none d-md-block">
-                      <AntiButton variant="primary" :link="item.button.link">
+                      <AntiButton
+                        variant="primary"
+                        :link="item.button.link"
+                        @click="
+                          dataLayer({
+                            content_title: title,
+                            content_date: item.date,
+                          })
+                        "
+                      >
                         {{ item.button.text }}
                       </AntiButton>
                     </div>

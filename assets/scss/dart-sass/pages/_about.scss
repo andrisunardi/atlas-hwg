@@ -13,6 +13,9 @@
     left: 0;
     bottom: 0;
     z-index: 100;
+    @media (max-width: grid.$md) {
+      display: none;
+    }
   }
   .cover-title {
     margin-bottom: 0;

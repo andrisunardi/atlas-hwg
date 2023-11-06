@@ -25,6 +25,10 @@ export const homeBannerData = () => {
                 url: "https://reservation.atlasbeachfest.com/",
               },
               size: "lg",
+              dataLayer: {
+                event: "reserve",
+                content_title: "reserve",
+              },
             },
           ], // editable
         },

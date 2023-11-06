@@ -1,12 +1,14 @@
 <template>
-  <NuxtLoadingIndicator />
-  <GlobalLoader />
-  <div v-if="!loaderState">
-    <GlobalNavbar />
-    <slot />
-    <GlobalFooter />
+  <div>
+    <NuxtLoadingIndicator />
+    <GlobalLoader />
+    <div :class="loaderState ? 'd-none' : ''">
+      <GlobalNavbar />
+      <slot />
+      <GlobalFooter />
+    </div>
+    <ModalsContainer />
   </div>
-  <ModalsContainer />
 </template>
 
 <script setup>

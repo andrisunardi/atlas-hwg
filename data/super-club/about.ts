@@ -30,23 +30,23 @@ export const aboutBannerData = () => {
 
 export const aboutEntertainmentData = () => {
   return {
-    gallery: [
-      "/img/home/gallery/img_home-gallery-1.jpg",
-      "/img/home/gallery/img_home-gallery-2.jpg",
-      "/img/home/gallery/img_home-gallery-3.jpg",
-      "/img/home/gallery/img_home-gallery-4.jpg",
-      "/img/home/gallery/img_home-gallery-1.jpg",
-      "/img/home/gallery/img_home-gallery-2.jpg",
-      "/img/home/gallery/img_home-gallery-3.jpg",
-      "/img/home/gallery/img_home-gallery-4.jpg",
-      "/img/home/gallery/img_home-gallery-1.jpg",
-      "/img/home/gallery/img_home-gallery-2.jpg",
-      "/img/home/gallery/img_home-gallery-3.jpg",
-      "/img/home/gallery/img_home-gallery-4.jpg",
-    ],
+    titleLine1: "MOST HYPED",
+    titleLine2: "ENTERTAINMENT",
+    titleLine3: "DESTINATION",
   }
 }
 
+export const aboutGalleryData = () => {
+  return [
+    "/img/home/gallery/img_home-gallery-1.jpg",
+    "/img/home/gallery/img_home-gallery-4.jpg",
+    "/img/home/gallery/gallery-super-3.jpg",
+    "/img/about/bg_about-experiences-view.jpg",
+    "/img/home/gallery/gallery-super-3.jpg",
+    "/img/home/gallery/img_home-gallery-4.jpg",
+    "/img/home/gallery/img_home-gallery-1.jpg",
+  ]
+}
 export const aboutExperienceData = () => {
   const data = {
     section_component: "SectionCover",
@@ -101,6 +101,9 @@ export const about360MapData = () => {
                 url: "https://360.atlasbeachfest.com/?_gl=1*eqrv1y*_ga*MTIwNjk2MzEwOC4xNjg3NTEwNjUw*_ga_1HE4F95LJY*MTY4OTIzMzI4NS44LjEuMTY4OTIzNDk0MS42MC4wLjA",
               },
               size: "lg",
+              dataLayer: {
+                event: "click_360view",
+              },
             },
           ],
         },

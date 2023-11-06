@@ -36,6 +36,9 @@ export const privateEventsEventsData = () => {
         text: "Contact Us",
         variant: "primary",
         url: "/contact-us",
+        dataLayer: {
+          event: "contact_us_private_event",
+        },
       },
       {
         text: "Download Brochure",

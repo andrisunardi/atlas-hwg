@@ -9,6 +9,10 @@ const { data } = defineProps({
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
 const [target, anim] = useScrollAnim()
+
+const dataLayer = (data: object) => {
+  window.dataLayer.push(data)
+}
 </script>
 
 <template>
@@ -40,6 +44,7 @@ const [target, anim] = useScrollAnim()
                 :class-name="anim(3 + i)"
                 :link="item.url"
                 :key="i"
+                @click="item.dataLayer && dataLayer(item.dataLayer)"
               >
                 {{ item.text }}
               </AntiButton>

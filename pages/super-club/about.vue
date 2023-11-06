@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import {
   aboutBannerData,
-  aboutExperienceData,
   about360MapData,
+  aboutGalleryData,
   aboutCollaborateData,
   aboutEntertainmentData,
 } from "@/data/super-club/about"
@@ -17,7 +17,8 @@ definePageMeta({
     <AntiSeo title="About" />
     <PagesAboutBanner :data="aboutBannerData()" />
     <PagesAboutEntertainmentDestination :data="aboutEntertainmentData()" />
-    <PagesAboutExperienceView :data="aboutExperienceData()" />
+    <PagesAboutGallery :data="aboutGalleryData()" />
+    <!-- <PagesAboutExperienceView :data="aboutExperienceData()" /> -->
     <PagesAboutMap :data="about360MapData()" />
     <PagesAboutCollaborate :data="aboutCollaborateData()" />
     <PagesAboutPartOf />

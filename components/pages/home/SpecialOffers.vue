@@ -45,6 +45,11 @@ const { open, close } = useModal({
 })
 
 const clickCard = (data: any) => {
+  window.dataLayer.push({
+    event: "click_offer",
+    content_title: data.title,
+  })
+
   const dataModal = {
     img: data.img || "empty",
     title: data.title || "empty",

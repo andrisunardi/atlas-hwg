@@ -1,12 +1,14 @@
 <template>
-  <NuxtLoadingIndicator />
-  <GlobalLoader />
-  <div :class="loaderState ? 'd-none' : ''">
-    <GlobalNavbar />
-    <slot />
-    <GlobalFooter />
+  <div>
+    <NuxtLoadingIndicator />
+    <GlobalLoader />
+    <div v-if="!loaderState">
+      <GlobalNavbar navbarAlt />
+      <slot />
+      <GlobalFooter />
+    </div>
+    <ModalsContainer />
   </div>
-  <ModalsContainer />
 </template>
 
 <script setup>
@@ -26,11 +28,19 @@ const loaderState = computed(() => {
   return store.loader
 })
 
+useHead({
+  bodyAttrs: {
+    class: `bd-dark`,
+  },
+})
+
 onMounted(() => {
+  document.documentElement.style.setProperty("--primary", "#EE9522")
+  document.documentElement.style.setProperty("--secondary", "#ffffff")
+  document.documentElement.style.setProperty("--modal-bg", "#000000")
+  document.documentElement.style.setProperty("--cyan-light", "#1e1e1e")
   setTimeout(() => {
     store.loader = false
   }, 1500)
 })
 </script>
-
-<style></style>

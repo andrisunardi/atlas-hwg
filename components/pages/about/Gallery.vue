@@ -6,6 +6,13 @@ import ScrollTrigger from "gsap/ScrollTrigger"
 import { useGlobalStore } from "@/store/global"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
+
 const store = useGlobalStore()
 gsap.registerPlugin(Flip, ScrollTrigger)
 const [trigger, anim] = useScrollAnim("revealBlockInUp", 0.25)
@@ -103,14 +110,9 @@ const scroll = () => {
   })
 }
 
-watch(
-  () => store.loader,
-  (newValue) => {
-    if (!newValue) {
-      scroll()
-    }
-  }
-)
+onUpdated(() => {
+  scroll()
+})
 </script>
 
 <template>
@@ -120,31 +122,33 @@ watch(
         <div :class="['gallery-reveal', anim(7)]">
           <div
             class="gallery__item gallery__item--s gallery__item-ratio-1-1"
-            style="
-              background-image: url(/img/home/gallery/img_home-gallery-1.jpg);
-            "
+            :style="`
+              background-image: url(${data[0]});
+            `"
           ></div>
         </div>
         <div :class="['gallery-reveal', anim(3)]">
           <div
             class="gallery__item gallery__item--l"
-            style="
-              background-image: url(/img/home/gallery/img_home-gallery-4.jpg);
-            "
+            :style="`
+              background-image: url(${data[1]});
+            `"
           ></div>
         </div>
         <div :class="['gallery-reveal', anim(5)]">
           <div
             class="gallery__item gallery__item--m gallery__item-ratio-1-1"
-            style="background-image: url(/img/home/gallery/gallery-super-3.jpg)"
+            :style="`
+              background-image: url(${data[2]});
+            `"
           ></div>
         </div>
         <div :class="['gallery-reveal', anim(1)]">
           <div
             :class="['gallery__item gallery__item--xl gallery__item--center']"
-            style="
-              background-image: url(/img/about/bg_about-experiences-view.jpg);
-            "
+            :style="`
+              background-image: url(${data[3]});
+            `"
           >
             <div class="gallery-trigger" ref="trigger" />
           </div>
@@ -152,23 +156,25 @@ watch(
         <div :class="['gallery-reveal', anim(5)]">
           <div
             class="gallery__item gallery__item--m gallery__item-ratio-1-1"
-            style="background-image: url(/img/home/gallery/gallery-super-1.jpg)"
+            :style="`
+              background-image: url(${data[4]});
+            `"
           ></div>
         </div>
         <div :class="['gallery-reveal', anim(3)]">
           <div
             class="gallery__item gallery__item--l"
-            style="
-              background-image: url(/img/home/gallery/img_home-gallery-2.jpg);
-            "
+            :style="`
+              background-image: url(${data[5]});
+            `"
           ></div>
         </div>
         <div :class="['gallery-reveal', anim(7)]">
           <div
             class="gallery__item gallery__item--s gallery__item-ratio-1-1"
-            style="
-              background-image: url(/img/home/gallery/img_home-gallery-3.jpg);
-            "
+            :style="`
+              background-image: url(${data[6]});
+            `"
           ></div>
         </div>
         <div class="caption">

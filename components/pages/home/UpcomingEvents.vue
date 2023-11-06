@@ -12,6 +12,14 @@ const { data } = defineProps({
 })
 
 const [target, anim] = useScrollAnim()
+
+const dataLayer = (data: object) => {
+  window.dataLayer.push({
+    event: "click_upcoming_event",
+    content_title: data.title,
+    content_date: data.label,
+  })
+}
 </script>
 
 <template>
@@ -58,6 +66,7 @@ const [target, anim] = useScrollAnim()
             label-class-name="text-uppercase text-dark font-size-14px"
             img-ratio="r-1-1"
             :link="item.link"
+            @click="dataLayer(item)"
           >
             <ul :class="['label-list', item.theme]">
               <li

@@ -24,6 +24,11 @@ function onSubmit(values: object) {
     "<b>MESSAGE SENT!</b>\nWe’re gonna get back to you as soon as possible."
   )
   console.log(values)
+
+  // need to move into success submit state
+  window.dataLayer.push({
+    event: "contact_us_submit",
+  })
 }
 </script>
 <template>

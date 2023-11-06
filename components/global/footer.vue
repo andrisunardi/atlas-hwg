@@ -24,6 +24,11 @@ const validationSchema = toTypedSchema(
 function onSubmit(values: object) {
   // Submit to API
   console.log(values)
+
+  // after integration done, need to move this datalayer into success state
+  window.dataLayer?.push({
+    event: "subscribe_newsletter",
+  })
 }
 
 function filteredFooterMenu() {
