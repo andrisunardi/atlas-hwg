@@ -71,6 +71,10 @@ const coverTheme = () => `cover-${props.theme}`
 const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
 
 const [target, anim] = useScrollAnim()
+
+const dataLayer = (data: object) => {
+  window.dataLayer.push(data)
+}
 </script>
 <template>
   <div
@@ -173,6 +177,7 @@ const [target, anim] = useScrollAnim()
                   :link="button.link.url"
                   :class="[button.className, anim(10, 'slideInUp')] || ''"
                   :size="button.size"
+                  @click="button.dataLayer && dataLayer(button.dataLayer)"
                 >
                   {{ button.text }}
                 </AntiButton>

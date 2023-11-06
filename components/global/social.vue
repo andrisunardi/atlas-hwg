@@ -25,12 +25,19 @@ const social = reactive([
     link: "https://liff.line.me/1645278921-kWRPP32q/?accountId=160qajfa",
   },
 ])
+
+const dataLayer = (data: object) => {
+  window.dataLayer.push({
+    event: "click_social",
+    platform_name: data.title,
+  })
+}
 </script>
 
 <template>
   <ul class="hwg-social">
     <li v-for="(item, i) in social" :key="i" class="social-item">
-      <NuxtLink :to="item.link" target="_blank">
+      <NuxtLink @click="dataLayer(item)" :to="item.link" target="_blank">
         <i :class="`aib ai-${item.icon}`" />
       </NuxtLink>
     </li>

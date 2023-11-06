@@ -35,6 +35,7 @@ const { open, close } = useModal({
 })
 
 const clickCard = (data: any) => {
+  console.log("masuk")
   const dataModal = {
     img: data.img || "empty",
     title: data.title || "empty",
@@ -46,6 +47,7 @@ const clickCard = (data: any) => {
     buttonText: data.content.button?.text || "empty",
     buttonLink: data.content.button?.link || "empty",
   }
+
   selectedData.value = dataModal
   open()
 }

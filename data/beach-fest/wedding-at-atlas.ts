@@ -22,6 +22,9 @@ export const weddingAtAtlasBannerData = () => {
               link: {
                 url: "/",
               },
+              dataLayer: {
+                event: "book_now_wedding",
+              },
             },
             {
               text: "DOWNLOAD BROCHURE",
@@ -112,6 +115,9 @@ export const weddingAtAtlasContactData = () => {
                 url: "/contact-us",
               },
               size: "lg",
+              dataLayer: {
+                event: "contact_us",
+              },
             },
           ],
         },

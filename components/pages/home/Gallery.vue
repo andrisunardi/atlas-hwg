@@ -13,18 +13,13 @@ const { data } = defineProps({
   },
 })
 
-// const data = reactive([
-//   "/img/home/gallery/img_home-gallery-1.jpg",
-//   "/img/home/gallery/img_home-gallery-2.jpg",
-//   "/img/home/gallery/img_home-gallery-3.jpg",
-//   "/img/home/gallery/img_home-gallery-4.jpg",
-//   "/img/home/gallery/img_home-gallery-1.jpg",
-//   "/img/home/gallery/img_home-gallery-2.jpg",
-//   "/img/home/gallery/img_home-gallery-3.jpg",
-//   "/img/home/gallery/img_home-gallery-4.jpg",
-// ])
-
 const [target, anim] = useScrollAnim()
+
+const dataLayer = () => {
+  window.dataLayer.push({
+    event: "click_instagram",
+  })
+}
 </script>
 
 <template>
@@ -40,8 +35,6 @@ const [target, anim] = useScrollAnim()
         disableOnInteraction: false,
       }"
       :breakpoints="{
-        // '576': { slidesPerView: 1.85 },
-        // '768': { slidesPerView: 2.5 },
         '992': { slidesPerView: 3.25, spaceBetween: 5 },
         '1200': { slidesPerView: 4, spaceBetween: 5 },
       }"
@@ -63,6 +56,7 @@ const [target, anim] = useScrollAnim()
         :class="[anim(9), 'button-gallery']"
         :link="data.url"
         target="_blank"
+        @click="dataLayer()"
       >
         <span>
           <img

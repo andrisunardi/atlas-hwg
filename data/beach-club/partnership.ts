@@ -81,6 +81,9 @@ export const partnershipContactData = () => {
                 url: "/contact-us",
               },
               size: "lg",
+              dataLayer: {
+                event: "contact_us",
+              },
             },
           ],
         },

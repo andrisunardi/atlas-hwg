@@ -22,6 +22,14 @@ function switchTabClick(data: any) {
 
 const router = useRouter()
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
+
+const dataLayer = () => {
+  window.dataLayer?.push({
+    event: "click_hotel_partner_booknow",
+    content_title: props.title,
+    content_price: props.price,
+  })
+}
 </script>
 
 <template>
@@ -95,7 +103,11 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
                   {{ item }}
                 </li>
               </ul>
-              <AntiButton variant="primary" class="btn-block mb-3">
+              <AntiButton
+                variant="primary"
+                class="btn-block mb-3"
+                @click="dataLayer"
+              >
                 Book Now
               </AntiButton>
               <p class="text-center small text-muted">
