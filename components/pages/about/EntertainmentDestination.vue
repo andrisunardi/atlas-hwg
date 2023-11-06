@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useScrollAnim } from "@/hooks/useScrollAnim"
-import { Swiper, SwiperSlide } from "swiper/vue"
-import { Autoplay } from "swiper/modules"
+// import { Swiper, SwiperSlide } from "swiper/vue"
+// import { Autoplay } from "swiper/modules"
 
 const { data } = defineProps({
   data: {
@@ -17,13 +17,13 @@ const [trigger, anim, targetIsVisble] = useScrollAnim()
     <div class="container">
       <div :class="['about-entertainment-destination__title mb-5']">
         <div class="overflow-hidden">
-          <h2 :class="anim(1, 'slideInUp')">MOST HYPED</h2>
+          <h2 :class="anim(1, 'slideInUp')">{{ data.titleLine1 }}</h2>
         </div>
         <div class="overflow-hidden">
-          <h2 :class="anim(2, 'slideInUp')">ENTERTAINMENT</h2>
+          <h2 :class="anim(2, 'slideInUp')">{{ data.titleLine2 }}</h2>
         </div>
         <div class="overflow-hidden">
-          <h2 :class="anim(3, 'slideInUp')">DESTINATION</h2>
+          <h2 :class="anim(3, 'slideInUp')">{{ data.titleLine3 }}</h2>
         </div>
       </div>
       <!-- <Swiper

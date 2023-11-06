@@ -2,6 +2,7 @@
 import {
   aboutBannerData,
   aboutEntertainmentData,
+  aboutGalleryData,
   aboutExperienceData,
   about360MapData,
   aboutCollaborateData,
@@ -13,6 +14,7 @@ import {
     <AntiSeo title="About" />
     <PagesAboutBanner :data="aboutBannerData()" />
     <PagesAboutEntertainmentDestination :data="aboutEntertainmentData()" />
+    <PagesAboutGallery :data="aboutGalleryData()" />
     <PagesAboutExperienceView :data="aboutExperienceData()" />
     <PagesAboutMap :data="about360MapData()" />
     <PagesAboutCollaborate :data="aboutCollaborateData()" />

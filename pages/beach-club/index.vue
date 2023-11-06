@@ -14,10 +14,6 @@ const _controller = useHome()
 onMounted(() => {
   _controller.getFeatured()
 })
-
-definePageMeta({
-  layout: "light",
-})
 </script>
 <template>
   <div>

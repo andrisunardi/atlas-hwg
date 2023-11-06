@@ -1,14 +1,6 @@
 <script setup lang="ts">
-import { useGlobalStore } from "@/store/global"
-
-const store = useGlobalStore()
-
-onMounted(() => {
-  store.navbarAlt = true
-})
-
-onUnmounted(() => {
-  store.navbarAlt = false
+definePageMeta({
+  layout: "default-alt",
 })
 </script>
 <template>

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import {
   aboutBannerData,
-  aboutExperienceData,
+  // aboutExperienceData,
+  aboutGalleryData,
   about360MapData,
   aboutBeachClubNightClubData,
   aboutCollaborateData,
@@ -14,7 +15,7 @@ import {
     <AntiSeo title="About" />
     <PagesAboutBanner :data="aboutBannerData()" />
     <PagesAboutEntertainmentDestination :data="aboutEntertainmentData()" />
-    <PagesAboutGallery />
+    <PagesAboutGallery :data="aboutGalleryData()" />
     <!-- <PagesAboutExperienceView :data="aboutExperienceData()" /> -->
     <PagesAboutMap :data="about360MapData()" />
     <PagesAboutBeachClubNightClub :data="aboutBeachClubNightClubData()" />
