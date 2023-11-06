@@ -14,7 +14,8 @@ import {
     <AntiSeo title="About" />
     <PagesAboutBanner :data="aboutBannerData()" />
     <PagesAboutEntertainmentDestination :data="aboutEntertainmentData()" />
-    <PagesAboutExperienceView :data="aboutExperienceData()" />
+    <PagesAboutGallery />
+    <!-- <PagesAboutExperienceView :data="aboutExperienceData()" /> -->
     <PagesAboutMap :data="about360MapData()" />
     <PagesAboutBeachClubNightClub :data="aboutBeachClubNightClubData()" />
     <PagesAboutCollaborate :data="aboutCollaborateData()" />

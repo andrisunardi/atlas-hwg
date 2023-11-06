@@ -13,7 +13,7 @@ const { data } = defineProps({
 const [trigger, anim, targetIsVisble] = useScrollAnim()
 </script>
 <template>
-  <section class="sc-about-entertainment-destination py-main" ref="trigger">
+  <section class="sc-about-entertainment-destination pt-main" ref="trigger">
     <div class="container">
       <div :class="['about-entertainment-destination__title mb-5']">
         <div class="overflow-hidden">
@@ -26,7 +26,7 @@ const [trigger, anim, targetIsVisble] = useScrollAnim()
           <h2 :class="anim(3, 'slideInUp')">DESTINATION</h2>
         </div>
       </div>
-      <Swiper
+      <!-- <Swiper
         :initial-slide="data.gallery.length / 2"
         class="about-swiper"
         :slides-per-view="1.25"
@@ -53,7 +53,7 @@ const [trigger, anim, targetIsVisble] = useScrollAnim()
             alt="cover"
           />
         </SwiperSlide>
-      </Swiper>
+      </Swiper> -->
     </div>
   </section>
 </template>
