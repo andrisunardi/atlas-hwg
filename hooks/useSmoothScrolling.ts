@@ -3,9 +3,8 @@ import ScrollTrigger from "gsap/ScrollTrigger"
 
 import Lenis from "@studio-freight/lenis"
 
-gsap.registerPlugin(ScrollTrigger)
-
 const initSmoothScrolling = () => {
+  gsap.registerPlugin(ScrollTrigger)
   // Instantiate the Lenis object with specified properties
   let lenis = new Lenis({
     lerp: 0.1, // Lower values create a smoother scroll effect

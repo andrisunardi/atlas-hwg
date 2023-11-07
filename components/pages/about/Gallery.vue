@@ -1,9 +1,8 @@
 <script setup>
-import gsap from "gsap"
-import Flip from "gsap/Flip"
-import ScrollTrigger from "gsap/ScrollTrigger"
+import { gsap } from "gsap"
+import { Flip } from "gsap/Flip"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 
-import { useGlobalStore } from "@/store/global"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
 const { data } = defineProps({
@@ -13,12 +12,11 @@ const { data } = defineProps({
   },
 })
 
-const store = useGlobalStore()
 gsap.registerPlugin(Flip, ScrollTrigger)
 const [trigger, anim] = useScrollAnim("revealBlockInUp", 0.25)
 
 // Function to trigger Flip animations when scrolling
-const triggerFlipOnScroll = (galleryEl, options) => {
+const triggerFlipOnScroll = async (galleryEl, options) => {
   // Default settings for Flip and ScrollTrigger
   let settings = {
     flip: {
@@ -39,8 +37,8 @@ const triggerFlipOnScroll = (galleryEl, options) => {
   settings = Object.assign({}, settings, options)
 
   // Select elements within the gallery that will be animated
-  const galleryCaption = galleryEl.querySelector(".caption")
-  const galleryItems = galleryEl.querySelectorAll(".gallery__item")
+  const galleryCaption = await galleryEl.querySelector(".caption")
+  const galleryItems = await galleryEl.querySelectorAll(".gallery__item")
   const galleryItemsInner = [...galleryItems]
     .map((item) => (item.children.length > 0 ? [...item.children] : []))
     .flat()
@@ -94,7 +92,7 @@ const triggerFlipOnScroll = (galleryEl, options) => {
 
 // Function to apply scroll-triggered animations to various galleries
 // Apply scroll-triggered animations to each gallery with specific settings
-const scroll = () => {
+const scroll = async () => {
   // Define the gallery IDs and their options
   const galleries = [
     {
