@@ -13,7 +13,7 @@ const { data } = defineProps({
 })
 
 gsap.registerPlugin(Flip, ScrollTrigger)
-const [trigger, anim] = useScrollAnim("revealBlockInUp", 0.25)
+const [trigger, anim] = useScrollAnim("fadeIn", 0.25)
 
 // Function to trigger Flip animations when scrolling
 const triggerFlipOnScroll = async (galleryEl, options) => {
