@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { Form } from "vee-validate"
+import vSelect from "vue-select"
+
 import { toTypedSchema } from "@vee-validate/yup"
 import * as yup from "yup"
 
@@ -13,10 +15,14 @@ const { data } = defineProps({
 const validationSchema = toTypedSchema(
   yup.object({
     name: yup.string().required(),
+    mobileNumber: yup.string().required(),
     email: yup.string().email().required(),
     message: yup.string().required(),
   })
 )
+
+const selectedSubject = ref()
+const subjectList = ["Private Event", "Partnership", "Bulk Booking", "Others"]
 
 // Submit handler
 function onSubmit(values: object) {
@@ -24,7 +30,7 @@ function onSubmit(values: object) {
     "<b>MESSAGE SENT!</b>\nWe’re gonna get back to you as soon as possible."
   )
   console.log(values)
-
+  console.log("selectedSubject", selectedSubject)
   // need to move into success submit state
   window.dataLayer.push({
     event: "contact_us_submit",
@@ -73,7 +79,15 @@ function onSubmit(values: object) {
                 />
               </div>
               <div class="col-12">
-                <AntiVeeFormSelect name="subject" id="subject" />
+                <div class="field">
+                  <vSelect
+                    :options="subjectList"
+                    placeholder="Subject"
+                    :searchable="false"
+                    :clearable="false"
+                    v-model="selectedSubject"
+                  />
+                </div>
               </div>
               <div class="col-12">
                 <AntiVeeFormInput

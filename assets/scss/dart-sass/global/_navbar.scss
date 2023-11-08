@@ -87,6 +87,12 @@
             &::before {
               bottom: -0.25rem;
             }
+            &.active {
+              color: var(--primary);
+              &::before {
+                transform: scale3d(1, 1, 1);
+              }
+            }
           }
         }
       }

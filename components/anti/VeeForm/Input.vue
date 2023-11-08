@@ -103,10 +103,10 @@ const {
         :cols="cols"
         :rows="rows"
       />
-      <span v-if="errorMessage" class="error">
-        {{ errorMessage }}
-      </span>
     </div>
+    <span v-if="errorMessage" class="error">
+      {{ errorMessage }}
+    </span>
   </div>
 </template>
 <style></style>

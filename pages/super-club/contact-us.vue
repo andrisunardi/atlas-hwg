@@ -6,20 +6,8 @@ import {
   contactUsListData,
 } from "@/data/super-club/contact-us"
 
-import { useGlobalStore } from "@/store/global"
-
-const store = useGlobalStore()
-
-onMounted(() => {
-  store.navbarAlt = true
-})
-
-onUnmounted(() => {
-  store.navbarAlt = false
-})
-
 definePageMeta({
-  layout: "dark",
+  layout: "dark-alt",
 })
 </script>
 <template>

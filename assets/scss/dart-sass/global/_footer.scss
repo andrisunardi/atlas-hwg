@@ -73,9 +73,9 @@
     justify-content: space-between;
     align-items: center;
     a {
-      font-weight: normal;
+      // font-weight: normal;
       text-transform: capitalize;
-      color: var(--primary);
+      color: var(--secondary);
       top: -1px;
       &:before {
         bottom: 0;
