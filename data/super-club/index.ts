@@ -34,7 +34,7 @@ export const homeEventsData = (data: any) => {
     title: "Upcoming Events",
     button: {
       text: "View All",
-      link: "https://reservation.atlasbeachfest.com/events?_gl=1*135bohl*_ga*MTIwNjk2MzEwOC4xNjg3NTEwNjUw*_ga_1HE4F95LJY*MTY4OTIzMzI4NS44LjEuMTY4OTIzNDAzNy4yOC4wLjA",
+      link: "/super-club/whats-on",
     },
     events: data.events,
   }
@@ -82,10 +82,10 @@ export const homeRsvpData = () => {
 
 export const homeMenuData = () => {
   return {
-    button: {
-      title: "View All",
-      link: "hhttps://menu.atlasbeachfest.com/wsuperclub",
-    },
+    // button: {
+    //   title: "View All",
+    //   link: "hhttps://menu.atlasbeachfest.com/wsuperclub",
+    // },
     list: [
       {
         img: "/img/home/menu/menu-super-1.jpg",

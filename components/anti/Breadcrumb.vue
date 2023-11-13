@@ -1,7 +1,7 @@
 <template>
   <ol :id="id" :class="['breadcrumb', theme, className]">
     <li class="breadcrumb-item" :key="'home-path'">
-      <AntiButton variant="link" link="/">Home</AntiButton>
+      <AntiButton variant="link" :link="homeLink">Home</AntiButton>
     </li>
     <template v-if="isObjectPath">
       <li v-for="(item, i) in path" :key="i" class="breadcrumb-item">
@@ -49,7 +49,21 @@ export default {
     const defaultPath = props.path || router.currentRoute.value.path
     const defaultPathItems = defaultPath.split("/").slice(1)
 
+    function breadcrumbHome() {
+      const rootpath = router.currentRoute.value.path
+
+      if (rootpath.includes("super-club")) {
+        return "/super-club"
+      } else if (rootpath.includes("beach-club")) {
+        return "/beach-club"
+      }
+      return "/"
+    }
+
+    const homeLink = breadcrumbHome()
+
     return {
+      homeLink,
       isObjectPath,
       defaultPathItems,
     }

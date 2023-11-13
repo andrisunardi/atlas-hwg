@@ -1,8 +1,10 @@
 <script lang="ts" setup>
-import { useScrollAnim } from "@/hooks/useScrollAnim"
-
 import { Swiper, SwiperSlide } from "swiper/vue"
 import "swiper/css"
+import { useModal } from "vue-final-modal"
+
+import { useScrollAnim } from "@/hooks/useScrollAnim"
+import ModalEvents from "@/components/global/modal-events.vue"
 
 const { data } = defineProps({
   data: {
@@ -13,12 +15,53 @@ const { data } = defineProps({
 
 const [target, anim] = useScrollAnim()
 
-const dataLayer = (data: object) => {
+const selectedData = ref({
+  img: "/img/whats-on/img_whatson-card.jpg",
+  date: "SAT, 6 AUG 2023",
+  title: "Alan Walker",
+  content: {
+    type: "single-date",
+    place: "ATLAS BEACH CLUB",
+    description:
+      "Ain’t no comeback like the comeback of the phenomenon world-class DJ, Alan Walker. Are you ready to witness his comeback performance on paradise island?",
+    button: {
+      text: "Reserve",
+      link: "https://www.google.com",
+    },
+  },
+})
+
+const { open, close } = useModal({
+  component: ModalEvents,
+  attrs: computed(() => {
+    return {
+      img: selectedData.value?.img,
+      title: selectedData.value?.title,
+      date: selectedData.value?.date,
+      type: selectedData.value?.content.type,
+      events: selectedData.value?.content?.events,
+      place: selectedData.value?.content?.place,
+      description: selectedData.value?.content?.description,
+      buttonText: selectedData.value?.content?.button.text,
+      buttonLink: selectedData.value?.content?.button.link,
+      onConfirm() {
+        close()
+      },
+    }
+  }),
+  slots: {
+    default: "<p>The content of the modal</p>",
+  },
+})
+
+const cardClick = (data: object) => {
   window.dataLayer.push({
     event: "click_upcoming_event",
     content_title: data.title,
     content_date: data.label,
   })
+
+  open()
 }
 </script>
 
@@ -38,7 +81,6 @@ const dataLayer = (data: object) => {
           size=""
           :class-name="['py-0', anim(2)]"
           :link="data.button.link"
-          target="_blank"
         >
           {{ data.button.text }}
         </AntiButton>
@@ -57,16 +99,18 @@ const dataLayer = (data: object) => {
         <swiper-slide v-for="(item, i) in data.events" :key="i">
           <AntiCard
             variant="boxless"
-            :class-name="['card-events', anim(4, 'revealBlockInUp')]"
+            :class-name="[
+              'card-events cursor-pointer',
+              anim(4, 'revealBlockInUp'),
+            ]"
             :img="item.img"
             card-body-class-name="py-2"
             :title="item.title"
             title-class-name="text-uppercase text-secondary"
             :label="item.label"
-            label-class-name="text-uppercase text-dark font-size-14px"
+            label-class-name="text-uppercase font-size-14px"
             img-ratio="r-1-1"
-            :link="item.link"
-            @click="dataLayer(item)"
+            @click="cardClick(item)"
           >
             <ul :class="['label-list', item.theme]">
               <li
