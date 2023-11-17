@@ -214,7 +214,10 @@
         }
       }
       .about-button {
-        display: block;
+        a {
+          margin-bottom: 0.5rem;
+          display: block;
+        }
         @media (min-width: grid.$md) {
           display: flex;
           gap: 2rem;

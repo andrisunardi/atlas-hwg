@@ -43,7 +43,7 @@ export const privateEventsEventsData = () => {
       {
         text: "Download Brochure",
         variant: "link",
-        url: "/",
+        url: "https://atlasbeachfest.s3.ap-southeast-3.amazonaws.com/menu/8001/CIGAR.pdf",
       },
     ],
     listEvents: [

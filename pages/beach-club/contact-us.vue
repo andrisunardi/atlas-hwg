@@ -6,16 +6,8 @@ import {
   contactUsListData,
 } from "@/data/beach-club/contact-us"
 
-import { useGlobalStore } from "@/store/global"
-
-const store = useGlobalStore()
-
-onMounted(() => {
-  store.navbarAlt = true
-})
-
-onUnmounted(() => {
-  store.navbarAlt = false
+definePageMeta({
+  layout: "default-alt",
 })
 </script>
 <template>

@@ -130,10 +130,10 @@ export const homeRsvpData = () => {
 
 export const homeMenuData = () => {
   return {
-    button: {
-      title: "View All",
-      link: "https://menu.atlasbeachfest.com",
-    },
+    // button: {
+    //   title: "View All",
+    //   link: "https://menu.atlasbeachfest.com",
+    // },
     list: [
       {
         img: "/img/home/menu/menu-1.jpg",

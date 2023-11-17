@@ -40,12 +40,12 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
         class="img-fluid img-gfx"
         alt="gfx"
       />
-      <div class="container h-100 py-main">
+      <div class="container modal-container h-100">
         <div class="row row-5">
           <div class="col-md-5 col-left">
             <AntiRatioImage
               :src="img"
-              alt="blue pearl"
+              alt="promo"
               ratio="r-316-499"
               class="img-fluid mb-4"
             />

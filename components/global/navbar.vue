@@ -6,7 +6,7 @@ import { useGlobalStore } from "@/store/global"
 import { superClubMenu, beachClubMenu, defaultMenu } from "@/components/data"
 import { onClickOutside } from "@vueuse/core"
 
-defineProps({
+const props = defineProps({
   navbarAlt: {
     type: Boolean,
     default: false,
@@ -14,11 +14,12 @@ defineProps({
 })
 
 const router = useRouter()
-const path = router.currentRoute.value.path
 const store = useGlobalStore()
 const mobileNav = ref(false)
 const dropdownNav = ref(false)
 const dropdownRef = ref(null)
+
+const path = router.currentRoute.value.path
 
 const navState = computed(() => {
   return store // Access the global state
@@ -91,6 +92,12 @@ function handleTimeInterval() {
   }, 1000)
 }
 
+const isActive = (routePath: string) => {
+  const newActive = computed(() => router.currentRoute.value.path === routePath)
+
+  return newActive.value
+}
+
 onClickOutside(dropdownRef, () => (dropdownNav.value = false))
 </script>
 
@@ -128,7 +135,11 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
               :key="i"
               class="nav-item"
             >
-              <AntiButton variant="link" class="nav-button" :link="item.link">
+              <AntiButton
+                variant="link"
+                :class="['nav-button', isActive(item.link) ? 'active' : '']"
+                :link="item.link"
+              >
                 {{ item.title }}
               </AntiButton>
             </li>
