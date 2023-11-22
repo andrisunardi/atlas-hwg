@@ -21,6 +21,8 @@
 @use "pages/faq";
 @use "pages/super-club";
 
+@use "pages/reservation";
+
 // components override
 @use "components/buttons";
 @use "components/forms";
@@ -43,6 +45,10 @@ p,
 
 .font-size-14px {
   font-size: 14px;
+}
+
+.font-size-12px {
+  font-size: 12px;
 }
 
 .cursor-pointer {
@@ -402,3 +408,7 @@ p,
 //     }
 //   }
 // }
+
+.bd-reservation {
+  background-color: var(--gray-20);
+}

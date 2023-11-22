@@ -1,0 +1,58 @@
+.sc-reservation-landing {
+  .reservation-title {
+    color: var(--secondary);
+  }
+  .plan-menu {
+    margin-top: 1rem;
+    .menu-item {
+      height: 200px;
+      width: 100%;
+      background-color: var(--white);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      .menu-body {
+        position: relative;
+        &::after {
+          font-family: "Anti Icons Regular";
+          content: "\e907";
+          position: absolute;
+          right: 1rem;
+          top: 50%;
+          transform: translateY(-50%);
+          color: var(--primary);
+          font-size: 1.75rem;
+        }
+        .menu-title {
+          color: var(--secondary);
+          text-transform: uppercase;
+          margin-bottom: 0;
+        }
+        .menu-desc {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+  .form-wrapper {
+    margin-top: 3rem;
+    .form-title {
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .form-body {
+      .login-link {
+        text-transform: capitalize;
+        padding: 0;
+      }
+    }
+  }
+  .booking-info {
+    background-color: var(--white);
+    padding: 1rem;
+    h5 {
+      text-transform: uppercase;
+    }
+  }
+}

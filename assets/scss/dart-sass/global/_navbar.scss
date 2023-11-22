@@ -394,3 +394,36 @@
     }
   }
 }
+
+.navbar-reservation {
+  background-color: var(--white);
+  .container {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    .col-left {
+      .navbar-img {
+        max-width: 115px;
+        object-fit: contain;
+      }
+    }
+    .col-right {
+      .list-nav {
+        height: 100%;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        padding-left: 0;
+        margin-bottom: 0;
+        .nav-item {
+          .nav-button {
+            text-transform: capitalize;
+            color: var(--dark);
+          }
+        }
+      }
+    }
+  }
+}
