@@ -40,7 +40,7 @@ const submitForm = () => {
 
 <template>
   <div>
-    <section class="sc-reservation-landing py-main">
+    <section class="sc-reservation-landing">
       <div class="container">
         <div class="row">
           <div class="col-lg-6">
@@ -50,10 +50,36 @@ const submitForm = () => {
         </div>
         <div class="row plan-menu">
           <div v-for="(item, i) in menuList" class="col-md-4" :key="i">
-            <div class="menu-item">
+            <!-- Give class "selected" for menu that has been selected -->
+            <div :class="['menu-item', i === 0 ? 'selected' : '']">
+              <!-- ********** Oranment for menu that has been selected ********** -->
+              <div v-if="i === 0" class="check-icon">
+                <div class="check-wrapper">
+                  <i class="ail ai-check" />
+                </div>
+              </div>
+              <AntiImage
+                v-if="i === 0"
+                src="/img/reservation/img_reservation-menu.png"
+                alt="gfx"
+                class-name="img-fluid menu-gfx"
+              />
+              <AntiButton v-if="i === 0" variant="link" class-name="btn-edit">
+                Edit
+              </AntiButton>
+              <!-- ********** Oranment for menu that has been selected ********** -->
               <div class="menu-body">
-                <h2 class="menu-title">{{ item.title }}</h2>
-                <p class="menu-desc">{{ item.desc }}</p>
+                <div class="row row-0">
+                  <div
+                    :class="['col-12 col-title', i === 0 ? 'order-last' : '']"
+                  >
+                    <h2 class="menu-title">{{ item.title }}</h2>
+                    <div class="table-name">MS-14</div>
+                  </div>
+                  <div class="col-12">
+                    <p class="menu-desc mb-0">{{ item.desc }}</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -63,7 +89,7 @@ const submitForm = () => {
           <p>Review your booking before you proceed to payment</p>
           <div class="row">
             <div class="col-lg-6">
-              <div class="form-body">
+              <div class="form-body pb-main">
                 <h5 class="text-uppercase">Contact Details</h5>
                 <p class="d-flex align-items-center">
                   <nuxt-link class="btn btn-link login-link pr-1">
@@ -141,11 +167,72 @@ const submitForm = () => {
             </div>
             <div class="offset-lg-1 col-lg-5">
               <div class="booking-info">
-                <h5>Your Booking</h5>
-                <p class="font-size-14px text-muted mb-0">
+                <h6 class="booking-title mb-0">Your Booking</h6>
+                <!-- ********** State when the booking isn't set yet ********** -->
+                <!-- <p class="font-size-14px text-muted mb-0">
                   Your booking summary will show up here after you fill up your
                   visit plan
-                </p>
+                </p> -->
+                <!-- ********** State when the booking isn't set yet ********** -->
+                <div class="booking-detail">
+                  <div class="booking-place-time py-3">
+                    <div class="place-time-item">
+                      <img
+                        src="/img/reservation/img_reservation-location.svg"
+                        alt="location"
+                        class="img-fluid"
+                      />
+                      <p class="mb-0">Atlas Beach Club</p>
+                    </div>
+                    <div class="place-time-item">
+                      <img
+                        src="/img/reservation/img_reservation-calendar.svg"
+                        alt="calendar"
+                        class="img-fluid"
+                      />
+                      <p class="mb-0">Sun, 14 December 2023</p>
+                    </div>
+                  </div>
+                  <div class="booking-list">
+                    <div class="booking-item mb-3">
+                      <div class="col-left">
+                        <AntiImage
+                          src="/img/reservation/img_reservation-booking.jpg"
+                          class-name="img-fluid"
+                          alt="image"
+                        />
+                        <div class="body-wrapper">
+                          <p class="font-size-14px mb-1">
+                            MID SECTION (FOR 4 PEOPLE)
+                          </p>
+                          <h5 class="mb-1">Regular B (MS-14)</h5>
+                          <p class="font-size-14px mb-0">x1</p>
+                        </div>
+                      </div>
+                      <div class="col-right">
+                        <h5 class="font-weight-normal mb-0">IDR4.000.000</h5>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="booking-total mb-3">
+                    <h5 class="font-weight-normal mb-0">Subtotal**</h5>
+                    <h4 class="text-secondary mb-0">IDR.4.000.000</h4>
+                  </div>
+                  <div class="additional-info mb-3">
+                    <div class="info-wrapper">
+                      YOU MAY GET 400 HWG POINTS FROM THIS BOOKING
+                    </div>
+                  </div>
+                  <hr class="my-4" />
+                  <div class="booking-total mb-3">
+                    <h5 class="font-weight-normal mb-0">Down Payment</h5>
+                    <h4 class="mb-0">IDR.2.000.000</h4>
+                  </div>
+                  <div class="info">
+                    <p class="mb-0">*Minimum charge/spending</p>
+                    <p class="mb-0">**Before 10% service fee and 10% tax</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
