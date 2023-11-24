@@ -19,6 +19,7 @@ import "swiper/css/navigation"
 import GlobalNavbar from "@/components/global/navbar.vue"
 import GlobalFooter from "@/components/global/footer.vue"
 import GlobalLoader from "@/components/global/loader.vue"
+import initSmoothScrolling from "@/hooks/useSmoothScrolling"
 import { computed, onMounted } from "vue"
 import { useGlobalStore } from "@/store/global"
 
@@ -29,6 +30,7 @@ const loaderState = computed(() => {
 })
 
 onMounted(() => {
+  initSmoothScrolling()
   document.documentElement.style.setProperty("--primary", "#12C9D3")
   document.documentElement.style.setProperty("--secondary", "#374299")
   document.documentElement.style.setProperty("--modal-bg", "#ffffff")

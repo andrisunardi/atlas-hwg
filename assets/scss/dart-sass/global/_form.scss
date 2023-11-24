@@ -24,22 +24,46 @@
   // }
 }
 
+.form {
+  input,
+  textarea {
+    width: 100%;
+    border: 1px solid var(--gray-100);
+    border-radius: 4px;
+    padding: 0.5rem 0.75rem;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+}
+
 .v-select {
+  margin-bottom: 1rem;
   .vs__dropdown-toggle {
     border: 1px solid var(--gray-100);
-    border-radius: 0;
+    background-color: var(--white);
+    border-radius: 4px;
     padding: 0;
+
     input {
       padding: 0;
       width: unset;
       margin-top: 0;
       border: none;
+      margin-bottom: 0;
+      &::placeholder {
+        color: black;
+        opacity: 0.5; /* Firefox */
+      }
+      &:focus {
+        outline-color: rgba(black, 0.05);
+      }
     }
   }
   .vs__selected-options {
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 0.75rem;
   }
   .vs__selected {
+    // color: var(--white);
     padding: 0;
     margin: 0;
   }
