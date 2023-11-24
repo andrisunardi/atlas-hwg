@@ -1,22 +1,63 @@
 <script setup>
+import { useModal } from "vue-final-modal"
 import vSelect from "vue-select"
+
+import ModalDate from "@/components/global/modal-reservation-date.vue"
+import ModalSection from "@/components/global/modal-reservation-section.vue"
+import ModalPackage from "@/components/global/modal-reservation-package.vue"
 
 definePageMeta({
   layout: "reservation",
+})
+
+const { open: openDate, close: closeDate } = useModal({
+  component: ModalDate,
+  attrs: computed(() => {
+    return {
+      onConfirm() {
+        closeDate()
+      },
+    }
+  }),
+})
+
+const { open: openSection, close: closeSection } = useModal({
+  component: ModalSection,
+  attrs: computed(() => {
+    return {
+      onConfirm() {
+        closeSection()
+      },
+    }
+  }),
+})
+
+const { open: openPackage, close: closePackage } = useModal({
+  component: ModalPackage,
+  attrs: computed(() => {
+    return {
+      onConfirm() {
+        closePackage()
+      },
+    }
+  }),
 })
 
 const menuList = [
   {
     title: "Choose Date",
     desc: "You can only book for 7 days from today",
+    func: () => openDate(),
   },
   {
     title: "Choose Section",
     desc: "Pick where you’ll enjoy the view and party",
+    func: () => openSection(),
   },
   {
     title: "Choose Package",
     desc: "Pick the most suitable package for you",
+    func: () => openPackage(),
   },
 ]
 
@@ -51,7 +92,10 @@ const submitForm = () => {
         <div class="row plan-menu">
           <div v-for="(item, i) in menuList" class="col-md-4" :key="i">
             <!-- Give class "selected" for menu that has been selected -->
-            <div :class="['menu-item', i === 0 ? 'selected' : '']">
+            <div
+              @click="item.func"
+              :class="['menu-item', i === 0 ? 'selected' : '']"
+            >
               <!-- ********** Oranment for menu that has been selected ********** -->
               <div v-if="i === 0" class="check-icon">
                 <div class="check-wrapper">
@@ -195,21 +239,26 @@ const submitForm = () => {
                   </div>
                   <div class="booking-list">
                     <div class="booking-item mb-3">
-                      <div class="col-left">
+                      <div class="col-left w-100">
                         <AntiImage
                           src="/img/reservation/img_reservation-booking.jpg"
                           class-name="img-fluid"
                           alt="image"
                         />
-                        <div class="body-wrapper">
+                        <div class="body-wrapper w-100">
                           <p class="font-size-14px mb-1">
                             MID SECTION (FOR 4 PEOPLE)
                           </p>
                           <h5 class="mb-1">Regular B (MS-14)</h5>
-                          <p class="font-size-14px mb-0">x1</p>
+                          <div class="w-100 d-flex justify-content-between">
+                            <p class="font-size-14px mb-0">x1</p>
+                            <p class="font-size-14px mb-0 d-md-none">
+                              IDR4.000.000
+                            </p>
+                          </div>
                         </div>
                       </div>
-                      <div class="col-right">
+                      <div class="col-right d-none d-md-block">
                         <h5 class="font-weight-normal mb-0">IDR4.000.000</h5>
                       </div>
                     </div>

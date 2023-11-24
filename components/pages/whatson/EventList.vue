@@ -29,9 +29,6 @@ const { open, close } = useModal({
       },
     }
   }),
-  slots: {
-    default: "<p>The content of the modal</p>",
-  },
 })
 
 const clickCard = (data: any) => {
