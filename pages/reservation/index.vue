@@ -5,6 +5,7 @@ import vSelect from "vue-select"
 import ModalDate from "@/components/global/modal-reservation-date.vue"
 import ModalSection from "@/components/global/modal-reservation-section.vue"
 import ModalPackage from "@/components/global/modal-reservation-package.vue"
+import ReservationStep from "@/components/global/reservation-step.vue"
 
 definePageMeta({
   layout: "reservation",
@@ -87,6 +88,9 @@ const submitForm = () => {
           <div class="col-lg-6">
             <h1 class="reservation-title">PLAN YOUR VISIT</h1>
             <p>You are one step away from partying at Atlas Beach Club</p>
+          </div>
+          <div class="col-lg-6 position-relative">
+            <ReservationStep :active="0" />
           </div>
         </div>
         <div class="row plan-menu">
@@ -209,7 +213,7 @@ const submitForm = () => {
                 </form>
               </div>
             </div>
-            <div class="offset-lg-1 col-lg-5">
+            <div class="offset-lg-1 col-lg-5 position-relative">
               <div class="booking-info">
                 <h6 class="booking-title mb-0">Your Booking</h6>
                 <!-- ********** State when the booking isn't set yet ********** -->
@@ -280,6 +284,20 @@ const submitForm = () => {
                   <div class="info">
                     <p class="mb-0">*Minimum charge/spending</p>
                     <p class="mb-0">**Before 10% service fee and 10% tax</p>
+                  </div>
+                </div>
+              </div>
+              <div class="checkout-wrapper">
+                <div class="row">
+                  <div class="col-7">
+                    <p class="mb-1">Down Payment</p>
+                    <h4>IDR2.000.000</h4>
+                    <p class="font-size-12px mb-0">Subtotal IDR4.000.000</p>
+                  </div>
+                  <div class="col-5 col-right">
+                    <AntiButton variant="primary" class-name="btn-block">
+                      Check Out
+                    </AntiButton>
                   </div>
                 </div>
               </div>
