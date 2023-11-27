@@ -203,7 +203,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
               <AntiButton
                 variant="outline-light"
                 class="btn-navbar"
-                link="https://reservation.atlasbeachfest.com/"
+                link="/reservation"
               >
                 Reserve
               </AntiButton>
