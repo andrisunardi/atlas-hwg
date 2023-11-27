@@ -1,9 +1,22 @@
 <script setup lang="ts">
-import { VueFinalModal } from "vue-final-modal"
+import { VueFinalModal, useModal } from "vue-final-modal"
+
+import ModalTable from "@/components/global/modal-reservation-table.vue"
 
 const emit = defineEmits<{
   (e: "confirm"): void
 }>()
+
+const { open: openTable, close: closeTable } = useModal({
+  component: ModalTable,
+  attrs: computed(() => {
+    return {
+      onConfirm() {
+        closeTable()
+      },
+    }
+  }),
+})
 
 const sectionList = [
   {
@@ -82,6 +95,7 @@ const sectionList = [
                 img="/img/reservation/img_reservation-section.jpg"
                 title="Mid Section regular A"
                 title-class-name="h5"
+                @click="openTable"
               >
                 <div class="people-info">
                   <img

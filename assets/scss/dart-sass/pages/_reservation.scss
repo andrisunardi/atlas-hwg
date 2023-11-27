@@ -107,6 +107,16 @@
           }
         }
       }
+      &.disabled {
+        background-color: var(--gray-70);
+        filter: grayscale(1);
+        cursor: default;
+        .menu-body {
+          &::after {
+            right: 1rem !important;
+          }
+        }
+      }
     }
   }
   .form-wrapper {
@@ -303,6 +313,7 @@
         font-size: 1.5rem;
       }
     }
+
     .modal-title {
       text-transform: uppercase;
       color: var(--secondary);
@@ -544,6 +555,9 @@
           margin-bottom: 0.25rem;
         }
       }
+      &.disabled {
+        filter: grayscale(1);
+      }
     }
     .voucher-list {
       padding-left: 0;
@@ -664,6 +678,101 @@
         top: 50%;
         transform: translateY(-50%);
         color: var(--secondary);
+      }
+    }
+    .choose-table {
+      .col-left {
+        .table-selected-info {
+          position: relative;
+          background-image: url("/img/home/about/Atlas-Beach-Fest.jpg");
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;
+          width: 100%;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          padding: 1rem;
+          color: var(--white);
+          @media (max-width: grid.$md) {
+            padding-bottom: 2rem;
+          }
+          &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: rgb(18, 18, 18);
+            background: linear-gradient(
+              0deg,
+              rgba(18, 18, 18, 0.5) 0%,
+              rgba(18, 18, 18, 0) 50%
+            );
+          }
+        }
+      }
+      .col-right {
+        padding: 1rem;
+        .table-title {
+          text-transform: uppercase;
+          color: var(--secondary);
+        }
+        .table-status {
+          display: flex;
+          gap: 1rem;
+          .status-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            .color {
+              width: 24px;
+              height: 24px;
+              &.on-hold {
+                background-color: #fffbda;
+              }
+              &.sold-out {
+                background-color: var(--danger);
+              }
+              &.selected {
+                background-color: var(--white);
+                border: 2px solid var(--primary);
+              }
+            }
+          }
+        }
+        .table-list {
+          .table-item {
+            border: 1px solid var(--gray-100);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.75rem;
+            font-size: 14px;
+            &.on-hold {
+              background-color: #fffbda;
+            }
+            &.sold-out {
+              background-color: var(--danger);
+              color: var(--white);
+            }
+            &.selected {
+              background-color: var(--white);
+              border: 2px solid var(--primary);
+            }
+          }
+        }
+      }
+    }
+    &.modal-table {
+      .close {
+        @media (max-width: grid.$md) {
+          i {
+            color: var(--white);
+          }
+        }
       }
     }
   }
@@ -802,6 +911,7 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            color: var(--dark);
           }
         }
       }

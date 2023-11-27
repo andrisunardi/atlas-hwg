@@ -98,7 +98,11 @@ const submitForm = () => {
             <!-- Give class "selected" for menu that has been selected -->
             <div
               @click="item.func"
-              :class="['menu-item', i === 0 ? 'selected' : '']"
+              :class="[
+                'menu-item',
+                i === 0 ? 'selected' : '',
+                i === 2 ? 'disabled' : '',
+              ]"
             >
               <!-- ********** Oranment for menu that has been selected ********** -->
               <div v-if="i === 0" class="check-icon">
@@ -122,7 +126,7 @@ const submitForm = () => {
                     :class="['col-12 col-title', i === 0 ? 'order-last' : '']"
                   >
                     <h2 class="menu-title">{{ item.title }}</h2>
-                    <div class="table-name">MS-14</div>
+                    <div v-if="i === 0" class="table-name">MS-14</div>
                   </div>
                   <div class="col-12">
                     <p class="menu-desc mb-0">{{ item.desc }}</p>
