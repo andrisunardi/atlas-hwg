@@ -21,7 +21,7 @@ const emit = defineEmits<{
         </AntiButton>
       </div>
       <div class="container">
-        <h2 class="h1 modal-title">Choose Package</h2>
+        <h2 class="h1 modal-title mb-3">Choose Package</h2>
         <div class="section-package mb-4">
           <AntiImage
             src="/img/about/bg_about-experiences-view.jpg"
@@ -87,7 +87,7 @@ const emit = defineEmits<{
               }"
             >
               <swiper-slide v-for="(item, i) in [...Array(3)]" :key="i">
-                <div class="package-card">
+                <div :class="['package-card', i === 2 ? 'disabled' : '']">
                   <div class="package-body mb-5">
                     <p class="mb-0">Silver Package</p>
                     <h4 class="text-secondary">IDR4.000.000</h4>
@@ -116,7 +116,10 @@ const emit = defineEmits<{
                       <p class="mb-0">2 bottles of your choice</p>
                     </div>
                   </div>
-                  <AntiButton variant="primary" class-name="btn-block">
+                  <AntiButton
+                    variant="primary"
+                    :class-name="['btn-block', i === 2 ? 'disabled' : '']"
+                  >
                     Book
                   </AntiButton>
                 </div>

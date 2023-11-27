@@ -107,6 +107,16 @@
           }
         }
       }
+      &.disabled {
+        background-color: var(--gray-70);
+        filter: grayscale(1);
+        cursor: default;
+        .menu-body {
+          &::after {
+            right: 1rem !important;
+          }
+        }
+      }
     }
   }
   .form-wrapper {
@@ -180,10 +190,114 @@
       }
     }
   }
+  .checkout-wrapper {
+    margin-top: 2rem;
+    @media (min-width: grid.$md) {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+    }
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--white);
+    border: 1px solid var(--gray-100);
+    .col-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+  .payment-wrapper {
+    background-color: var(--white);
+    padding: 1rem;
+    .verification-wrapper {
+      background-color: var(--cyan-light);
+      padding: 1rem;
+    }
+  }
+  .how-to-pay {
+    .pay-list {
+      padding-left: 0;
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      overflow: auto;
+      @media (min-width: grid.$md) {
+        flex-wrap: wrap;
+      }
+      .pay-item {
+        color: var(--gray-400);
+        border: 1px solid var(--gray-400);
+        background-color: var(--white);
+        padding: 6px 1rem;
+        border-radius: 50px;
+        transition: var(--transition-base);
+        text-wrap: nowrap;
+        cursor: pointer;
+        &:hover {
+          filter: brightness(95%);
+        }
+        &.active {
+          background-color: var(--primary);
+          color: var(--white);
+          border: 1px solid var(--primary);
+          font-weight: bold;
+        }
+      }
+    }
+  }
 }
 
 .bd-reservation {
   background-color: var(--gray-20);
+}
+
+.reservation-step {
+  background-color: var(--white);
+  border-radius: 50px;
+  padding: 1rem;
+  display: flex;
+  // overflow: visible;
+
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    &::after {
+      content: "";
+      width: 36px;
+      height: 1px;
+      margin-right: 1rem;
+      background-color: var(--gray-200);
+    }
+    &:last-child {
+      &::after {
+        width: 0;
+        height: 0px;
+        margin-right: 0;
+      }
+    }
+    .number {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid var(--gray-200);
+      border-radius: 50%;
+    }
+    p {
+      text-wrap: nowrap;
+    }
+    &.active {
+      font-weight: bold;
+      .number {
+        background-color: var(--primary);
+        color: var(--white);
+        border: 1px solid var(--primary);
+      }
+    }
+  }
 }
 
 .modal-reservation {
@@ -199,10 +313,15 @@
         font-size: 1.5rem;
       }
     }
+
     .modal-title {
       text-transform: uppercase;
       color: var(--secondary);
       margin-bottom: 0;
+      line-height: 32px;
+      @media (min-width: grid.$md) {
+        line-height: 46px;
+      }
     }
     .color-list {
       display: flex;
@@ -434,6 +553,388 @@
           display: flex;
           gap: 1rem;
           margin-bottom: 0.25rem;
+        }
+      }
+      &.disabled {
+        filter: grayscale(1);
+      }
+    }
+    .voucher-list {
+      padding-left: 0;
+      list-style: none;
+      height: 70vh;
+      overflow-y: auto;
+      .voucher-item {
+        border: 1px solid var(--gray-100);
+        margin-bottom: 1rem;
+        display: flex;
+        gap: 1rem;
+        .col-left {
+          min-width: 130px;
+        }
+        .col-right {
+          padding: 0.5rem;
+        }
+      }
+    }
+    .voucher-empty {
+      text-align: center;
+    }
+    .default-method {
+      margin-bottom: 2rem;
+      .payment-body {
+        position: relative;
+        background-color: var(--white);
+        border: 1px solid var(--gray-100);
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .col-left {
+          display: flex;
+          align-items: center;
+        }
+        .col-right {
+          .select {
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            border: 1px solid var(--secondary);
+            position: relative;
+            &.active {
+              &::after {
+                content: "";
+                position: absolute;
+                border-radius: 50%;
+                left: 50%;
+                top: 50%;
+                width: 18px;
+                height: 18px;
+                background-color: var(--secondary);
+                transform: translate(-50%, -50%);
+              }
+            }
+          }
+        }
+      }
+      .cashback-wrapper {
+        background-color: var(--gray-50);
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+    .method-group {
+      height: 50vh;
+      overflow: auto;
+      .method-list-wrapper {
+        .method-list {
+          padding-left: 0;
+          list-style: none;
+          .method-item {
+            border: 1px solid var(--gray-100);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            position: relative;
+            background-color: var(--white);
+            transition: var(--transition-base);
+            cursor: pointer;
+            &:hover {
+              filter: brightness(95%);
+            }
+            &::after {
+              font-family: "Anti Icons Regular";
+              content: "\e907";
+              position: absolute;
+              right: 1rem;
+              font-size: 1.5rem;
+              top: 50%;
+              transform: translateY(-50%);
+              color: var(--secondary);
+            }
+            img {
+              max-width: 60px;
+            }
+          }
+        }
+      }
+    }
+    .login-info {
+      padding: 1rem;
+      padding-right: 2.5rem;
+      background-color: var(--gray-100);
+      position: relative;
+      margin-bottom: 1rem;
+      &::after {
+        font-family: "Anti Icons Regular";
+        content: "\e907";
+        position: absolute;
+        right: 1rem;
+        font-size: 1.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--secondary);
+      }
+    }
+    .choose-table {
+      .col-left {
+        .table-selected-info {
+          position: relative;
+          background-image: url("/img/home/about/Atlas-Beach-Fest.jpg");
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;
+          width: 100%;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          padding: 1rem;
+          color: var(--white);
+          @media (max-width: grid.$md) {
+            padding-bottom: 2rem;
+          }
+          &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: rgb(18, 18, 18);
+            background: linear-gradient(
+              0deg,
+              rgba(18, 18, 18, 0.5) 0%,
+              rgba(18, 18, 18, 0) 50%
+            );
+          }
+        }
+      }
+      .col-right {
+        padding: 1rem;
+        .table-title {
+          text-transform: uppercase;
+          color: var(--secondary);
+        }
+        .table-status {
+          display: flex;
+          gap: 1rem;
+          .status-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            .color {
+              width: 24px;
+              height: 24px;
+              &.on-hold {
+                background-color: #fffbda;
+              }
+              &.sold-out {
+                background-color: var(--danger);
+              }
+              &.selected {
+                background-color: var(--white);
+                border: 2px solid var(--primary);
+              }
+            }
+          }
+        }
+        .table-list {
+          .table-item {
+            border: 1px solid var(--gray-100);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.75rem;
+            font-size: 14px;
+            &.on-hold {
+              background-color: #fffbda;
+            }
+            &.sold-out {
+              background-color: var(--danger);
+              color: var(--white);
+            }
+            &.selected {
+              background-color: var(--white);
+              border: 2px solid var(--primary);
+            }
+          }
+        }
+      }
+    }
+    &.modal-table {
+      .close {
+        @media (max-width: grid.$md) {
+          i {
+            color: var(--white);
+          }
+        }
+      }
+    }
+  }
+}
+
+.sc-reservation-confirm {
+  .voucher-wrapper {
+    margin-bottom: 2rem;
+    .voucher-body {
+      position: relative;
+      background-color: var(--white);
+      border: 1px solid var(--gray-100);
+      padding: 1rem;
+      display: flex;
+      gap: 1rem;
+      cursor: pointer;
+      transition: var(--transition-base);
+      &::after {
+        font-family: "Anti Icons Regular";
+        content: "\e907";
+        position: absolute;
+        right: 1rem;
+        font-size: 1.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--primary);
+      }
+      &:hover {
+        filter: brightness(95%);
+      }
+    }
+  }
+  .payment-method {
+    margin-bottom: 2rem;
+    .payment-body {
+      position: relative;
+      background-color: var(--white);
+      border: 1px solid var(--gray-100);
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      .col-left {
+        display: flex;
+        align-items: center;
+      }
+    }
+    .cashback-wrapper {
+      background-color: var(--gray-50);
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+}
+
+.form-credit {
+  label {
+    font-size: 14px;
+    color: var(--gray-400);
+  }
+  input {
+    color: var(--dark);
+    padding: 1rem;
+  }
+  .info-circle {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .supported-card {
+    display: flex;
+    gap: 1rem;
+  }
+}
+
+.sc-reservation-success {
+  background-image: url("/img/home/about/Atlas-Beach-Fest.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(black, 0.15);
+  }
+  .success-wrapper {
+    height: 100%;
+    .col-left {
+      color: var(--white);
+      .success-title {
+        text-transform: uppercase;
+        @media (min-width: grid.$md) {
+          line-height: 60px;
+          font-size: 60px;
+        }
+      }
+    }
+    .booking-info {
+      background-color: var(--white);
+      padding: 1rem;
+      h6 {
+        text-transform: uppercase;
+      }
+      .booking-detail {
+        .booking-place-time {
+          @media (min-width: grid.$md) {
+            display: flex;
+            gap: 2rem;
+          }
+          .place-time-item {
+            @media (max-width: grid.$md) {
+              margin-bottom: 0.5rem;
+            }
+            display: flex;
+            img {
+              padding-right: 0.5rem;
+            }
+          }
+        }
+      }
+      .booking-list {
+        .booking-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          .col-left {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--dark);
+          }
+        }
+      }
+      .booking-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .additional-info {
+        display: flex;
+        justify-content: flex-end;
+        .info-wrapper {
+          padding: 0.25rem;
+          border-radius: 4px;
+          background-color: #fff7e9;
+          color: var(--orange);
+          font-size: 12px;
+        }
+      }
+      .info {
+        p {
+          font-size: 12px;
+          color: var(--gray-500);
         }
       }
     }

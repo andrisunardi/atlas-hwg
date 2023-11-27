@@ -42,6 +42,12 @@ $btn-hover-bg-darken-custom: $btn-hover-bg-darken; // EDIT THIS AS NEEDED (Defau
   @include media-breakpoint-down(sm) {
     font-size: 12px;
   }
+  &.disabled {
+    cursor: default;
+    .el-block {
+      display: none;
+    }
+  }
 }
 // Toggle hover underline effect for link buttons
 
