@@ -197,6 +197,45 @@
       justify-content: center;
     }
   }
+  .payment-wrapper {
+    background-color: var(--white);
+    padding: 1rem;
+    .verification-wrapper {
+      background-color: var(--cyan-light);
+      padding: 1rem;
+    }
+  }
+  .how-to-pay {
+    .pay-list {
+      padding-left: 0;
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      overflow: auto;
+      @media (min-width: grid.$md) {
+        flex-wrap: wrap;
+      }
+      .pay-item {
+        color: var(--gray-400);
+        border: 1px solid var(--gray-400);
+        background-color: var(--white);
+        padding: 6px 1rem;
+        border-radius: 50px;
+        transition: var(--transition-base);
+        text-wrap: nowrap;
+        cursor: pointer;
+        &:hover {
+          filter: brightness(95%);
+        }
+        &.active {
+          background-color: var(--primary);
+          color: var(--white);
+          border: 1px solid var(--primary);
+          font-weight: bold;
+        }
+      }
+    }
+  }
 }
 
 .bd-reservation {
