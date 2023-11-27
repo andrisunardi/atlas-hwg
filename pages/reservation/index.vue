@@ -1,6 +1,7 @@
 <script setup>
 import { useModal } from "vue-final-modal"
 import vSelect from "vue-select"
+import { VueTelInput } from "vue-tel-input"
 
 import ModalDate from "@/components/global/modal-reservation-date.vue"
 import ModalSection from "@/components/global/modal-reservation-section.vue"
@@ -64,6 +65,7 @@ const menuList = [
 
 const formData = ref({
   name: "",
+  idNumber: "",
   mobileNumber: "",
   email: "",
   nationality: "",
@@ -162,6 +164,12 @@ const submitForm = () => {
                       />
                     </div>
                     <div class="col-md-12">
+                      <VueTelInput
+                        v-model="formData.mobileNumber"
+                        :inputOptions="{ placeholder: 'Mobile Number' }"
+                      />
+                    </div>
+                    <!-- <div class="col-md-12">
                       <input
                         v-model="formData.mobileNumber"
                         type="text"
@@ -170,7 +178,7 @@ const submitForm = () => {
                         placeholder="Mobile Number"
                         required
                       />
-                    </div>
+                    </div> -->
                     <div class="col-md-12">
                       <input
                         v-model="formData.email"
@@ -204,7 +212,7 @@ const submitForm = () => {
                         type="textarea"
                         id="message"
                         name="message"
-                        placeholder="Message (e.g. I want to know the rate for private event)"
+                        placeholder="Notes, e.g: I want my table as near as possible to the stage (optional)"
                         rows="5"
                         class="mb-1"
                         required
