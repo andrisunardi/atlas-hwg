@@ -92,7 +92,7 @@ const submitForm = () => {
             <p>You are one step away from partying at Atlas Beach Club</p>
           </div>
           <div class="col-lg-6 position-relative">
-            <ReservationStep :active="0" />
+            <ReservationStep :active="0" class="" />
           </div>
         </div>
         <div class="row plan-menu">
@@ -145,10 +145,8 @@ const submitForm = () => {
             <div class="col-lg-6">
               <div class="form-body pb-main">
                 <h5 class="text-uppercase">Contact Details</h5>
-                <p class="d-flex align-items-center">
-                  <nuxt-link class="btn btn-link login-link pr-1">
-                    Login
-                  </nuxt-link>
+                <p>
+                  <nuxt-link class="btn btn-link login-link"> Login </nuxt-link>
                   to gain points from your booking or continue as guest
                 </p>
                 <form class="form" @submit.prevent="submitForm">

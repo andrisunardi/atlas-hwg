@@ -1,0 +1,19 @@
+<template>
+  <NuxtLayout name="404">
+    <div>
+      <AntiCover
+        img="/img/home/about/Atlas-Beach-Fest.jpg"
+        img-height="h-vh-100 h-md-600px"
+        title-line1="OOPs, LOOKS LIKE"
+        title-line2="WE HIT A LITTLE BUMP!"
+        content-max-width="w-md-750px"
+        label=""
+        text="We can’t seem to find the page you’re looking for. Let’s get you back on track!"
+      >
+        <AntiButton variant="primary" class-name="mt-4" link="/">
+          Back to Home
+        </AntiButton>
+      </AntiCover>
+    </div>
+  </NuxtLayout>
+</template>
