@@ -42,13 +42,13 @@ const payList = [
         <div class="row">
           <div class="col-lg-6 position-relative">
             <div class="payment-wrapper">
-              <div class="row mb-5">
-                <div class="col-md-6">
+              <div class="row mb-4">
+                <div class="col-md-6 mb-3">
                   <h5 class="text-uppercase">TOTAL TO PAY</h5>
                   <h2 class="text-uppercase">IDR2.000.000</h2>
                 </div>
                 <div class="col-md-6">
-                  <h5 class="text-uppercase">PAYMENT METHOD</h5>
+                  <h5 class="text-uppercase mb-0">PAYMENT METHOD</h5>
                   <div class="d-flex align-items-center">
                     <img
                       src="/img/reservation/logo/bni.png"
