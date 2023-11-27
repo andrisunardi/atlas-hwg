@@ -268,6 +268,10 @@
       text-transform: uppercase;
       color: var(--secondary);
       margin-bottom: 0;
+      line-height: 32px;
+      @media (min-width: grid.$md) {
+        line-height: 46px;
+      }
     }
     .color-list {
       display: flex;
@@ -502,6 +506,127 @@
         }
       }
     }
+    .voucher-list {
+      padding-left: 0;
+      list-style: none;
+      height: 70vh;
+      overflow-y: auto;
+      .voucher-item {
+        border: 1px solid var(--gray-100);
+        margin-bottom: 1rem;
+        display: flex;
+        gap: 1rem;
+        .col-left {
+          min-width: 130px;
+        }
+        .col-right {
+          padding: 0.5rem;
+        }
+      }
+    }
+    .voucher-empty {
+      text-align: center;
+    }
+    .default-method {
+      margin-bottom: 2rem;
+      .payment-body {
+        position: relative;
+        background-color: var(--white);
+        border: 1px solid var(--gray-100);
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .col-left {
+          display: flex;
+          align-items: center;
+        }
+        .col-right {
+          .select {
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            border: 1px solid var(--secondary);
+            position: relative;
+            &.active {
+              &::after {
+                content: "";
+                position: absolute;
+                border-radius: 50%;
+                left: 50%;
+                top: 50%;
+                width: 18px;
+                height: 18px;
+                background-color: var(--secondary);
+                transform: translate(-50%, -50%);
+              }
+            }
+          }
+        }
+      }
+      .cashback-wrapper {
+        background-color: var(--gray-50);
+        padding: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+    .method-group {
+      height: 50vh;
+      overflow: auto;
+      .method-list-wrapper {
+        .method-list {
+          padding-left: 0;
+          list-style: none;
+          .method-item {
+            border: 1px solid var(--gray-100);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            position: relative;
+            background-color: var(--white);
+            transition: var(--transition-base);
+            cursor: pointer;
+            &:hover {
+              filter: brightness(95%);
+            }
+            &::after {
+              font-family: "Anti Icons Regular";
+              content: "\e907";
+              position: absolute;
+              right: 1rem;
+              font-size: 1.5rem;
+              top: 50%;
+              transform: translateY(-50%);
+              color: var(--secondary);
+            }
+            img {
+              max-width: 60px;
+            }
+          }
+        }
+      }
+    }
+    .login-info {
+      padding: 1rem;
+      padding-right: 2.5rem;
+      background-color: var(--gray-100);
+      position: relative;
+      margin-bottom: 1rem;
+      &::after {
+        font-family: "Anti Icons Regular";
+        content: "\e907";
+        position: absolute;
+        right: 1rem;
+        font-size: 1.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--secondary);
+      }
+    }
   }
 }
 
@@ -554,5 +679,26 @@
       justify-content: space-between;
       align-items: center;
     }
+  }
+}
+
+.form-credit {
+  label {
+    font-size: 14px;
+    color: var(--gray-400);
+  }
+  input {
+    color: var(--dark);
+    padding: 1rem;
+  }
+  .info-circle {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .supported-card {
+    display: flex;
+    gap: 1rem;
   }
 }

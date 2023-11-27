@@ -1,10 +1,35 @@
 <script setup>
 import { VueToggles } from "vue-toggles"
+import { useModal } from "vue-final-modal"
 
 import ReservationStep from "@/components/global/reservation-step.vue"
+import ModalVoucher from "@/components/global/modal-reservation-voucher.vue"
+import ModalPayment from "@/components/global/modal-reservation-payment.vue"
 
 definePageMeta({
   layout: "reservation",
+})
+
+const { open: openVoucher, close: closeVoucher } = useModal({
+  component: ModalVoucher,
+  attrs: computed(() => {
+    return {
+      onConfirm() {
+        closeVoucher()
+      },
+    }
+  }),
+})
+
+const { open: openPayment, close: closePayment } = useModal({
+  component: ModalPayment,
+  attrs: computed(() => {
+    return {
+      onConfirm() {
+        closePayment()
+      },
+    }
+  }),
 })
 </script>
 
@@ -34,7 +59,7 @@ definePageMeta({
             </div>
             <div class="voucher-wrapper">
               <h5 class="text-uppercase mb-3">Voucher</h5>
-              <div class="voucher-body">
+              <div class="voucher-body" @click="openVoucher">
                 <img
                   src="/img/reservation/icon/voucher.svg"
                   alt="voucher"
@@ -58,7 +83,9 @@ definePageMeta({
                   </div>
                 </div>
                 <div class="col-right">
-                  <AntiButton variant="outline-primary"> Change </AntiButton>
+                  <AntiButton variant="outline-primary" @click="openPayment">
+                    Change
+                  </AntiButton>
                 </div>
               </div>
               <div class="cashback-wrapper">
