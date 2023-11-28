@@ -1,9 +1,13 @@
 <script setup>
 import ReservationStep from "@/components/global/reservation-step.vue"
 
+import { useScrollAnim } from "@/hooks/useScrollAnim"
+
 definePageMeta({
   layout: "reservation",
 })
+
+const [target, anim] = useScrollAnim()
 
 const payList = [
   {
@@ -23,12 +27,13 @@ const payList = [
 
 <template>
   <div>
-    <section class="sc-reservation-landing sc-reservation-confirm">
+    <section class="sc-reservation-landing sc-reservation-confirm" ref="target">
+      <ReservationStep :active="2" :class="['d-md-none', anim(1)]" />
       <div class="container">
         <div class="row">
           <div class="col-lg-6">
-            <h1 class="reservation-title">PAYMENT</h1>
-            <p>
+            <h1 :class="['reservation-title', anim(2)]">PAYMENT</h1>
+            <p :class="[anim(3)]">
               Finish your payment before
               <span class="text-danger font-weight-bold">
                 20 Nov 2023, 20:00
@@ -36,12 +41,15 @@ const payList = [
             </p>
           </div>
           <div class="col-lg-6 position-relative">
-            <ReservationStep :active="2" />
+            <ReservationStep
+              :active="2"
+              :class="['d-none d-md-flex', anim(4)]"
+            />
           </div>
         </div>
         <div class="row">
           <div class="col-lg-6 position-relative">
-            <div class="payment-wrapper">
+            <div :class="['payment-wrapper', anim(5)]">
               <div class="row mb-4">
                 <div class="col-md-6 mb-3">
                   <h5 class="text-uppercase">TOTAL TO PAY</h5>

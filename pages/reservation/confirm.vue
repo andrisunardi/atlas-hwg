@@ -6,9 +6,13 @@ import ReservationStep from "@/components/global/reservation-step.vue"
 import ModalVoucher from "@/components/global/modal-reservation-voucher.vue"
 import ModalPayment from "@/components/global/modal-reservation-payment.vue"
 
+import { useScrollAnim } from "@/hooks/useScrollAnim"
+
 definePageMeta({
   layout: "reservation",
 })
+
+const [target, anim] = useScrollAnim()
 
 const { open: openVoucher, close: closeVoucher } = useModal({
   component: ModalVoucher,
@@ -35,77 +39,28 @@ const { open: openPayment, close: closePayment } = useModal({
 
 <template>
   <div>
-    <section class="sc-reservation-landing sc-reservation-confirm">
+    <section class="sc-reservation-landing sc-reservation-confirm" ref="target">
+      <ReservationStep :active="1" :class="['d-md-none', anim(1)]" />
       <div class="container">
         <div class="row">
           <div class="col-lg-6">
-            <h1 class="reservation-title">CONFIRM YOUR BOOKING</h1>
-            <p>Review your booking before you proceed to payment</p>
+            <h1 :class="['reservation-title', anim(1)]">
+              CONFIRM YOUR BOOKING
+            </h1>
+            <p :class="anim(2)">
+              Review your booking before you proceed to payment
+            </p>
           </div>
           <div class="col-lg-6 position-relative">
-            <ReservationStep :active="1" />
+            <ReservationStep
+              :active="1"
+              :class="['d-md-flex d-none', anim(3)]"
+            />
           </div>
         </div>
         <div class="row">
-          <div class="col-lg-6">
-            <div class="contact-details mb-4">
-              <h5 class="text-uppercase mb-3">CONTACT DETAILS</h5>
-
-              <p class="mb-1 font-weight-bold">Jennifer</p>
-              <p class="mb-0">+62 1234567890</p>
-              <p class="mb-0">jennifer@gmail.com</p>
-              <p>Indonesian</p>
-              <p>Notes: I want my table as near as possible to the stage</p>
-            </div>
-            <div class="voucher-wrapper">
-              <h5 class="text-uppercase mb-3">Voucher</h5>
-              <div class="voucher-body" @click="openVoucher">
-                <img
-                  src="/img/reservation/icon/voucher.svg"
-                  alt="voucher"
-                  class="img-fluid"
-                />
-                <p class="mb-0">Use voucher to get discounts</p>
-              </div>
-            </div>
-            <div class="payment-method">
-              <h5 class="text-uppercase mb-3">Voucher</h5>
-              <div class="payment-body">
-                <div class="col-left">
-                  <img
-                    src="/img/reservation/icon/payment.svg"
-                    class="img-fluid"
-                    alt="payment"
-                  />
-                  <div class="ml-3">
-                    <h6 class="mb-0">Holy Dollar</h6>
-                    <p class="mb-0 font-size-14px">Balance: 5.000.000</p>
-                  </div>
-                </div>
-                <div class="col-right">
-                  <AntiButton variant="outline-primary" @click="openPayment">
-                    Change
-                  </AntiButton>
-                </div>
-              </div>
-              <div class="cashback-wrapper">
-                <div>
-                  <p class="mb-0 font-size-14px text-muted">Use Cashback</p>
-                  <p class="mb-0 font-size-14px">Available Cashback: 500.000</p>
-                </div>
-                <VueToggles :width="50" checkedBg="#12C9D3" />
-              </div>
-            </div>
-            <AntiButton variant="primary" class-name="btn-block mb-3">
-              Proceed to Payment
-            </AntiButton>
-            <p class="text-center mb-5">
-              By proceeding to payment, I agree to
-              <nuxt-link to="/"> HWG Booking Terms and Conditions </nuxt-link>
-            </p>
-          </div>
-          <div class="offset-lg-1 col-lg-5 position-relative">
-            <div class="booking-info">
+          <div class="offset-lg-1 col-lg-5 order-md-last position-relative">
+            <div :class="['booking-info mb-4', anim(4)]">
               <h6 class="booking-title mb-0">Your Booking</h6>
               <div class="booking-detail">
                 <div class="booking-place-time py-3">
@@ -172,6 +127,66 @@ const { open: openPayment, close: closePayment } = useModal({
                 </div>
               </div>
             </div>
+          </div>
+          <div class="col-lg-6">
+            <div :class="['contact-details mb-4', anim(5)]">
+              <h5 class="text-uppercase mb-3">CONTACT DETAILS</h5>
+
+              <p class="mb-1 font-weight-bold">Jennifer</p>
+              <p class="mb-0">+62 1234567890</p>
+              <p class="mb-0">jennifer@gmail.com</p>
+              <p>Indonesian</p>
+              <p>Notes: I want my table as near as possible to the stage</p>
+            </div>
+            <div :class="['voucher-wrapper', anim(6)]">
+              <h5 class="text-uppercase mb-3">Voucher</h5>
+              <div class="voucher-body" @click="openVoucher">
+                <img
+                  src="/img/reservation/icon/voucher.svg"
+                  alt="voucher"
+                  class="img-fluid"
+                />
+                <p class="mb-0">Use voucher to get discounts</p>
+              </div>
+            </div>
+            <div :class="['payment-method', anim(7)]">
+              <h5 class="text-uppercase mb-3">Payment Method</h5>
+              <div class="payment-body">
+                <div class="col-left">
+                  <img
+                    src="/img/reservation/icon/payment.svg"
+                    class="img-fluid"
+                    alt="payment"
+                  />
+                  <div class="ml-3">
+                    <h6 class="mb-0">Holy Dollar</h6>
+                    <p class="mb-0 font-size-14px">Balance: 5.000.000</p>
+                  </div>
+                </div>
+                <div class="col-right">
+                  <AntiButton variant="outline-primary" @click="openPayment">
+                    Change
+                  </AntiButton>
+                </div>
+              </div>
+              <div class="cashback-wrapper">
+                <div>
+                  <p class="mb-0 font-size-14px text-muted">Use Cashback</p>
+                  <p class="mb-0 font-size-14px">Available Cashback: 500.000</p>
+                </div>
+                <VueToggles :width="50" checkedBg="#12C9D3" />
+              </div>
+            </div>
+            <AntiButton
+              variant="primary"
+              :class-name="['btn-block mb-3', anim(8)]"
+            >
+              Proceed to Payment
+            </AntiButton>
+            <p :class="['text-center mb-5', anim(9)]">
+              By proceeding to payment, I agree to
+              <nuxt-link to="/"> HWG Booking Terms and Conditions </nuxt-link>
+            </p>
           </div>
         </div>
       </div>

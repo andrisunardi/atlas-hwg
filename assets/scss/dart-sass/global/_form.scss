@@ -31,13 +31,19 @@
     border: 1px solid var(--gray-100);
     border-radius: 4px;
     padding: 0.5rem 0.75rem;
-    color: var(--white);
+    color: var(--dark);
     margin-bottom: 1rem;
+    &:focus-within {
+      outline: none !important;
+      box-shadow: inset 0 1px 1px #00000013, 0 0 8px #66afe999;
+      border-color: #66afe9;
+    }
   }
 }
 
 .v-select {
   margin-bottom: 1rem;
+
   .vs__dropdown-toggle {
     border: 1px solid var(--gray-100);
     background-color: var(--white);
@@ -50,6 +56,11 @@
       margin-top: 0;
       border: none;
       margin-bottom: 0;
+      &:focus-within {
+        outline: none;
+        box-shadow: none;
+        border-color: none;
+      }
       &::placeholder {
         color: black;
         opacity: 0.5; /* Firefox */
@@ -66,5 +77,63 @@
     // color: var(--white);
     padding: 0;
     margin: 0;
+  }
+}
+
+.vue-tel-input {
+  margin-bottom: 1rem;
+  background-color: var(--white);
+  border: 1px solid var(--gray-100) !important;
+  border-radius: 0px;
+  input {
+    border-radius: 0px;
+    margin-bottom: 0;
+    border: none;
+    padding: 0.5rem 1rem;
+    &:focus-within {
+      outline: none;
+      box-shadow: none;
+      border-color: none;
+    }
+  }
+  .vti__dropdown-list {
+    z-index: 100;
+  }
+}
+
+.bd-dark {
+  .form {
+    input,
+    textarea {
+      border: 1px solid var(--gray-100);
+      color: var(--white);
+      background-color: var(--dark);
+    }
+  }
+
+  .v-select {
+    .vs__dropdown-toggle {
+      border: 1px solid var(--gray-100);
+      background-color: var(--dark);
+
+      input {
+        border: 0px;
+        &::placeholder {
+          color: var(--white);
+        }
+        &:focus {
+          outline-color: rgba(white, 0.05);
+        }
+      }
+    }
+  }
+
+  .vue-tel-input {
+    background-color: var(--dark);
+    border: 1px solid var(--gray-100) !important;
+    input {
+      border: 0px;
+      color: var(--white);
+    }
   }
 }

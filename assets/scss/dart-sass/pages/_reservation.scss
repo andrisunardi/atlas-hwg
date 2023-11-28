@@ -120,7 +120,10 @@
     }
   }
   .form-wrapper {
-    margin-top: 3rem;
+    margin-top: 1.5rem;
+    @media (min-width: grid.$md) {
+      margin-top: 3rem;
+    }
     .form-title {
       text-transform: uppercase;
       color: var(--secondary);
@@ -130,6 +133,10 @@
         text-transform: capitalize;
         padding: 0;
       }
+    }
+    input,
+    textarea {
+      color: var(--dark);
     }
   }
   .booking-info {
@@ -254,10 +261,13 @@
 
 .reservation-step {
   background-color: var(--white);
-  border-radius: 50px;
   padding: 1rem;
   display: flex;
-  // overflow: visible;
+  overflow: auto;
+  margin-bottom: 1rem;
+  @media (min-width: grid.$md) {
+    border-radius: 50px;
+  }
 
   .step-item {
     display: flex;
@@ -855,23 +865,23 @@
   background-image: url("/img/home/about/Atlas-Beach-Fest.jpg");
   background-repeat: no-repeat;
   background-size: cover;
-  width: 100vw;
-  height: 100vh;
+  // width: 100vw;
+  // height: 100vh;
   position: relative;
-  &::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(black, 0.15);
-  }
+  // &::before {
+  //   content: "";
+  //   position: absolute;
+  //   left: 0;
+  //   top: 0;
+  //   width: 100%;
+  //   height: 100%;
+  //   background-color: rgba(black, 0.15);
+  // }
   .success-wrapper {
     height: 100%;
     .col-left {
-      color: var(--white);
       .success-title {
+        color: var(--white);
         text-transform: uppercase;
         @media (min-width: grid.$md) {
           line-height: 60px;
