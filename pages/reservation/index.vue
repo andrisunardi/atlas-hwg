@@ -69,7 +69,6 @@ const menuList = [
 
 const formData = ref({
   name: "",
-  idNumber: "",
   mobileNumber: "",
   email: "",
   nationality: "",
@@ -171,7 +170,6 @@ const submitForm = () => {
                         id="name"
                         name="name"
                         placeholder="Name"
-                        required
                       />
                     </div>
                     <div class="col-md-12">
@@ -187,7 +185,7 @@ const submitForm = () => {
                         id="mobileNumber"
                         name="mobileNumber"
                         placeholder="Mobile Number"
-                        required
+                        
                       />
                     </div> -->
                     <div class="col-md-12">
@@ -198,7 +196,6 @@ const submitForm = () => {
                         name="email"
                         placeholder="Email"
                         class="mb-1"
-                        required
                       />
                       <p class="text-muted font-size-12px">
                         Reservation confirmation will be sent to this email
@@ -214,7 +211,6 @@ const submitForm = () => {
                         placeholder="Nationality"
                         :searchable="false"
                         :clearable="false"
-                        required
                       />
                     </div>
                     <div class="col-md-12">
@@ -226,7 +222,6 @@ const submitForm = () => {
                         placeholder="Notes, e.g: I want my table as near as possible to the stage (optional)"
                         rows="5"
                         class="mb-1"
-                        required
                       />
                       <p class="text-muted font-size-12px">
                         Special request is subject to the host’ discretion
