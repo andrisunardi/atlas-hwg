@@ -186,7 +186,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
                     @click="toggleDropdownNav"
                     :key="i"
                   >
-                    <nuxt-link
+                    <a
                       :class="[
                         'list-item',
                         filteredNavbarTitle() === item.title ? 'active' : '',
@@ -194,7 +194,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
                       :href="item.url"
                     >
                       {{ item.title }}
-                    </nuxt-link>
+                    </a>
                   </li>
                 </ul>
               </div>
