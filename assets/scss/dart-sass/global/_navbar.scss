@@ -409,8 +409,11 @@
     padding-bottom: 1rem;
     .col-left {
       .navbar-img {
-        max-width: 115px;
         object-fit: contain;
+        max-width: 84px;
+        @media (min-width: grid.$md) {
+          max-width: 115px;
+        }
       }
     }
     .col-right {

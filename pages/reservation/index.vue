@@ -8,9 +8,13 @@ import ModalSection from "@/components/global/modal-reservation-section.vue"
 import ModalPackage from "@/components/global/modal-reservation-package.vue"
 import ReservationStep from "@/components/global/reservation-step.vue"
 
+import { useScrollAnim } from "@/hooks/useScrollAnim"
+
 definePageMeta({
   layout: "reservation",
 })
+
+const [target, anim] = useScrollAnim()
 
 const { open: openDate, close: closeDate } = useModal({
   component: ModalDate,
@@ -84,15 +88,21 @@ const submitForm = () => {
 
 <template>
   <div>
-    <section class="sc-reservation-landing">
+    <section class="sc-reservation-landing" ref="target">
+      <ReservationStep :active="0" :class="['d-md-none', anim(1)]" />
       <div class="container">
         <div class="row">
           <div class="col-lg-6">
-            <h1 class="reservation-title">PLAN YOUR VISIT</h1>
-            <p>You are one step away from partying at Atlas Beach Club</p>
+            <h1 :class="['reservation-title', anim(1)]">PLAN YOUR VISIT</h1>
+            <p :class="anim(2)">
+              You are one step away from partying at Atlas Beach Club
+            </p>
           </div>
           <div class="col-lg-6 position-relative">
-            <ReservationStep :active="0" class="" />
+            <ReservationStep
+              :active="0"
+              :class="['d-md-flex d-none', anim(3)]"
+            />
           </div>
         </div>
         <div class="row plan-menu">
@@ -102,6 +112,7 @@ const submitForm = () => {
               @click="item.func"
               :class="[
                 'menu-item',
+                anim(4 + i),
                 i === 0 ? 'selected' : '',
                 i === 2 ? 'disabled' : '',
               ]"
@@ -139,17 +150,19 @@ const submitForm = () => {
           </div>
         </div>
         <div class="form-wrapper">
-          <h2 class="h1 form-title">FILL IN YOUR DETAILS</h2>
-          <p>Review your booking before you proceed to payment</p>
+          <h2 :class="['h1 form-title', anim(7)]">FILL IN YOUR DETAILS</h2>
+          <p :class="['mb-5', anim(8)]">
+            Review your booking before you proceed to payment
+          </p>
           <div class="row">
             <div class="col-lg-6">
               <div class="form-body pb-main">
-                <h5 class="text-uppercase">Contact Details</h5>
-                <p>
+                <h5 :class="['text-uppercase', anim(9)]">Contact Details</h5>
+                <p :class="anim(10)">
                   <nuxt-link class="btn btn-link login-link"> Login </nuxt-link>
                   to gain points from your booking or continue as guest
                 </p>
-                <form class="form" @submit.prevent="submitForm">
+                <form :class="['form', anim(11)]" @submit.prevent="submitForm">
                   <div class="form-row">
                     <div class="col-12">
                       <input
@@ -224,7 +237,7 @@ const submitForm = () => {
               </div>
             </div>
             <div class="offset-lg-1 col-lg-5 position-relative">
-              <div class="booking-info">
+              <div :class="['booking-info', anim(12)]">
                 <h6 class="booking-title mb-0">Your Booking</h6>
                 <!-- ********** State when the booking isn't set yet ********** -->
                 <!-- <p class="font-size-14px text-muted mb-0">
@@ -297,7 +310,7 @@ const submitForm = () => {
                   </div>
                 </div>
               </div>
-              <div class="checkout-wrapper">
+              <div :class="['checkout-wrapper', anim(13)]">
                 <div class="row">
                   <div class="col-7">
                     <p class="mb-1">Down Payment</p>
