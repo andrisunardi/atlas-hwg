@@ -23,6 +23,32 @@ const colorList = [
     text: "Unavailable",
   },
 ]
+
+// let months = [
+//   "January",
+//   "February",
+//   "Maret",
+//   "April",
+//   "May",
+//   "June",
+//   "July",
+//   "August",
+//   "September",
+//   "October",
+//   "November",
+//   "December",
+// ]
+
+// let today = new Date()
+// let currentMonth = today.getMonth()
+// let currentYear = today.getFullYear()
+
+// let firstDay = new Date(currentYear, currentMonth).getDay()
+
+// console.log("today", today)
+// console.log("currentMonth", currentMonth)
+// console.log("currentYear", currentYear)
+// console.log("firstDay", firstDay)
 </script>
 
 <template>
