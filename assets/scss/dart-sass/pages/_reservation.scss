@@ -467,6 +467,81 @@
       }
     }
 
+    .filter-wrapper {
+      position: relative;
+      .filter-button {
+        cursor: pointer;
+        display: flex;
+        justify-content: flex-end;
+        text-transform: uppercase;
+        position: relative;
+        padding-right: 1rem;
+        margin-bottom: 1rem;
+        &::after {
+          content: "";
+          position: absolute;
+          right: 0rem;
+          top: 35%;
+          transform: translateY(-50%);
+          clip-path: polygon(50% 100%, 0 0, 100% 0);
+          width: 12px;
+          height: 8px;
+          background-color: var(--primary);
+        }
+        .filtered {
+          font-size: 12px;
+          font-weight: normal;
+        }
+      }
+      .filter-modal {
+        z-index: 100;
+        position: absolute;
+        right: 0;
+        top: 100%;
+        background-color: var(--white);
+        border: 1px solid var(--gray-100);
+        padding: 1rem;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition-base);
+        &.open {
+          opacity: 1;
+          visibility: visible;
+        }
+        .filter-row {
+          display: grid;
+          @media (min-width: grid.$md) {
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+          }
+          .filter-tab {
+            text-transform: uppercase;
+            font-size: 18px;
+          }
+          .filter-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.25rem 1rem;
+            margin-bottom: 1rem;
+            .checkbox-wrapper {
+              input {
+                margin-right: 0.25rem;
+              }
+              label {
+                margin-bottom: 0;
+              }
+            }
+          }
+          .range-input {
+            .range-label {
+              display: flex;
+              justify-content: space-between;
+            }
+          }
+        }
+      }
+    }
+
     .section-body {
       height: 75vh;
       overflow-y: auto;

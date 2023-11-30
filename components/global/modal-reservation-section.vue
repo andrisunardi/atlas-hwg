@@ -7,6 +7,8 @@ const emit = defineEmits<{
   (e: "confirm"): void
 }>()
 
+const openFilter = ref(false)
+
 const { open: openTable, close: closeTable } = useModal({
   component: ModalTable,
   attrs: computed(() => {
@@ -82,6 +84,88 @@ const sectionList = [
             {{ item.text }}
           </li>
         </ul>
+        <div class="filter-wrapper">
+          <div class="filter-button" @click="openFilter = !openFilter">
+            <h6>Filter <span class="filtered">(2)</span></h6>
+          </div>
+          <div :class="['filter-modal', openFilter ? 'open' : '']">
+            <div class="filter-row">
+              <div class="filter-col">
+                <h6 class="filter-tab">Guests</h6>
+                <label class="font-size-14px mb-1">ADULTS</label>
+                <div class="filter-list">
+                  <div class="checkbox-wrapper">
+                    <input
+                      type="checkbox"
+                      id="people"
+                      name="people"
+                      value="1-6"
+                    />
+                    <label for="people">1-6 people</label>
+                  </div>
+                  <div class="checkbox-wrapper">
+                    <input
+                      type="checkbox"
+                      id="people"
+                      name="people"
+                      value="6-10"
+                    />
+                    <label for="people">6-10 people</label>
+                  </div>
+                  <div class="checkbox-wrapper">
+                    <input
+                      type="checkbox"
+                      id="people"
+                      name="people"
+                      value="10+"
+                    />
+                    <label for="people">10+ people</label>
+                  </div>
+                </div>
+                <label class="font-size-14px mb-1">KIDS</label>
+                <div class="filter-list">
+                  <div class="checkbox-wrapper">
+                    <input
+                      type="checkbox"
+                      id="kids"
+                      name="kids"
+                      value="no kids"
+                    />
+                    <label for="kids">No kids</label>
+                  </div>
+                  <div class="checkbox-wrapper">
+                    <input
+                      type="checkbox"
+                      id="kids"
+                      name="kids"
+                      value="with kids"
+                    />
+                    <label for="kids">With kids</label>
+                  </div>
+                </div>
+              </div>
+              <div class="filter-col">
+                <h6 class="filter-tab">Budget</h6>
+                <div class="form">
+                  <input
+                    class="field-budget"
+                    type="text"
+                    id="budget"
+                    name="budget"
+                    placeholder="Insert Budget"
+                  />
+                  <input type="range" min="0" max="100" />
+                  <div class="range-input">
+                    <div class="range-label">
+                      <span>IDR 4,000,000</span>
+                      <span>IDR 25,000,000</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="section-body">
           <div class="row row-0">
             <div
