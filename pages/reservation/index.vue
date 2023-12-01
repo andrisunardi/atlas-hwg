@@ -14,7 +14,7 @@ definePageMeta({
   layout: "reservation",
 })
 
-const [target, anim] = useScrollAnim()
+const [target, anim] = useScrollAnim("fadeInUp", 0.15)
 
 const { open: openDate, close: closeDate } = useModal({
   component: ModalDate,
@@ -158,7 +158,7 @@ const submitForm = () => {
               <div class="form-body pb-main">
                 <h5 :class="['text-uppercase', anim(9)]">Contact Details</h5>
                 <p :class="anim(10)">
-                  <nuxt-link class="btn btn-link login-link"> Login </nuxt-link>
+                  <nuxt-link class="btn login-link"> Login </nuxt-link>
                   to gain points from your booking or continue as guest
                 </p>
                 <form :class="['form', anim(11)]" @submit.prevent="submitForm">
@@ -194,7 +194,7 @@ const submitForm = () => {
                         type="email"
                         id="email"
                         name="email"
-                        placeholder="Email"
+                        placeholder="E-mail"
                         class="mb-1"
                       />
                       <p class="text-muted font-size-12px">
@@ -287,7 +287,7 @@ const submitForm = () => {
                   </div>
                   <div class="booking-total mb-3">
                     <h5 class="font-weight-normal mb-0">Subtotal**</h5>
-                    <h4 class="text-secondary mb-0">IDR.4.000.000</h4>
+                    <h4 class="text-secondary mb-0">IDR4.000.000</h4>
                   </div>
                   <div class="additional-info mb-3">
                     <div class="info-wrapper">
@@ -297,7 +297,7 @@ const submitForm = () => {
                   <hr class="my-4" />
                   <div class="booking-total mb-3">
                     <h5 class="font-weight-normal mb-0">Down Payment</h5>
-                    <h4 class="mb-0">IDR.2.000.000</h4>
+                    <h4 class="mb-0">IDR2.000.000</h4>
                   </div>
                   <div class="info">
                     <p class="mb-0">*Minimum charge/spending</p>

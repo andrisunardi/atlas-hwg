@@ -135,7 +135,7 @@ const colorList = [
                   <td>
                     <div class="date-wrapper running-low">
                       <span class="date-number">7</span>
-                      <span class="date-text">Running Low</span>
+                      <span class="date-text">RUNNING LOW🔥</span>
                     </div>
                   </td>
                 </tr>
