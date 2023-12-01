@@ -71,10 +71,20 @@ const sectionList = [
       </div>
       <div class="container">
         <h2 class="h1 modal-title">Choose Section</h2>
-        <p>
-          Pick your spot and entry time for when you’ll enjoy the view and
-          party.
-        </p>
+        <div class="d-lg-flex justify-content-between">
+          <p>
+            Pick your spot and entry time for when you’ll enjoy the view and
+            party.
+          </p>
+          <button class="btn d-flex p-0 mb-3" v-tooltip="'Tooltip here.'">
+            <img
+              src="/img/common/img_icon-info-round.svg"
+              class="img-fluid mr-2"
+              alt="info"
+            />
+            <h6 class="mb-0 text-secondary">About Entry Time</h6>
+          </button>
+        </div>
         <ul class="section-list">
           <li
             v-for="(item, i) in sectionList"
