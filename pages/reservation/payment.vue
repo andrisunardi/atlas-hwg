@@ -23,6 +23,15 @@ const payList = [
     value: "internet-banking",
   },
 ]
+
+const copyFunc = async () => {
+  try {
+    await navigator.clipboard.writeText("12345678901234567890")
+    useNuxtApp().$toast["success"]("<b>VA number has been copied!</b>")
+  } catch ($e) {
+    alert("Cannot copy")
+  }
+}
 </script>
 
 <template>
@@ -69,7 +78,16 @@ const payList = [
               </div>
               <div class="mb-3">
                 <h5 class="text-uppercase">virtual account number</h5>
-                <h2>12345678901234567890</h2>
+                <h2>
+                  12345678901234567890
+                  <button class="btn p-0" @click="copyFunc">
+                    <img
+                      src="/img/common/img_icon-copy.svg"
+                      alt="copy"
+                      class="img-fluid"
+                    />
+                  </button>
+                </h2>
               </div>
               <div class="verification-wrapper">
                 <p class="mb-0 text-muted">

@@ -67,7 +67,10 @@ const submitForm = () => {
                     class="mb-1"
                     required
                   />
-                  <i class="air ai-info-circle info-circle" />
+                  <i
+                    class="air ai-info-circle info-circle"
+                    v-tooltip="'Tooltip here.'"
+                  />
                 </div>
               </div>
               <div class="col-12">

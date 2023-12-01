@@ -86,7 +86,7 @@ const submitForm = () => {
 </script>
 
 <template>
-  <div>
+  <div class="overflow-hidden">
     <section class="sc-reservation-landing" ref="target">
       <ReservationStep :active="0" :class="['d-md-none', anim(1)]" />
       <div class="container">

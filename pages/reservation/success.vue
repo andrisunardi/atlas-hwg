@@ -36,7 +36,11 @@ const [target, anim] = useScrollAnim()
               you can also see your booking by logging in to your Fly HWG App.
               See you soon!
             </p>
-            <AntiButton variant="primary" :class-name="['px-5', anim(4)]">
+            <AntiButton
+              variant="primary"
+              :class-name="['px-5', anim(4)]"
+              link="/"
+            >
               Back to Home
             </AntiButton>
           </div>
@@ -97,9 +101,8 @@ const [target, anim] = useScrollAnim()
                   <h5 class="font-weight-normal mb-0">Down Payment</h5>
                   <h4 class="mb-0">IDR.2.000.000</h4>
                 </div>
-                <div class="info">
-                  <p class="mb-0">*Minimum charge/spending</p>
-                  <p class="mb-0">**Before 10% service fee and 10% tax</p>
+                <div class="info d-flex justify-content-end">
+                  <p class="mb-0 text-success">Paid with BCA VA</p>
                 </div>
               </div>
             </div>
