@@ -40,7 +40,7 @@ const { open: openCC, close: closeCC } = useModal({
         </h2>
         <div class="login-info">
           <p class="mb-0">
-            <AntiButton variant="link" class-name="p-0">Login Now</AntiButton>
+            <nuxt-link class="text-login" href="/"> Login Now </nuxt-link>
             to pay with Holydollars and gain points from reservations & get
             rewards from merch to FREE drinks!
           </p>

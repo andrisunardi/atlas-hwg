@@ -107,6 +107,10 @@ const { open: openPayment, close: closePayment } = useModal({
                     </div>
                   </div>
                 </div>
+                <div class="booking-total mb-2">
+                  <h5 class="font-weight-normal mb-0">Use Cashback</h5>
+                  <h5 class="mb-0">-500.000</h5>
+                </div>
                 <div class="booking-total mb-3">
                   <h5 class="font-weight-normal mb-0">Subtotal**</h5>
                   <h4 class="text-secondary mb-0">IDR.4.000.000</h4>
@@ -164,7 +168,11 @@ const { open: openPayment, close: closePayment } = useModal({
                   </div>
                 </div>
                 <div class="col-right">
-                  <AntiButton variant="outline-primary" @click="openPayment">
+                  <AntiButton
+                    variant="outline-primary"
+                    class-name="text-dark"
+                    @click="openPayment"
+                  >
                     Change
                   </AntiButton>
                 </div>
@@ -185,7 +193,9 @@ const { open: openPayment, close: closePayment } = useModal({
             </AntiButton>
             <p :class="['text-center mb-5', anim(9)]">
               By proceeding to payment, I agree to
-              <nuxt-link to="/"> HWG Booking Terms and Conditions </nuxt-link>
+              <nuxt-link to="/" class="tnc-button">
+                HWG Booking Terms and Conditions
+              </nuxt-link>
             </p>
           </div>
         </div>
