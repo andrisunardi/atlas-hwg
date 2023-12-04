@@ -69,7 +69,10 @@ const submitForm = () => {
                   />
                   <i
                     class="air ai-info-circle info-circle"
-                    v-tooltip="'Tooltip here.'"
+                    v-tooltip="{
+                      triggers: ['hover', 'click'],
+                      content: 'Tooltip here lorem.',
+                    }"
                   />
                 </div>
               </div>

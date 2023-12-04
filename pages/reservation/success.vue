@@ -94,12 +94,12 @@ const [target, anim] = useScrollAnim()
                 </div>
                 <div class="booking-total mb-3">
                   <h5 class="font-weight-normal mb-0">Subtotal**</h5>
-                  <h4 class="text-secondary mb-0">IDR.4.000.000</h4>
+                  <h4 class="text-secondary mb-0">IDR4.000.000</h4>
                 </div>
                 <hr class="my-4" />
                 <div class="booking-total mb-3">
                   <h5 class="font-weight-normal mb-0">Down Payment</h5>
-                  <h4 class="mb-0">IDR.2.000.000</h4>
+                  <h4 class="mb-0">IDR2.000.000</h4>
                 </div>
                 <div class="info d-flex justify-content-end">
                   <p class="mb-0 text-success">Paid with BCA VA</p>

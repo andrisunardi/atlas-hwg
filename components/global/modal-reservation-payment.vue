@@ -38,13 +38,15 @@ const { open: openCC, close: closeCC } = useModal({
           CHOOSE <br />
           PAYMENT METHOD
         </h2>
-        <div class="login-info">
-          <p class="mb-0">
-            <nuxt-link class="text-login" href="/"> Login Now </nuxt-link>
-            to pay with Holydollars and gain points from reservations & get
-            rewards from merch to FREE drinks!
-          </p>
-        </div>
+        <nuxt-link href="/">
+          <div class="login-info">
+            <p class="mb-0">
+              <nuxt-link class="text-login"> Login Now </nuxt-link>
+              to pay with Holydollars and gain points from reservations & get
+              rewards from merch to FREE drinks!
+            </p>
+          </div>
+        </nuxt-link>
         <div class="method-group">
           <div class="method-list-wrapper">
             <h5 class="mb-3">DEFAULT PAYMENT METHOD</h5>

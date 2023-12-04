@@ -113,7 +113,7 @@ const { open: openPayment, close: closePayment } = useModal({
                 </div>
                 <div class="booking-total mb-3">
                   <h5 class="font-weight-normal mb-0">Subtotal**</h5>
-                  <h4 class="text-secondary mb-0">IDR.4.000.000</h4>
+                  <h4 class="text-secondary mb-0">IDR4.000.000</h4>
                 </div>
                 <div class="additional-info mb-3">
                   <div class="info-wrapper">
@@ -123,7 +123,7 @@ const { open: openPayment, close: closePayment } = useModal({
                 <hr class="my-4" />
                 <div class="booking-total mb-3">
                   <h5 class="font-weight-normal mb-0">Down Payment</h5>
-                  <h4 class="mb-0">IDR.2.000.000</h4>
+                  <h4 class="mb-0">IDR2.000.000</h4>
                 </div>
                 <div class="info">
                   <p class="mb-0">*Minimum charge/spending</p>

@@ -76,7 +76,13 @@ const sectionList = [
             Pick your spot and entry time for when you’ll enjoy the view and
             party.
           </p>
-          <button class="btn d-flex p-0 mb-3" v-tooltip="'Tooltip here.'">
+          <button
+            class="btn d-flex p-0 mb-3"
+            v-tooltip="{
+              triggers: ['hover', 'click'],
+              content: 'Tooltip here lorem.',
+            }"
+          >
             <img
               src="/img/common/img_icon-info-round.svg"
               class="img-fluid mr-2"
