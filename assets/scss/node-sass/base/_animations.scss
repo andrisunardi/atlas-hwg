@@ -510,7 +510,7 @@ $animation-directions: "Up", "Right", "Down", "Left";
     left: 0;
     width: 100%;
     height: 2px;
-    background-color: $primary;
+    background-color: var(--primary);
     z-index: 2;
     will-change: transform, color;
     transform: scale3d(0, 1, 1);

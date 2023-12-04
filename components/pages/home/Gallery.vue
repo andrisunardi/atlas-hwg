@@ -58,14 +58,12 @@ const dataLayer = () => {
         target="_blank"
         @click="dataLayer()"
       >
-        <span>
-          <img
-            src="/img/social/img_social-instagram-btn.svg"
-            alt="instagram"
-            class="img-fluid"
-          />
-        </span>
-        Instagram
+        <img
+          src="/img/social/img_social-instagram-btn.svg"
+          alt="instagram"
+          class="img-fluid"
+        />
+        <span> Instagram </span>
       </AntiButton>
     </div>
   </section>

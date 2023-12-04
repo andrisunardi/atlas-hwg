@@ -6,6 +6,12 @@
       <GlobalNavbar />
       <slot />
       <GlobalFooter />
+      <AntiButton
+        variant="link"
+        :class="['btn btn-whatsapp', waScroll ? 'show' : '']"
+      >
+        <img src="/img/common/img_icon-wa.svg" class="img-fluid" alt="wa" />
+      </AntiButton>
     </div>
     <ModalsContainer />
   </div>
@@ -24,13 +30,23 @@ import { computed, onMounted } from "vue"
 import { useGlobalStore } from "@/store/global"
 
 const store = useGlobalStore()
+const waScroll = ref(false)
 
 const loaderState = computed(() => {
   return store.loader
 })
 
+function handleScroll() {
+  if (window.pageYOffset > 50) {
+    waScroll.value = true
+  } else {
+    waScroll.value = false
+  }
+}
+
 onMounted(() => {
   initSmoothScrolling()
+  window.addEventListener("scroll", handleScroll)
   document.documentElement.style.setProperty("--primary", "#12C9D3")
   document.documentElement.style.setProperty("--secondary", "#374299")
   document.documentElement.style.setProperty("--modal-bg", "#ffffff")
@@ -40,5 +56,3 @@ onMounted(() => {
   }, 1500)
 })
 </script>
-
-<style></style>

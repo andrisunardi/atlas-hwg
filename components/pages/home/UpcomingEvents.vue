@@ -76,7 +76,7 @@ const cardClick = (data: object) => {
         </div>
         <AntiButton
           v-if="data.button"
-          variant="link"
+          variant="link-secondary"
           :id="`btn-view-events`"
           size=""
           :class-name="['py-0', anim(2)]"
@@ -111,6 +111,7 @@ const cardClick = (data: object) => {
             label-class-name="text-uppercase font-size-14px"
             img-ratio="r-1-1"
             @click="cardClick(item)"
+            link="/"
           >
             <ul :class="['label-list', item.theme]">
               <li

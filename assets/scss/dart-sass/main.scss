@@ -412,3 +412,15 @@ p,
 //     }
 //   }
 // }
+
+.btn-whatsapp {
+  z-index: 100000;
+  position: fixed !important;
+  right: 0;
+  bottom: -7.5rem;
+  padding: 1.25rem;
+  transition: all 0.5s ease-in-out;
+  &.show {
+    bottom: 0;
+  }
+}

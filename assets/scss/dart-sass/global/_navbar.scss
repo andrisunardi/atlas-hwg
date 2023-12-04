@@ -82,13 +82,14 @@
             color: var(--white);
             text-transform: capitalize;
             &:hover {
-              color: var(--primary);
+              color: var(--white);
             }
             &::before {
               bottom: -0.25rem;
+              background-color: var(--white);
             }
             &.active {
-              color: var(--primary);
+              color: var(--white);
               &::before {
                 transform: scale3d(1, 1, 1);
               }
@@ -206,6 +207,12 @@
             .nav-button {
               color: var(--dark);
               &:hover {
+                color: var(--primary);
+              }
+              &::before {
+                background-color: var(--primary);
+              }
+              &.active {
                 color: var(--primary);
               }
             }
