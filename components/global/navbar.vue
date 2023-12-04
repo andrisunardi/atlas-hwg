@@ -6,13 +6,6 @@ import { useGlobalStore } from "@/store/global"
 import { superClubMenu, beachClubMenu, defaultMenu } from "@/components/data"
 import { onClickOutside } from "@vueuse/core"
 
-const props = defineProps({
-  navbarAlt: {
-    type: Boolean,
-    default: false,
-  },
-})
-
 const router = useRouter()
 const store = useGlobalStore()
 const mobileNav = ref(false)
@@ -106,7 +99,6 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
     :class="[
       'navbar',
       'fixed-top',
-      navbarAlt ? 'is-scrolled' : '',
       navState.navbarScrolled ? 'is-scrolled' : '',
     ]"
   >
@@ -152,7 +144,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
             "
           >
             <img
-              v-if="(navState.navbarScrolled || navbarAlt) && !isSuperClub"
+              v-if="navState.navbarScrolled && !isSuperClub"
               src="/img/navbar/img_navbar-primary.png"
               class="img-fluid navbar-img"
               alt="Navbar"
@@ -218,7 +210,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
           :to="isSuperClub ? '/super-club' : isBeachClub ? '/beach-club' : '/'"
         >
           <img
-            v-if="(navState.navbarScrolled || navbarAlt) && !isSuperClub"
+            v-if="navState.navbarScrolled && !isSuperClub"
             src="/img/navbar/img_navbar-primary.svg"
             class="img-fluid navbar-img"
             alt="Navbar"

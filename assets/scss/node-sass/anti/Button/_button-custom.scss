@@ -53,7 +53,7 @@ $btn-hover-bg-darken-custom: $btn-hover-bg-darken; // EDIT THIS AS NEEDED (Defau
 
 .btn-link {
   @include hover-underline;
-  color: $royal-blue;
+  color: $primary;
   font-weight: 700;
   padding: 0;
   &:before {
@@ -81,5 +81,16 @@ $btn-hover-bg-darken-custom: $btn-hover-bg-darken; // EDIT THIS AS NEEDED (Defau
       right: -1.25rem;
       background-color: var(--primary);
     }
+  }
+}
+
+.btn-link-secondary {
+  @extend .btn-link;
+  color: var(--secondary);
+  &:hover {
+    color: var(--secondary);
+  }
+  &::before {
+    background-color: var(--secondary);
   }
 }

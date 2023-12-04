@@ -92,7 +92,11 @@ const clickCard = (data: any) => {
             special offers.
           </p>
         </div> -->
-        <AntiButton variant="link" :class="[anim(2)]" :link="data.button.link">
+        <AntiButton
+          variant="link-secondary"
+          :class="[anim(2)]"
+          :link="data.button.link"
+        >
           {{ data.button.text }}
         </AntiButton>
       </div>

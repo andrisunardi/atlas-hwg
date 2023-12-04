@@ -424,6 +424,11 @@
     }
     .button-gallery {
       font-weight: 600;
+      span {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
     }
     @media (max-width: grid.$md) {
       justify-content: space-between;
