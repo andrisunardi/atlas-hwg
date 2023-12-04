@@ -123,7 +123,7 @@
           .dropdown-button {
             color: var(--white);
             &::after {
-              background-color: var(--primary);
+              background-color: var(--white);
             }
           }
         }
@@ -248,21 +248,22 @@
 
 .mobile-menu {
   position: absolute;
-  left: 0;
+  right: 0;
   top: 0;
   width: 100vw;
   height: 100vh;
   background-color: #374299;
   padding-top: 100px;
   opacity: 1;
-  transition: 1s opacity cubic-bezier(0.46, 0.03, 0.52, 0.96);
+  transition: 0.5s right ease-in-out;
   @media (min-width: grid.$xl) {
     pointer-events: none;
     display: none;
   }
   &.hide {
+    transition: 0.5s 1.25s right ease-in-out;
     pointer-events: none;
-    opacity: 0;
+    right: -100%;
   }
   .dropdown-position {
     position: absolute;
