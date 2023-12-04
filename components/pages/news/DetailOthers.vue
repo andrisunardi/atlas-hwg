@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import data from "@/components/data/news/Others.json"
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
 </script>
 <template>
   <section :class="data.args.sectionName">

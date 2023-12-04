@@ -10,7 +10,7 @@ import {
   superClubFooter,
   beachClubFooter,
   defaultFooter,
-} from "@/components/data"
+} from "@/data/navbar-list"
 
 const router = useRouter()
 

@@ -2,7 +2,7 @@
 import { onClickOutside } from "@vueuse/core"
 import { LottieAnimation } from "lottie-web-vue"
 
-import { superClubMenu, beachClubMenu, defaultMenu } from "@/components/data"
+import { superClubMenu, beachClubMenu, defaultMenu } from "@/data/navbar-list"
 import vector from "@/assets/lottie/vector-menu.json"
 
 const route = useRoute()
@@ -21,13 +21,17 @@ const dropdownRef = ref(null)
 
 function playAnimation() {
   if (animation) {
-    animation.value.play()
+    setTimeout(() => {
+      animation.value.setDirection(1)
+      animation.value.play()
+    }, 500)
   }
 }
 
 function playReverse() {
   if (animation) {
     animation.value.setDirection(-1)
+    animation.value.play()
   }
 }
 
@@ -48,7 +52,11 @@ function filteredNavbarMenu() {
 watch(
   () => props.open,
   (newValue) => {
-    playAnimation()
+    if (newValue) {
+      playAnimation()
+    } else {
+      playReverse()
+    }
   }
 )
 
@@ -68,7 +76,6 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
       :animation-data="animationData"
       :speed="1"
       :auto-play="false"
-      :reverse="!props.open"
       class="img-menu"
       ref="animation"
     />
@@ -76,7 +83,10 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
       <div ref="dropdownRef" class="dropdown-position">
         <AntiButton
           variant=""
-          class="dropdown-button"
+          :class="[
+            'dropdown-button',
+            props.open ? `fadeInUp d${1}` : `fadeOutUp d${1}`,
+          ]"
           @click="toggleDropdownNav"
         >
           {{ filteredNavbarTitle() }}
@@ -106,7 +116,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
           :class="[
             'nav-item',
             currentPath === '/' ? 'active' : '',
-            `anim-${1}`,
+            props.open ? `fadeInUp d${2}` : `fadeOutUp d${2}`,
           ]"
         >
           <nuxt-link @click="toggleMobileNav" to="/"> Home </nuxt-link>
@@ -117,7 +127,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
           :class="[
             'nav-item',
             currentPath.includes(item.link) ? 'active' : '',
-            `anim-${i + 2}`,
+            props.open ? `fadeInUp d${3 + i}` : `fadeOutUp d${3 + i}`,
           ]"
         >
           <nuxt-link @click="toggleMobileNav" :to="item.link">
@@ -126,17 +136,26 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
         </li>
       </ul>
     </div>
-    <div class="bottom-menu py-main">
+    <div :class="['bottom-menu py-main']">
       <div class="container d-block">
         <AntiButton
           id="nav-link-button"
           variant=""
-          class="btn-outline-white menu-button anim-6"
-          link="/"
+          :class="[
+            'btn-outline-white menu-button',
+            props.open ? `fadeInDown d${3}` : `fadeOutDown d${3}`,
+          ]"
+          link="/reservation"
         >
-          RESERVE
+          BOOK RESERVATION
         </AntiButton>
-        <Social theme="white" class="social-list anim-7" />
+        <Social
+          theme="white"
+          :class="[
+            'social-list',
+            props.open ? `fadeInDown d${4}` : `fadeOutDown d${4}`,
+          ]"
+        />
       </div>
     </div>
   </div>
