@@ -22,7 +22,7 @@ onMounted(() => {
 <template>
   <div>
     <AntiSeo />
-    <PagesHomeBanner :data="homeBannerData()" />
+    <PagesHomeBanner id-scroll="event" :data="homeBannerData()" />
     <PagesHomeUpcomingEvents :data="homeEventsData(_controller)" />
     <PagesHomeRsvp :data="homeRsvpData()" theme="dark" />
     <PagesHomeMenu :data="homeMenuData()" />

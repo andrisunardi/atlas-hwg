@@ -1,9 +1,22 @@
+@use "../utils/grid";
+
 .sc-hotelpartners-banner {
+  .cover-title {
+    margin-bottom: 0;
+    font-size: 48px;
+    @media (min-width: grid.$md) {
+      font-size: 60px;
+    }
+  }
+  .carousel-navigation {
+    display: none !important;
+  }
 }
 
 .sc-hotels-partners-list {
   .card-hotel {
     color: var(--white);
+
     .body-wrapper {
       margin-bottom: 0.75rem;
       width: 100%;

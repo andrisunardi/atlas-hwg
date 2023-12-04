@@ -6,19 +6,24 @@ import { useGlobalStore } from "@/store/global"
 import { superClubMenu, beachClubMenu, defaultMenu } from "@/data/navbar-list"
 import { onClickOutside } from "@vueuse/core"
 
+const { navbarAlt } = defineProps({
+  navbarAlt: {
+    type: Boolean,
+    default: false,
+  },
+})
+
 const router = useRouter()
 const store = useGlobalStore()
 const mobileNav = ref(false)
 const dropdownNav = ref(false)
 const dropdownRef = ref(null)
 
-const path = router.currentRoute.value.path
-
 const navState = computed(() => {
   return store // Access the global state
 })
-const isSuperClub = path.includes("super-club")
-const isBeachClub = path.includes("beach-club")
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const isBeachClub = router.currentRoute.value.path.includes("beach-club")
 
 const time = ref("")
 const marqueeText = ref(
@@ -62,18 +67,18 @@ function toggleDropdownNav() {
 }
 
 function filteredNavbarMenu() {
-  if (path.includes("super-club")) {
+  if (router.currentRoute.value.path.includes("super-club")) {
     return superClubMenu
-  } else if (path.includes("beach-club")) {
+  } else if (router.currentRoute.value.path.includes("beach-club")) {
     return beachClubMenu
   }
   return defaultMenu
 }
 
 function filteredNavbarTitle() {
-  if (path.includes("super-club")) {
+  if (router.currentRoute.value.path.includes("super-club")) {
     return "Atlas Super Club"
-  } else if (path.includes("beach-club")) {
+  } else if (router.currentRoute.value.path.includes("beach-club")) {
     return "Atlas Beach Club"
   }
   return "Atlas Beach Fest"
@@ -87,7 +92,6 @@ function handleTimeInterval() {
 
 const isActive = (routePath: string) => {
   const newActive = computed(() => router.currentRoute.value.path === routePath)
-
   return newActive.value
 }
 
@@ -99,6 +103,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
     :class="[
       'navbar',
       'fixed-top',
+      navbarAlt ? 'is-scrolled' : '',
       navState.navbarScrolled ? 'is-scrolled' : '',
     ]"
   >
@@ -144,7 +149,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
             "
           >
             <img
-              v-if="navState.navbarScrolled && !isSuperClub"
+              v-if="(navState.navbarScrolled || navbarAlt) && !isSuperClub"
               src="/img/navbar/img_navbar-primary.png"
               class="img-fluid navbar-img"
               alt="Navbar"
@@ -178,7 +183,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
                     @click="toggleDropdownNav"
                     :key="i"
                   >
-                    <a
+                    <nuxt-link
                       :class="[
                         'list-item',
                         filteredNavbarTitle() === item.title ? 'active' : '',
@@ -186,7 +191,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
                       :href="item.url"
                     >
                       {{ item.title }}
-                    </a>
+                    </nuxt-link>
                   </li>
                 </ul>
               </div>
@@ -210,7 +215,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
           :to="isSuperClub ? '/super-club' : isBeachClub ? '/beach-club' : '/'"
         >
           <img
-            v-if="navState.navbarScrolled && !isSuperClub"
+            v-if="(navState.navbarScrolled || navbarAlt) && !isSuperClub"
             src="/img/navbar/img_navbar-primary.svg"
             class="img-fluid navbar-img"
             alt="Navbar"

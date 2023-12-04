@@ -35,6 +35,7 @@ const { data } = defineProps({
           :id="`grid-image-column__item-${i}`"
           :imgRatio="data.args.imgRatio"
           :title="item.title"
+          titleClassName="h1"
           :text="item.text"
           textClassName="text-white"
           imgOverlay="10"

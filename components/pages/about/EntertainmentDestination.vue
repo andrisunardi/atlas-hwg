@@ -25,6 +25,9 @@ const [trigger, anim, targetIsVisble] = useScrollAnim()
         <div class="overflow-hidden">
           <h2 :class="anim(3, 'slideInUp')">{{ data.titleLine3 }}</h2>
         </div>
+        <p :class="['mt-2', anim(4)]">
+          NIGHTLIFE WONDERLAND OF UNMATCHED SCALE.
+        </p>
       </div>
       <!-- <Swiper
         :initial-slide="data.gallery.length / 2"

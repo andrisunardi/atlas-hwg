@@ -11,5 +11,3 @@ const { data } = defineProps({
     <SectionCover v-bind="data" />
   </section>
 </template>
-
-<style></style>

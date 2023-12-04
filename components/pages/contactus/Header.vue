@@ -88,7 +88,6 @@ const submitForm = () => {
                   id="email"
                   name="email"
                   placeholder="Email"
-                  class="mb-1"
                 />
               </div>
               <div class="col-md-12">

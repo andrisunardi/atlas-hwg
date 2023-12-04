@@ -1,16 +1,14 @@
 <script setup lang="ts">
-import { experienceBannerData } from "@/data/super-club/experience"
-
-definePageMeta({
-  layout: "dark",
-})
+import {
+  experienceBannerData,
+  experienceListData,
+} from "@/data/super-club/experience"
 </script>
 
 <template>
   <div>
     <AntiSeo />
     <PagesExperienceBanner :data="experienceBannerData()" />
-    <PagesExperienceListHotel />
+    <PagesExperienceListExperience :data="experienceListData()" />
   </div>
 </template>
-data/super-club/experience

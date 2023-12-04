@@ -18,7 +18,7 @@ onMounted(() => {
 <template>
   <div>
     <AntiSeo />
-    <PagesHomeBanner :data="homeBannerData()" />
+    <PagesHomeBanner id-scroll="event" :data="homeBannerData()" />
     <PagesHomeUpcomingEvents :data="homeEventsData(_controller)" />
     <PagesHomeSpecialOffers :data="homeOffersData()" />
     <PagesHomeRsvp :data="homeRsvpData()" />

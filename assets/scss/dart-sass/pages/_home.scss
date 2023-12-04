@@ -261,6 +261,9 @@
     position: absolute;
     bottom: 0;
     right: 0;
+    @media (max-width: grid.$md) {
+      max-width: 50%;
+    }
   }
   .offers-list {
     .offers-item {
@@ -284,6 +287,9 @@
     position: absolute;
     bottom: 0;
     right: 0;
+    @media (max-width: grid.$md) {
+      max-width: 50%;
+    }
   }
   .offers-swiper {
     overflow: visible;
@@ -453,12 +459,29 @@
     }
   }
   .menu-card {
+    position: relative;
     .card-title {
       font-size: 48px;
       line-height: 3rem;
     }
     .card-text {
       color: var(--white);
+    }
+    &::after {
+      content: "";
+      background-color: var(--white);
+      position: absolute;
+      right: 1rem;
+      bottom: 2rem;
+      width: 12px;
+      height: 16px;
+      clip-path: polygon(100% 50%, 0% 100%, 0 0);
+      transition: var(--transition-base);
+    }
+    &:hover {
+      &::after {
+        right: 0.5rem;
+      }
     }
   }
 }

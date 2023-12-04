@@ -49,11 +49,13 @@ const clickCard = (data: any) => {
       <div class="row">
         <div v-for="(item, i) in data.list" class="col-md-4" :key="i">
           <AntiCard
-            :className="['card-hotel']"
+            :className="['card-hotel mb-3']"
             variant="overlay"
             :img="item.img"
             imgRatio="r-3-4"
             :title="item.title"
+            title-class-name="h1"
+            img-overlay="20"
           >
             <h5>{{ item.price }}</h5>
             <div class="row row-0 body-wrapper">
@@ -71,7 +73,7 @@ const clickCard = (data: any) => {
               className="btn-block"
               :onClick="() => clickCard(item)"
             >
-              See Detail
+              {{ item.buttonText }}
             </AntiButton>
           </AntiCard>
         </div>
