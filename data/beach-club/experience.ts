@@ -17,7 +17,7 @@ export const experienceBannerData = () => {
           contentMaxWidth: "w-100",
           titleLine1: "A new Way To",
           titleLine2: "Experience Paradise",
-          titleClassName: "text-uppercase",
+          titleClassName: "text-uppercase j1",
           text: "WIND DOWN AND RELAX WITH US, YOUR WAY.",
         },
       ],
@@ -42,6 +42,49 @@ export const experienceListData = () => {
           "Wi-Fi connection",
           "Free towel 4pcs",
         ],
+        buttonText: "Reserve",
+      },
+      {
+        img: "/img/experience/img_experience-list-1.jpg",
+        title: "VIP & VVIP SOFA",
+        price: "IDR9.500.000",
+        numberPeople: "8-12 Persons",
+        description:
+          "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+        inclusions: [
+          "Public pool access",
+          "Wi-Fi connection",
+          "Free towel 4pcs",
+        ],
+        buttonText: "Reserve",
+      },
+      {
+        img: "/img/experience/img_experience-list-1.jpg",
+        title: "VIP & VVIP SOFA",
+        price: "IDR9.500.000",
+        numberPeople: "8-12 Persons",
+        description:
+          "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+        inclusions: [
+          "Public pool access",
+          "Wi-Fi connection",
+          "Free towel 4pcs",
+        ],
+        buttonText: "Reserve",
+      },
+      {
+        img: "/img/experience/img_experience-list-1.jpg",
+        title: "VIP & VVIP SOFA",
+        price: "IDR9.500.000",
+        numberPeople: "8-12 Persons",
+        description:
+          "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+        inclusions: [
+          "Public pool access",
+          "Wi-Fi connection",
+          "Free towel 4pcs",
+        ],
+        buttonText: "Reserve",
       },
     ],
   }
@@ -58,7 +101,7 @@ export const experienceSocialHubsData = () => {
       text: "Gather with old friends and make new ones at our lively social hub. Our public spaces are open for everyone, also perfect for private events and group gatherings.",
       cardPerView: "3",
       fullWidth: false,
-      imgRatio: "r-1-1",
+      imgRatio: "r-4-3",
       cardVariant: "overlay",
       data: [
         {

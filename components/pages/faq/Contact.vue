@@ -8,7 +8,8 @@ const data = {
     showArrow: false,
     data: [
       {
-        img: "/img/dummy/bg_private-events-contact.jpg",
+        imgMd: "/img/dummy/bg_private-events-contact.jpg",
+        img: "/img/faq/img_faq-contact.jpg",
         imgHeight: "h-300px",
         label: "",
         variant: "basic",

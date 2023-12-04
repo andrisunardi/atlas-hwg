@@ -39,7 +39,7 @@ const [target, anim] = useScrollAnim()
                   {{ item.text }}
                 </p>
               </div>
-              <div class="overflow-hidden">
+              <div class="overflow-hidden mt-4">
                 <AntiButton
                   variant="link-alt"
                   :link="item.link"

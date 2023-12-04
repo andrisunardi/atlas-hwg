@@ -30,9 +30,8 @@ export const aboutBannerData = () => {
 
 export const aboutEntertainmentData = () => {
   return {
-    titleLine1: "MOST HYPED",
-    titleLine2: "ENTERTAINMENT",
-    titleLine3: "DESTINATION",
+    titleLine1: "BIGGEST NIGHT CLUB",
+    titleLine2: "IN BALI",
   }
 }
 
@@ -92,7 +91,7 @@ export const about360MapData = () => {
           variant: "basic",
           imgOverlay: 10,
           label: "",
-          title: "EXPERIENCE ATLAS BEACH FEST ",
+          title: "EXPERIENCE ATLAS NIGHT CLUB",
           text: "",
           buttons: [
             {

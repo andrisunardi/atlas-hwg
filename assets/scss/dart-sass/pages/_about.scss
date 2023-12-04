@@ -13,6 +13,7 @@
     left: 0;
     bottom: 0;
     z-index: 100;
+    opacity: 0.25;
     @media (max-width: grid.$md) {
       display: none;
     }
@@ -134,11 +135,8 @@
   }
   .card {
     .card-title {
-      @media (max-width: grid.$md) {
-        font-size: 36px;
-      }
-      @media (min-width: grid.$lg) {
-        font-size: 36px;
+      @media (min-width: grid.$xl) {
+        font-size: 48px;
       }
     }
   }
@@ -162,5 +160,11 @@
       align-items: center;
       gap: 0.5rem;
     }
+  }
+}
+
+.bd-dark {
+  .sc-about-partof {
+    background-color: var(--black);
   }
 }

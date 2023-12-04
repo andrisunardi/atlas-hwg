@@ -136,7 +136,6 @@ export const homeGalleryData = () => {
   return {
     title1: "NEVER STOP",
     title2: "CELEBRATING",
-    text: "Discover Bali's beachfront gem, Atlas Beach Club. Your tropical paradise awaits!",
     url: "https://www.instagram.com/atlassuperclub/",
     gallery: [
       "/img/home/gallery/gallery-super-1.jpg",

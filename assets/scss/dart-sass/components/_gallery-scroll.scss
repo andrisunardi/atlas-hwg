@@ -1,3 +1,5 @@
+@use "../utils/grid";
+
 .gallery-wrap {
   position: relative;
   width: 100%;
@@ -27,6 +29,13 @@
 
 .caption {
   z-index: 101;
+
+  @media (min-width: grid.$lg) {
+    h2 {
+      font-size: 60px;
+      line-height: 60px;
+    }
+  }
 }
 .gallery--row {
   display: flex;

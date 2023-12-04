@@ -24,7 +24,15 @@ const { data } = defineProps({
               </div>
               <div class="item-body">
                 <h6 class="item-title mb-0">{{ item.title }}</h6>
-                <p class="item-text mb-0">{{ item.username }}</p>
+                <AntiButton
+                  variant="link"
+                  class-name="item-text mb-0"
+                  target="_blank"
+                  link="https://instagram.com/atlasbeachfest"
+                >
+                  {{ item.username }}
+                </AntiButton>
+                <!-- <p class="item-text mb-0">{{ item.username }}</p> -->
               </div>
             </li>
           </ul>

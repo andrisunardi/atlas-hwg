@@ -107,6 +107,7 @@ const dataLayer = () => {
                 variant="primary"
                 class="btn-block mb-3"
                 @click="dataLayer"
+                link="/reservation"
               >
                 Book Now
               </AntiButton>

@@ -9,7 +9,8 @@
         color: $gray-350;
         font-weight: 500;
         &.active {
-          border: 1px solid $primary;
+          background-color: var(--primary);
+          border: 1px solid var(--primary);
         }
       }
     }

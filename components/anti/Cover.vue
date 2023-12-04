@@ -70,7 +70,7 @@ const props = withDefaults(defineProps<Props>(), {
 const coverTheme = () => `cover-${props.theme}`
 const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
 
-const [target, anim] = useScrollAnim()
+const [target, anim, targetIsVisible] = useScrollAnim()
 
 const dataLayer = (data: object) => {
   window.dataLayer.push(data)
@@ -113,7 +113,7 @@ const dataLayer = (data: object) => {
         :class="`cover-bg ${anim(2, 'zoomInSm')} ${props.imgHeight}`"
       >
         <div :class="`bg-overlay ${bgOverlay()}`"></div>
-        <AntiVideo v-if="video" :videoSrc="props.video" />
+        <AntiVideo v-if="video && targetIsVisible" :videoSrc="props.video" />
       </div>
     </div>
     <div class="cover-body">

@@ -25,7 +25,7 @@ const { data } = defineProps({
         </h2>
       </div>
       <div v-if="data?.args?.text" class="overflow-hidden mb-2">
-        <p :class="['text-muted text-uppercase mb-0', anim(3, 'slideInUp')]">
+        <p :class="['text-muted mb-0', anim(3, 'slideInUp')]">
           {{ data?.args?.text }}
         </p>
       </div>
@@ -42,7 +42,7 @@ const { data } = defineProps({
           :imgRatio="data.args.imgRatio"
           :title="item.title"
           :text="item.text"
-          textClassName="text-white"
+          textClassName="text-white h1"
           imgOverlay="10"
           :variant="data.args.cardVariant"
           :class="`grid-image-column__item  ${anim(i + 3, 'revealBlockInUp')}`"

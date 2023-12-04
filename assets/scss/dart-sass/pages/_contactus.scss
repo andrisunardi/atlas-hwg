@@ -138,6 +138,9 @@
         }
         .item-text {
           font-size: 18px;
+          color: var(--dark);
+          text-transform: capitalize;
+          font-weight: normal;
         }
       }
     }

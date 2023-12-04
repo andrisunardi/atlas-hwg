@@ -41,7 +41,7 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
       />
       <div class="container h-100 py-main">
         <div class="row row-5 h-100">
-          <div class="col-md-5 col-left">
+          <div class="col-md-5 col-left pt-4 pt-md-0">
             <AntiRatioImage
               :src="img"
               alt="Seminyak"
@@ -72,7 +72,11 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
                   {{ item }}
                 </li>
               </ul>
-              <AntiButton variant="primary" class="btn-block mb-3">
+              <AntiButton
+                variant="primary"
+                class="btn-block mb-3"
+                link="/reservation"
+              >
                 Book Now
               </AntiButton>
               <p class="text-center small text-muted">

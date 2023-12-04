@@ -1,13 +1,17 @@
 <script setup lang="ts">
-const { data } = defineProps({
+const { data, idScroll } = defineProps({
   data: {
     type: Object,
+    required: true,
+  },
+  idScroll: {
+    type: String,
     required: true,
   },
 })
 
 const scrollClick = () => {
-  const targetElement = document.getElementById("home-about")
+  const targetElement = document.getElementById(idScroll)
 
   if (targetElement) {
     // Get the bounding client rectangle of the target element

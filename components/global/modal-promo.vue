@@ -74,9 +74,17 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
               <ol class="pl-4">
                 <li v-for="(item, i) in tnc" :key="i">{{ item }}</li>
               </ol>
-              <AntiButton variant="primary" class="btn-block mb-5">
-                Book Now
-              </AntiButton>
+              <div class="row">
+                <div class="col-md-10">
+                  <AntiButton
+                    variant="primary"
+                    class="btn-block mb-5"
+                    link="/reservation"
+                  >
+                    Book Now
+                  </AntiButton>
+                </div>
+              </div>
             </div>
           </div>
         </div>
