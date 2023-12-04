@@ -111,7 +111,6 @@ const cardClick = (data: object) => {
             label-class-name="text-uppercase font-size-14px"
             img-ratio="r-1-1"
             @click="cardClick(item)"
-            link="/"
           >
             <ul :class="['label-list', item.theme]">
               <li

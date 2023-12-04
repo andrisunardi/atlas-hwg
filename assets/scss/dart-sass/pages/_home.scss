@@ -454,6 +454,7 @@
     position: absolute;
     left: 0;
     top: 0;
+    opacity: 0.25;
     @media (max-width: grid.$md) {
       display: none;
     }

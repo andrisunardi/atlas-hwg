@@ -49,7 +49,7 @@ const clickCard = (data: any) => {
 }
 </script>
 <template>
-  <section class="sc-offers-promos py-5">
+  <section class="sc-offers-promos">
     <SectionGeneral v-bind="data" :onClick="clickCard" />
   </section>
 </template>
