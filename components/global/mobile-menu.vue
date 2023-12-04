@@ -2,7 +2,7 @@
 import { onClickOutside } from "@vueuse/core"
 import { LottieAnimation } from "lottie-web-vue"
 
-import { superClubMenu, beachClubMenu, defaultMenu } from "@/components/data"
+import { superClubMenu, beachClubMenu, defaultMenu } from "@/data/navbar-list"
 import vector from "@/assets/lottie/vector-menu.json"
 
 const route = useRoute()

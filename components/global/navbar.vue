@@ -3,7 +3,7 @@ import moment from "moment-timezone"
 
 import GlobalMobileMenu from "@/components/global/mobile-menu.vue"
 import { useGlobalStore } from "@/store/global"
-import { superClubMenu, beachClubMenu, defaultMenu } from "@/components/data"
+import { superClubMenu, beachClubMenu, defaultMenu } from "@/data/navbar-list"
 import { onClickOutside } from "@vueuse/core"
 
 const router = useRouter()

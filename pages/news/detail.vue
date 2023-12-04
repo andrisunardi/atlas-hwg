@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useGlobalStore } from "@/store/global"
+import { NewsOthersData } from "@/data/beach-fest/news-detail"
 
 const store = useGlobalStore()
 
@@ -16,6 +17,6 @@ onUnmounted(() => {
       title="SANDIAGA UNO DECLARES ATLAS BEACH BEST AS THE LARGEST CLUB IN THE WORLD | Atlas Beach Club"
     />
     <PagesNewsDetailMain />
-    <PagesNewsDetailOthers />
+    <PagesNewsDetailOthers :data="NewsOthersData()" />
   </div>
 </template>
