@@ -45,7 +45,7 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
             <AntiRatioImage
               :src="img"
               alt="Seminyak"
-              ratio="r-1-1 r-md-9-16"
+              ratio="r-1-1 r-md-4-5"
               class="img-fluid mb-4 mb-md-0"
             />
           </div>
@@ -79,10 +79,14 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
               >
                 Book Now
               </AntiButton>
-              <p class="text-center small text-muted">
+              <div class="navigation-wrapper mb-5">
+                <AntiButton variant="link-secondary prev">Prev</AntiButton>
+                <AntiButton variant="link-secondary next">Next</AntiButton>
+              </div>
+              <!-- <p class="text-center small text-muted">
                 Booking process will be handled by our customer service through
                 WhatsApp
-              </p>
+              </p> -->
             </div>
           </div>
         </div>

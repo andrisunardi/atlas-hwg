@@ -26,7 +26,7 @@ const selectedData = ref({
       "Ain’t no comeback like the comeback of the phenomenon world-class DJ, Alan Walker. Are you ready to witness his comeback performance on paradise island?",
     button: {
       text: "Reserve",
-      link: "https://www.google.com",
+      link: "/reservation",
     },
   },
 })
