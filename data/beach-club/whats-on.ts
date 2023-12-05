@@ -13,7 +13,7 @@ export const whatsonBannerData = () => {
           label: "",
           imgHeight: "h-500px",
           variant: "basic",
-          imgOverlay: "radial",
+          imgOverlay: "0",
           title: "MEMORIES THAT LAST A LIFETIME",
           text: "Capture every smile, every dance move, and every unforgettable memories",
         },

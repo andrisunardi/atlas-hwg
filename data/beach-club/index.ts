@@ -34,7 +34,7 @@ export const homeEventsData = (data: any) => {
     title: "Upcoming Events",
     button: {
       text: "View All",
-      link: "https://reservation.atlasbeachfest.com/events?_gl=1*135bohl*_ga*MTIwNjk2MzEwOC4xNjg3NTEwNjUw*_ga_1HE4F95LJY*MTY4OTIzMzI4NS44LjEuMTY4OTIzNDAzNy4yOC4wLjA",
+      link: "/beach-club/whats-on",
     },
     events: data.events,
   }
@@ -77,7 +77,7 @@ export const homeRsvpData = () => {
         title: "Plan Your Visit",
         text: "Book daybeds, sofas, and venues today. Enjoy a hassle-free trip any time.",
         buttonLeft: {
-          url: "https://reservation.atlasbeachfest.com/",
+          url: "/reservation",
           text: "Reserve",
         },
         buttonRight: {

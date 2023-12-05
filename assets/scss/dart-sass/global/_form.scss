@@ -78,7 +78,6 @@
     padding: 0.5rem 0.75rem;
   }
   .vs__selected {
-    // color: var(--white);
     padding: 0;
     margin: 0;
   }
@@ -100,8 +99,19 @@
       border-color: none;
     }
   }
+  .vti__dropdown {
+    &.open,
+    &:hover {
+      background-color: var(--primary);
+    }
+  }
   .vti__dropdown-list {
     z-index: 100;
+    .vti__dropdown-item {
+      &.highlighted {
+        background-color: var(--primary);
+      }
+    }
   }
 }
 
@@ -130,6 +140,9 @@
         }
       }
     }
+    .vs__dropdown-menu {
+      background-color: var(--dark);
+    }
   }
 
   .vue-tel-input {
@@ -138,6 +151,9 @@
     input {
       border: 0px;
       color: var(--white);
+    }
+    .vti__dropdown-list {
+      background-color: var(--dark);
     }
   }
 }

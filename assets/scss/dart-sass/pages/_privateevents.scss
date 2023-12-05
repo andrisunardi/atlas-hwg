@@ -16,8 +16,10 @@
 .sc-privateevents-wedding {
   .cover-title {
     font-size: 48px;
+    line-height: 48px;
     @media (min-width: grid.$md) {
       font-size: 60px;
+      line-height: 60px;
     }
   }
 }

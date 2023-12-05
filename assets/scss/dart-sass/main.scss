@@ -264,6 +264,40 @@ p,
           display: block;
         }
       }
+      .navigation-wrapper {
+        display: flex;
+        gap: 1rem;
+        button {
+          position: relative;
+
+          &.prev,
+          &.next {
+            &::after {
+              content: "";
+              position: absolute;
+              top: 50%;
+              transform: translateY(-50%);
+              background-color: var(--primary);
+              width: 8px;
+              height: 12px;
+            }
+          }
+          &.prev {
+            padding-left: 1rem;
+            &::after {
+              clip-path: polygon(0 50%, 100% 100%, 100% 0);
+              left: 0rem;
+            }
+          }
+          &.next {
+            padding-right: 1rem;
+            &::after {
+              clip-path: polygon(100% 50%, 0 100%, 0 0);
+              right: 0rem;
+            }
+          }
+        }
+      }
     }
   }
 }
