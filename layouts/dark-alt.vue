@@ -51,7 +51,7 @@ useHead({
 })
 
 onMounted(() => {
-  initSmoothScrolling()
+  // initSmoothScrolling()
   window.addEventListener("scroll", handleScroll)
   document.documentElement.style.setProperty("--primary", "#EE9522")
   document.documentElement.style.setProperty("--secondary", "#ffffff")

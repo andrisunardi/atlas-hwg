@@ -30,7 +30,7 @@ const loaderState = computed(() => {
 })
 
 onMounted(() => {
-  initSmoothScrolling()
+  // initSmoothScrolling()
   document.documentElement.style.setProperty("--primary", "#12C9D3")
   document.documentElement.style.setProperty("--secondary", "#374299")
   document.documentElement.style.setProperty("--modal-bg", "#ffffff")

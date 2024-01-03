@@ -45,7 +45,7 @@ function handleScroll() {
 }
 
 onMounted(() => {
-  initSmoothScrolling()
+  // initSmoothScrolling()
   window.addEventListener("scroll", handleScroll)
   document.documentElement.style.setProperty("--primary", "#12C9D3")
   document.documentElement.style.setProperty("--secondary", "#374299")
