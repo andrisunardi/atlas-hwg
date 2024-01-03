@@ -25,7 +25,7 @@ import "swiper/css/navigation"
 import GlobalNavbar from "@/components/global/navbar.vue"
 import GlobalFooter from "@/components/global/footer.vue"
 import GlobalLoader from "@/components/global/loader.vue"
-import initSmoothScrolling from "@/hooks/useSmoothScrolling"
+// import initSmoothScrolling from "@/hooks/useSmoothScrolling"
 import { computed, onMounted } from "vue"
 import { useGlobalStore } from "@/store/global"
 
