@@ -2,6 +2,8 @@
 import { useModal } from "vue-final-modal"
 import ModalPromo from "@/components/global/modal-promo.vue"
 
+const router = useRouter()
+
 const { data } = defineProps({
   data: {
     type: Object,
@@ -34,18 +36,22 @@ const { open, close } = useModal({
 })
 
 const clickCard = (data: any) => {
-  const dataModal = {
-    img: data.img || "empty",
-    title: data.title || "empty",
-    date: data.content.date || "empty",
-    place: data.content.place || "empty",
-    price: data.content.price || "empty",
-    numberPeople: data.content.numberPeople || "empty",
-    description: data.content.description || "empty",
-    tnc: data.content.tnc || "empty",
+  if (!data.link) {
+    const dataModal = {
+      img: data.img || "empty",
+      title: data.title || "empty",
+      date: data.content.date || "empty",
+      place: data.content.place || "empty",
+      price: data.content.price || "empty",
+      numberPeople: data.content.numberPeople || "empty",
+      description: data.content.description || "empty",
+      tnc: data.content.tnc || "empty",
+    }
+    selectedData.value = dataModal
+    open()
+  } else {
+    router.push({ path: data.link })
   }
-  selectedData.value = dataModal
-  open()
 }
 </script>
 <template>
