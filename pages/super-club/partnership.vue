@@ -4,6 +4,10 @@ import {
   partnershipCollaborateData,
   partnershipContactData,
 } from "@/data/super-club/partnership"
+
+definePageMeta({
+  layout: "dark",
+})
 </script>
 
 <template>

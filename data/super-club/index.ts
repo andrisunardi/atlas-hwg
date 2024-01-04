@@ -36,7 +36,37 @@ export const homeEventsData = (data: any) => {
       text: "View All",
       link: "/super-club/whats-on",
     },
-    events: data.events,
+    // events: data.events,
+    events: [
+      {
+        img: "/img/home/img_home-event-1.jpg",
+        title: "Peggy Gou",
+        label: "SAT, 6 DEC 2023",
+        theme: "light",
+        link: "https://reservation.atlasbeachfest.com/events/5101/nina-kraviz-2024-01-04-at-atlas-beach-fest",
+      },
+      {
+        img: "/img/home/img_home-event-5.jpg",
+        title: "ALAN WALKER",
+        label: "SAT, 12 DEC 2023",
+        theme: "light",
+        link: "https://reservation.atlasbeachfest.com/events/5101/nina-kraviz-2024-01-04-at-atlas-beach-fest",
+      },
+      {
+        img: "/img/home/img_home-event-7.jpg",
+        title: "TYGA",
+        label: "SAT, 16 DEC 2023",
+        theme: "light",
+        link: "https://reservation.atlasbeachfest.com/events/5101/nina-kraviz-2024-01-04-at-atlas-beach-fest",
+      },
+      {
+        img: "/img/home/img_home-event-8.jpg",
+        title: "ZEDD",
+        label: "SAT, 20 DEC 2023",
+        theme: "light",
+        link: "https://reservation.atlasbeachfest.com/events/5101/nina-kraviz-2024-01-04-at-atlas-beach-fest",
+      },
+    ],
   }
 }
 

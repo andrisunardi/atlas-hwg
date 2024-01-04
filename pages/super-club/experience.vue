@@ -3,6 +3,10 @@ import {
   experienceBannerData,
   experienceListData,
 } from "@/data/super-club/experience"
+
+definePageMeta({
+  layout: "dark",
+})
 </script>
 
 <template>

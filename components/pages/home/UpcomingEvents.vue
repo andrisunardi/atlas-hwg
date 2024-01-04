@@ -75,7 +75,7 @@ const cardClick = (data: object) => {
           </h2>
         </div>
         <AntiButton
-          v-if="data.button"
+          v-if="data.button && data.events.length >= 4"
           variant="link-secondary"
           :id="`btn-view-events`"
           size=""
