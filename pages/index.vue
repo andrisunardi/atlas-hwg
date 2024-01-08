@@ -1,29 +1,177 @@
 <script setup lang="ts">
-import {
-  homeBannerData,
-  homeEventsData,
-  homeOffersData,
-  homeRsvpData,
-  homeGalleryData,
-} from "@/data/beach-fest"
+import { useWindowSize } from "@vueuse/core"
 
-const _controller = useHome()
+definePageMeta({
+  layout: "landing",
+})
+
+const { width } = useWindowSize()
+
+const data = [
+  {
+    background: "/img/home/about/Atlas-Beach-Fest.jpg",
+    video: "/video/home/video_home-cover-2.mp4",
+    logo: "/img/navbar/img_navbar-white-2.png",
+    title: ["The Biggest", "Beach Club", "In the World"],
+    buttons: [
+      {
+        text: "Enter Website",
+        link: "/beach-club",
+      },
+      {
+        text: "Reserve",
+        link: "",
+      },
+    ],
+    social: [
+      {
+        name: "facebook",
+        img: "/img/social/img_social-facebook-white.svg",
+        link: "https://www.facebook.com/atlasbeachclub/",
+      },
+      {
+        name: "instagram",
+        img: "/img/social/img_social-instagram-white.svg",
+        link: "https://www.instagram.com/atlasbeachclub/",
+      },
+      {
+        name: "whatsapp",
+        img: "/img/social/img_social-whatsapp-white.svg",
+        link: "https://www.facebook.com/atlasbeachclub/",
+      },
+      {
+        name: "line",
+        img: "/img/social/img_social-line-white.svg",
+        link: "https://www.facebook.com/atlasbeachclub/",
+      },
+    ],
+  },
+  {
+    background: "/img/about/super-club/img_about-banner-super.jpg",
+    video: "/video/home/video_home-cover-2.mp4",
+    logo: "/img/navbar/img_navbar-white-2.png",
+    title: ["The Biggest", "Night Club", "In Bali"],
+    buttons: [
+      {
+        text: "Enter Website",
+        link: "/super-club",
+      },
+      {
+        text: "Reserve",
+        link: "",
+      },
+    ],
+    social: [
+      {
+        name: "facebook",
+        img: "/img/social/img_social-facebook-white.svg",
+        link: "https://www.facebook.com/atlasbeachclub/",
+      },
+      {
+        name: "instagram",
+        img: "/img/social/img_social-instagram-white.svg",
+        link: "https://www.instagram.com/atlasbeachclub/",
+      },
+      {
+        name: "whatsapp",
+        img: "/img/social/img_social-whatsapp-white.svg",
+        link: "https://www.facebook.com/atlasbeachclub/",
+      },
+      {
+        name: "line",
+        img: "/img/social/img_social-line-white.svg",
+        link: "https://www.facebook.com/atlasbeachclub/",
+      },
+    ],
+  },
+]
+
+const handleVideoHover = (id: string) => {
+  const vid = document.getElementById(id)
+  if (vid && width.value >= 768) vid.play()
+}
+
+const handleVideoUnhover = (id: string) => {
+  const vid = document.getElementById(id)
+  if (vid && width.value >= 768) vid.pause()
+}
 
 onMounted(() => {
-  _controller.getFeatured()
+  setTimeout(() => {
+    const getWrapper = document.querySelector(".landing-page")
+    getWrapper?.classList.remove("in-transition")
+  }, 3500)
 })
 </script>
+
 <template>
   <div>
     <AntiSeo />
-    <PagesHomeBanner id-scroll="home-about" :data="homeBannerData()" />
-    <PagesHomeAbout />
-    <PagesHomeUpcomingEvents :data="homeEventsData(_controller)" />
-    <PagesHomeSpecialOffers :data="homeOffersData()" />
-    <!-- <PagesHomeSofasDaybedsVenues /> -->
-    <PagesHomeRsvp :data="homeRsvpData()" />
-    <PagesHomeGallery :data="homeGalleryData()" />
+    <div class="landing-page in-transition row row-0">
+      <div
+        v-for="(item, i) in data"
+        class="col-lg-6 landing-col"
+        @mouseenter="handleVideoHover(`landing-video-${i}`)"
+        @mouseleave="handleVideoUnhover(`landing-video-${i}`)"
+        :key="i"
+      >
+        <video
+          :id="`landing-video-${i}`"
+          class="landing-video"
+          muted
+          loop
+          preload="auto"
+          playsinline
+          :poster="item.background"
+        >
+          <source :src="item.video" type="video/mp4" />
+        </video>
+        <div class="cover-landing">
+          <img :src="item.background" alt="background" class="img-fluid" />
+        </div>
+        <div class="row-top">
+          <img
+            :src="item.logo"
+            class="img-fluid navbar-img fadeInUp d5"
+            alt="Navbar"
+          />
+        </div>
+        <div class="row-center">
+          <div class="title-wrapper">
+            <div
+              v-for="(item2, j) in item.title"
+              class="overflow-hidden mb-2"
+              :key="j"
+            >
+              <h1 class="title slideInUp mb-0" :class="[`d${7 + j}`]">
+                {{ item2 }}
+              </h1>
+            </div>
+          </div>
+          <div class="button-wrapper fadeInUp d12">
+            <AntiButton
+              v-for="(item2, j) in item.buttons"
+              :variant="j % 2 === 0 ? 'primary' : 'outline-light'"
+              :link="item2.link"
+              :key="j"
+            >
+              {{ item2.text }}
+            </AntiButton>
+          </div>
+        </div>
+        <div class="row-bottom">
+          <div class="social-list fadeInUp d15">
+            <a
+              v-for="(item2, j) in item.social"
+              :href="item2.link"
+              target="_blank"
+              :key="j"
+            >
+              <img :src="item2.img" :alt="item2.name" class="img-fluid" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
-
-<style></style>
