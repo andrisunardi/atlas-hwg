@@ -32,10 +32,6 @@ const marqueeText = ref(
 
 const dropdownList = [
   {
-    title: "Atlas Beach Fest",
-    url: "/",
-  },
-  {
     title: "Atlas Beach Club",
     url: "/beach-club",
   },

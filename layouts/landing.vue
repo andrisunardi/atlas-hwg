@@ -2,7 +2,7 @@
   <div>
     <NuxtLoadingIndicator />
     <GlobalLoader />
-    <div :class="loaderState ? 'd-none' : ''">
+    <div :class="loaderState ? '' : ''">
       <slot />
     </div>
   </div>
@@ -20,6 +20,10 @@ const loaderState = computed(() => {
 })
 
 onMounted(() => {
+  document.documentElement.style.setProperty("--primary", "#12C9D3")
+  document.documentElement.style.setProperty("--secondary", "#374299")
+  document.documentElement.style.setProperty("--modal-bg", "#ffffff")
+  document.documentElement.style.setProperty("--cyan-light", "#F3F9FA")
   setTimeout(() => {
     store.loader = false
   }, 1500)
