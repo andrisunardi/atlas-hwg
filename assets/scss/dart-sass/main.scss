@@ -550,13 +550,13 @@ p,
         gap: 1rem;
       }
     }
-    // &:hover {
-    //   .cover-landing {
-    //     @media (min-width: grid.$lg) {
-    //       opacity: 0;
-    //     }
-    //   }
-    // }
+    &:hover {
+      .cover-landing {
+        @media (min-width: grid.$lg) {
+          opacity: 0;
+        }
+      }
+    }
     &.mobile {
       .cover-landing {
         // min-height: 100vh;

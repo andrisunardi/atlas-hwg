@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { Swiper, SwiperSlide } from "swiper/vue"
 import { Mousewheel } from "swiper/modules"
+import { useWindowSize } from "@vueuse/core"
 
 definePageMeta({
   layout: "landing",
 })
 
+const { width } = useWindowSize()
 const currentSlide = ref(0)
 
 const data = [
@@ -94,7 +96,6 @@ const handleVideoHover = (id: string) => {
 }
 
 const handleVideoUnhover = (id: string) => {
-  console.log("id", id)
   const vid = document.getElementById(id)
   vid.pause()
   // if (vid && width.value >= 768) vid.pause()
@@ -109,8 +110,10 @@ const onSlideChange = (slide: any) => {
 
 onMounted(() => {
   setTimeout(() => {
-    const getWrapper = document.querySelector(".landing-page")
-    getWrapper?.classList.remove("in-transition")
+    const getWrapper = document.querySelectorAll(".landing-page")
+    getWrapper.forEach((wrapper) => {
+      wrapper?.classList.remove("in-transition")
+    })
     handleVideoHover(`landing-video-0`)
   }, 3500)
 })
@@ -119,6 +122,72 @@ onMounted(() => {
 <template>
   <div>
     <AntiSeo />
+    <div class="landing-page in-transition row row-0 d-none d-lg-flex">
+      <div
+        v-for="(item, i) in data"
+        class="col-lg-6 landing-col"
+        @mouseenter="handleVideoHover(`landing-video-desktop-${i}`)"
+        @mouseleave="handleVideoUnhover(`landing-video-desktop-${i}`)"
+        :key="i"
+      >
+        <video
+          :id="`landing-video-desktop-${i}`"
+          class="landing-video"
+          muted
+          loop
+          preload="auto"
+          playsinline
+          :poster="item.background"
+        >
+          <source :src="item.video" type="video/mp4" />
+        </video>
+        <div class="cover-landing">
+          <img :src="item.background" alt="background" class="img-fluid" />
+        </div>
+        <div class="row-top">
+          <img
+            :src="item.logo"
+            class="img-fluid navbar-img fadeInUp d5"
+            alt="Navbar"
+          />
+        </div>
+        <div class="row-center">
+          <div class="title-wrapper">
+            <div
+              v-for="(item2, j) in item.title"
+              class="overflow-hidden mb-2"
+              :key="j"
+            >
+              <h1 class="title slideInUp mb-0" :class="[`d${7 + j}`]">
+                {{ item2 }}
+              </h1>
+            </div>
+          </div>
+          <div class="button-wrapper fadeInUp d12">
+            <AntiButton
+              v-for="(item2, j) in item.buttons"
+              :variant="j % 2 === 0 ? 'primary' : 'outline-light'"
+              :link="item2.link"
+              :key="j"
+            >
+              {{ item2.text }}
+            </AntiButton>
+          </div>
+        </div>
+        <div class="row-bottom">
+          <div class="social-list fadeInUp d15">
+            <a
+              v-for="(item2, j) in item.social"
+              :href="item2.link"
+              target="_blank"
+              :key="j"
+            >
+              <img :src="item2.img" :alt="item2.name" class="img-fluid" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
     <swiper
       :direction="'vertical'"
       :speed="1000"
@@ -127,7 +196,7 @@ onMounted(() => {
       :mousewheel="true"
       :modules="[Mousewheel]"
       :onSlideChangeTransitionEnd="onSlideChange"
-      class="landing-page in-transition"
+      class="landing-page in-transition d-lg-none"
     >
       <swiper-slide v-for="(item, i) in data" :key="i">
         <div class="landing-col mobile">
