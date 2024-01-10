@@ -473,7 +473,7 @@ p,
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    padding: 2.5rem;
+    padding: 3.5rem 2.5rem;
     width: 100%;
     background-position: center;
     background-size: cover;
@@ -564,7 +564,17 @@ p,
         background-size: cover;
       }
       .btn-hint {
+        position: absolute;
+        bottom: 0;
         color: var(--white);
+        margin: 1rem 0;
+        &.hint-1 {
+          bottom: unset;
+          top: 0;
+          .hint-chevron {
+            transform: rotate(180deg);
+          }
+        }
       }
     }
   }
@@ -575,8 +585,4 @@ p,
       }
     }
   }
-}
-
-.vertical-carousel {
-  height: 100vh;
 }

@@ -91,7 +91,7 @@ const data = [
     <AntiSeo />
     <swiper
       :direction="'vertical'"
-      :speed="750"
+      :speed="1000"
       :slidesPerView="1.25"
       :spaceBetween="0"
       :mousewheel="true"
@@ -114,10 +114,20 @@ const data = [
           <!-- <div class="cover-landing">
             <img :src="item.background" alt="background" class="img-fluid" />
           </div> -->
+
           <div
             :style="{ backgroundImage: `url(${item.background})` }"
             class="cover-landing"
           />
+          <AntiButton
+            variant=""
+            :class="['btn-hint fadeInUp d18', `hint-${i}`]"
+          >
+            <div class="hint-chevron">
+              <span class="chevron-1" />
+              <span class="chevron-2" />
+            </div>
+          </AntiButton>
           <div class="row-top">
             <img
               :src="item.logo"
@@ -159,15 +169,6 @@ const data = [
                 <img :src="item2.img" :alt="item2.name" class="img-fluid" />
               </a>
             </div>
-            <AntiButton
-              variant=""
-              :class="['btn-hint fadeInUp d18', `hint-${i}`]"
-            >
-              <div class="hint-chevron">
-                <span class="chevron-1" />
-                <span class="chevron-2" />
-              </div>
-            </AntiButton>
           </div>
         </div>
       </swiper-slide>
