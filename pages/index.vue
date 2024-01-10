@@ -8,6 +8,7 @@ definePageMeta({
 })
 
 const { width } = useWindowSize()
+const swiperRef = ref()
 const currentSlide = ref(0)
 
 const data = [
@@ -89,6 +90,10 @@ const data = [
   },
 ]
 
+function onSwiper(swiper: any) {
+  swiperRef.value = swiper
+}
+
 const handleVideoHover = (id: string) => {
   const vid = document.getElementById(id)
   vid.play()
@@ -106,6 +111,11 @@ const onSlideChange = (slide: any) => {
 
   currentSlide.value = slide.realIndex
   handleVideoHover(`landing-video-${slide.realIndex}`)
+}
+
+const arrowClick = (id: any) => {
+  if (id <= 0) swiperRef.value.slideTo(1)
+  else swiperRef.value.slideTo(0)
 }
 
 onMounted(() => {
@@ -189,6 +199,7 @@ onMounted(() => {
       </div>
     </div>
     <swiper
+      @swiper="onSwiper"
       :direction="'vertical'"
       :speed="1000"
       :slidesPerView="1.25"
@@ -223,6 +234,7 @@ onMounted(() => {
               `hint-${i}`,
               currentSlide === i ? '' : 'hide',
             ]"
+            @click="arrowClick(i)"
           >
             <div class="hint-chevron">
               <span class="chevron-1" />

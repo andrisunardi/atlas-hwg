@@ -2,7 +2,7 @@
   <div>
     <NuxtLoadingIndicator />
     <GlobalLoader />
-    <div :class="loaderState ? 'd-none' : ''">
+    <div :class="loaderState ? '' : ''">
       <slot />
     </div>
   </div>
