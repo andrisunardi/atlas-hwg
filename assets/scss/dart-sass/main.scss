@@ -468,6 +468,7 @@ p,
   color: var(--white);
 
   .landing-col {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -476,10 +477,9 @@ p,
     width: 100%;
     background-position: center;
     background-size: cover;
-    height: 50%;
-    @media (min-width: grid.$lg) {
-      height: 100%;
-    }
+    color: var(--white);
+    height: 100%;
+
     &::before {
       content: "";
       position: absolute;
@@ -537,6 +537,9 @@ p,
     }
     .row-bottom {
       position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       .social-list {
         display: flex;
         justify-content: center;
@@ -551,6 +554,19 @@ p,
         }
       }
     }
+    &.mobile {
+      .cover-landing {
+        opacity: 1;
+        min-height: 100vh;
+        background-attachment: fixed;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+      .btn-hint {
+        color: var(--white);
+      }
+    }
   }
   &.in-transition {
     .landing-col {
@@ -559,4 +575,8 @@ p,
       }
     }
   }
+}
+
+.vertical-carousel {
+  height: 100vh;
 }
