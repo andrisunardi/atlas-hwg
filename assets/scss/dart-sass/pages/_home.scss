@@ -30,6 +30,48 @@
   }
 }
 
+.btn-hint {
+  &:focus {
+    outline: none;
+    box-shadow: none;
+  }
+  .hint-text {
+    color: var(--white);
+    font-weight: bold;
+    display: block;
+    font-size: 12px;
+    opacity: 0.5;
+    padding-bottom: 0.5rem;
+    @media (max-width: grid.$sm) {
+      font-size: 8px;
+    }
+  }
+  .hint-chevron {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    .chevron-1,
+    .chevron-2 {
+      display: block;
+      clip-path: polygon(50% 100%, 0 0, 100% 0);
+      background-color: var(--white);
+    }
+    .chevron-1 {
+      width: 12px;
+      height: 6px;
+      opacity: 0.5;
+      animation: chevron1Anim 1s ease-in-out infinite;
+      margin-bottom: 0.25rem;
+    }
+    .chevron-2 {
+      width: 18px;
+      height: 9px;
+      opacity: 1;
+      animation: chevron2Anim 1s ease-in-out infinite;
+    }
+  }
+}
+
 .sc-home-cover {
   // position: relative;
   // width: 100vw;
@@ -75,47 +117,6 @@
     // left: 50%;
     // transform: translateX(-50%);
     bottom: 5rem;
-    .btn-hint {
-      &:focus {
-        outline: none;
-        box-shadow: none;
-      }
-      .hint-text {
-        color: var(--white);
-        font-weight: bold;
-        display: block;
-        font-size: 12px;
-        opacity: 0.5;
-        padding-bottom: 0.5rem;
-        @media (max-width: grid.$sm) {
-          font-size: 8px;
-        }
-      }
-      .hint-chevron {
-        display: flex;
-        align-items: center;
-        flex-direction: column;
-        .chevron-1,
-        .chevron-2 {
-          display: block;
-          clip-path: polygon(50% 100%, 0 0, 100% 0);
-          background-color: var(--white);
-        }
-        .chevron-1 {
-          width: 12px;
-          height: 6px;
-          opacity: 0.5;
-          animation: chevron1Anim 1s ease-in-out infinite;
-          margin-bottom: 0.25rem;
-        }
-        .chevron-2 {
-          width: 18px;
-          height: 9px;
-          opacity: 1;
-          animation: chevron2Anim 1s ease-in-out infinite;
-        }
-      }
-    }
   }
 }
 
