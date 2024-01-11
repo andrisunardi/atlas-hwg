@@ -8,7 +8,7 @@ export const privateEventsBannerData = () => {
       showArrow: true,
       data: [
         {
-          breadcrumb: "/private-events",
+          breadcrumb: "VIP & PRIVATE BOOKINGS",
           img: "/img/private-events/bg_private-events-2.jpg",
           imgOverlay: "0",
           label: "",
@@ -26,7 +26,7 @@ export const privateEventsBannerData = () => {
 
 export const privateEventsEventsData = () => {
   return {
-    breadcrumb: "/private-events",
+    breadcrumb: "/vip-private-bookings",
     imgBg: "/img/private-events/bg_events.jpg",
     title1: "MOMENTS",
     title2: "YOU’LL NEVER",
@@ -92,7 +92,7 @@ export const privateEventsWeddingData = () => {
             {
               text: "See Detail",
               link: {
-                url: "/beach-club/private-events/wedding-at-atlas",
+                url: "/beach-club/vip-private-bookings/wedding-at-atlas",
               },
               variant: "link-alt",
             },

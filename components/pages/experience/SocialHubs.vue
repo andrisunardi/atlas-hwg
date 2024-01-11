@@ -52,7 +52,7 @@ const clickCard = (data: any) => {
       <div
         v-for="(item, i) in data.args.data"
         :key="`grid-image-column__item-${i}`"
-        class="col-6 col-lg-4"
+        class="col-lg-4"
       >
         <AntiCard
           v-bind="item"

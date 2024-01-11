@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({
-  layout: "dark",
+  layout: "dark-alt",
 })
 </script>
 <template>

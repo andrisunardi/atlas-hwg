@@ -46,7 +46,7 @@ export const homeEventsData = (data: any) => {
     title: "Upcoming Events",
     button: {
       text: "View All",
-      link: "/beach-club/whats-on",
+      link: "/beach-club/events",
     },
     // events: data.events,
     events: [
@@ -87,7 +87,7 @@ export const homeOffersData = () => {
     title: "Special Offers",
     button: {
       text: "View All",
-      link: "/offers",
+      link: "/beach-club/offers",
     },
     list: [
       {
