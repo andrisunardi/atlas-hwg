@@ -9,7 +9,6 @@ a.card {
 }
 
 .card {
-  @extend .hover-zoomIn;
   &:not(.card-overlay) {
     .card-title {
       color: var(--royal-blue);

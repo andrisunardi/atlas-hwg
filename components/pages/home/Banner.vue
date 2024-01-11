@@ -28,7 +28,7 @@ const scrollClick = () => {
     <SectionCover v-bind="data">
       <div class="scroll-hint">
         <AntiButton variant="" class="btn-hint" @click="scrollClick">
-          <span class="hint-text">Follow the wave</span>
+          <span class="hint-text">DISCOVER PARADISE</span>
           <div class="hint-chevron">
             <span class="chevron-1" />
             <span class="chevron-2" />

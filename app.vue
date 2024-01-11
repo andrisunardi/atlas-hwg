@@ -8,6 +8,20 @@ const nuxtApp = useNuxtApp()
 nuxtApp.hook("page:finish", () => {
   window.scrollTo(0, 0)
 })
+
+const changeHeight = () => {
+  const vh = window.innerHeight * 0.01
+  document.documentElement.style.setProperty("--vh", `${vh}px`)
+}
+
+onMounted(() => {
+  changeHeight()
+  window.addEventListener("resize", changeHeight)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener("resize", changeHeight)
+})
 </script>
 
 <template>

@@ -19,7 +19,19 @@ export const homeBannerData = () => {
           titleLine2: "BEACH CLUB", // editable
           titleLine3: "IN THE WORLD", // editable
           text: "", // editable
-          buttons: [], // editable
+          buttons: [
+            {
+              text: "Reserve",
+              link: {
+                url: "/reservation",
+              },
+              size: "lg",
+              dataLayer: {
+                event: "reserve",
+                content_title: "reserve",
+              },
+            },
+          ], // editable
         },
       ],
     },
@@ -105,16 +117,11 @@ export const homeRsvpData = () => {
     rsvp: [
       {
         title: "Plan Your Visit",
-        text: "Book daybeds, sofas, and venues today. Enjoy a hassle-free trip any time.",
-        buttonLeft: {
+        button: {
           url: "/reservation",
-          text: "Reserve",
-        },
-        buttonRight: {
-          url: "/beach-club/experience",
           text: "View All",
         },
-        category: "Atlas Beach Club",
+        // category: "Atlas Beach Club",
         list: [
           {
             title: "VVIP & VIP Sofa",
@@ -158,6 +165,43 @@ export const homeRsvpData = () => {
   }
 }
 
+export const homeMapData = () => {
+  return {
+    section_component: "SectionCover",
+    type: "fullscreen",
+    args: {
+      sectionName: "sc-about-360-map",
+      variant: "middle-center",
+      showArrow: false,
+      data: [
+        {
+          img: "/img/about/bg_about-360-map.jpg",
+          imgHeight: "h-350px h-md-400px",
+          contentMaxWidth: "mw-md-550px",
+          variant: "basic",
+          imgOverlay: 10,
+          label: "",
+          titleLine1: "EXPERIENCE",
+          titleLine2: "ATLAS BEACH FEST",
+          text: "",
+          buttons: [
+            {
+              text: "SEE 360° VIEW",
+              link: {
+                url: "https://360.atlasbeachfest.com/?_gl=1*eqrv1y*_ga*MTIwNjk2MzEwOC4xNjg3NTEwNjUw*_ga_1HE4F95LJY*MTY4OTIzMzI4NS44LjEuMTY4OTIzNDk0MS42MC4wLjA",
+              },
+              size: "lg",
+              dataLayer: {
+                event: "click_360view",
+              },
+            },
+          ],
+        },
+      ],
+    },
+    section_name: "360_view",
+  }
+}
 export const homeMenuData = () => {
   return {
     // button: {

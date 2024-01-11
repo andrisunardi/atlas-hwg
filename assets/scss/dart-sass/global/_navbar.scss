@@ -192,6 +192,7 @@
   &.is-scrolled {
     background-color: var(--white);
     color: var(--dark);
+    border-bottom: 1px solid var(--primary);
     .navbar-top {
       border-bottom: 1px solid var(--primary);
       .container {

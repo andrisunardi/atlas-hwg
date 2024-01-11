@@ -4,6 +4,7 @@ import {
   homeEventsData,
   homeOffersData,
   homeRsvpData,
+  homeMapData,
   homeGalleryData,
   homeAccessData,
   homeMenuData,
@@ -22,9 +23,10 @@ onMounted(() => {
     <PagesHomeUpcomingEvents :data="homeEventsData(_controller)" />
     <PagesHomeSpecialOffers :data="homeOffersData()" />
     <PagesHomeRsvp :data="homeRsvpData()" />
+    <PagesAboutMap :data="homeMapData()" />
     <PagesHomeMenu :data="homeMenuData()" />
     <PagesHomeAccess :data="homeAccessData()" />
-    <PagesHomeGallery :data="homeGalleryData()" />
+    <!-- <PagesHomeGallery :data="homeGalleryData()" /> -->
   </div>
 </template>
 

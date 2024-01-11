@@ -4,6 +4,7 @@ import {
   homeEventsData,
   homeMenuData,
   homeRsvpData,
+  homeMapData,
   homeAccessData,
   homeGalleryData,
 } from "@/data/super-club"
@@ -25,8 +26,9 @@ onMounted(() => {
     <PagesHomeBanner id-scroll="event" :data="homeBannerData()" />
     <PagesHomeUpcomingEvents :data="homeEventsData(_controller)" />
     <PagesHomeRsvp :data="homeRsvpData()" theme="dark" />
+    <PagesAboutMap :data="homeMapData()" />
     <PagesHomeMenu :data="homeMenuData()" />
     <PagesHomeAccess :data="homeAccessData()" />
-    <PagesHomeGallery :data="homeGalleryData()" />
+    <!-- <PagesHomeGallery :data="homeGalleryData()" /> -->
   </div>
 </template>

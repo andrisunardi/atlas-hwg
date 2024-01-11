@@ -15,7 +15,7 @@ import {
     <PagesAboutBanner :data="aboutBannerData()" />
     <PagesAboutEntertainmentDestination :data="aboutEntertainmentData()" />
     <PagesAboutGallery :data="aboutGalleryData()" />
-    <PagesAboutExperienceView :data="aboutExperienceData()" />
+    <!-- <PagesAboutExperienceView :data="aboutExperienceData()" /> -->
     <PagesAboutMap :data="about360MapData()" />
     <PagesAboutCollaborate :data="aboutCollaborateData()" />
     <PagesAboutPartOf />

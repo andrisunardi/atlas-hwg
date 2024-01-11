@@ -26,6 +26,7 @@ export const privateEventsBannerData = () => {
 
 export const privateEventsEventsData = () => {
   return {
+    breadcrumb: "/private-events",
     imgBg: "/img/private-events/bg_events.jpg",
     title1: "MOMENTS",
     title2: "YOU’LL NEVER",
@@ -46,20 +47,25 @@ export const privateEventsEventsData = () => {
         url: "https://atlasbeachfest.s3.ap-southeast-3.amazonaws.com/menu/8001/CIGAR.pdf",
       },
     ],
-    listEvents: [
+    eventList: [
       {
-        title: "Birthdays",
-        text: "Another year of awesomeness calls for a celebration!",
+        title: "WEDDING",
+        text: "Celebrate love amidst the soothing sounds of waves, where we turn dreams into cherished memories",
         price: "IDR10.000.000",
       },
       {
-        title: "PRIVATE PARTY",
-        text: "Another year of awesomeness calls for a celebration!",
+        title: "VIP",
+        text: "Elevate your stay with our VIP service, tailored to provide a lavish experience in our beach club",
         price: "IDR10.000.000",
       },
       {
-        title: "CORPORATE EVENTS",
-        text: "Another year of awesomeness calls for a celebration!",
+        title: "BANQUET",
+        text: "From intimate celebrations to grand feasts, we promise a delightful culinary journey in a picturesque setting",
+        price: "IDR10.000.000",
+      },
+      {
+        title: "CORPORATE",
+        text: "Host impactful events fostering innovation and collaboration merge with a seaside relaxation",
         price: "IDR10.000.000",
       },
     ],

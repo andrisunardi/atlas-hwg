@@ -9,10 +9,6 @@ const { data } = defineProps({
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
 const [target, anim] = useScrollAnim()
-
-const dataLayer = (data: object) => {
-  window.dataLayer.push(data)
-}
 </script>
 
 <template>
@@ -21,8 +17,11 @@ const dataLayer = (data: object) => {
       :class="['cover-bg', anim(1, 'zoomInSm')]"
       :style="`background-image: url(${data.imgBg})`"
     />
-    <div :class="['events-list', anim(5)]">
-      <div class="container py-main">
+    <div class="container container-breadcrumb">
+      <AntiBreadcrumb className="cover" :path="data.breadcrumb" />
+    </div>
+    <div :class="['event-wrapper', anim(5)]">
+      <div class="container container-body pt-main pb-5">
         <div class="row">
           <div class="col-md-5">
             <div class="overflow-hidden">
@@ -37,35 +36,20 @@ const dataLayer = (data: object) => {
                 {{ data.text }}
               </p>
             </div>
-            <div class="button-wrapper">
-              <AntiButton
-                v-for="(item, i) in data.buttons"
-                :variant="item.variant"
-                :class-name="anim(3 + i)"
-                :link="item.url"
-                :key="i"
-                @click="item.dataLayer && dataLayer(item.dataLayer)"
-              >
-                {{ item.text }}
-              </AntiButton>
-            </div>
           </div>
         </div>
-      </div>
-      <div class="list-event">
-        <div class="container list-container">
-          <div class="row row-0">
-            <div
-              v-for="(item, i) in data.listEvents"
-              class="col-12 col-md-4 list-item"
-              :key="i"
-            >
-              <div class="container">
-                <h2 class="text-uppercase mb-0">{{ item.title }}</h2>
-                <p>{{ item.text }}</p>
-                <label class="pricing-label">Pricing starts from</label>
-                <p class="mb-0">{{ item.price }}</p>
-              </div>
+        <div class="row event-list">
+          <div v-for="(item, i) in data.eventList" class="col-lg-3" :key="i">
+            <div class="event-item">
+              <h2>{{ item.title }}</h2>
+              <p>{{ item.text }}</p>
+              <small class="text-uppercase font-weight-bold">
+                PRICING StartS from
+              </small>
+              <p>{{ item.price }}</p>
+              <AntiButton variant="link-alt" class-name="cta-contact">
+                Contact Us
+              </AntiButton>
             </div>
           </div>
         </div>

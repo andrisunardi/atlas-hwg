@@ -118,7 +118,24 @@ const arrowClick = (id: any) => {
   else swiperRef.value.slideTo(0)
 }
 
+let touchstartY = 0
+let touchendY = 0
+
+function checkDirection() {
+  if (touchendY < touchstartY) swiperRef.value.slideTo(1)
+  if (touchendY > touchstartY) swiperRef.value.slideTo(0)
+}
+
 onMounted(() => {
+  document.addEventListener("touchstart", (e) => {
+    touchstartY = e.changedTouches[0].screenY
+  })
+
+  document.addEventListener("touchend", (e) => {
+    touchendY = e.changedTouches[0].screenY
+    checkDirection()
+  })
+
   setTimeout(() => {
     const getWrapper = document.querySelectorAll(".landing-page")
     getWrapper.forEach((wrapper) => {
@@ -207,6 +224,7 @@ onMounted(() => {
       :mousewheel="true"
       :modules="[Mousewheel]"
       :onSlideChangeTransitionEnd="onSlideChange"
+      :allowTouchMove="false"
       class="landing-page in-transition d-lg-none"
     >
       <swiper-slide v-for="(item, i) in data" :key="i">
