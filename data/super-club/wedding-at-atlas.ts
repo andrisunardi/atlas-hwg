@@ -8,7 +8,7 @@ export const weddingAtAtlasBannerData = () => {
       showArrow: true,
       data: [
         {
-          breadcrumb: "/private-events/wedding-at-atlas",
+          breadcrumb: "/vip-private-bookings/wedding-at-atlas",
           img: "/img/private-events/bg_wedding.jpg",
           imgOverlay: 30,
           label: "",

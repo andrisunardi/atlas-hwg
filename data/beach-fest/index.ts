@@ -43,7 +43,7 @@ export const homeEventsData = (data: any) => {
     title: "Upcoming Events",
     button: {
       text: "View All",
-      link: "/whats-on",
+      link: "/events",
     },
     // events: data.events,
     events: [

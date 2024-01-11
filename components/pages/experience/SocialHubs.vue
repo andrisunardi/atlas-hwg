@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import ModalSocial from "@/components/global/modal-social.vue"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
+import { useModal } from "vue-final-modal"
 
 const [trigger, anim] = useScrollAnim()
 
@@ -9,6 +11,28 @@ const { data } = defineProps({
     required: true,
   },
 })
+
+const selectedData = ref(null)
+
+const { open, close } = useModal({
+  component: ModalSocial,
+  attrs: computed(() => {
+    return {
+      img: selectedData?.value?.img,
+      title: selectedData?.value?.title,
+      label: selectedData?.value?.label,
+      text: selectedData?.value?.text,
+      onConfirm() {
+        close()
+      },
+    }
+  }),
+})
+
+const clickCard = (data: any) => {
+  selectedData.value = data
+  open()
+}
 </script>
 
 <template>
@@ -28,21 +52,31 @@ const { data } = defineProps({
       <div
         v-for="(item, i) in data.args.data"
         :key="`grid-image-column__item-${i}`"
-        class="col-md-6"
+        class="col-lg-4"
       >
         <AntiCard
           v-bind="item"
           :id="`grid-image-column__item-${i}`"
           :imgRatio="data.args.imgRatio"
-          :title="item.title"
-          titleClassName="h1"
-          :text="item.text"
-          textClassName="text-white"
-          imgOverlay="10"
+          imgOverlay="20"
+          title=""
+          text=""
+          label=""
           :variant="data.args.cardVariant"
           :class="`grid-image-column__item  ${anim(i + 3, 'revealBlockInUp')}`"
         >
-          <AntiButton variant="link-alt"> Inquiry </AntiButton>
+          <h4 v-if="item.title" :class="['card-title']">
+            {{ item.title }}
+          </h4>
+          <span v-if="item.label" :class="['card-label mb-2 text-white']">
+            {{ item.label }}
+          </span>
+          <p v-if="item.text" :class="['card-text text-white']">
+            {{ item.text }}
+          </p>
+          <AntiButton variant="link-alt" :onClick="() => clickCard(item)">
+            View Detail
+          </AntiButton>
         </AntiCard>
       </div>
     </div>

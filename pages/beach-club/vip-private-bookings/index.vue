@@ -11,7 +11,7 @@ import {
 <template>
   <div>
     <AntiSeo title="Private Events" />
-    <PagesPrivateEventsBanner :data="privateEventsBannerData()" />
+    <!-- <PagesPrivateEventsBanner :data="privateEventsBannerData()" /> -->
     <PagesPrivateEventsEvent :data="privateEventsEventsData()" />
     <PagesPrivateEventsWedding :data="privateEventsWeddingData()" />
     <PagesPrivateEventsStories :data="privateEventsStoriesData()" />

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import ModalExperience from "@/components/global/modal-experience.vue"
+import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { useModal } from "vue-final-modal"
 // import ModalExperience from "./components/HotelModal.vue"
 
@@ -16,12 +17,12 @@ const { open, close } = useModal({
   component: ModalExperience,
   attrs: computed(() => {
     return {
-      img: selectedData?.value?.img || "empty",
-      title: selectedData?.value?.title || "empty",
-      price: selectedData?.value?.price || "empty",
-      description: selectedData?.value?.description || "empty",
-      numberPeople: selectedData?.value?.numberPeople || "empty",
-      inclusions: selectedData?.value?.inclusions || "empty",
+      img: selectedData?.value?.img,
+      title: selectedData?.value?.title,
+      price: selectedData?.value?.price,
+      description: selectedData?.value?.description,
+      numberPeople: selectedData?.value?.numberPeople,
+      inclusions: selectedData?.value?.inclusions,
       onConfirm() {
         close()
       },
@@ -31,25 +32,27 @@ const { open, close } = useModal({
 
 const clickCard = (data: any) => {
   const dataModal = {
-    img: data.img || "empty",
-    title: data.title || "empty",
-    price: data.price || "empty",
-    description: data.description || "empty",
-    numberPeople: data.numberPeople || "empty",
-    inclusions: data.inclusions || "empty",
+    img: data.img,
+    title: data.title,
+    price: data.price,
+    description: data.description,
+    numberPeople: data.numberPeople,
+    inclusions: data.inclusions,
   }
   selectedData.value = dataModal
   open()
 }
+
+const [trigger, anim] = useScrollAnim()
 </script>
 
 <template>
-  <section class="sc-hotels-partners-list py-main">
+  <section class="sc-hotels-partners-list pt-4 pb-main" ref="trigger">
     <div class="container">
       <div class="row">
         <div v-for="(item, i) in data.list" class="col-md-4" :key="i">
           <AntiCard
-            :className="['card-hotel mb-3']"
+            :className="['card-hotel mb-3', anim(i + 3)]"
             variant="overlay"
             :img="item.img"
             imgRatio="r-3-4"

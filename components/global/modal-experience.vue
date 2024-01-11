@@ -43,6 +43,7 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
         <div class="row row-5 h-100">
           <div class="col-md-5 col-left pt-4 pt-md-0">
             <AntiRatioImage
+              v-if="img"
               :src="img"
               alt="Seminyak"
               ratio="r-1-1 r-md-4-5"
@@ -50,20 +51,20 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
             />
           </div>
           <div class="col-md-7 col-right">
-            <h2 class="events-title mb-0">{{ title }}</h2>
+            <h2 v-if="title" class="events-title mb-0">{{ title }}</h2>
             <div class="row row-0 header-content">
-              <div class="col-6">
+              <div v-if="price" class="col-6">
                 <span>Start From</span>
                 <p class="mb-0">{{ price }}</p>
               </div>
-              <div class="col-6">
+              <div v-if="numberPeople" class="col-6">
                 <span>Perfect for</span>
                 <p class="mb-0">{{ numberPeople }}</p>
               </div>
             </div>
             <div class="body-wrapper">
-              <p>{{ description }}</p>
-              <ul class="list-benefit">
+              <p v-if="description">{{ description }}</p>
+              <ul v-if="inclusions" class="list-benefit">
                 <li
                   v-for="(item, i) in inclusions"
                   class="benefit-item"

@@ -351,41 +351,35 @@
       gap: 1rem;
     }
   }
-  .col-right {
-    .rsvp-swiper {
-      overflow: visible;
+  .rsvp-swiper {
+    overflow: visible;
+    @media (max-width: grid.$xl) {
+      .swiper-button-prev,
       .swiper-button-next {
-        right: unset;
-        left: 55vw;
+        display: none;
       }
-      @media (max-width: grid.$xl) {
-        .swiper-button-prev,
-        .swiper-button-next {
-          display: none;
+    }
+    .card-rsvp {
+      .card-body {
+        display: block;
+        padding-top: 0.5rem;
+        .card-title {
+          color: var(--secondary);
+          font-size: 24px;
+          text-transform: uppercase;
         }
-      }
-      .card-rsvp {
-        .card-body {
-          display: block;
-          padding-top: 0.5rem;
-          .card-title {
-            color: var(--secondary);
-            font-size: 24px;
+        .body-wrapper {
+          margin-bottom: 0.5rem;
+          span {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: bold;
             text-transform: uppercase;
+            margin-bottom: 0;
           }
-          .body-wrapper {
-            margin-bottom: 0.5rem;
-            span {
-              color: var(--primary);
-              font-size: 12px;
-              font-weight: bold;
-              text-transform: uppercase;
-              margin-bottom: 0;
-            }
-            p {
-              color: var(--dark);
-              text-transform: uppercase;
-            }
+          p {
+            color: var(--dark);
+            text-transform: uppercase;
           }
         }
       }

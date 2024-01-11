@@ -25,7 +25,6 @@ function switchTabClick(id) {
 }
 </script>
 
-<!-- sc-super-club-rsvp -->
 <template>
   <section
     :class="[
@@ -35,88 +34,61 @@ function switchTabClick(id) {
     ref="target"
   >
     <div class="container">
-      <div class="row row-3">
-        <div class="col-xl-4 col-left">
-          <div class="atlas-switch-wrapper mb-4">
-            <ul
-              v-if="data?.rsvp?.length > 1"
-              :class="['atlas-switch', anim(1)]"
-            >
-              <li
-                v-for="(item, i) in data?.rsvp"
-                :class="['switch-item', switchTab === i ? 'active' : '']"
-                @click="switchTabClick(i)"
-                :key="i"
-              >
-                {{ item.category }}
-              </li>
-            </ul>
-          </div>
-          <div class="overflow-hidden mb-2">
-            <h2 :class="['section-title mb-0', anim(2, 'slideInUp')]">
-              {{ selectedData?.title }}
-            </h2>
-          </div>
-          <p :class="['rsvp-text', anim(6)]">
-            {{ selectedData?.text }}
-          </p>
-          <div class="button-wrapper mb-4">
-            <div v-if="selectedData?.buttonLeft">
-              <AntiButton
-                variant="primary"
-                :class="[anim(7)]"
-                :link="selectedData?.buttonLeft?.url"
-              >
-                {{ selectedData?.buttonLeft?.text }}
-              </AntiButton>
-            </div>
-            <div v-if="selectedData?.buttonRight">
-              <AntiButton
-                variant="link"
-                :class="[anim(8)]"
-                :link="selectedData?.buttonRight?.url"
-              >
-                {{ selectedData?.buttonRight?.text }}
-              </AntiButton>
-            </div>
-          </div>
-        </div>
-        <div class="col-xl-8 col-right">
-          <swiper
-            class="rsvp-swiper"
-            :slides-per-view="1.15"
-            :space-between="20"
-            :navigation="true"
-            :breakpoints="{
-              '576': { slidesPerView: 1.85 },
-              '768': { slidesPerView: 2.05 },
-              '992': { slidesPerView: 3 },
-            }"
-            :modules="[Navigation]"
+      <div class="atlas-switch-wrapper mb-4">
+        <ul v-if="data?.rsvp?.length > 1" :class="['atlas-switch', anim(1)]">
+          <li
+            v-for="(item, i) in data?.rsvp"
+            :class="['switch-item', switchTab === i ? 'active' : '']"
+            @click="switchTabClick(i)"
+            :key="i"
           >
-            <swiper-slide v-for="(item, i) in selectedData.list" :key="item">
-              <AntiCard
-                :className="['card-rsvp', anim(1 + i)]"
-                variant="boxless"
-                :img="item.img"
-                imgRatio="r-3-4"
-                :title="item.title"
-              >
-                <div class="row row-0 body-wrapper">
-                  <div class="col-6">
-                    <span>Capacity</span>
-                    <p class="mb-0">{{ item.capacity }}</p>
-                  </div>
-                  <div class="col-6">
-                    <span>Start From</span>
-                    <p class="mb-0">{{ item.price }}</p>
-                  </div>
-                </div>
-              </AntiCard>
-            </swiper-slide>
-          </swiper>
-        </div>
+            {{ item.category }}
+          </li>
+        </ul>
       </div>
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div class="overflow-hidden">
+          <h2 :class="['section-title mb-0', anim(2, 'slideInUp')]">
+            {{ selectedData?.title }}
+          </h2>
+        </div>
+        <AntiButton variant="link-secondary" :link="selectedData.button.url">
+          {{ selectedData.button.text }}
+        </AntiButton>
+      </div>
+      <swiper
+        class="rsvp-swiper"
+        :slides-per-view="1.15"
+        :space-between="20"
+        :navigation="true"
+        :breakpoints="{
+          '576': { slidesPerView: 1.85 },
+          '768': { slidesPerView: 2.05 },
+          '992': { slidesPerView: 2.25 },
+        }"
+        :modules="[Navigation]"
+      >
+        <swiper-slide v-for="(item, i) in selectedData.list" :key="item">
+          <AntiCard
+            :className="['card-rsvp', anim(1 + i)]"
+            variant="boxless"
+            :img="item.img"
+            imgRatio="r-4-3"
+            :title="item.title"
+          >
+            <div class="row row-0 body-wrapper">
+              <div class="col-6">
+                <span>Capacity</span>
+                <p class="mb-0">{{ item.capacity }}</p>
+              </div>
+              <div class="col-6">
+                <span>Start From</span>
+                <p class="mb-0">{{ item.price }}</p>
+              </div>
+            </div>
+          </AntiCard>
+        </swiper-slide>
+      </swiper>
     </div>
   </section>
 </template>

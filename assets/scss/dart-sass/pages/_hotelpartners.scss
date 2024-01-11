@@ -11,6 +11,15 @@
   .carousel-navigation {
     display: none !important;
   }
+  h1 {
+    color: var(--secondary);
+    font-size: 48px;
+    text-transform: uppercase;
+    @media (min-width: grid.$md) {
+      font-size: 60px;
+      line-height: 60px;
+    }
+  }
 }
 
 .sc-hotels-partners-list {

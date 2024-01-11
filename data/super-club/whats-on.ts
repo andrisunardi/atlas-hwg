@@ -8,7 +8,7 @@ export const whatsonBannerData = () => {
       showArrow: false,
       data: [
         {
-          breadcrumb: "/whats-on",
+          breadcrumb: "/events",
           img: "/img/home/about/Atlas-Night-Club.jpg",
           label: "",
           imgHeight: "h-500px",

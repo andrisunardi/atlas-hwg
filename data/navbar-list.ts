@@ -1,12 +1,12 @@
 export const defaultMenu = [
   { title: "About", link: "/about" },
   {
-    title: "What's On",
-    link: "/whats-on",
+    title: "Events",
+    link: "/events",
   },
   {
-    title: "Private Events & VIP",
-    link: "/private-events",
+    title: "VIP & Private Bookings",
+    link: "/vip-private-bookings",
   },
   { title: "Offers", link: "/offers" },
 ]
@@ -14,27 +14,29 @@ export const defaultMenu = [
 export const beachClubMenu = [
   { title: "About", link: "/beach-club/about" },
   {
-    title: "What's On",
-    link: "/beach-club/whats-on",
+    title: "Events",
+    link: "/beach-club/events",
   },
   {
-    title: "Private Events & VIP",
-    link: "/beach-club/private-events",
+    title: "VIP & Private Bookings",
+    link: "/beach-club/vip-private-bookings",
   },
-  { title: "Offers", link: "/beach-club/offers" },
+  { title: "Menu", link: "/beach-club/menu" },
+  { title: "FAQ", link: "/beach-club/faq" },
 ]
 
 export const superClubMenu = [
   { title: "About", link: "/super-club/about" },
   {
-    title: "What's On",
-    link: "/super-club/whats-on",
+    title: "Events",
+    link: "/super-club/events",
   },
   {
-    title: "Private Events & VIP",
-    link: "/super-club/private-events",
+    title: "VIP & Private Bookings",
+    link: "/super-club/vip-private-bookings",
   },
-  { title: "Offers", link: "/super-club/offers" },
+  { title: "Menu", link: "/beach-club/menu" },
+  { title: "FAQ", link: "/super-club/faq" },
 ]
 
 export const defaultFooter = [
