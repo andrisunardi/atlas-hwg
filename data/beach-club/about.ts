@@ -37,15 +37,21 @@ export const aboutEntertainmentData = () => {
 }
 
 export const aboutGalleryData = () => {
-  return [
-    "/img/home/gallery/img_home-gallery-1.jpg",
-    "/img/home/gallery/img_home-gallery-4.jpg",
-    "/img/home/gallery/gallery-super-3.jpg",
-    "/img/about/bg_about-experiences-view.jpg",
-    "/img/home/gallery/gallery-super-3.jpg",
-    "/img/home/gallery/img_home-gallery-4.jpg",
-    "/img/home/gallery/img_home-gallery-1.jpg",
-  ]
+  return {
+    titleLine1: "Stunning views.",
+    titleLine2: "Unbeatable deals.",
+    titleLine3: "World-class services.",
+    text: "A nook of paradise of foods, beverages, and 24/7 experiences in the Island of Gods.",
+    gallery: [
+      "/img/home/gallery/img_home-gallery-4.jpg",
+      "/img/home/gallery/img_home-gallery-1.jpg",
+      "/img/home/access/img_home-access-banner.jpg",
+      "/img/about/bg_about-experiences-view.jpg",
+      "/img/about/beach-club/img_about-collaborate-3.jpg",
+      "/img/home/gallery/img_home-gallery-1.jpg",
+      "/img/home/gallery/img_home-gallery-4.jpg",
+    ],
+  }
 }
 
 export const aboutExperienceData = () => {

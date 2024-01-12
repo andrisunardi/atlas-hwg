@@ -36,15 +36,21 @@ export const aboutEntertainmentData = () => {
 }
 
 export const aboutGalleryData = () => {
-  return [
-    "/img/home/gallery/img_home-gallery-1.jpg",
-    "/img/home/gallery/img_home-gallery-4.jpg",
-    "/img/home/gallery/gallery-super-3.jpg",
-    "/img/about/bg_about-experiences-view.jpg",
-    "/img/home/gallery/gallery-super-3.jpg",
-    "/img/home/gallery/img_home-gallery-4.jpg",
-    "/img/home/gallery/img_home-gallery-1.jpg",
-  ]
+  return {
+    titleLine1: "PERFECT BEATS.",
+    titleLine2: "LIVELY CROWDS.",
+    titleLine3: "STORIES THAT LAST.",
+    text: "Double the fun. Atlas delivers a night to remember.",
+    gallery: [
+      "/img/home/gallery/gallery-super-4.jpg",
+      "/img/home/gallery/gallery-super-1.jpg",
+      "/img/home/gallery/gallery-super-3.jpg",
+      "/img/about/super-club/img_about-experience-super.jpg",
+      "/img/private-events/super-club/img_private-events-contact.jpg",
+      "/img/about/super-club/img_about-collaborate-2.jpg",
+      "/img/home/gallery/gallery-super-2.jpg",
+    ],
+  }
 }
 export const aboutExperienceData = () => {
   const data = {

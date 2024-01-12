@@ -47,7 +47,7 @@ const submitForm = () => {
     <div class="container">
       <AntiBreadcrumb class="pb-3" path="/contact-us" />
       <div class="row">
-        <div class="col-md-5">
+        <div class="col-lg-5">
           <h1 class="contact-title">{{ data.title }}</h1>
           <p class="mb-0">
             {{ data.text }}
@@ -55,7 +55,7 @@ const submitForm = () => {
           <div class="row row-contact">
             <div
               v-for="(item, i) in data.contactList"
-              class="col-md-6"
+              class="col-lg-6"
               :key="i"
             >
               <label>{{ item.label }}</label>
@@ -63,7 +63,7 @@ const submitForm = () => {
             </div>
           </div>
         </div>
-        <div class="offset-md-1 col-md-6">
+        <div class="offset-lg-1 col-lg-6">
           <form :class="['form']" @submit.prevent="submitForm">
             <div class="form-row">
               <div class="col-12">
@@ -75,13 +75,13 @@ const submitForm = () => {
                   placeholder="Name"
                 />
               </div>
-              <div class="col-md-6">
+              <div class="col-lg-6">
                 <VueTelInput
                   v-model="formData.mobileNumber"
                   :inputOptions="{ placeholder: 'Mobile Number' }"
                 />
               </div>
-              <div class="col-md-6">
+              <div class="col-lg-6">
                 <input
                   v-model="formData.email"
                   type="email"
@@ -90,7 +90,7 @@ const submitForm = () => {
                   placeholder="Email"
                 />
               </div>
-              <div class="col-md-12">
+              <div class="col-lg-12">
                 <vSelect
                   v-model="formData.subject"
                   :options="subjectList"
@@ -101,7 +101,7 @@ const submitForm = () => {
                   :clearable="false"
                 />
               </div>
-              <div class="col-md-12">
+              <div class="col-lg-12">
                 <textarea
                   v-model="formData.message"
                   type="textarea"
@@ -112,7 +112,7 @@ const submitForm = () => {
                   class="mb-1"
                 />
               </div>
-              <div class="col-md-12">
+              <div class="col-lg-12">
                 <AntiButton
                   variant="primary"
                   className="float-right"
@@ -134,14 +134,14 @@ const submitForm = () => {
     <div class="col-12">
       <AntiVeeFormInput name="name" type="text" placeholder="Name" />
     </div>
-    <div class="col-md-6">
+    <div class="col-lg-6">
       <AntiVeeFormInput
         name="mobileNumber"
         type="text"
         placeholder="Mobile Number"
       />
     </div>
-    <div class="col-md-6">
+    <div class="col-lg-6">
       <AntiVeeFormInput
         name="email"
         type="email"
