@@ -10,13 +10,13 @@ const { data } = defineProps({
   <section class="sc-contactus-socials py-5">
     <div class="container">
       <div class="row">
-        <div class="col-md-3">
+        <div class="col-lg-3">
           <h2 class="socials-title">
-            SEE YOU ON <br class="d-none d-md-block" />
+            SEE YOU ON <br class="d-none d-lg-block" />
             OTHER SOCIALS
           </h2>
         </div>
-        <div class="col-md-9">
+        <div class="col-lg-9">
           <ul class="socials-list">
             <li v-for="(item, i) in data.list" class="socials-item" :key="i">
               <div class="item-icon">

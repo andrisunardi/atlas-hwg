@@ -37,7 +37,7 @@ const { data } = defineProps({
         }"
         :breakpoints="{
           // '576': { slidesPerView: 1.85 },
-          // '768': { slidesPerView: 2.5 },
+          '768': { slidesPerView: 2.5, spaceBetween: 5 },
           '992': { slidesPerView: 3.25, spaceBetween: 5 },
           '1200': { slidesPerView: 4, spaceBetween: 5 },
         }"

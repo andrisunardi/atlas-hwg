@@ -5,8 +5,9 @@ import { LottieAnimation } from "lottie-web-vue"
 import { superClubMenu, beachClubMenu, defaultMenu } from "@/data/navbar-list"
 import vector from "@/assets/lottie/vector-menu.json"
 
+const router = useRouter()
 const route = useRoute()
-const path = route.path
+
 const currentPath = ref(route.path)
 const props = defineProps<{
   open: boolean
@@ -40,12 +41,11 @@ function toggleDropdownNav() {
 }
 
 function filteredNavbarMenu() {
-  if (path.includes("super-club")) {
+  if (router.currentRoute.value.path.includes("super-club")) {
     return superClubMenu
-  } else if (path.includes("beach-club")) {
+  } else if (router.currentRoute.value.path.includes("beach-club")) {
     return beachClubMenu
   }
-
   return defaultMenu
 }
 

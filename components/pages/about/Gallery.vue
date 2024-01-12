@@ -15,6 +15,8 @@ const { data } = defineProps({
 gsap.registerPlugin(Flip, ScrollTrigger)
 const [trigger, anim] = useScrollAnim("fadeIn", 0.25)
 
+const galleryData = data.gallery
+
 // Function to trigger Flip animations when scrolling
 const triggerFlipOnScroll = async (galleryEl, options) => {
   // Default settings for Flip and ScrollTrigger
@@ -121,7 +123,7 @@ onUpdated(() => {
           <div
             class="gallery__item gallery__item--s gallery__item-ratio-1-1"
             :style="`
-              background-image: url(${data[0]});
+              background-image: url(${galleryData[0]});
             `"
           ></div>
         </div>
@@ -129,7 +131,7 @@ onUpdated(() => {
           <div
             class="gallery__item gallery__item--l"
             :style="`
-              background-image: url(${data[1]});
+              background-image: url(${galleryData[1]});
             `"
           ></div>
         </div>
@@ -137,7 +139,7 @@ onUpdated(() => {
           <div
             class="gallery__item gallery__item--m gallery__item-ratio-1-1"
             :style="`
-              background-image: url(${data[2]});
+              background-image: url(${galleryData[2]});
             `"
           ></div>
         </div>
@@ -145,7 +147,7 @@ onUpdated(() => {
           <div
             :class="['gallery__item gallery__item--xl gallery__item--center']"
             :style="`
-              background-image: url(${data[3]});
+              background-image: url(${galleryData[3]});
             `"
           >
             <div class="gallery-trigger" ref="trigger" />
@@ -155,7 +157,7 @@ onUpdated(() => {
           <div
             class="gallery__item gallery__item--m gallery__item-ratio-1-1"
             :style="`
-              background-image: url(${data[4]});
+              background-image: url(${galleryData[4]});
             `"
           ></div>
         </div>
@@ -163,7 +165,7 @@ onUpdated(() => {
           <div
             class="gallery__item gallery__item--l"
             :style="`
-              background-image: url(${data[5]});
+              background-image: url(${galleryData[5]});
             `"
           ></div>
         </div>
@@ -171,19 +173,16 @@ onUpdated(() => {
           <div
             class="gallery__item gallery__item--s gallery__item-ratio-1-1"
             :style="`
-              background-image: url(${data[6]});
+              background-image: url(${galleryData[6]});
             `"
           ></div>
         </div>
         <div class="caption">
           <div class="container">
-            <h2>STUNNING VIEWS.</h2>
-            <h2>UNBEATABLE DEALS.</h2>
-            <h2>WORLD-CLASS SERVICES.</h2>
-            <p>
-              A nook of paradise of foods, beverages, and 24/7 experiences in
-              the island of gods
-            </p>
+            <h2 class="text-uppercase">{{ data.titleLine1 }}</h2>
+            <h2 class="text-uppercase">{{ data.titleLine2 }}</h2>
+            <h2 class="text-uppercase">{{ data.titleLine3 }}</h2>
+            <p>{{ data.text }}</p>
           </div>
         </div>
       </div>

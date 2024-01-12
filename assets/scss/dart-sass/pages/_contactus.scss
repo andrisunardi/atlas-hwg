@@ -113,7 +113,7 @@
   .socials-list {
     padding-left: 0;
     list-style: none;
-    @media (min-width: grid.$md) {
+    @media (min-width: grid.$lg) {
       display: flex;
       justify-content: space-between;
       gap: 1rem;
@@ -137,7 +137,10 @@
           font-size: 14px;
         }
         .item-text {
-          font-size: 18px;
+          // font-size: 12px;
+          @media (min-width: grid.$lg) {
+            font-size: 18px;
+          }
           color: var(--dark);
           text-transform: capitalize;
           font-weight: normal;

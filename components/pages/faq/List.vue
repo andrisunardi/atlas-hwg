@@ -55,7 +55,7 @@ function onSubmit(values: object) {
     <div class="container">
       <AntiBreadcrumb path="/faq" class="mb-5 px-0" />
       <div class="row row-5">
-        <div class="col-md-4">
+        <div class="col-lg-4">
           <h1 class="faq-title">FAQ</h1>
           <Form class="form-newsletter mb-5" @submit="onSubmit">
             <AntiVeeFormInput
@@ -70,7 +70,7 @@ function onSubmit(values: object) {
             </div>
           </Form>
         </div>
-        <div class="col-md-8">
+        <div class="col-lg-8">
           <ul class="faq-list">
             <li v-for="(item, i) in faqList" class="faq-item" :key="i">
               <h2 class="title">{{ item.title }}</h2>

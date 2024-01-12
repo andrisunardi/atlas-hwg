@@ -75,11 +75,11 @@ const props = withDefaults(defineProps<Props>(), {
 const colMapper = (colType: string) => {
   switch (colType) {
     case "two-column":
-      return "col-md-6"
+      return "col-lg-6"
     case "three-column":
-      return "col-md-4"
+      return "col-lg-4"
     case "four-column":
-      return "col-md-3"
+      return "col-lg-3"
     default:
       return "col"
   }
@@ -119,7 +119,7 @@ const [trigger, anim] = useScrollAnim("fadeInUp", 0.05)
             v-for="(item, i) in props.data"
             :key="`grid-image-column__item-${i}`"
             :class="`${colMapper(props.type)} ${
-              firstCardLarge && i === 0 ? 'col-md-6' : 'col-12 col-md-3'
+              firstCardLarge && i === 0 ? 'col-lg-6' : 'col-12 col-lg-3'
             }`"
           >
             <AntiCard

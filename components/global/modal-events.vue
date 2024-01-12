@@ -54,6 +54,7 @@ const dataLayer = (data: object) => {
         <div class="row row-5 h-100">
           <div class="col-md-5 col-left">
             <AntiRatioImage
+              v-if="img"
               :src="img"
               alt="Alan Walker"
               ratio="r-1-1"
@@ -61,19 +62,39 @@ const dataLayer = (data: object) => {
             />
           </div>
           <div class="col-md-6 col-right">
-            <h2 class="events-title mb-0">{{ title }}</h2>
+            <h2 v-if="title" class="events-title mb-0">{{ title }}</h2>
             <div class="date-wrapper">
-              <h4 class="date">{{ date }}</h4>
-              <p class="place">{{ place }}</p>
+              <h4 v-if="date" class="date">{{ date }}</h4>
+              <p v-if="place" class="place">{{ place }}</p>
             </div>
             <div class="body-wrapper">
-              <p>
-                {{ description }}
-              </p>
+              <p v-if="description">{{ description }}</p>
+              <div>
+                <AntiButton variant="link-alt">Watch Teaser</AntiButton>
+              </div>
+              <div class="mb-2">
+                <AntiButton variant="link-alt">Terms & Conditions</AntiButton>
+              </div>
+              <div>
+                <a href="/">
+                  <img
+                    src="/img/common/img-icon-spotify.svg"
+                    class="img-fluid mr-2"
+                    alt="Spotify"
+                  />
+                </a>
+                <a href="/">
+                  <img
+                    src="/img/common/img-icon-music.svg"
+                    class="img-fluid"
+                    alt="Apple Music"
+                  />
+                </a>
+              </div>
               <AntiButton
                 v-if="props.type === 'single-date' && buttonText"
                 variant="primary"
-                class="btn-block"
+                class="btn-block mt-4"
                 :link="buttonLink"
                 @click="
                   dataLayer({

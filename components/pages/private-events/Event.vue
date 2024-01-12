@@ -23,11 +23,11 @@ const [target, anim] = useScrollAnim()
     <div :class="['event-wrapper', anim(5)]">
       <div class="container container-body pt-main pb-5">
         <div class="row">
-          <div class="col-md-5">
+          <div class="col-lg-5">
             <div class="overflow-hidden">
               <h2 :class="['h1 events-title', anim(1)]">
-                {{ data.title1 }} <br class="d-md-none" />
-                {{ data.title2 }} <br class="d-md-none" />
+                {{ data.title1 }} <br class="d-lg-none" />
+                {{ data.title2 }} <br class="d-lg-none" />
                 {{ data.title3 }}
               </h2>
             </div>
@@ -46,7 +46,7 @@ const [target, anim] = useScrollAnim()
               <small class="text-uppercase font-weight-bold">
                 PRICING StartS from
               </small>
-              <p>{{ item.price }}</p>
+              <p class="mb-5 mb-lg-0">{{ item.price }}</p>
               <AntiButton variant="link-alt" class-name="cta-contact">
                 Contact Us
               </AntiButton>

@@ -89,7 +89,7 @@ export const homeRsvpData = () => {
         title: "BOOK YOUR TABLE AND MORE",
         text: "Help us help you save a spot for the best night of your life.",
         button: {
-          url: "/reservation",
+          url: "/super-club/experience",
           text: "View All",
         },
         // category: "Atlas Super Club",
