@@ -19,7 +19,7 @@ const [target, anim] = useScrollAnim()
       alt="asset"
     />
     <div class="container px-sm-down-0">
-      <h2 :class="['section-title text-center', anim(1)]">Menu</h2>
+      <h2 :class="['section-title text-center mb-3', anim(1)]">Menu</h2>
       <div v-if="data.button" class="d-flex justify-content-center mb-4">
         <AntiButton
           variant="link"
@@ -34,7 +34,7 @@ const [target, anim] = useScrollAnim()
       <div class="row">
         <div
           v-for="(item, i) in data?.list"
-          :class="`col-md-${data?.list?.length >= 3 ? '4' : '6'}`"
+          :class="`col-lg-${data?.list?.length >= 3 ? '4' : '6'}`"
           :key="i"
         >
           <AntiCard

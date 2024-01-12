@@ -39,6 +39,7 @@ export const whatsonEventData = () => {
           img: "/img/whats-on/img_whatson-card.jpg",
           label: "SAT, 6 AUG 2023",
           title: "Alan Walker",
+          className: "cursor-pointer",
           content: {
             place: "ATLAS BEACH CLUB",
             description:
@@ -53,6 +54,7 @@ export const whatsonEventData = () => {
           img: "/img/whats-on/img_whatson-card.jpg",
           label: "SAT, 8 AUG 2023",
           title: "Alan Walker 2",
+          className: "cursor-pointer",
           content: {
             place: "ATLAS SUPER CLUB",
             description:

@@ -15,15 +15,15 @@ const listData = data.args.data
   <section class="sc-privateevents-stories py-main" ref="trigger">
     <div class="container">
       <h2 :class="['section-title mb-4', anim(1)]">
-        Their <br class="d-md-none" />
+        Their <br class="d-lg-none" />
         Stories
       </h2>
       <div class="row row-2">
-        <div v-for="(item, i) in listData" class="col-6 col-md-3">
+        <div v-for="(item, i) in listData" class="col-6 col-lg-3">
           <AntiCard
             v-bind="item"
             :id="`stories__grid-image-column__item-${i}`"
-            imgRatio="r-9-16 r-md-2-3"
+            imgRatio="r-9-16 r-lg-2-3"
             :title="item.title"
             :text="item.text"
             variant="overlay"

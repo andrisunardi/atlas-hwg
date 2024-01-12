@@ -113,7 +113,7 @@
 .sc-privateevents-events {
   position: relative;
   overflow: hidden;
-  @media (min-width: grid.$md) {
+  @media (min-width: grid.$lg) {
     min-height: 800px;
     height: 100vh;
   }
@@ -138,12 +138,15 @@
     }
   }
   .container-breadcrumb {
-    margin-top: 114px;
+    margin-top: 97px;
+    @media (min-width: grid.$lg) {
+      margin-top: 114px;
+    }
     padding-top: 1rem;
   }
   .container-body {
     color: var(--white);
-    @media (min-width: grid.$md) {
+    @media (min-width: grid.$lg) {
       height: 100%;
       display: flex;
       flex-direction: column;
@@ -151,7 +154,7 @@
     }
     .events-title {
       font-size: 36px;
-      @media (min-width: grid.$md) {
+      @media (min-width: grid.$lg) {
         font-size: 48px;
       }
     }
@@ -167,7 +170,7 @@
   .event-wrapper {
     width: 100%;
     padding-top: 1rem;
-    @media (min-width: grid.$md) {
+    @media (min-width: grid.$lg) {
       padding-top: 0;
       position: absolute;
       left: 0;
@@ -178,7 +181,10 @@
         position: relative;
         padding: 1.25rem;
         background-color: rgba(white, 0.2);
-        min-height: 290px;
+        margin-bottom: 1rem;
+        @media (min-width: grid.$lg) {
+          min-height: 290px;
+        }
         .cta-contact {
           position: absolute;
           left: 1.25rem;

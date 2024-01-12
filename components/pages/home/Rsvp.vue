@@ -46,7 +46,7 @@ function switchTabClick(id) {
           </li>
         </ul>
       </div>
-      <div class="d-flex justify-content-between align-items-end mb-4">
+      <div class="d-md-flex justify-content-between align-items-end mb-4">
         <div class="overflow-hidden">
           <h2 :class="['section-title mb-0', anim(2, 'slideInUp')]">
             {{ selectedData?.title }}

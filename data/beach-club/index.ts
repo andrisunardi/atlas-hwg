@@ -118,7 +118,7 @@ export const homeRsvpData = () => {
       {
         title: "Plan Your Visit",
         button: {
-          url: "/reservation",
+          url: "/beach-club/experience",
           text: "View All",
         },
         // category: "Atlas Beach Club",

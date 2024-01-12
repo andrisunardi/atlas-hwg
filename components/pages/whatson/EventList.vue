@@ -32,17 +32,16 @@ const { open, close } = useModal({
 })
 
 const clickCard = (data: any) => {
-  console.log("masuk")
   const dataModal = {
-    img: data.img || "empty",
-    title: data.title || "empty",
-    date: data.label || "empty",
-    place: data.content.place || "empty",
+    img: data.img,
+    title: data.title,
+    date: data.label,
+    place: data.content.place,
     type: data.content.type || "single-date",
-    events: data.content.events || "empty",
-    description: data.content.description || "empty",
-    buttonText: data.content.button?.text || "empty",
-    buttonLink: data.content.button?.link || "empty",
+    events: data.content.events,
+    description: data.content.description,
+    buttonText: data.content.button?.text,
+    buttonLink: data.content.button?.link,
   }
 
   selectedData.value = dataModal
@@ -51,7 +50,7 @@ const clickCard = (data: any) => {
 </script>
 
 <template>
-  <section class="sc-whatson-event-list py-3">
+  <section class="sc-whatson-event-list">
     <SectionGeneral v-bind="data" :onClick="clickCard" />
   </section>
 </template>
