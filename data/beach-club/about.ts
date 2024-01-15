@@ -9,7 +9,7 @@ export const aboutBannerData = () => {
       data: [
         {
           breadcrumb: "/about",
-          img: "/img/home/about/Atlas-Beach-Fest.jpg",
+          img: "/img/about/beach-club/img_about-cover.jpg",
           imgHeight: "h-vh-100",
           contentMaxWidth: "w-100",
           imgOverlay: 20,
@@ -44,12 +44,12 @@ export const aboutGalleryData = () => {
     text: "A nook of paradise of foods, beverages, and 24/7 experiences in the Island of Gods.",
     gallery: [
       "/img/home/gallery/img_home-gallery-4.jpg",
-      "/img/home/gallery/img_home-gallery-1.jpg",
+      "/img/home/gallery/img_home-gallery-3.jpg",
       "/img/home/access/img_home-access-banner.jpg",
-      "/img/about/bg_about-experiences-view.jpg",
-      "/img/about/beach-club/img_about-collaborate-3.jpg",
+      "/img/about/beach-club/img_about-usp.jpg",
+      "/img/home/gallery/img_home-gallery-2.jpg",
       "/img/home/gallery/img_home-gallery-1.jpg",
-      "/img/home/gallery/img_home-gallery-4.jpg",
+      "/img/about/beach-club/img_about-collaborate-3.jpg",
     ],
   }
 }

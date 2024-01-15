@@ -57,7 +57,7 @@ const [trigger, anim] = useScrollAnim()
             :img="item.img"
             imgRatio="r-3-4"
             :title="item.title"
-            title-class-name="h1"
+            title-class-name="h1 text-uppercase"
             img-overlay="20"
           >
             <h5>{{ item.price }}</h5>

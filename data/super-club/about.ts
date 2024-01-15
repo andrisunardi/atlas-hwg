@@ -9,7 +9,7 @@ export const aboutBannerData = () => {
       data: [
         {
           breadcrumb: "/about",
-          img: "/img/about/super-club/img_about-banner-super.jpg",
+          img: "/img/about/super-club/img_about-cover.jpg",
           imgHeight: "h-vh-100",
           contentMaxWidth: "w-100",
           imgOverlay: 20,
@@ -45,7 +45,7 @@ export const aboutGalleryData = () => {
       "/img/home/gallery/gallery-super-4.jpg",
       "/img/home/gallery/gallery-super-1.jpg",
       "/img/home/gallery/gallery-super-3.jpg",
-      "/img/about/super-club/img_about-experience-super.jpg",
+      "/img/about/super-club/img_about-usp.jpg",
       "/img/private-events/super-club/img_private-events-contact.jpg",
       "/img/about/super-club/img_about-collaborate-2.jpg",
       "/img/home/gallery/gallery-super-2.jpg",

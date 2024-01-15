@@ -1,20 +1,18 @@
 <script setup lang="ts">
 import { Swiper, SwiperSlide } from "swiper/vue"
 import { Mousewheel } from "swiper/modules"
-import { useWindowSize } from "@vueuse/core"
 
 definePageMeta({
   layout: "landing",
 })
 
-const { width } = useWindowSize()
 const swiperRef = ref()
 const currentSlide = ref(0)
 
 const data = [
   {
     background: "/img/home/about/Atlas-Beach-Fest.jpg",
-    video: "/video/home/video_home-cover-2.mp4",
+    video: "/video/landing-page/video-landing-beach-club.mp4",
     logo: "/img/navbar/img_navbar-white-2.png",
     title: ["The Biggest", "Beach Club", "In the World"],
     buttons: [

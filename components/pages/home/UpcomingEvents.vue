@@ -100,7 +100,7 @@ const cardClick = (data: object) => {
           <AntiCard
             variant="boxless"
             :class-name="[
-              'card-events cursor-pointer',
+              'card-events cursor-pointer hover-anim',
               anim(4, 'revealBlockInUp'),
             ]"
             :img="item.img"
