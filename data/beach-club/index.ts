@@ -125,7 +125,7 @@ export const homeRsvpData = () => {
         list: [
           {
             title: "VVIP & VIP Sofa",
-            img: "/img/home/rsvp/VIP-VVIP.jpg",
+            img: "/img/home/rsvp/beach-club/vvip_vip-sofa.jpg",
             numberPeople: "8 - 12 Persons",
             price: "IDR6.000.000",
             description:
@@ -139,7 +139,7 @@ export const homeRsvpData = () => {
           },
           {
             title: "Ground Daybed",
-            img: "/img/home/rsvp/ground-daybed.jpg",
+            img: "/img/home/rsvp/beach-club/ground-daybed.jpg",
             numberPeople: "4 Persons",
             price: "IDR2.500.000",
             description:
@@ -153,7 +153,7 @@ export const homeRsvpData = () => {
           },
           {
             title: "Island daybed",
-            img: "/img/home/rsvp/Island-Daybed.webp",
+            img: "/img/home/rsvp/beach-club/island-daybed.jpg",
             numberPeople: "4 Persons",
             price: "IDR1.750.000",
             description:
@@ -167,7 +167,7 @@ export const homeRsvpData = () => {
           },
           {
             title: "Backstage Area",
-            img: "/img/home/rsvp/Backstage-Area.webp",
+            img: "/img/home/rsvp/beach-club/backstage-area.jpg",
             numberPeople: "20 Persons",
             price: "IDR9.000.000",
             description:
@@ -181,7 +181,7 @@ export const homeRsvpData = () => {
           },
           {
             title: "Lagoon Daybed",
-            img: "/img/home/rsvp/lagoon-daybed.jpg",
+            img: "/img/home/rsvp/beach-club/lagoon-daybed.jpg",
             numberPeople: "4 Persons",
             price: "IDR2.000.000",
             description:
