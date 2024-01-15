@@ -121,21 +121,37 @@ export const privateEventsStoriesData = () => {
           img: "/img/dummy/img_patricia.jpg",
           title: "Patricia, 26",
           text: "Private Party",
+          button: {
+            text: "Contact Us",
+            link: "/super-club/contact-us",
+          },
         },
         {
           img: "/img/dummy/img_jesslyn.jpg",
           title: "Jesslyn, 27",
           text: "Bachelor Party",
+          button: {
+            text: "Contact Us",
+            link: "/super-club/contact-us",
+          },
         },
         {
           img: "/img/dummy/img_kevin.jpg",
           title: "Kevin, 24",
           text: "Wedding",
+          button: {
+            text: "Contact Us",
+            link: "/super-club/contact-us",
+          },
         },
         {
           img: "/img/dummy/img_michael.jpg",
           title: "Michael, 34",
           text: "Corporate Events",
+          button: {
+            text: "Contact Us",
+            link: "/super-club/contact-us",
+          },
         },
       ],
     },

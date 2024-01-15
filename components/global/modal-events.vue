@@ -68,14 +68,36 @@ const dataLayer = (data: object) => {
               <p v-if="place" class="place">{{ place }}</p>
             </div>
             <div class="body-wrapper">
-              <p v-if="description">{{ description }}</p>
-              <div>
+              <p v-if="description" class="mb-0">{{ description }}</p>
+              <div class="mb-2">
                 <AntiButton variant="link-alt">Watch Teaser</AntiButton>
               </div>
               <div class="mb-2">
-                <AntiButton variant="link-alt">Terms & Conditions</AntiButton>
+                <h6 class="text-muted">TERMS & CONDITIONS</h6>
+                <ol class="pl-3">
+                  <li>Orders must be placed in advance.</li>
+                  <li>
+                    Default package will be for 2 pax for IDR 1,000,000 nett.
+                  </li>
+                  <li>Additional package is available for IDR 750,000 nett.</li>
+                  <li>
+                    Pre-order at least 30 days before your visit to get 500K
+                    off.
+                  </li>
+                  <li>
+                    Floating feast will be delivered to your table at requested
+                    time.
+                  </li>
+                </ol>
               </div>
               <div>
+                <a href="/">
+                  <img
+                    src="/img/common/img-icon-youtube.svg"
+                    class="img-fluid mr-2"
+                    alt="Youtube"
+                  />
+                </a>
                 <a href="/">
                   <img
                     src="/img/common/img-icon-spotify.svg"
