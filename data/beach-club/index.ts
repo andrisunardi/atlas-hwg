@@ -126,38 +126,86 @@ export const homeRsvpData = () => {
           {
             title: "VVIP & VIP Sofa",
             img: "/img/home/rsvp/VIP-VVIP.jpg",
-            capacity: "8 - 12 Persons",
+            numberPeople: "8 - 12 Persons",
             price: "IDR6.000.000",
+            description:
+              "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+            inclusions: [
+              "Public pool access",
+              "Wi-Fi connection",
+              "Free towel 4pcs",
+            ],
+            buttonText: "Reserve",
           },
           {
             title: "Ground Daybed",
             img: "/img/home/rsvp/ground-daybed.jpg",
-            capacity: "4 Persons",
+            numberPeople: "4 Persons",
             price: "IDR2.500.000",
+            description:
+              "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+            inclusions: [
+              "Public pool access",
+              "Wi-Fi connection",
+              "Free towel 4pcs",
+            ],
+            buttonText: "Reserve",
           },
           {
             title: "Island daybed",
             img: "/img/home/rsvp/Island-Daybed.webp",
-            capacity: "4 Persons",
+            numberPeople: "4 Persons",
             price: "IDR1.750.000",
+            description:
+              "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+            inclusions: [
+              "Public pool access",
+              "Wi-Fi connection",
+              "Free towel 4pcs",
+            ],
+            buttonText: "Reserve",
           },
           {
             title: "Backstage Area",
             img: "/img/home/rsvp/Backstage-Area.webp",
-            capacity: "20 Persons",
+            numberPeople: "20 Persons",
             price: "IDR9.000.000",
+            description:
+              "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+            inclusions: [
+              "Public pool access",
+              "Wi-Fi connection",
+              "Free towel 4pcs",
+            ],
+            buttonText: "Reserve",
           },
           {
             title: "Lagoon Daybed",
             img: "/img/home/rsvp/lagoon-daybed.jpg",
-            capacity: "4 Persons",
+            numberPeople: "4 Persons",
             price: "IDR2.000.000",
+            description:
+              "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+            inclusions: [
+              "Public pool access",
+              "Wi-Fi connection",
+              "Free towel 4pcs",
+            ],
+            buttonText: "Reserve",
           },
           {
             title: "Sliding Pool Daybed",
             img: "/img/home/rsvp/Sliding-Pool-Daybed.webp",
-            capacity: "4 Persons",
+            numberPeople: "4 Persons",
             price: "IDR2.000.000",
+            description:
+              "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+            inclusions: [
+              "Public pool access",
+              "Wi-Fi connection",
+              "Free towel 4pcs",
+            ],
+            buttonText: "Reserve",
           },
         ],
       },

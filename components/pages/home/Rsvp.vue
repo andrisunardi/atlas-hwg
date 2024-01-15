@@ -4,6 +4,9 @@ import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { Swiper, SwiperSlide } from "swiper/vue"
 import { Navigation } from "swiper/modules"
 
+import ModalExperience from "@/components/global/modal-experience.vue"
+import { useModal } from "vue-final-modal"
+
 const { data, theme } = defineProps({
   data: {
     type: Object,
@@ -22,6 +25,38 @@ const [target, anim] = useScrollAnim()
 
 function switchTabClick(id) {
   switchTab.value = id
+}
+
+const selectedModal = ref(null)
+
+const { open, close } = useModal({
+  component: ModalExperience,
+  attrs: computed(() => {
+    return {
+      img: selectedModal?.value?.img,
+      title: selectedModal?.value?.title,
+      price: selectedModal?.value?.price,
+      description: selectedModal?.value?.description,
+      numberPeople: selectedModal?.value?.numberPeople,
+      inclusions: selectedModal?.value?.inclusions,
+      onConfirm() {
+        close()
+      },
+    }
+  }),
+})
+
+const clickCard = (data: any) => {
+  const dataModal = {
+    img: data.img,
+    title: data.title,
+    price: data.price,
+    description: data.description,
+    numberPeople: data.numberPeople,
+    inclusions: data.inclusions,
+  }
+  selectedModal.value = dataModal
+  open()
 }
 </script>
 
@@ -70,16 +105,17 @@ function switchTabClick(id) {
       >
         <swiper-slide v-for="(item, i) in selectedData.list" :key="item">
           <AntiCard
-            :className="['card-rsvp', anim(1 + i)]"
+            :className="['card-rsvp hover-anim cursor-pointer', anim(1 + i)]"
             variant="boxless"
             :img="item.img"
             imgRatio="r-4-3"
             :title="item.title"
+            @click="clickCard(item)"
           >
             <div class="row row-0 body-wrapper">
               <div class="col-6">
                 <span>Capacity</span>
-                <p class="mb-0">{{ item.capacity }}</p>
+                <p class="mb-0">{{ item.numberPeople }}</p>
               </div>
               <div class="col-6">
                 <span>Start From</span>

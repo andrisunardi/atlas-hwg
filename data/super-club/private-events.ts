@@ -81,7 +81,7 @@ export const privateEventsWeddingData = () => {
       showArrow: false,
       data: [
         {
-          img: "/img/private-events/super-club/img_private-events-private.jpg",
+          img: "/img/private-events/super-club/img_private-events-private-new.jpg",
           imgOverlay: 30,
           label: "PRIVATE ROOM",
           variant: "basic",
