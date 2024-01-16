@@ -51,17 +51,17 @@ const { open: openPackage, close: closePackage } = useModal({
 
 const menuList = [
   {
-    title: "Choose Date",
-    desc: "You can only book for 7 days from today",
+    title: "Date",
+    desc: "Max 7-day booking window from today",
     func: () => openDate(),
   },
   {
-    title: "Choose Section",
-    desc: "Pick where you’ll enjoy the view and party",
+    title: "Section",
+    desc: "Pick your spot to enjoy the view & party",
     func: () => openSection(),
   },
   {
-    title: "Choose Package",
+    title: "Package",
     desc: "Pick the most suitable package for you",
     func: () => openPackage(),
   },
@@ -92,7 +92,9 @@ const submitForm = () => {
       <div class="container">
         <div class="row">
           <div class="col-lg-6">
-            <h1 :class="['reservation-title', anim(1)]">PLAN YOUR VISIT</h1>
+            <h1 :class="['reservation-title mb-0', anim(1)]">
+              PLAN YOUR VISIT
+            </h1>
             <p :class="anim(2)">
               You are one step away from partying at Atlas Beach Club
             </p>
@@ -104,58 +106,36 @@ const submitForm = () => {
             />
           </div>
         </div>
-        <div class="row plan-menu">
-          <div v-for="(item, i) in menuList" class="col-md-4" :key="i">
-            <!-- Give class "selected" for menu that has been selected -->
-            <div
-              @click="item.func"
-              :class="[
-                'menu-item',
-                anim(4 + i),
-                i === 0 ? 'selected' : '',
-                i === 2 ? 'disabled' : '',
-              ]"
-            >
-              <!-- ********** Oranment for menu that has been selected ********** -->
-              <div v-if="i === 0" class="check-icon">
-                <div class="check-wrapper">
-                  <i class="ail ai-check" />
-                </div>
-              </div>
-              <AntiImage
-                v-if="i === 0"
-                src="/img/reservation/img_reservation-menu.png"
-                alt="gfx"
-                class-name="img-fluid menu-gfx"
-              />
-              <AntiButton v-if="i === 0" variant="link" class-name="btn-edit">
-                Edit
-              </AntiButton>
-              <!-- ********** Oranment for menu that has been selected ********** -->
-              <div class="menu-body">
-                <div class="row row-0">
-                  <div
-                    :class="['col-12 col-title', i === 0 ? 'order-last' : '']"
-                  >
-                    <h2 class="menu-title">{{ item.title }}</h2>
-                    <div v-if="i === 0" class="table-name">MS-14</div>
-                  </div>
-                  <div class="col-12">
-                    <p class="menu-desc mb-0">{{ item.desc }}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
         <div class="form-wrapper">
-          <h2 :class="['h1 form-title', anim(7)]">FILL IN YOUR DETAILS</h2>
-          <p :class="['mb-5', anim(8)]">
-            Review your booking before you proceed to payment
-          </p>
           <div class="row">
-            <div class="col-lg-6">
+            <div class="col-lg-8">
+              <ul class="reservation-plan">
+                <li v-for="(item, i) in menuList" class="plan-item" :key="i">
+                  <div class="col-left">
+                    <h4 class="mb-0 text-uppercase">{{ item.title }}</h4>
+                    <p class="mb-0">{{ item.desc }}</p>
+                  </div>
+                  <div class="col-right">
+                    <AntiButton
+                      variant="outline-primary"
+                      class-name="btn-block"
+                      @click="item.func"
+                    >
+                      Choose {{ item.title }}
+                    </AntiButton>
+                  </div>
+                </li>
+              </ul>
               <div class="form-body pb-main">
+                <div class="mb-4">
+                  <h2 :class="['text-secondary mb-0', anim(7)]">
+                    FILL IN YOUR DETAILS
+                  </h2>
+                  <p :class="['text-secondary', anim(8)]">
+                    Review your booking before you proceed to payment
+                  </p>
+                </div>
+
                 <h5 :class="['text-uppercase', anim(9)]">Contact Details</h5>
                 <p :class="anim(10)">
                   <nuxt-link class="btn login-link"> Login </nuxt-link>
@@ -164,19 +144,23 @@ const submitForm = () => {
                 <form :class="['form', anim(11)]" @submit.prevent="submitForm">
                   <div class="form-row">
                     <div class="col-12">
-                      <input
-                        v-model="formData.name"
-                        type="text"
-                        id="name"
-                        name="name"
-                        placeholder="Name"
-                      />
+                      <div class="input-wrapper">
+                        <input
+                          v-model="formData.name"
+                          type="text"
+                          id="name"
+                          name="name"
+                          placeholder="Name"
+                        />
+                      </div>
                     </div>
                     <div class="col-md-12">
-                      <VueTelInput
-                        v-model="formData.mobileNumber"
-                        :inputOptions="{ placeholder: 'Mobile Number' }"
-                      />
+                      <div class="input-wrapper">
+                        <VueTelInput
+                          v-model="formData.mobileNumber"
+                          :inputOptions="{ placeholder: 'Mobile Number' }"
+                        />
+                      </div>
                     </div>
                     <!-- <div class="col-md-12">
                       <input
@@ -189,49 +173,55 @@ const submitForm = () => {
                       />
                     </div> -->
                     <div class="col-md-12">
-                      <input
-                        v-model="formData.email"
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="E-mail"
-                        class="mb-1"
-                      />
-                      <p class="text-muted font-size-12px">
-                        Reservation confirmation will be sent to this email
-                        after payment is complete.
-                      </p>
+                      <div class="input-wrapper">
+                        <input
+                          v-model="formData.email"
+                          type="email"
+                          id="email"
+                          name="email"
+                          placeholder="E-mail"
+                          class="mb-1"
+                        />
+                        <p class="text-muted font-size-12px">
+                          Reservation confirmation will be sent to this email
+                          after payment is complete.
+                        </p>
+                      </div>
                     </div>
                     <div class="col-md-12">
-                      <vSelect
-                        v-model="formData.nationality"
-                        :options="nationalityOptions"
-                        id="nationality"
-                        name="nationality"
-                        placeholder="Nationality"
-                        :searchable="false"
-                        :clearable="false"
-                      />
+                      <div class="input-wrapper">
+                        <vSelect
+                          v-model="formData.nationality"
+                          :options="nationalityOptions"
+                          id="nationality"
+                          name="nationality"
+                          placeholder="Nationality"
+                          :searchable="false"
+                          :clearable="false"
+                        />
+                      </div>
                     </div>
                     <div class="col-md-12">
-                      <textarea
-                        v-model="formData.message"
-                        type="textarea"
-                        id="message"
-                        name="message"
-                        placeholder="Notes, e.g: I want my table as near as possible to the stage (optional)"
-                        rows="5"
-                        class="mb-1"
-                      />
-                      <p class="text-muted font-size-12px">
-                        Special request is subject to the host’ discretion
-                      </p>
+                      <div class="input-wrapper">
+                        <textarea
+                          v-model="formData.message"
+                          type="textarea"
+                          id="message"
+                          name="message"
+                          placeholder="Notes, e.g: I want my table as near as possible to the stage (optional)"
+                          rows="5"
+                          class="mb-1"
+                        />
+                        <p class="text-muted font-size-12px">
+                          Special request is subject to the host’ discretion
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </form>
               </div>
             </div>
-            <div class="offset-lg-1 col-lg-5 position-relative">
+            <div class="col-lg-4 position-relative">
               <div :class="['booking-info', anim(12)]">
                 <h6 class="booking-title mb-0">Your Booking</h6>
                 <!-- ********** State when the booking isn't set yet ********** -->
