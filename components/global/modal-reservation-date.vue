@@ -53,18 +53,18 @@ const colorList = [
 
 <template>
   <VueFinalModal
-    class="modal-reservation"
-    content-class="modal"
+    class="modal modal-atlas modal-reservation"
+    content-class="modal-atlas-wrapper"
     overlay-transition="vfm-fade"
     content-transition="vfm-fade"
   >
-    <div class="modal-body-wrapper modal-lg">
+    <div class="modal-body-wrapper">
       <div class="close">
         <AntiButton variant="" class-name="p-1" @click="emit('confirm')">
           <i class="ail ai-times" />
         </AntiButton>
       </div>
-      <div class="container">
+      <div class="container border-bottom pb-4 mb-5">
         <div class="pb-4">
           <h2 class="h1 modal-title">Choose Date</h2>
           <p>You can only book for 7 days from today</p>
@@ -75,6 +75,8 @@ const colorList = [
             <p class="mb-0">{{ item.text }}</p>
           </div>
         </div>
+      </div>
+      <div class="container mw-lg">
         <div class="reservation-calendar">
           <div class="calendar-header">
             <AntiButton variant="" class-name="p-0">

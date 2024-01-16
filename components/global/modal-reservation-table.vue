@@ -23,7 +23,7 @@ const statusList = [
 
 <template>
   <VueFinalModal
-    class="modal-reservation"
+    class="modal-reservation modal-second"
     content-class="modal"
     overlay-transition="vfm-fade"
     content-transition="vfm-fade"

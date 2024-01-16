@@ -94,3 +94,10 @@ $btn-hover-bg-darken-custom: $btn-hover-bg-darken; // EDIT THIS AS NEEDED (Defau
     background-color: var(--secondary);
   }
 }
+
+.btn-outline-primary {
+  color: var(--dark);
+  &:hover {
+    color: var(--white);
+  }
+}
