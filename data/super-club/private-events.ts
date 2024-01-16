@@ -26,6 +26,7 @@ export const privateEventsBannerData = () => {
 
 export const privateEventsEventsData = () => {
   return {
+    breadcrumb: "/vip-private-bookings",
     imgBg: "/img/private-events/super-club/img_private-events-contact.jpg",
     title1: "MOMENTS",
     title2: "YOU’LL NEVER",
@@ -51,21 +52,37 @@ export const privateEventsEventsData = () => {
         title: "WEDDING",
         text: "Celebrate love amidst the soothing sounds of waves, where we turn dreams into cherished memories",
         price: "IDR10.000.000",
+        button: {
+          text: "Contact Us",
+          link: "/beach-club/contact-us",
+        },
       },
       {
         title: "VIP",
         text: "Elevate your stay with our VIP service, tailored to provide a lavish experience in our beach club",
         price: "IDR10.000.000",
+        button: {
+          text: "Contact Us",
+          link: "/beach-club/contact-us",
+        },
       },
       {
         title: "BANQUET",
         text: "From intimate celebrations to grand feasts, we promise a delightful culinary journey in a picturesque setting",
         price: "IDR10.000.000",
+        button: {
+          text: "Contact Us",
+          link: "/beach-club/contact-us",
+        },
       },
       {
         title: "CORPORATE",
         text: "Host impactful events fostering innovation and collaboration merge with a seaside relaxation",
         price: "IDR10.000.000",
+        button: {
+          text: "Contact Us",
+          link: "/beach-club/contact-us",
+        },
       },
     ],
   }

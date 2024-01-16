@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { Form } from "vee-validate"
 import vSelect from "vue-select"
 import { VueTelInput } from "vue-tel-input"
+
+import { useVuelidate } from "@vuelidate/core"
+import { required, email } from "@vuelidate/validators"
 
 const { data } = defineProps({
   data: {
@@ -10,20 +12,11 @@ const { data } = defineProps({
   },
 })
 
-// const validationSchema = toTypedSchema(
-//   yup.object({
-//     name: yup.string().required(),
-//     mobileNumber: yup.string().required(),
-//     email: yup.string().email().required(),
-//     message: yup.string().required(),
-//   })
-// )
-
 const subjectList = ["Private Event", "Partnership", "Bulk Booking", "Others"]
 
 // Submit handler
 
-const formData = ref({
+const formData = reactive({
   name: "",
   mobileNumber: "",
   email: "",
@@ -31,15 +24,32 @@ const formData = ref({
   message: "",
 })
 
+const rules = {
+  name: { required },
+  mobileNumber: { required },
+  email: { required, email },
+  subject: { required },
+  message: { required },
+}
+
+const v$ = useVuelidate(rules, formData)
+
 const submitForm = () => {
+  v$.value.$touch() // Trigger validation
+
+  if (v$.value.$pending || v$.value.$error) {
+    // If there are pending validations or errors, don't submit the form
+    return
+  }
+
+  // Your form submission logic here
   useNuxtApp().$toast["success"](
     "<b>MESSAGE SENT!</b>\nWe’re gonna get back to you as soon as possible."
   )
-
-  console.log("submit", formData.value)
-  window.dataLayer.push({
-    event: "contact_us_submit",
-  })
+  console.log("Form is valid. Submitting...", formData)
+  // window.dataLayer.push({
+  //   event: "contact_us_submit",
+  // })
 }
 </script>
 <template>
@@ -67,50 +77,109 @@ const submitForm = () => {
           <form :class="['form']" @submit.prevent="submitForm">
             <div class="form-row">
               <div class="col-12">
-                <input
-                  v-model="formData.name"
-                  type="text"
-                  id="name"
-                  name="name"
-                  placeholder="Name"
-                />
+                <div class="input-wrapper">
+                  <input
+                    v-model="formData.name"
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Name"
+                    :class="{ error: v$.name.$errors.length }"
+                  />
+                  <div
+                    class="input-errors"
+                    v-for="error of v$.name.$errors"
+                    :key="error.$uid"
+                  >
+                    <span class="font-size-12px text-danger">
+                      {{ error.$message }}
+                    </span>
+                  </div>
+                </div>
               </div>
               <div class="col-lg-6">
-                <VueTelInput
-                  v-model="formData.mobileNumber"
-                  :inputOptions="{ placeholder: 'Mobile Number' }"
-                />
+                <div class="input-wrapper">
+                  <VueTelInput
+                    v-model="formData.mobileNumber"
+                    :inputOptions="{ placeholder: 'Mobile Number' }"
+                    :class="{ error: v$.mobileNumber.$errors.length }"
+                  />
+                  <div
+                    class="input-errors"
+                    v-for="error of v$.mobileNumber.$errors"
+                    :key="error.$uid"
+                  >
+                    <span class="font-size-12px text-danger">
+                      {{ error.$message }}
+                    </span>
+                  </div>
+                </div>
               </div>
               <div class="col-lg-6">
-                <input
-                  v-model="formData.email"
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder="Email"
-                />
+                <div class="input-wrapper">
+                  <input
+                    v-model="formData.email"
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Email"
+                    :class="{ error: v$.email.$errors.length }"
+                  />
+                  <div
+                    class="input-errors"
+                    v-for="error of v$.email.$errors"
+                    :key="error.$uid"
+                  >
+                    <span class="font-size-12px text-danger">
+                      {{ error.$message }}
+                    </span>
+                  </div>
+                </div>
               </div>
               <div class="col-lg-12">
-                <vSelect
-                  v-model="formData.subject"
-                  :options="subjectList"
-                  id="subject"
-                  name="subject"
-                  placeholder="Subject"
-                  :searchable="false"
-                  :clearable="false"
-                />
+                <div class="input-wrapper">
+                  <vSelect
+                    v-model="formData.subject"
+                    :options="subjectList"
+                    id="subject"
+                    name="subject"
+                    placeholder="Subject"
+                    :searchable="false"
+                    :clearable="false"
+                    :class="{ error: v$.subject.$errors.length }"
+                  />
+                  <div
+                    class="input-errors"
+                    v-for="error of v$.subject.$errors"
+                    :key="error.$uid"
+                  >
+                    <span class="font-size-12px text-danger">
+                      {{ error.$message }}
+                    </span>
+                  </div>
+                </div>
               </div>
               <div class="col-lg-12">
-                <textarea
-                  v-model="formData.message"
-                  type="textarea"
-                  id="message"
-                  name="message"
-                  placeholder="Message (e.g. I want to know the rate for private event"
-                  rows="5"
-                  class="mb-1"
-                />
+                <div class="input-wrapper">
+                  <textarea
+                    v-model="formData.message"
+                    type="textarea"
+                    id="message"
+                    name="message"
+                    placeholder="Message (e.g. I want to know the rate for private event"
+                    rows="5"
+                    :class="{ error: v$.message.$errors.length }"
+                  />
+                  <div
+                    class="input-errors"
+                    v-for="error of v$.message.$errors"
+                    :key="error.$uid"
+                  >
+                    <span class="font-size-12px text-danger">
+                      {{ error.$message }}
+                    </span>
+                  </div>
+                </div>
               </div>
               <div class="col-lg-12">
                 <AntiButton

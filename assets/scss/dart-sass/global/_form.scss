@@ -32,10 +32,13 @@
     border-radius: 4px;
     padding: 0.5rem 0.75rem;
     color: var(--dark);
-    margin-bottom: 1rem;
+    // margin-bottom: 1rem;
     &:focus-within {
       outline: none !important;
       border-color: var(--primary);
+    }
+    &.error {
+      border: 1px solid var(--danger);
     }
   }
   input[type="range"] {
@@ -46,8 +49,13 @@
 }
 
 .v-select {
-  margin-bottom: 1rem;
+  // margin-bottom: 1rem;
 
+  &.error {
+    .vs__dropdown-toggle {
+      border: 1px solid var(--danger);
+    }
+  }
   .vs__dropdown-toggle {
     border: 1px solid var(--gray-100);
     background-color: var(--white);
@@ -84,10 +92,14 @@
 }
 
 .vue-tel-input {
-  margin-bottom: 1rem;
+  // margin-bottom: 1rem;
   background-color: var(--white);
   border: 1px solid var(--gray-100) !important;
   border-radius: 0px;
+
+  &.error {
+    border: 1px solid var(--danger) !important;
+  }
   input {
     border-radius: 0px;
     margin-bottom: 0;
@@ -156,4 +168,8 @@
       background-color: var(--dark);
     }
   }
+}
+
+.input-wrapper {
+  margin-bottom: 1rem;
 }
