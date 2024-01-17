@@ -111,9 +111,25 @@ const submitForm = () => {
             <div class="col-lg-8">
               <ul class="reservation-plan">
                 <li v-for="(item, i) in menuList" class="plan-item" :key="i">
+                  <div class="menu-asset">
+                    <img
+                      src="/img/reservation/img_reservation-menu.png"
+                      class="img-fluid menu-gfx"
+                      alt="gfx"
+                    />
+                  </div>
                   <div class="col-left">
-                    <h4 class="mb-0 text-uppercase">{{ item.title }}</h4>
-                    <p class="mb-0">{{ item.desc }}</p>
+                    <div class="check-wrapper">
+                      <i class="air ai-check" />
+                    </div>
+                    <div class="row">
+                      <div class="col-12 title-col">
+                        <h4 class="mb-0 text-uppercase">{{ item.title }}</h4>
+                      </div>
+                      <div class="col-12">
+                        <p class="mb-0">{{ item.desc }}</p>
+                      </div>
+                    </div>
                   </div>
                   <div class="col-right">
                     <AntiButton
@@ -124,9 +140,14 @@ const submitForm = () => {
                       Choose {{ item.title }}
                     </AntiButton>
                   </div>
+                  <div class="info-section">
+                    <span>
+                      <i class="air ai-info-circle" /> Choose Section First
+                    </span>
+                  </div>
                 </li>
               </ul>
-              <div class="form-body pb-main">
+              <div class="form-body mb-4">
                 <div class="mb-4">
                   <h2 :class="['text-secondary mb-0', anim(7)]">
                     FILL IN YOUR DETAILS
@@ -249,8 +270,8 @@ const submitForm = () => {
                       <p class="mb-0">Sun, 14 December 2023</p>
                     </div>
                   </div>
-                  <div class="booking-list">
-                    <div class="booking-item mb-3">
+                  <div class="booking-list mb-3">
+                    <div class="booking-item">
                       <div class="col-left w-100">
                         <AntiImage
                           src="/img/reservation/img_reservation-booking.jpg"
@@ -262,17 +283,18 @@ const submitForm = () => {
                             MID SECTION (FOR 4 PEOPLE)
                           </p>
                           <h5 class="mb-1">Regular B (MS-14)</h5>
+                          <h5 class="mb-1">Silver Package</h5>
                           <div class="w-100 d-flex justify-content-between">
-                            <p class="font-size-14px mb-0">x1</p>
                             <p class="font-size-14px mb-0 d-md-none">
                               IDR4.000.000
                             </p>
                           </div>
                         </div>
                       </div>
-                      <div class="col-right d-none d-md-block">
-                        <h5 class="font-weight-normal mb-0">IDR4.000.000</h5>
-                      </div>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="font-size-14px mb-0">x1</p>
+                      <p class="font-size-18px mb-0">IDR4.000.000</p>
                     </div>
                   </div>
                   <div class="booking-total mb-3">
@@ -281,11 +303,17 @@ const submitForm = () => {
                   </div>
                   <div class="additional-info mb-3">
                     <div class="info-wrapper">
-                      YOU MAY GET 400 HWG POINTS FROM THIS BOOKING
+                      <i class="air ai-info-circle" />
+                      <div>
+                        <p class="mb-0 text-uppercase">
+                          YOU MAY GET 400 HWG POINTS FROM THIS BOOKING
+                        </p>
+                        <a href="/"> Learn MORE aBOUT HWG POINTS </a>
+                      </div>
                     </div>
                   </div>
                   <hr class="my-4" />
-                  <div class="booking-total mb-3">
+                  <div class="booking-total mb-1">
                     <h5 class="font-weight-normal mb-0">Down Payment</h5>
                     <h4 class="mb-0">IDR2.000.000</h4>
                   </div>
@@ -295,17 +323,19 @@ const submitForm = () => {
                   </div>
                 </div>
               </div>
-              <div :class="['checkout-wrapper', anim(13)]">
-                <div class="row">
-                  <div class="col-7">
-                    <p class="mb-1">Down Payment</p>
-                    <h4>IDR2.000.000</h4>
-                    <p class="font-size-12px mb-0">Subtotal IDR4.000.000</p>
-                  </div>
-                  <div class="col-5 col-right">
-                    <AntiButton variant="primary" class-name="btn-block">
-                      Check Out
-                    </AntiButton>
+              <div class="position-relative h-600px">
+                <div :class="['checkout-wrapper', anim(13)]">
+                  <div class="row">
+                    <div class="col-7">
+                      <p class="mb-1">Down Payment</p>
+                      <h4>IDR2.000.000</h4>
+                      <p class="font-size-12px mb-0">Subtotal IDR4.000.000</p>
+                    </div>
+                    <div class="col-5 col-right">
+                      <AntiButton variant="primary" class-name="btn-block">
+                        Check Out
+                      </AntiButton>
+                    </div>
                   </div>
                 </div>
               </div>

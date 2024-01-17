@@ -16,14 +16,40 @@
     padding-left: 0;
     margin-bottom: 2rem;
     .plan-item {
+      position: relative;
       background-color: var(--white);
       padding: 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 1rem;
+      .menu-asset {
+        position: absolute;
+        right: 0;
+        top: 0;
+        height: 100%;
+        display: none;
+        .menu-gfx {
+          height: 100%;
+        }
+      }
       .col-left {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
         color: var(--secondary);
+        .check-wrapper {
+          background-color: var(--white);
+          border-radius: 50%;
+          width: 28px;
+          height: 28px;
+          display: none;
+          justify-content: center;
+          align-items: center;
+          i {
+            color: var(--secondary);
+          }
+        }
       }
       .col-right {
         @media (min-width: grid.$lg) {
@@ -33,6 +59,51 @@
         &:disabled {
           background-color: var(--gray-200);
           color: var(--white);
+        }
+      }
+      .info-section {
+        display: none;
+        position: absolute;
+        right: -0.5rem;
+        top: -0.5rem;
+        background-color: var(--orange);
+        padding: 0.25rem 0.5rem;
+        font-size: 12px;
+        color: var(--white);
+        &::after {
+          position: absolute;
+          right: 0;
+          top: 100%;
+          content: "";
+          background-color: #ba7317;
+          width: 0.5rem;
+          height: 0.5rem;
+          clip-path: polygon(0 0, 0% 100%, 100% 0);
+        }
+      }
+      &.disabled {
+        .col-left,
+        .col-right {
+          opacity: 0.5;
+          pointer-events: none;
+        }
+        .info-section {
+          display: block;
+        }
+      }
+      &.active {
+        background-color: var(--secondary);
+        .col-left {
+          color: var(--white);
+          .check-wrapper {
+            display: flex;
+          }
+          .title-col {
+            order: 13;
+          }
+        }
+        .menu-asset {
+          display: block;
         }
       }
     }
@@ -66,6 +137,7 @@
     }
   }
   .booking-info {
+    border: 1px solid var(--gray-100);
     background-color: var(--white);
     padding: 1rem;
     h6 {
@@ -73,14 +145,8 @@
     }
     .booking-detail {
       .booking-place-time {
-        @media (min-width: grid.$md) {
-          display: flex;
-          gap: 2rem;
-        }
         .place-time-item {
-          @media (max-width: grid.$md) {
-            margin-bottom: 0.5rem;
-          }
+          margin-bottom: 1rem;
           display: flex;
           img {
             padding-right: 0.5rem;
@@ -92,10 +158,8 @@
       .booking-item {
         display: flex;
         justify-content: space-between;
-        align-items: center;
         .col-left {
           display: flex;
-          align-items: center;
           gap: 0.5rem;
         }
       }
@@ -106,14 +170,20 @@
       align-items: center;
     }
     .additional-info {
-      display: flex;
-      justify-content: flex-end;
       .info-wrapper {
-        padding: 0.25rem;
+        padding: 0.25rem 0.5rem;
         border-radius: 4px;
         background-color: #fff7e9;
         color: var(--orange);
         font-size: 12px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        a {
+          text-transform: uppercase;
+          color: var(--orange);
+          font-weight: bold;
+        }
       }
     }
     .info {
@@ -126,7 +196,7 @@
   .checkout-wrapper {
     margin-top: 2rem;
     @media (min-width: grid.$md) {
-      position: absolute;
+      position: sticky;
       left: 0;
       bottom: 0;
     }
@@ -978,6 +1048,7 @@
       }
     }
     .booking-info {
+      border: 1px solid var(--gray-100);
       background-color: var(--white);
       padding: 1rem;
       h6 {
@@ -1019,8 +1090,6 @@
         align-items: center;
       }
       .additional-info {
-        display: flex;
-        justify-content: flex-end;
         .info-wrapper {
           padding: 0.25rem;
           border-radius: 4px;

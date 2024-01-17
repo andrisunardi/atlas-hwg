@@ -439,6 +439,55 @@
             text-transform: capitalize;
             color: var(--dark);
           }
+          .currency-wrapper {
+            position: relative;
+            border: 1px solid var(--gray-100);
+            padding: 0.25rem 0.5rem;
+            font-weight: bold;
+            align-items: center;
+            gap: 0.5rem;
+            display: flex;
+            background-color: var(--white);
+            .col-left {
+              width: 24px;
+            }
+            .arrow-down {
+              width: 12px;
+              height: 6px;
+              clip-path: polygon(0 0, 50% 100%, 100% 0);
+              background-color: var(--primary);
+            }
+            .currency-dropdown {
+              background-color: var(--white);
+              position: absolute;
+              width: 100%;
+              left: 0;
+              top: 120%;
+              list-style: none;
+              padding-left: 0;
+              padding: 0.25rem 0;
+              border: 1px solid var(--gray-100);
+              transition: var(--transition-base);
+              opacity: 1;
+              .currency-item {
+                padding: 0 0.5rem;
+                display: flex;
+                gap: 0.5rem;
+                margin-bottom: 0.5rem;
+                transition: var(--transition-base);
+                background-color: var(--white);
+                &:hover {
+                  filter: brightness(95%);
+                }
+              }
+            }
+            &.hide {
+              .currency-dropdown {
+                opacity: 0;
+                pointer-events: none;
+              }
+            }
+          }
         }
       }
     }
