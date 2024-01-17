@@ -60,8 +60,14 @@ const { open: openPayment, close: closePayment } = useModal({
         </div>
         <div class="row">
           <div class="offset-lg-1 col-lg-5 order-md-last position-relative">
-            <div :class="['booking-info mb-4', anim(4)]">
+            <div :class="['booking-info', anim(4)]">
               <h6 class="booking-title mb-0">Your Booking</h6>
+              <!-- ********** State when the booking isn't set yet ********** -->
+              <!-- <p class="font-size-14px text-muted mb-0">
+                  Your booking summary will show up here after you fill up your
+                  visit plan
+                </p> -->
+              <!-- ********** State when the booking isn't set yet ********** -->
               <div class="booking-detail">
                 <div class="booking-place-time py-3">
                   <div class="place-time-item">
@@ -81,8 +87,8 @@ const { open: openPayment, close: closePayment } = useModal({
                     <p class="mb-0">Sun, 14 December 2023</p>
                   </div>
                 </div>
-                <div class="booking-list">
-                  <div class="booking-item mb-3">
+                <div class="booking-list mb-3">
+                  <div class="booking-item">
                     <div class="col-left w-100">
                       <AntiImage
                         src="/img/reservation/img_reservation-booking.jpg"
@@ -94,22 +100,19 @@ const { open: openPayment, close: closePayment } = useModal({
                           MID SECTION (FOR 4 PEOPLE)
                         </p>
                         <h5 class="mb-1">Regular B (MS-14)</h5>
+                        <h5 class="mb-1">Silver Package</h5>
                         <div class="w-100 d-flex justify-content-between">
-                          <p class="font-size-14px mb-0">x1</p>
                           <p class="font-size-14px mb-0 d-md-none">
                             IDR4.000.000
                           </p>
                         </div>
                       </div>
                     </div>
-                    <div class="col-right d-none d-md-block">
-                      <h5 class="font-weight-normal mb-0">IDR4.000.000</h5>
-                    </div>
                   </div>
-                </div>
-                <div class="booking-total mb-2">
-                  <h5 class="font-weight-normal mb-0">Use Cashback</h5>
-                  <h5 class="mb-0">-500.000</h5>
+                  <div class="d-flex w-100 justify-content-between">
+                    <p class="font-size-14px mb-0">x1</p>
+                    <p class="font-size-18px mb-0">IDR4.000.000</p>
+                  </div>
                 </div>
                 <div class="booking-total mb-3">
                   <h5 class="font-weight-normal mb-0">Subtotal**</h5>
@@ -117,11 +120,17 @@ const { open: openPayment, close: closePayment } = useModal({
                 </div>
                 <div class="additional-info mb-3">
                   <div class="info-wrapper">
-                    YOU MAY GET 400 HWG POINTS FROM THIS BOOKING
+                    <i class="air ai-info-circle" />
+                    <div>
+                      <p class="mb-0 text-uppercase">
+                        YOU MAY GET 400 HWG POINTS FROM THIS BOOKING
+                      </p>
+                      <a href="/"> Learn MORE aBOUT HWG POINTS </a>
+                    </div>
                   </div>
                 </div>
                 <hr class="my-4" />
-                <div class="booking-total mb-3">
+                <div class="booking-total mb-1">
                   <h5 class="font-weight-normal mb-0">Down Payment</h5>
                   <h4 class="mb-0">IDR2.000.000</h4>
                 </div>
