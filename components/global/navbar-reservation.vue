@@ -32,6 +32,10 @@ const navList = [
               {{ item.title }}
             </AntiButton>
           </li>
+          <li class="nav-item d-flex align-items-center">
+            <span class="font-weight-bold nav-button mr-2"> Currency </span>
+            <div class="currency-wrapper">IDR</div>
+          </li>
         </ul>
       </div>
     </div>

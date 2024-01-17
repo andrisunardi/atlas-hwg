@@ -83,7 +83,8 @@ const sectionList = [
             class="btn d-flex p-0 mb-3"
             v-tooltip="{
               triggers: ['hover', 'click'],
-              content: 'Tooltip here lorem.',
+              content:
+                'There’s 1 hour grace period after finished time, for half day booking.',
             }"
           >
             <h6 class="mb-0 text-secondary">About Entry Time</h6>

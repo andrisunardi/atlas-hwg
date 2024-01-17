@@ -9,12 +9,12 @@ const emit = defineEmits<{
 
 <template>
   <VueFinalModal
-    class="modal-reservation"
-    content-class="modal"
+    class="modal modal-atlas modal-reservation"
+    content-class="modal-atlas-wrapper"
     overlay-transition="vfm-fade"
     content-transition="vfm-fade"
   >
-    <div class="modal-body-wrapper modal-xl">
+    <div class="modal-body-wrapper h-vh-100 d-flex align-items-center">
       <div class="close">
         <AntiButton variant="" class-name="p-1" @click="emit('confirm')">
           <i class="ail ai-times" />
