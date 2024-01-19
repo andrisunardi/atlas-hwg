@@ -43,7 +43,6 @@ const clickCard = (data: any) => {
     buttonText: data.content.button?.text,
     buttonLink: data.content.button?.link,
   }
-
   selectedData.value = dataModal
   open()
 }

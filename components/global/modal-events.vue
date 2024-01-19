@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { VueFinalModal } from "vue-final-modal"
+import moment from "moment"
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -19,6 +20,9 @@ const props = defineProps<{
 
 const router = useRouter()
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
+
+const store = useHome()
+const { selectedEvent } = store
 
 const dataLayer = (data: object) => {
   const { content_title, content_date } = data
@@ -55,20 +59,28 @@ const dataLayer = (data: object) => {
           <div class="col-md-5 col-left">
             <AntiRatioImage
               v-if="img"
-              :src="img"
+              :src="selectedEvent.img"
               alt="Alan Walker"
               ratio="r-1-1"
               class="img-fluid my-3 my-md-0"
             />
           </div>
           <div class="col-md-6 col-right">
-            <h2 v-if="title" class="events-title mb-0">{{ title }}</h2>
+            <h2 v-if="title" class="events-title mb-0">
+              {{ selectedEvent.title }}
+            </h2>
             <div class="date-wrapper">
-              <h4 v-if="date" class="date">{{ date }}</h4>
-              <p v-if="place" class="place">{{ place }}</p>
+              <h4 v-if="date" class="date">
+                {{
+                  moment(selectedEvent?.event_date).format("dddd, MMMM Do YYYY")
+                }}
+              </h4>
+              <p v-if="place" class="place"></p>
             </div>
             <div class="body-wrapper">
-              <p v-if="description" class="mb-0">{{ description }}</p>
+              <p v-if="description" class="mb-0">
+                {{ selectedEvent?.description }}
+              </p>
               <div class="mb-2">
                 <AntiButton variant="link-alt">Watch Teaser</AntiButton>
               </div>

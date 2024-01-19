@@ -1,6 +1,6 @@
-import moment, { Moment } from "moment";
-import { BEACH_CLUB_OUTLET_ID } from "~/utils/Constants";
-import { formatTitle } from "~/utils/Utils";
+import moment, { Moment } from "moment"
+import { BEACH_CLUB_OUTLET_ID } from "~/utils/Constants"
+import { formatTitle } from "~/utils/Utils"
 
 enum ReservationType {
   App = 1,
@@ -13,15 +13,15 @@ enum ReservationPaymentType {
 }
 
 export type EventCalendar = {
-  event_date: Date,
-  event_title: string,
-  event_image: string,
-  event_theme: string,
+  event_date: Date
+  event_title: string
+  event_image: string
+  event_theme: string
 }
 
 export class Event {
-  public RESERVATION_TYPE: typeof ReservationType;
-  public RESERVATION_PAYMENT_TYPE: typeof ReservationPaymentType;
+  public RESERVATION_TYPE: typeof ReservationType
+  public RESERVATION_PAYMENT_TYPE: typeof ReservationPaymentType
 
   constructor(
     public id: number,
@@ -39,35 +39,38 @@ export class Event {
     public generalAdmissionUrl: string | null = null,
     public inclusionList: string | null = null,
     public isUsingTicket: boolean = false,
+    public termsconditions: string | null
   ) {
-    this.RESERVATION_TYPE = ReservationType;
-    this.RESERVATION_PAYMENT_TYPE = ReservationPaymentType;
+    this.RESERVATION_TYPE = ReservationType
+    this.RESERVATION_PAYMENT_TYPE = ReservationPaymentType
   }
 
   public get reservationPaymentTypeText() {
     const text = Object.entries(this.RESERVATION_PAYMENT_TYPE)
       .find(([, value]) => value === this.reservationPaymentType)?.[0]
-      .toString();
+      .toString()
 
-    return formatTitle(text!);
+    return formatTitle(text!)
   }
 
   public get outletName() {
-    return this.outlet == BEACH_CLUB_OUTLET_ID ? "Atlas Beach Fest" : "Atlas Super Club";
+    return this.outlet == BEACH_CLUB_OUTLET_ID
+      ? "Atlas Beach Fest"
+      : "Atlas Super Club"
   }
 
   public get reservationPaymentTypeDescription(): string {
     if (
       this.reservationPaymentType == this.RESERVATION_PAYMENT_TYPE.BookingFee
     ) {
-      return "Your payment only goes for the booking & entry fee. No F&B credits given.";
+      return "Your payment only goes for the booking & entry fee. No F&B credits given."
     } else if (
       this.reservationPaymentType == this.RESERVATION_PAYMENT_TYPE.DownPayment
     ) {
-      return "Your payment is 100% credited for your purchases during your visit.";
+      return "Your payment is 100% credited for your purchases during your visit."
     }
 
-    return "";
+    return ""
   }
 
   public static fromJson(json: any): Event {
@@ -86,7 +89,8 @@ export class Event {
       json.whatsapp,
       json.general_admission_url,
       json.inclusion_list,
-      json.is_using_ticket
-    );
+      json.is_using_ticket,
+      json.termsconditions
+    )
   }
 }

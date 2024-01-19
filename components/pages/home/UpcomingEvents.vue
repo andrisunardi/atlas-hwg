@@ -15,7 +15,11 @@ const { data } = defineProps({
 
 const [target, anim] = useScrollAnim()
 
-const selectedData = ref({
+// Composable
+const _controller = useHome()
+const { events } = _controller
+
+let selectedData = ref({
   img: "/img/whats-on/img_whatson-card.jpg",
   date: "SAT, 6 AUG 2023",
   title: "Alan Walker",
@@ -35,7 +39,7 @@ const { open, close } = useModal({
   component: ModalEvents,
   attrs: computed(() => {
     return {
-      img: selectedData.value?.img,
+      img: selectedData.value.img,
       title: selectedData.value?.title,
       date: selectedData.value?.date,
       type: selectedData.value?.content.type,
@@ -54,13 +58,15 @@ const { open, close } = useModal({
   },
 })
 
-const cardClick = (data: object) => {
-  window.dataLayer.push({
+const cardClick = (data: any) => {
+  window?.dataLayer.push({
     event: "click_upcoming_event",
     content_title: data.title,
     content_date: data.label,
   })
-
+  // Send to store
+  let findSelected = events.find((val) => val.id === data?.id)
+  _controller.clickEvent(data)
   open()
 }
 </script>
