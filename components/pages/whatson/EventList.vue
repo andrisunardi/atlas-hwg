@@ -32,18 +32,7 @@ const { open, close } = useModal({
 })
 
 const clickCard = (data: any) => {
-  const dataModal = {
-    img: data.img,
-    title: data.title,
-    date: data.label,
-    place: data.content.place,
-    type: data.content.type || "single-date",
-    events: data.content.events,
-    description: data.content.description,
-    buttonText: data.content.button?.text,
-    buttonLink: data.content.button?.link,
-  }
-  selectedData.value = dataModal
+  // store.click(data)
   open()
 }
 </script>

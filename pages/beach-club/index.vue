@@ -10,17 +10,18 @@ import {
   homeMenuData,
 } from "@/data/beach-club"
 
-const _controller = useHome()
+// Store
+const store = useEvents()
 
 onMounted(() => {
-  _controller.getFeatured()
+  store.getAllEvents("featured")
 })
 </script>
 <template>
   <div>
     <AntiSeo />
     <PagesHomeBanner id-scroll="event" :data="homeBannerData()" />
-    <PagesHomeUpcomingEvents :data="homeEventsData(_controller)" />
+    <PagesHomeUpcomingEvents :data="homeEventsData(store)" />
     <PagesHomeSpecialOffers :data="homeOffersData()" />
     <PagesHomeRsvp :data="homeRsvpData()" />
     <PagesAboutMap :data="homeMapData()" />

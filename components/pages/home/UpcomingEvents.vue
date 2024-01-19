@@ -16,8 +16,8 @@ const { data } = defineProps({
 const [target, anim] = useScrollAnim()
 
 // Composable
-const _controller = useHome()
-const { events } = _controller
+const store = useEvents()
+const { featuredEvents } = store
 
 let selectedData = ref({
   img: "/img/whats-on/img_whatson-card.jpg",
@@ -65,8 +65,7 @@ const cardClick = (data: any) => {
     content_date: data.label,
   })
   // Send to store
-  let findSelected = events.find((val) => val.id === data?.id)
-  _controller.clickEvent(data)
+  store.clickEventCard(data)
   open()
 }
 </script>

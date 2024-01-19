@@ -1,5 +1,14 @@
 <script setup lang="ts">
 import { whatsonBannerData, whatsonEventData } from "@/data/beach-club/whats-on"
+
+// Store
+const store = useEvents()
+const { allEventsGetter } = store
+
+// Functions
+onMounted(() => {
+  store.getAllEvents("all")
+})
 </script>
 
 <template>

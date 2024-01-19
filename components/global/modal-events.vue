@@ -71,11 +71,11 @@ const dataLayer = (data: object) => {
             </h2>
             <div class="date-wrapper">
               <h4 v-if="date" class="date">
-                {{
-                  moment(selectedEvent?.event_date).format("dddd, MMMM Do YYYY")
-                }}
+                {{ selectedEvent.label }}
               </h4>
-              <p v-if="place" class="place"></p>
+              <p v-if="place" class="place">
+                <!-- {{ selectedEvent?.outlet_name }} -->
+              </p>
             </div>
             <div class="body-wrapper">
               <p v-if="description" class="mb-0">
