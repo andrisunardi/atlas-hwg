@@ -110,7 +110,12 @@ const submitForm = () => {
           <div class="row">
             <div class="col-lg-8">
               <ul class="reservation-plan">
-                <li v-for="(item, i) in menuList" class="plan-item" :key="i">
+                <li
+                  v-for="(item, i) in menuList"
+                  class="plan-item"
+                  :class="anim(4 + i)"
+                  :key="i"
+                >
                   <div class="menu-asset">
                     <img
                       src="/img/reservation/img_reservation-menu.png"
