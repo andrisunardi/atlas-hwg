@@ -23,7 +23,7 @@ export const whatsonBannerData = () => {
   }
 }
 
-export const whatsonEventData = () => {
+export const whatsonEventData = (data: any) => {
   return {
     type: "four-column-default",
     section_component: "SectionGeneral",
@@ -34,38 +34,7 @@ export const whatsonEventData = () => {
       title: "",
       text: "",
       firstCardLarge: true,
-      data: [
-        {
-          img: "/img/whats-on/img_whatson-card.jpg",
-          label: "SAT, 6 AUG 2023",
-          title: "Alan Walker",
-          className: "cursor-pointer",
-          content: {
-            place: "ATLAS BEACH CLUB",
-            description:
-              "Ain’t no comeback like the comeback of the phenomenon world-class DJ, Alan Walker. Are you ready to witness his comeback performance on paradise island?",
-            button: {
-              text: "Reserve",
-              link: "https://www.google.com",
-            },
-          },
-        },
-        {
-          img: "/img/whats-on/img_whatson-card.jpg",
-          label: "SAT, 8 AUG 2023",
-          title: "Alan Walker 2",
-          className: "cursor-pointer",
-          content: {
-            place: "ATLAS SUPER CLUB",
-            description:
-              "Ain’t no comeback like the comeback of the phenomenon world-class DJ, Alan Walker. Are you ready to witness his comeback performance on paradise island?",
-            button: {
-              text: "Reserve",
-              link: "https://www.google.com",
-            },
-          },
-        },
-      ],
+      data: data.events,
     },
     section_name: "event_list",
   }

@@ -9,21 +9,12 @@ const { data } = defineProps({
   },
 })
 
-const selectedData = ref(null)
+const _controller = useEvents()
 
 const { open, close } = useModal({
   component: ModalEvents,
   attrs: computed(() => {
     return {
-      img: selectedData.value?.img,
-      title: selectedData.value?.title,
-      date: selectedData.value?.date,
-      type: selectedData.value?.type,
-      events: selectedData.value?.events,
-      place: selectedData.value?.place,
-      description: selectedData.value?.description,
-      buttonText: selectedData.value?.buttonText,
-      buttonLink: selectedData.value?.buttonLink,
       onConfirm() {
         close()
       },
@@ -32,19 +23,8 @@ const { open, close } = useModal({
 })
 
 const clickCard = (data: any) => {
-  const dataModal = {
-    img: data.img,
-    title: data.title,
-    date: data.label,
-    place: data.content.place,
-    type: data.content.type || "single-date",
-    events: data.content.events,
-    description: data.content.description,
-    buttonText: data.content.button?.text,
-    buttonLink: data.content.button?.link,
-  }
+  _controller.clickEvent(data)
 
-  selectedData.value = dataModal
   open()
 }
 </script>

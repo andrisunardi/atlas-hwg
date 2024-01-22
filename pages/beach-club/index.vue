@@ -5,12 +5,12 @@ import {
   homeOffersData,
   homeRsvpData,
   homeMapData,
-  homeGalleryData,
+  // homeGalleryData,
   homeAccessData,
   homeMenuData,
 } from "@/data/beach-club"
 
-const _controller = useHome()
+const _controller = useEvents()
 
 onMounted(() => {
   _controller.getFeatured()

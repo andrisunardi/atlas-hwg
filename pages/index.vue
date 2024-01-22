@@ -50,7 +50,7 @@ const data = [
   },
   {
     background: "/img/about/super-club/img_about-banner-super.jpg",
-    video: "/video/home/video_home-cover-2.mp4",
+    video: "/video/landing-page/video-landing-super-club.mp4",
     logo: "/img/navbar/img_navbar-super.png",
     title: ["The Biggest", "Night Club", "In Bali"],
     buttons: [

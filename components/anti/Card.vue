@@ -57,7 +57,7 @@ const cardVariant = computed(() => {
       props.link ? 'hover-anim' : '',
     ]"
     :ref="props.forwardRef"
-    @click="() => onClick(props)"
+    @click="onClick"
   >
     <div class="row row-0">
       <div v-if="props.icon || props.img" :class="[`col-bg`, props.colLeft]">
