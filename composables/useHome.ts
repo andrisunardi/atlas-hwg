@@ -7,10 +7,9 @@ type EventDisplay = {
   title: string
   label: string
   theme: string
-  link: string
-  description?: string
-  outlet?: any
-  event_date?: string
+  // link: string
+  description: string
+  terms_and_condition: string
 }
 
 export const useHome = defineStore("home", {
@@ -27,16 +26,17 @@ export const useHome = defineStore("home", {
         })
         const events: Event[] = data.map((item: any) => Event.fromJson(item))
         const limitedEvents = events.slice(0, 4)
+
         this.events = limitedEvents.map((item) => {
-          const slug = getEventSlug(item.name, item.event_date)
+          // const slug = getEventSlug(item.name, item.event_date)
           return {
             img: item.imageUrl,
             title: item.name,
             label: item.event_date.format("ddd DD MMMM YYYY"),
             theme: item.outlet == BEACH_CLUB_OUTLET_ID ? "dark" : "light",
-            link: `https://reservation.atlasbeachfest.com/events/${item.id}/${slug}`,
+            // link: `https://reservation.atlasbeachfest.com/events/${item.id}/${slug}`,
             description: item.description,
-            event_date: item.event_date,
+            terms_and_condition: item.terms_and_condition,
           }
         })
       } catch (error) {
@@ -46,8 +46,5 @@ export const useHome = defineStore("home", {
     clickEvent(item: any) {
       this.selectedEvent = item
     },
-  },
-  getters: {
-    getSelectEvent: (state) => state.selectedEvent,
   },
 })

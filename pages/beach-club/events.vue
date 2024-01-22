@@ -1,13 +1,10 @@
 <script setup lang="ts">
 import { whatsonBannerData, whatsonEventData } from "@/data/beach-club/whats-on"
 
-// Store
-const store = useEvents()
-const { allEventsGetter } = store
+const _controller = useEvents()
 
-// Functions
 onMounted(() => {
-  store.getAllEvents("all")
+  _controller.getList()
 })
 </script>
 
@@ -15,6 +12,6 @@ onMounted(() => {
   <div>
     <AntiSeo title="Whats On Atlas?" />
     <PagesWhatsonBanner :data="whatsonBannerData()" />
-    <PagesWhatsonEventList :data="whatsonEventData()" />
+    <PagesWhatsonEventList :data="whatsonEventData(_controller)" />
   </div>
 </template>

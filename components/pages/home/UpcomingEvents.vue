@@ -16,56 +16,21 @@ const { data } = defineProps({
 const [target, anim] = useScrollAnim()
 
 // Composable
-const store = useEvents()
-const { featuredEvents } = store
-
-let selectedData = ref({
-  img: "/img/whats-on/img_whatson-card.jpg",
-  date: "SAT, 6 AUG 2023",
-  title: "Alan Walker",
-  content: {
-    type: "single-date",
-    place: "ATLAS BEACH CLUB",
-    description:
-      "Ain’t no comeback like the comeback of the phenomenon world-class DJ, Alan Walker. Are you ready to witness his comeback performance on paradise island?",
-    button: {
-      text: "Reserve",
-      link: "/reservation",
-    },
-  },
-})
+const _controller = useEvents()
 
 const { open, close } = useModal({
   component: ModalEvents,
   attrs: computed(() => {
     return {
-      img: selectedData.value.img,
-      title: selectedData.value?.title,
-      date: selectedData.value?.date,
-      type: selectedData.value?.content.type,
-      events: selectedData.value?.content?.events,
-      place: selectedData.value?.content?.place,
-      description: selectedData.value?.content?.description,
-      buttonText: selectedData.value?.content?.button.text,
-      buttonLink: selectedData.value?.content?.button.link,
       onConfirm() {
         close()
       },
     }
   }),
-  slots: {
-    default: "<p>The content of the modal</p>",
-  },
 })
 
 const cardClick = (data: any) => {
-  window?.dataLayer.push({
-    event: "click_upcoming_event",
-    content_title: data.title,
-    content_date: data.label,
-  })
-  // Send to store
-  store.clickEventCard(data)
+  _controller.clickEvent(data)
   open()
 }
 </script>

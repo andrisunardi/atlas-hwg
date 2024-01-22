@@ -134,8 +134,7 @@ const [trigger, anim] = useScrollAnim("fadeInUp", 0.05)
               :class="`grid-image-column__item mb-3 ${
                 item?.className || ''
               } ${anim(i + 3, 'revealBlockInUp')}`"
-              :content="item.content"
-              :onClick="props.onClick"
+              :onClick="() => props.onClick(item)"
             />
           </div>
         </div>

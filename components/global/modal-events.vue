@@ -1,37 +1,15 @@
 <script setup lang="ts">
 import { VueFinalModal } from "vue-final-modal"
-import moment from "moment"
 
 const emit = defineEmits<{
   (e: "confirm"): void
 }>()
 
-const props = defineProps<{
-  img?: string
-  title?: string
-  date?: string
-  place?: string
-  type?: string
-  events?: any
-  description?: string
-  buttonText?: string
-  buttonLink?: string
-}>()
-
 const router = useRouter()
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
 
-const store = useHome()
+const store = useEvents()
 const { selectedEvent } = store
-
-const dataLayer = (data: object) => {
-  const { content_title, content_date } = data
-  window.dataLayer?.push({
-    event: "click_event_reserve",
-    content_title,
-    content_date,
-  })
-}
 </script>
 
 <template>
@@ -58,7 +36,7 @@ const dataLayer = (data: object) => {
         <div class="row row-5 h-100">
           <div class="col-md-5 col-left">
             <AntiRatioImage
-              v-if="img"
+              v-if="selectedEvent.img"
               :src="selectedEvent.img"
               alt="Alan Walker"
               ratio="r-1-1"
@@ -66,27 +44,28 @@ const dataLayer = (data: object) => {
             />
           </div>
           <div class="col-md-6 col-right">
-            <h2 v-if="title" class="events-title mb-0">
+            <h2 v-if="selectedEvent.title" class="events-title mb-0">
               {{ selectedEvent.title }}
             </h2>
             <div class="date-wrapper">
-              <h4 v-if="date" class="date">
+              <h4 v-if="selectedEvent.label" class="date">
                 {{ selectedEvent.label }}
               </h4>
-              <p v-if="place" class="place">
-                <!-- {{ selectedEvent?.outlet_name }} -->
-              </p>
+              <!-- <p v-if="place" class="place">
+                {{ selectedEvent?.outlet_name }}
+              </p> -->
             </div>
             <div class="body-wrapper">
-              <p v-if="description" class="mb-0">
+              <p v-if="selectedEvent?.description" class="mb-0">
                 {{ selectedEvent?.description }}
               </p>
               <div class="mb-2">
                 <AntiButton variant="link-alt">Watch Teaser</AntiButton>
               </div>
-              <div class="mb-2">
+              <div class="mb-2" v-if="selectedEvent?.terms_and_condition">
                 <h6 class="text-muted">TERMS & CONDITIONS</h6>
-                <ol class="pl-3">
+                <div v-html="selectedEvent?.terms_and_condition" />
+                <!-- <ol class="pl-3">
                   <li>Orders must be placed in advance.</li>
                   <li>
                     Default package will be for 2 pax for IDR 1,000,000 nett.
@@ -100,7 +79,7 @@ const dataLayer = (data: object) => {
                     Floating feast will be delivered to your table at requested
                     time.
                   </li>
-                </ol>
+                </ol> -->
               </div>
               <div>
                 <a href="/">
@@ -125,21 +104,10 @@ const dataLayer = (data: object) => {
                   />
                 </a>
               </div>
-              <AntiButton
-                v-if="props.type === 'single-date' && buttonText"
-                variant="primary"
-                class="btn-block mt-4"
-                :link="buttonLink"
-                @click="
-                  dataLayer({
-                    content_title: title,
-                    content_date: date,
-                  })
-                "
-              >
-                {{ buttonText }}
+              <AntiButton variant="primary" class="btn-block mt-4">
+                Reserve
               </AntiButton>
-              <div
+              <!-- <div
                 v-if="props.type === 'multiple-date'"
                 class="multiple-events"
               >
@@ -189,7 +157,7 @@ const dataLayer = (data: object) => {
                     </div>
                   </li>
                 </ul>
-              </div>
+              </div> -->
             </div>
           </div>
         </div>

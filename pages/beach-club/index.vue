@@ -5,23 +5,22 @@ import {
   homeOffersData,
   homeRsvpData,
   homeMapData,
-  homeGalleryData,
+  // homeGalleryData,
   homeAccessData,
   homeMenuData,
 } from "@/data/beach-club"
 
-// Store
-const store = useEvents()
+const _controller = useEvents()
 
 onMounted(() => {
-  store.getAllEvents("featured")
+  _controller.getFeatured()
 })
 </script>
 <template>
   <div>
     <AntiSeo />
     <PagesHomeBanner id-scroll="event" :data="homeBannerData()" />
-    <PagesHomeUpcomingEvents :data="homeEventsData(store)" />
+    <PagesHomeUpcomingEvents :data="homeEventsData(_controller)" />
     <PagesHomeSpecialOffers :data="homeOffersData()" />
     <PagesHomeRsvp :data="homeRsvpData()" />
     <PagesAboutMap :data="homeMapData()" />

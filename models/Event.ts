@@ -39,7 +39,7 @@ export class Event {
     public generalAdmissionUrl: string | null = null,
     public inclusionList: string | null = null,
     public isUsingTicket: boolean = false,
-    public termsconditions: string | null
+    public terms_and_condition: string
   ) {
     this.RESERVATION_TYPE = ReservationType
     this.RESERVATION_PAYMENT_TYPE = ReservationPaymentType
@@ -90,7 +90,7 @@ export class Event {
       json.general_admission_url,
       json.inclusion_list,
       json.is_using_ticket,
-      json.termsconditions
+      json.terms_and_condition
     )
   }
 }
