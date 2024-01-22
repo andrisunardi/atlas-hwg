@@ -1,8 +1,16 @@
 <script setup lang="ts">
+import { NIGHT_CLUB_OUTLET_ID } from "~/utils/Constants"
+
 import { whatsonBannerData, whatsonEventData } from "@/data/super-club/whats-on"
 
 definePageMeta({
   layout: "dark",
+})
+
+const _controller = useEvents()
+
+onMounted(() => {
+  _controller.getList(NIGHT_CLUB_OUTLET_ID)
 })
 </script>
 
@@ -10,6 +18,6 @@ definePageMeta({
   <div>
     <AntiSeo title="Whats On Atlas?" />
     <PagesWhatsonBanner :data="whatsonBannerData()" />
-    <PagesWhatsonEventList :data="whatsonEventData()" />
+    <PagesWhatsonEventList :data="whatsonEventData(_controller)" />
   </div>
 </template>
