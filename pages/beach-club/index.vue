@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { BEACH_CLUB_OUTLET_ID } from "~/utils/Constants"
+
 import {
   homeBannerData,
   homeEventsData,
@@ -13,7 +15,7 @@ import {
 const _controller = useEvents()
 
 onMounted(() => {
-  _controller.getFeatured()
+  _controller.getFeatured(BEACH_CLUB_OUTLET_ID)
 })
 </script>
 <template>

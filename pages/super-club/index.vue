@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { NIGHT_CLUB_OUTLET_ID } from "~/utils/Constants"
+
 import {
   homeBannerData,
   homeEventsData,
@@ -13,10 +15,10 @@ definePageMeta({
   layout: "dark",
 })
 
-const _controller = useHome()
+const _controller = useEvents()
 
 onMounted(() => {
-  _controller.getFeatured()
+  _controller.getFeatured(NIGHT_CLUB_OUTLET_ID)
 })
 </script>
 

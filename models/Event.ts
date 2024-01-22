@@ -31,6 +31,7 @@ export class Event {
     public event_date: Moment,
     public openGate: string,
     public outlet: number,
+    public outlet_name: string,
     public reservationType: number,
     public reservationPaymentType: number,
     public credit: number,
@@ -39,7 +40,10 @@ export class Event {
     public generalAdmissionUrl: string | null = null,
     public inclusionList: string | null = null,
     public isUsingTicket: boolean = false,
-    public terms_and_condition: string
+    public terms_and_condition: string,
+    public apple_music: string,
+    public spotify: string,
+    public youtube: string
   ) {
     this.RESERVATION_TYPE = ReservationType
     this.RESERVATION_PAYMENT_TYPE = ReservationPaymentType
@@ -82,6 +86,7 @@ export class Event {
       moment(json.event_date),
       json.open_gate,
       json.outlet?.id,
+      json.outlet?.name,
       json.reservation_type,
       json.reservation_payment_type,
       json.credit,
@@ -90,7 +95,10 @@ export class Event {
       json.general_admission_url,
       json.inclusion_list,
       json.is_using_ticket,
-      json.terms_and_condition
+      json.terms_and_condition,
+      json.apple_music,
+      json.spotify,
+      json.youtube
     )
   }
 }

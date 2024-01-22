@@ -51,9 +51,9 @@ const { selectedEvent } = store
               <h4 v-if="selectedEvent.label" class="date">
                 {{ selectedEvent.label }}
               </h4>
-              <!-- <p v-if="place" class="place">
-                {{ selectedEvent?.outlet_name }}
-              </p> -->
+              <p v-if="selectedEvent?.outlet" class="place">
+                {{ selectedEvent?.outlet }}
+              </p>
             </div>
             <div class="body-wrapper">
               <p v-if="selectedEvent?.description" class="mb-0">
@@ -65,38 +65,35 @@ const { selectedEvent } = store
               <div class="mb-2" v-if="selectedEvent?.terms_and_condition">
                 <h6 class="text-muted">TERMS & CONDITIONS</h6>
                 <div v-html="selectedEvent?.terms_and_condition" />
-                <!-- <ol class="pl-3">
-                  <li>Orders must be placed in advance.</li>
-                  <li>
-                    Default package will be for 2 pax for IDR 1,000,000 nett.
-                  </li>
-                  <li>Additional package is available for IDR 750,000 nett.</li>
-                  <li>
-                    Pre-order at least 30 days before your visit to get 500K
-                    off.
-                  </li>
-                  <li>
-                    Floating feast will be delivered to your table at requested
-                    time.
-                  </li>
-                </ol> -->
               </div>
               <div>
-                <a href="/">
+                <a
+                  v-if="selectedEvent?.youtube"
+                  :href="selectedEvent?.youtube"
+                  target="_blank"
+                >
                   <img
                     src="/img/common/img-icon-youtube.svg"
                     class="img-fluid mr-2"
                     alt="Youtube"
                   />
                 </a>
-                <a href="/">
+                <a
+                  v-if="selectedEvent?.spotify"
+                  :href="selectedEvent?.spotify"
+                  target="_blank"
+                >
                   <img
                     src="/img/common/img-icon-spotify.svg"
                     class="img-fluid mr-2"
                     alt="Spotify"
                   />
                 </a>
-                <a href="/">
+                <a
+                  v-if="selectedEvent?.apple_music"
+                  :href="selectedEvent?.apple_music"
+                  target="_blank"
+                >
                   <img
                     src="/img/common/img-icon-music.svg"
                     class="img-fluid"
