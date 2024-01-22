@@ -1,5 +1,6 @@
 import { getEventSlug } from "~/utils/Utils"
 import { BEACH_CLUB_OUTLET_ID } from "~/utils/Constants"
+import moment, { Moment } from "moment"
 
 type EventDisplay = {
   img: string
@@ -33,11 +34,11 @@ export const useEvents = defineStore("events", {
               : "/api/v1/relay/whats-ons/events",
         })
         const newParseEvent = data?.map((item: any) => {
-          const slug = getEventSlug(item.name, item.event_date)
+          const slug = getEventSlug(item.title, moment(item.event_date))
           return {
             img: item.imageUrl,
             title: item.name,
-            label: item.event_date.format("ddd DD MMMM YYYY"),
+            label: moment(item.event_date).format("ddd DD MMMM YYYY"),
             theme: item.outlet == BEACH_CLUB_OUTLET_ID ? "dark" : "light",
             link: `https://reservation.atlasbeachfest.com/events/${item.id}/${slug}`,
             description: item.description,
