@@ -104,25 +104,27 @@ const clickCard = (data: any) => {
         :modules="[Navigation]"
       >
         <swiper-slide v-for="(item, i) in selectedData.list" :key="item">
-          <AntiCard
-            :className="['card-rsvp hover-anim cursor-pointer', anim(1 + i)]"
-            variant="boxless"
-            :img="item.img"
-            imgRatio="r-4-3"
-            :title="item.title"
-            @click="clickCard(item)"
-          >
-            <div class="row row-0 body-wrapper">
-              <div class="col-6">
-                <span>Capacity</span>
-                <p class="mb-0">{{ item.numberPeople }}</p>
+          <div :class="anim(1 + i)" key="i">
+            <AntiCard
+              :className="['card-rsvp hover-anim cursor-pointer']"
+              variant="boxless"
+              :img="item.img"
+              imgRatio="r-4-3"
+              :title="item.title"
+              @click="clickCard(item)"
+            >
+              <div class="row row-0 body-wrapper">
+                <div class="col-6">
+                  <span>Capacity</span>
+                  <p class="mb-0">{{ item.numberPeople }}</p>
+                </div>
+                <div class="col-6">
+                  <span>Start From</span>
+                  <p class="mb-0">{{ item.price }}</p>
+                </div>
               </div>
-              <div class="col-6">
-                <span>Start From</span>
-                <p class="mb-0">{{ item.price }}</p>
-              </div>
-            </div>
-          </AntiCard>
+            </AntiCard>
+          </div>
         </swiper-slide>
       </swiper>
     </div>

@@ -44,12 +44,12 @@ export const aboutGalleryData = () => {
     text: "A nook of paradise of foods, beverages, and 24/7 experiences in the Island of Gods.",
     gallery: [
       "/img/home/gallery/img_home-gallery-4.jpg",
-      "/img/home/gallery/img_home-gallery-3.jpg",
-      "/img/home/access/img_home-access-banner.jpg",
+      "/img/about/beach-club/img_about-carousel-1.jpg",
+      "/img/about/beach-club/img_about-carousel-2.jpg",
       "/img/about/beach-club/img_about-usp.jpg",
-      "/img/home/gallery/img_home-gallery-2.jpg",
-      "/img/home/gallery/img_home-gallery-1.jpg",
-      "/img/about/beach-club/img_about-collaborate-3.jpg",
+      "/img/about/beach-club/img_about-carousel-3.jpg",
+      "/img/about/beach-club/img_about-carousel-4.jpg",
+      "/img/home/gallery/img_home-gallery-3.jpg",
     ],
   }
 }

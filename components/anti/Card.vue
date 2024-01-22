@@ -50,12 +50,7 @@ const cardVariant = computed(() => {
     :to="props.link"
     :target="props.target"
     :id="props.id"
-    :class="[
-      'card',
-      cardVariant,
-      props.className,
-      props.link ? 'hover-anim' : '',
-    ]"
+    :class="['card', cardVariant, props.className]"
     :ref="props.forwardRef"
     @click="onClick"
   >
