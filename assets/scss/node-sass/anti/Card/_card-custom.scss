@@ -4,12 +4,15 @@
 
 a.card {
   &.hover-anim {
-    @extend .hover-zoomIn;
+    transition: $transition-base;
+    &:hover {
+      transform: translateY(-7.5px);
+    }
+    // @extend .hover-zoomIn;
   }
 }
 
 .card {
-  @extend .hover-zoomIn;
   &:not(.card-overlay) {
     .card-title {
       color: var(--royal-blue);

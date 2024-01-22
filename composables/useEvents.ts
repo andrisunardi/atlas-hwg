@@ -15,6 +15,7 @@ type EventDisplay = {
   apple_music: string
   spotify: string
   youtube: string
+  className: string
 }
 
 export const useEvents = defineStore("events", {
@@ -48,6 +49,7 @@ export const useEvents = defineStore("events", {
             apple_music: item.apple_music,
             spotify: item.spotify,
             youtube: item.youtube,
+            className: "hover-anim cursor-pointer",
           }
         })
       } catch (error) {
@@ -77,6 +79,7 @@ export const useEvents = defineStore("events", {
             apple_music: item.apple_music,
             spotify: item.spotify,
             youtube: item.youtube,
+            className: "hover-anim cursor-pointer",
           }
         })
       } catch (error) {

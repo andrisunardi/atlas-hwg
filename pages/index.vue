@@ -39,7 +39,7 @@ const data = [
       {
         name: "whatsapp",
         img: "/img/social/img_social-whatsapp-white.svg",
-        link: "https://www.facebook.com/atlasbeachclub/",
+        link: "https://wa.me/+6281119082168",
       },
       {
         name: "line",
@@ -67,22 +67,22 @@ const data = [
       {
         name: "facebook",
         img: "/img/social/img_social-facebook-white.svg",
-        link: "https://www.facebook.com/atlasbeachclub/",
+        link: "https://www.facebook.com/atlassuperclub/",
       },
       {
         name: "instagram",
         img: "/img/social/img_social-instagram-white.svg",
-        link: "https://www.instagram.com/atlasbeachclub/",
+        link: "https://www.instagram.com/atlassuperclub/",
       },
       {
         name: "whatsapp",
         img: "/img/social/img_social-whatsapp-white.svg",
-        link: "https://www.facebook.com/atlasbeachclub/",
+        link: "https://wa.me/+6281119082168",
       },
       {
         name: "line",
         img: "/img/social/img_social-line-white.svg",
-        link: "https://www.facebook.com/atlasbeachclub/",
+        link: "https://www.facebook.com/atlassuperclub/",
       },
     ],
   },

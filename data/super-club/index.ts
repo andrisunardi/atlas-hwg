@@ -128,10 +128,6 @@ export const homeMapData = () => {
 
 export const homeMenuData = () => {
   return {
-    // button: {
-    //   title: "View All",
-    //   link: "hhttps://menu.atlasbeachfest.com/wsuperclub",
-    // },
     list: [
       {
         img: "/img/home/menu/menu-super-1.jpg",
