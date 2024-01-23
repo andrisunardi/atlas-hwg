@@ -39,7 +39,7 @@ const data = [
       {
         name: "whatsapp",
         img: "/img/social/img_social-whatsapp-white.svg",
-        link: "https://www.facebook.com/atlasbeachclub/",
+        link: "https://wa.me/+6281119082168",
       },
       {
         name: "line",
@@ -50,7 +50,7 @@ const data = [
   },
   {
     background: "/img/about/super-club/img_about-banner-super.jpg",
-    video: "/video/home/video_home-cover-2.mp4",
+    video: "/video/landing-page/video-landing-super-club.mp4",
     logo: "/img/navbar/img_navbar-super.png",
     title: ["The Biggest", "Night Club", "In Bali"],
     buttons: [
@@ -67,22 +67,22 @@ const data = [
       {
         name: "facebook",
         img: "/img/social/img_social-facebook-white.svg",
-        link: "https://www.facebook.com/atlasbeachclub/",
+        link: "https://www.facebook.com/atlassuperclub/",
       },
       {
         name: "instagram",
         img: "/img/social/img_social-instagram-white.svg",
-        link: "https://www.instagram.com/atlasbeachclub/",
+        link: "https://www.instagram.com/atlassuperclub/",
       },
       {
         name: "whatsapp",
         img: "/img/social/img_social-whatsapp-white.svg",
-        link: "https://www.facebook.com/atlasbeachclub/",
+        link: "https://wa.me/+6281119082168",
       },
       {
         name: "line",
         img: "/img/social/img_social-line-white.svg",
-        link: "https://www.facebook.com/atlasbeachclub/",
+        link: "https://www.facebook.com/atlassuperclub/",
       },
     ],
   },

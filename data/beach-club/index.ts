@@ -49,36 +49,6 @@ export const homeEventsData = (data: any) => {
       link: "/beach-club/events",
     },
     events: data.events,
-    // events: [
-    //   {
-    //     img: "/img/home/img_home-event-1.jpg",
-    //     title: "Peggy Gou",
-    //     label: "SAT, 6 DEC 2023",
-    //     theme: "light",
-    //     link: "https://reservation.atlasbeachfest.com/events/5101/nina-kraviz-2024-01-04-at-atlas-beach-fest",
-    //   },
-    //   {
-    //     img: "/img/home/img_home-event-5.jpg",
-    //     title: "ALAN WALKER",
-    //     label: "SAT, 12 DEC 2023",
-    //     theme: "light",
-    //     link: "https://reservation.atlasbeachfest.com/events/5101/nina-kraviz-2024-01-04-at-atlas-beach-fest",
-    //   },
-    //   {
-    //     img: "/img/home/img_home-event-6.jpg",
-    //     title: "R3HAB",
-    //     label: "SAT, 16 DEC 2023",
-    //     theme: "light",
-    //     link: "https://reservation.atlasbeachfest.com/events/5101/nina-kraviz-2024-01-04-at-atlas-beach-fest",
-    //   },
-    //   {
-    //     img: "/img/home/img_home-event-4.jpg",
-    //     title: "SNAKEHIPS",
-    //     label: "SAT, 20 DEC 2023",
-    //     theme: "light",
-    //     link: "https://reservation.atlasbeachfest.com/events/5101/nina-kraviz-2024-01-04-at-atlas-beach-fest",
-    //   },
-    // ],
   }
 }
 
@@ -91,7 +61,61 @@ export const homeOffersData = () => {
     },
     list: [
       {
-        img: "/img/home/img_home-offer.jpg",
+        img: "/img/offers/img-offers-1.jpg",
+        title: "The Lost Blue Pearl",
+        content: {
+          date: "31 December 2023",
+          place: "Atlas Super Club",
+          price: "IDR1.000.000",
+          numberPeople: "2 People",
+          description: "Pre-order your floating feast now for IDR500K off!",
+          tnc: [
+            "Orders must be placed in advance.",
+            "Default package will be for 2 pax for IDR 1,000,000 nett.",
+            "Additional package is available for IDR 750,000 nett.",
+            "Pre-order at least 30 days before your visit to get 500K off.",
+            "Floating feast will be delivered to your table at requested time.",
+          ],
+        },
+      },
+      {
+        img: "/img/offers/img-offers-2.jpg",
+        title: "The Lost Blue Pearl",
+        content: {
+          date: "31 December 2023",
+          place: "Atlas Super Club",
+          price: "IDR1.000.000",
+          numberPeople: "2 People",
+          description: "Pre-order your floating feast now for IDR500K off!",
+          tnc: [
+            "Orders must be placed in advance.",
+            "Default package will be for 2 pax for IDR 1,000,000 nett.",
+            "Additional package is available for IDR 750,000 nett.",
+            "Pre-order at least 30 days before your visit to get 500K off.",
+            "Floating feast will be delivered to your table at requested time.",
+          ],
+        },
+      },
+      {
+        img: "/img/offers/img-offers-3.jpg",
+        title: "The Lost Blue Pearl",
+        content: {
+          date: "31 December 2023",
+          place: "Atlas Super Club",
+          price: "IDR1.000.000",
+          numberPeople: "2 People",
+          description: "Pre-order your floating feast now for IDR500K off!",
+          tnc: [
+            "Orders must be placed in advance.",
+            "Default package will be for 2 pax for IDR 1,000,000 nett.",
+            "Additional package is available for IDR 750,000 nett.",
+            "Pre-order at least 30 days before your visit to get 500K off.",
+            "Floating feast will be delivered to your table at requested time.",
+          ],
+        },
+      },
+      {
+        img: "/img/offers/img-offers-4.jpg",
         title: "The Lost Blue Pearl",
         content: {
           date: "31 December 2023",
@@ -252,10 +276,6 @@ export const homeMapData = () => {
 }
 export const homeMenuData = () => {
   return {
-    // button: {
-    //   title: "View All",
-    //   link: "https://menu.atlasbeachfest.com",
-    // },
     list: [
       {
         img: "/img/home/menu/menu-1.jpg",
