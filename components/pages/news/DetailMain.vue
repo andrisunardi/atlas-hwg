@@ -1,54 +1,41 @@
 <script setup lang="ts">
 import { useScrollAnim } from "@/hooks/useScrollAnim"
+
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
+
+const router = useRoute()
 const [target, anim] = useScrollAnim()
+
+console.log("router", router)
 </script>
 <template>
   <section class="sc-news-detail-main py-main" ref="target">
     <div class="container">
-      <AntiBreadcrumb class="pt-5 pb-3" path="/news/detail" />
+      <AntiBreadcrumb class="pt-5 pb-3" :path="router.path" />
     </div>
     <div class="container pt-sm-down-5 mw-lg">
       <AntiImage
-        src="/img/dummy/bg_news.jpg"
+        v-if="data?.thumbnail"
+        :src="data?.thumbnail"
         class="img-fluid news-detail-main__cover"
       />
-      <h1 :class="['news-detail-main__title', anim(1)]">
-        SANDIAGA UNO DECLARES ATLAS BEACH BEST AS THE LARGEST CLUB IN THE WORLD
+      <h1 v-if="data?.title" :class="['news-detail-main__title']">
+        {{ data?.title }}
       </h1>
-      <p :class="['news-detail-main__label', anim(2)]">
-        PRESS RELEASE • SAT, 6 AUG 2023
+      <p :class="['news-detail-main__label']">
+        {{ router.params.category.replace("-", " ") }} •
+        <span v-if="data?.date">{{ data?.date }}</span>
       </p>
-      <div class="news-detail-main__content">
-        <p :class="[anim(4)]">
-          Consectetur labore reprehenderit magna sunt cupidatat ullamco ullamco
-          amet eiusmod amet Lorem. Commodo deserunt veniam ipsum qui do quis
-          fugiat culpa. Velit culpa commodo eu mollit aliqua incididunt tempor
-          in fugiat sint ea amet pariatur. Veniam laboris mollit duis mollit
-          irure esse do culpa exercitation labore in excepteur.
-        </p>
-        <p :class="[anim(5)]">
-          Consectetur labore reprehenderit magna sunt cupidatat ullamco ullamco
-          amet eiusmod amet Lorem. Commodo deserunt veniam ipsum qui do quis
-          fugiat culpa. Velit culpa commodo eu mollit aliqua incididunt tempor
-          in fugiat sint ea amet pariatur. Veniam laboris mollit duis mollit
-          irure esse do culpa exercitation labore in excepteur.
-        </p>
-        <AntiImage src="/img/dummy/bg_news.jpg" class="img-fluid" />
-        <p :class="[anim(6)]">
-          Consectetur labore reprehenderit magna sunt cupidatat ullamco ullamco
-          amet eiusmod amet Lorem. Commodo deserunt veniam ipsum qui do quis
-          fugiat culpa. Velit culpa commodo eu mollit aliqua incididunt tempor
-          in fugiat sint ea amet pariatur. Veniam laboris mollit duis mollit
-          irure esse do culpa exercitation labore in excepteur.
-        </p>
-        <p :class="[anim(7)]">
-          Consectetur labore reprehenderit magna sunt cupidatat ullamco ullamco
-          amet eiusmod amet Lorem. Commodo deserunt veniam ipsum qui do quis
-          fugiat culpa. Velit culpa commodo eu mollit aliqua incididunt tempor
-          in fugiat sint ea amet pariatur. Veniam laboris mollit duis mollit
-          irure esse do culpa exercitation labore in excepteur.
-        </p>
-      </div>
+      <div
+        v-if="data?.content"
+        class="news-detail-main__content"
+        v-html="data?.content"
+      />
     </div>
   </section>
 </template>

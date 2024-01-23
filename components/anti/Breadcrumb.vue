@@ -19,13 +19,16 @@
         :key="i"
         class="breadcrumb-item"
       >
-        <template v-if="i + 1 === defaultPathItems.length">
-          <span>{{ item.replace("-", " ") }}</span>
+        <template v-if="i + 1 >= defaultPathItems.length">
+          <span>{{ item.replaceAll("-", " ") }}</span>
         </template>
         <template v-else>
-          <AntiButton variant="link" :link="`/${item}`">{{
-            item.replace("-", " ")
-          }}</AntiButton>
+          <AntiButton
+            variant="link"
+            :link="`/${defaultPathItems.slice(0, i + 1).join('/')}`"
+          >
+            {{ item.replaceAll("-", " ") }}
+          </AntiButton>
         </template>
       </li>
     </template>
