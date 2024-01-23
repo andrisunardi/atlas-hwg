@@ -2,6 +2,21 @@
 }
 
 .sc-news-news-for-you {
+  .card {
+    .card-title {
+      text-transform: uppercase;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-text {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
 }
 
 .sc-news-detail-main {
@@ -23,10 +38,13 @@
   .news-detail-main__title {
     font-size: 2.25rem;
     color: var(--secondary);
+    text-transform: uppercase;
   }
   .news-detail-main__label {
     font-size: 0.875rem;
     margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    color: var(--gray-400);
   }
   .news-detail-main__content {
     p {
@@ -36,6 +54,9 @@
     p,
     img {
       margin-bottom: 1.25rem;
+      width: 100% !important;
+      max-width: 100%;
+      object-fit: contain;
     }
   }
 }

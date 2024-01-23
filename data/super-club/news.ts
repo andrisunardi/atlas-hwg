@@ -23,9 +23,9 @@ export const newsBannerData = () => {
   }
 }
 
-export const newsListData = () => {
+export const newsListData = (data: any) => {
   return {
-    type: "four-column-thumbnail",
+    type: "four-column-default",
     section_component: "SectionGeneral",
     args: {
       sectionName: "sc-news-news-for-you",
@@ -38,135 +38,7 @@ export const newsListData = () => {
         { name: "Beach Club", target: "beach-club" },
         { name: "Super Club", target: "night-club" },
       ],
-      data: [
-        {
-          id: "all",
-          list: [
-            {
-              label: "SAT, 6 AUG 2023",
-              img: "/img/dummy/img_news-1.jpg",
-              title: "LADY BEE BACK AGAIN TO ATLAS Super Club",
-              text: "Atlas Super Club is proud to announce the presence of a famous DJ and music producer from the...",
-              link: "/super-club/news/detail",
-            },
-            {
-              label: "SAT, 6 AUG 2023",
-              img: "/img/dummy/img_news-2.jpg",
-              title: "ESCAPE TO PARADISE: FAVORITE DESTINATION...",
-              text: "Atlas Beach Fest together with Avani purifying beach at Berawa. This occassion is one of the biggest...",
-              link: "/super-club/news/detail",
-            },
-            {
-              label: "SAT, 6 AUG 2023",
-              img: "/img/dummy/img_news-3.jpg",
-              title: "TYGA PERFORMING FOR ATLAS’ 1ST ANNIVERSARY",
-              text: "Atlas Beach Club, the ultimate beach party destination, is thrilled to announce its highly...",
-              link: "/super-club/news/detail",
-            },
-            {
-              label: "SAT, 6 AUG 2023",
-              img: "/img/dummy/img_news-4.jpg",
-              title: "SANDIAGA UNO DECLARES ATLAS BEA...",
-              text: "SANDIAGA UNO DECLARES ATLAS BEA...",
-              link: "/super-club/news/detail",
-            },
-            {
-              label: "SAT, 6 AUG 2023",
-              img: "/img/dummy/img_news-3.jpg",
-              title: "TYGA PERFORMING FOR ATLAS’ 1ST ANNIVERSARY",
-              text: "Atlas Beach Club, the ultimate beach party destination, is thrilled to announce its highly...",
-              link: "/super-club/news/detail",
-            },
-            {
-              label: "SAT, 6 AUG 2023",
-              img: "/img/dummy/img_news-1.jpg",
-              title: "LADY BEE BACK AGAIN TO ATLAS Super Club",
-              text: "Atlas Super Club is proud to announce the presence of a famous DJ and music producer from the...",
-              link: "/super-club/news/detail",
-            },
-            {
-              label: "SAT, 6 AUG 2023",
-              img: "/img/dummy/img_news-4.jpg",
-              title: "SANDIAGA UNO DECLARES ATLAS BEA...",
-              text: "SANDIAGA UNO DECLARES ATLAS BEA...",
-              link: "/super-club/news/detail",
-            },
-            {
-              label: "SAT, 6 AUG 2023",
-              img: "/img/dummy/img_dummy.jpg",
-              title: "LADY BEE BACK AGAIN TO ATLAS Super Club",
-              text: "Atlas Super Club is proud to announce the presence of a famous DJ and music producer from the...",
-              link: "/super-club/news/detail",
-            },
-          ],
-        },
-        {
-          id: "beach-club",
-          list: [
-            {
-              label: "SAT, 6 AUG 2023",
-              img: "/img/dummy/img_news-3.jpg",
-              title: "TYGA PERFORMING FOR ATLAS’ 1ST ANNIVERSARY",
-              text: "Atlas Beach Club, the ultimate beach party destination, is thrilled to announce its highly...",
-              link: "/super-club/news/detail",
-            },
-            {
-              label: "SAT, 6 AUG 2023",
-              img: "/img/dummy/img_news-4.jpg",
-              title: "SANDIAGA UNO DECLARES ATLAS BEA...",
-              text: "SANDIAGA UNO DECLARES ATLAS BEA...",
-              link: "/super-club/news/detail",
-            },
-            {
-              label: "SAT, 6 AUG 2023",
-              img: "/img/dummy/img_news-2.jpg",
-              title: "ESCAPE TO PARADISE: FAVORITE DESTINATION...",
-              text: "Atlas Beach Fest together with Avani purifying beach at Berawa. This occassion is one of the biggest...",
-              link: "/super-club/news/detail",
-            },
-          ],
-        },
-        {
-          id: "night-club",
-          list: [
-            {
-              label: "SAT, 6 AUG 2023",
-              img: "/img/dummy/img_news-4.jpg",
-              title: "SANDIAGA UNO DECLARES ATLAS BEA...",
-              text: "SANDIAGA UNO DECLARES ATLAS BEA...",
-              link: "/super-club/news/detail",
-            },
-            {
-              label: "SAT, 6 AUG 2023",
-              img: "/img/dummy/img_news-3.jpg",
-              title: "TYGA PERFORMING FOR ATLAS’ 1ST ANNIVERSARY",
-              text: "Atlas Beach Club, the ultimate beach party destination, is thrilled to announce its highly...",
-              link: "/super-club/news/detail",
-            },
-            {
-              label: "SAT, 6 AUG 2023",
-              img: "/img/dummy/img_news-1.jpg",
-              title: "LADY BEE BACK AGAIN TO ATLAS Super Club",
-              text: "Atlas Super Club is proud to announce the presence of a famous DJ and music producer from the...",
-              link: "/super-club/news/detail",
-            },
-            {
-              label: "SAT, 6 AUG 2023",
-              img: "/img/dummy/img_news-4.jpg",
-              title: "SANDIAGA UNO DECLARES ATLAS BEA...",
-              text: "SANDIAGA UNO DECLARES ATLAS BEA...",
-              link: "/super-club/news/detail",
-            },
-            {
-              label: "SAT, 6 AUG 2023",
-              img: "/img/dummy/img_dummy.jpg",
-              title: "LADY BEE BACK AGAIN TO ATLAS Super Club",
-              text: "Atlas Super Club is proud to announce the presence of a famous DJ and music producer from the...",
-              link: "/super-club/news/detail",
-            },
-          ],
-        },
-      ],
+      data: data,
     },
     section_name: "news_for_you",
   }

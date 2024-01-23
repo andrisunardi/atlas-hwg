@@ -2,11 +2,16 @@
 type Props = {
   title: string
   description: string
+  image: string
 }
+
+const router = useRoute()
+
 const props = withDefaults(defineProps<Props>(), {
-  title: "Atlas Beach Club | World's Biggest Beach Club & Super Club in Bali",
+  title: "World's Biggest Beach Club & Super Club in Bali | Atlas Beach Fest",
   description:
     "Escape to paradise at Atlas Beach Club, the ultimate coastal experience with pristine sands, exclusive loungers, & tropical cocktails. Unwind & embrace pure bliss at the world's biggest beach club. Plan your visit now!",
+  image: "/favicon/richlink.png",
 })
 </script>
 
@@ -24,20 +29,20 @@ const props = withDefaults(defineProps<Props>(), {
       <Meta property="og:type" content="website" />
 
       <!-- temporary hardcode. need to integrate -->
-      <Meta property="og:url" content="/" />
+      <Meta property="og:url" :content="router.fullPath" />
 
       <Meta property="og:title" :content="props.title" />
       <Meta property="og:description" :content="props.description" />
-      <Meta name="og:image" content="/favicon/richlink.png" />
+      <Meta name="og:image" :content="props.image" />
 
       <Meta property="twitter:card" content="summary_large_image" />
 
       <!-- temporary hardcode. need to integrate -->
-      <Meta property="twitter:url" content="/" />
+      <Meta property="twitter:url" :content="router.fullPath" />
 
       <Meta property="twitter:title" :content="props.title" />
       <Meta property="twitter:description" :content="props.description" />
-      <Meta property="twitter:image" content="/favicon/richlink.png" />
+      <Meta property="twitter:image" :content="props.image" />
 
       <Link
         rel="apple-touch-icon"

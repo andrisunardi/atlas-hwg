@@ -10,7 +10,7 @@ import {
 
 <template>
   <div>
-    <AntiSeo title="Private Events" />
+    <AntiSeo title="VIP & Private Bookings | Atlas Beach Fest" />
     <!-- <PagesPrivateEventsBanner :data="privateEventsBannerData()" /> -->
     <PagesPrivateEventsEvent :data="privateEventsEventsData()" />
     <PagesPrivateEventsWedding :data="privateEventsWeddingData()" />
