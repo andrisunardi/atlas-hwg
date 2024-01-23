@@ -66,7 +66,7 @@ export const useNews = defineStore("news", {
       }))
       this.displayNews = [...this.displayNews, ...newdisplayNews]
     },
-    async getNewsDetail(id: string | number) {
+    async getNewsDetail(slug: string | number) {
       let response = await fetch(
         `https://atlasbeachfest.com/wp-json/wp/v2/posts?slug=${slug}`
       )
