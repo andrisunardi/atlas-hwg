@@ -26,6 +26,20 @@ export const useNews = defineStore("news", {
         date: item.data,
       }))
     },
+    async getNewsByPage(page: string | number) {
+      let response = await fetch(
+        `https://atlasbeachfest.com/wp-json/wp/v2/posts?page=${page}`
+      )
+      const json = await response?.json()
+      let newdisplayNews = json.map((item: any) => ({
+        id: item.id,
+        title: item.title.rendered,
+        slug: item.slug,
+        description: item.yoast_head_json.description,
+        date: item.data,
+      }))
+      this.displayNews = [...this.displayNews, ...newdisplayNews]
+    },
     async getNewsDetail(id: string | number) {
       let response = await fetch(
         `https://atlasbeachfest.com/wp-json/wp/v2/posts/${id}`
