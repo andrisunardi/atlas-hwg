@@ -1,5 +1,11 @@
 <script setup lang="ts">
 import { newsBannerData, newsListData } from "@/data/beach-club/news"
+
+const newsStore = useNews()
+
+onMounted(() => {
+  newsStore.getAllNews()
+})
 </script>
 
 <template>
