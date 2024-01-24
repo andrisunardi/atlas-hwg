@@ -11,7 +11,7 @@ import {
 
 <template>
   <div>
-    <AntiSeo title="About" />
+    <AntiSeo title="About | Atlas Beach Fest" />
     <PagesAboutBanner :data="aboutBannerData()" />
     <PagesAboutEntertainmentDestination :data="aboutEntertainmentData()" />
     <PagesAboutGallery :data="aboutGalleryData()" />

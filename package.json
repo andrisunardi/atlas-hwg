@@ -43,6 +43,7 @@
     "sass-loader": "^13.3.2",
     "splitting": "^1.0.6",
     "swiper": "^10.0.4",
+    "v-pagination-3": "^0.1.7",
     "v-switch-case": "^1.0.3",
     "vee-validate": "^4.11.8",
     "vue": "^3.4.14",

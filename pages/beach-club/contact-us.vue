@@ -12,7 +12,7 @@ definePageMeta({
 </script>
 <template>
   <div>
-    <AntiSeo title="Contact Us" />
+    <AntiSeo title="Contact Us | Atlas Beach Fest" />
     <PagesContactusHeader :data="contactUsHeaderData()" />
     <PagesContactusLocation :data="contactUsLocationData()" />
     <PagesContactusInstagram :data="contactUsInstagramData()" />

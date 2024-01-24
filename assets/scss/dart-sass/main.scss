@@ -631,3 +631,27 @@ p,
     }
   }
 }
+
+.VuePagination {
+  .VuePagination__pagination {
+    display: flex;
+    list-style: none;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .VuePagination__count {
+    display: none;
+  }
+}
+
+.bd-dark {
+  .VuePagination {
+    .VuePagination__pagination {
+      .VuePagination__pagination-item {
+        button {
+          background-color: var(--dark);
+        }
+      }
+    }
+  }
+}

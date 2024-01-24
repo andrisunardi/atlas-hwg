@@ -85,7 +85,7 @@ const colMapper = (colType: string) => {
   }
 }
 const { width } = useWindowSize()
-const [trigger, anim] = useScrollAnim("fadeInUp", 0.05)
+const [trigger, anim] = useScrollAnim("fadeInUp")
 </script>
 <template>
   <div
@@ -93,7 +93,7 @@ const [trigger, anim] = useScrollAnim("fadeInUp", 0.05)
     :class="`sc-grid-image-column ${props.type}`"
     ref="trigger"
   >
-    <div class="py-main">
+    <div class="py-3">
       <div class="container">
         <div class="grid-image-column__heading">
           <h1 :class="`title ${titleClassName} ${anim(1)}`">{{ title }}</h1>
@@ -117,7 +117,7 @@ const [trigger, anim] = useScrollAnim("fadeInUp", 0.05)
         >
           <div
             v-for="(item, i) in props.data"
-            :key="`grid-image-column__item-${i}`"
+            :key="`grid-image-column__item-${i}-${item.title}`"
             :class="`${colMapper(props.type)} ${
               firstCardLarge && i === 0 ? 'col-lg-6' : 'col-12 col-lg-3'
             }`"

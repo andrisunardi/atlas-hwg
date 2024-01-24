@@ -8,7 +8,7 @@ definePageMeta({
 
 <template>
   <div>
-    <AntiSeo title="Offers" />
+    <AntiSeo title="Offers | Atlas Beach Fest" />
     <PagesOffersBanner :data="offersBannerData()" />
     <PagesOffersPromos :data="offersPromoData()" />
   </div>

@@ -16,7 +16,7 @@ onMounted(() => {
 
 <template>
   <div>
-    <AntiSeo title="Whats On Atlas?" />
+    <AntiSeo title="Events | Atlas Beach Fest" />
     <PagesWhatsonBanner :data="whatsonBannerData()" />
     <PagesWhatsonEventList :data="whatsonEventData(_controller)" />
   </div>
