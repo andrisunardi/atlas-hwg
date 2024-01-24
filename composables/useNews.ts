@@ -22,19 +22,28 @@ interface SelectedNews {
 
 export const useNews = defineStore("news", {
   state: () => ({
-    allNews: [],
     displayNews: <DisplayNews[]>[],
+    totalData: 0,
     selectedNews: <SelectedNews[]>[],
   }),
   actions: {
-    async getAllNews(outlet_id: number) {
-      let response = await fetch(
-        "https://atlasbeachfest.com/wp-json/wp/v2/posts?_embed"
-      )
-      const json = await response?.json()
+    async getAllNews(outlet_id: number, page: number, category: number) {
+      let apiUrl
 
+      if (category > 0)
+        apiUrl = `https://atlasbeachfest.com/wp-json/wp/v2/posts?_embed&per_page=12&page=${page}&categories=${category}`
+      else
+        apiUrl = `https://atlasbeachfest.com/wp-json/wp/v2/posts?_embed&per_page=12&page=${page}`
+
+      let response = await fetch(apiUrl)
+      const json = await response?.json()
       const outlet =
         outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
+
+      const totalDataHeader = response.headers.get("X-WP-Total")
+      console.log("category dalam", category)
+      this.totalData =
+        totalDataHeader !== null ? parseInt(totalDataHeader, 10) : 0
 
       this.displayNews = json.map((item: any) => {
         const category =
@@ -51,20 +60,6 @@ export const useNews = defineStore("news", {
           date: moment(item.date).format("ddd DD MMMM YYYY"),
         }
       })
-    },
-    async getNewsByPage(page: string | number) {
-      let response = await fetch(
-        `https://atlasbeachfest.com/wp-json/wp/v2/posts?page=${page}`
-      )
-      const json = await response?.json()
-      let newdisplayNews = json.map((item: any) => ({
-        id: item.id,
-        title: item.title.rendered,
-        slug: item.slug,
-        description: item.yoast_head_json.description,
-        date: item.data,
-      }))
-      this.displayNews = [...this.displayNews, ...newdisplayNews]
     },
     async getNewsDetail(slug: string | number) {
       let response = await fetch(

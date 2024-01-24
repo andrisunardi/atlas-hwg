@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { useGlobalStore } from "@/store/global"
 import { NewsOthersData } from "@/data/super-club/news-detail"
-import { NIGHT_CLUB_OUTLET_ID } from "~/utils/Constants"
 
+definePageMeta({
+  layout: "dark-alt",
+})
+
+const router = useRoute()
 const newsStore = useNews()
 
 onMounted(() => {
-  newsStore.getAllNews(NIGHT_CLUB_OUTLET_ID)
-})
-
-definePageMeta({
-  layout: "dark",
+  let slug = router.params.slug.toString()
+  newsStore.getNewsDetail(slug)
 })
 </script>
 <template>

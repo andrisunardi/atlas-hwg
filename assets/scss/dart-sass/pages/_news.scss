@@ -3,6 +3,10 @@
 
 .sc-news-news-for-you {
   .card {
+    transition: var(--transition-base);
+    &:hover {
+      transform: translateY(-7.5px);
+    }
     .card-title {
       text-transform: uppercase;
       display: -webkit-box;

@@ -11,14 +11,14 @@ const newsStore = useNews()
 onMounted(() => {
   let slug = router.params.slug.toString()
   newsStore.getNewsDetail(slug)
-
-  console.log("newsStore", newsStore)
 })
 </script>
 <template>
   <div>
     <AntiSeo
-      title="SANDIAGA UNO DECLARES ATLAS BEACH BEST AS THE LARGEST CLUB IN THE WORLD "
+      :title="newsStore.selectedNews[0]?.seo?.title"
+      :description="newsStore.selectedNews[0]?.seo?.description"
+      :image="newsStore.selectedNews[0]?.seo?.image"
     />
     <PagesNewsDetailMain :data="newsStore.selectedNews[0]" />
     <PagesNewsDetailOthers :data="NewsOthersData()" />
