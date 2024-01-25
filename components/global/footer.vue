@@ -11,6 +11,7 @@ import {
   beachClubFooter,
   defaultFooter,
 } from "@/data/navbar-list"
+import { dataLayer } from "@/utils/Utils"
 
 const router = useRouter()
 
@@ -38,6 +39,13 @@ function filteredFooterMenu() {
     return beachClubFooter
   }
   return defaultFooter
+}
+
+const clickLink = (data: any) => {
+  dataLayer({
+    event: "click_footer_link",
+    button_click: data.title,
+  })
 }
 </script>
 
@@ -100,6 +108,7 @@ function filteredFooterMenu() {
               v-for="(item, i) in filteredFooterMenu()"
               :key="i"
               class="link-item"
+              @click="() => clickLink(item)"
             >
               <NuxtLink class="btn-link" :to="item.link">
                 {{ item.title }}

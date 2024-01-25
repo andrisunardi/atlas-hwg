@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { VueFinalModal } from "vue-final-modal"
+import { dataLayer } from "@/utils/Utils"
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -10,6 +11,13 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
 
 const store = useEvents()
 const { selectedEvent } = store
+
+const handleReserve = (title: any, date: any) => {
+  dataLayer({
+    content_title: title,
+    content_date: date,
+  })
+}
 </script>
 
 <template>
@@ -101,7 +109,13 @@ const { selectedEvent } = store
                   />
                 </a>
               </div>
-              <AntiButton variant="primary" class="btn-block mt-4">
+              <AntiButton
+                variant="primary"
+                class="btn-block mt-4"
+                @click="
+                  () => handleReserve(selectedEvent.title, selectedEvent.label)
+                "
+              >
                 Reserve
               </AntiButton>
               <!-- <div

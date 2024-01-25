@@ -7,6 +7,7 @@ const { data } = defineProps({
 })
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
+import { dataLayer } from "@/utils/Utils"
 
 const [target, anim] = useScrollAnim()
 </script>
@@ -47,13 +48,15 @@ const [target, anim] = useScrollAnim()
                 PRICING StartS from
               </small>
               <p class="mb-5 mb-lg-0">{{ item.price }}</p>
-              <AntiButton
-                variant="link-alt"
-                class-name="cta-contact"
-                :link="item.button.link"
-              >
-                {{ item.button.text }}
-              </AntiButton>
+              <div @click="() => dataLayer(item.button.dataLayer)">
+                <AntiButton
+                  variant="link-alt"
+                  class-name="cta-contact"
+                  :link="item.button.link"
+                >
+                  {{ item.button.text }}
+                </AntiButton>
+              </div>
             </div>
           </div>
         </div>

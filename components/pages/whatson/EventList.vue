@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useModal } from "vue-final-modal"
 import ModalEvents from "@/components/global/modal-events.vue"
+import { dataLayer } from "@/utils/Utils"
 
 const { data } = defineProps({
   data: {
@@ -23,9 +24,15 @@ const { open, close } = useModal({
 })
 
 const clickCard = (data: any) => {
+  console.log("data", data)
   _controller.clickEvent(data)
 
   open()
+  dataLayer({
+    event: "click_event_detail",
+    content_title: data.title,
+    content_date: data.label,
+  })
 }
 </script>
 
