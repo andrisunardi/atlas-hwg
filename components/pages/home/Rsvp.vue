@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { formatPrice } from "~/utils/Utils"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
 import { Swiper, SwiperSlide } from "swiper/vue"
@@ -69,7 +70,7 @@ const clickCard = (data: any) => {
     ref="target"
   >
     <div class="container">
-      <div class="atlas-switch-wrapper mb-4">
+      <!-- <div class="atlas-switch-wrapper mb-4">
         <ul v-if="data?.rsvp?.length > 1" :class="['atlas-switch', anim(1)]">
           <li
             v-for="(item, i) in data?.rsvp"
@@ -80,15 +81,15 @@ const clickCard = (data: any) => {
             {{ item.category }}
           </li>
         </ul>
-      </div>
+      </div> -->
       <div class="d-md-flex justify-content-between align-items-end mb-4">
         <div class="overflow-hidden">
           <h2 :class="['section-title mb-0', anim(2, 'slideInUp')]">
-            {{ selectedData?.title }}
+            {{ data?.title }}
           </h2>
         </div>
-        <AntiButton variant="link-secondary" :link="selectedData.button.url">
-          {{ selectedData.button.text }}
+        <AntiButton variant="link-secondary" :link="data.button.url">
+          {{ data.button.text }}
         </AntiButton>
       </div>
       <swiper
@@ -103,7 +104,7 @@ const clickCard = (data: any) => {
         }"
         :modules="[Navigation]"
       >
-        <swiper-slide v-for="(item, i) in selectedData.list" :key="item">
+        <swiper-slide v-for="(item, i) in data.list" :key="item">
           <div :class="anim(1 + i)" key="i">
             <AntiCard
               :className="['card-rsvp hover-anim cursor-pointer']"
@@ -116,11 +117,11 @@ const clickCard = (data: any) => {
               <div class="row row-0 body-wrapper">
                 <div class="col-6">
                   <span>Capacity</span>
-                  <p class="mb-0">{{ item.numberPeople }}</p>
+                  <p class="mb-0">UP TO {{ item.numberPeople }} Persons</p>
                 </div>
                 <div class="col-6">
                   <span>Start From</span>
-                  <p class="mb-0">{{ item.price }}</p>
+                  <p class="mb-0">IDR{{ formatPrice(item.price) }}</p>
                 </div>
               </div>
             </AntiCard>

@@ -1,50 +1,43 @@
-import { getEventSlug } from "~/utils/Utils"
-import { Event } from "~/models/Event"
-import { BEACH_CLUB_OUTLET_ID } from "~/utils/Constants"
-
-type EventDisplay = {
-  img: string
-  title: string
-  label: string
-  theme: string
-  // link: string
-  description: string
-  terms_and_condition: string
+type SectionDisplay = {
+  id: number
+  name: string
+  price: number
+  capacity: string
+  max_capacity: string
+  image: string
 }
 
 export const useHome = defineStore("home", {
   state: () => ({
-    events: <EventDisplay[]>[],
-    selectedEvent: <EventDisplay>{},
+    section: <SectionDisplay[]>[],
   }),
   actions: {
-    async getFeatured() {
+    async getSection() {
       const api = useApi()
       try {
         const { data } = await api.get({
-          url: "/api/v1/relay/whats-ons/events/hot",
+          url: "/api/v1/table-category",
+          params: {
+            outlet_id: 76,
+            date: "2024-01-17",
+          },
         })
-        const events: Event[] = data.map((item: any) => Event.fromJson(item))
-        const limitedEvents = events.slice(0, 4)
 
-        this.events = limitedEvents.map((item) => {
-          // const slug = getEventSlug(item.name, item.event_date)
+        const limitedSection = data.slice(0, 4)
+
+        this.section = await limitedSection.map((item: any) => {
           return {
-            img: item.imageUrl,
+            id: item.id,
             title: item.name,
-            label: item.event_date.format("ddd DD MMMM YYYY"),
-            theme: item.outlet == BEACH_CLUB_OUTLET_ID ? "dark" : "light",
-            // link: `https://reservation.atlasbeachfest.com/events/${item.id}/${slug}`,
-            description: item.description,
-            terms_and_condition: item.terms_and_condition,
+            price: item.price,
+            capacity: item.capacity,
+            numberPeople: item.max_capacity,
+            img: item.image || "/img/home/rsvp/beach-club/vvip_vip-sofa.jpg",
           }
         })
       } catch (error) {
         api.handleError(error)
       }
-    },
-    clickEvent(item: any) {
-      this.selectedEvent = item
     },
   },
 })

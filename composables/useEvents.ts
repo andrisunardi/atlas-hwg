@@ -31,7 +31,6 @@ export const useEvents = defineStore("events", {
           url: "/api/v1/relay/whats-ons/events/hot",
           params: { outlet_id },
         })
-        console.log("data", data)
         const events: Event[] = data.map((item: any) => Event.fromJson(item))
         const limitedEvents = events.slice(0, 4)
 
