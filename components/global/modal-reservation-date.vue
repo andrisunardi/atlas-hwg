@@ -1,5 +1,12 @@
 <script setup lang="ts">
+import dayjs from "dayjs"
+import weekday from "dayjs/plugin/weekday"
+import weekOfYear from "dayjs/plugin/weekOfYear"
+
 import { VueFinalModal } from "vue-final-modal"
+
+dayjs.extend(weekday)
+dayjs.extend(weekOfYear)
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -24,31 +31,106 @@ const colorList = [
   },
 ]
 
-// let months = [
-//   "January",
-//   "February",
-//   "Maret",
-//   "April",
-//   "May",
-//   "June",
-//   "July",
-//   "August",
-//   "September",
-//   "October",
-//   "November",
-//   "December",
-// ]
+const days = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
 
-// let today = new Date()
-// let currentMonth = today.getMonth()
-// let currentYear = today.getFullYear()
+const selectedDate = ref(dayjs())
 
-// let firstDay = new Date(currentYear, currentMonth).getDay()
+const month = computed(() => Number(selectedDate.value.format("M")))
+const year = computed(() => Number(selectedDate.value.format("YYYY")))
 
-// console.log("today", today)
-// console.log("currentMonth", currentMonth)
-// console.log("currentYear", currentYear)
-// console.log("firstDay", firstDay)
+const numberOfDaysInMonth = computed(() =>
+  dayjs(selectedDate.value).daysInMonth()
+)
+const currentMonthDays = computed(() => {
+  return [...Array(numberOfDaysInMonth.value)].map((day, index) => {
+    return {
+      date: dayjs(`${year.value}-${month.value}-${index + 1}`).format(
+        "YYYY-MM-DD"
+      ),
+      isCurrentMonth: true,
+    }
+  })
+})
+
+const previousMonthDays = computed(() => {
+  const firstDayOfTheMonthWeekday = getWeekday(currentMonthDays.value[0].date)
+  const previousMonth = dayjs(`${year.value}-${month.value}-01`).subtract(
+    1,
+    "month"
+  )
+
+  // Cover first day of the month being sunday (firstDayOfTheMonthWeekday === 0)
+  const visibleNumberOfDaysFromPreviousMonth = firstDayOfTheMonthWeekday
+    ? firstDayOfTheMonthWeekday - 1
+    : 6
+
+  const previousMonthLastMondayDayOfMonth = dayjs(
+    currentMonthDays.value[0].date
+  )
+    .subtract(visibleNumberOfDaysFromPreviousMonth, "day")
+    .date()
+
+  return [...Array(visibleNumberOfDaysFromPreviousMonth)].map((day, index) => {
+    return {
+      date: dayjs(
+        `${previousMonth.year()}-${previousMonth.month() + 1}-${
+          previousMonthLastMondayDayOfMonth + index
+        }`
+      ).format("YYYY-MM-DD"),
+      isCurrentMonth: false,
+    }
+  })
+})
+
+const nextMonthDays = computed(() => {
+  const lastDayOfTheMonthWeekday = getWeekday(
+    `${year.value}-${month.value}-${currentMonthDays.value.length}`
+  )
+  const nextMonth = dayjs(`${year.value}-${month.value}-01`).add(1, "month")
+  const visibleNumberOfDaysFromNextMonth = lastDayOfTheMonthWeekday
+    ? 7 - lastDayOfTheMonthWeekday
+    : lastDayOfTheMonthWeekday
+
+  return [...Array(visibleNumberOfDaysFromNextMonth)].map((day, index) => {
+    return {
+      date: dayjs(
+        `${nextMonth.year()}-${nextMonth.month() + 1}-${index + 1}`
+      ).format("YYYY-MM-DD"),
+      isCurrentMonth: false,
+    }
+  })
+})
+
+const currentDaysList = computed(() => [
+  ...previousMonthDays.value,
+  ...currentMonthDays.value,
+  ...nextMonthDays.value,
+])
+
+const currentWeekList = computed(() => groupArray(currentDaysList.value, 7))
+
+const groupArray = (arr: any, groupSize: number) => {
+  let result = []
+  for (let i = 0; i < arr.length; i += groupSize) {
+    result.push(arr.slice(i, i + groupSize))
+  }
+
+  return result
+}
+
+const getWeekday = (date: any) => {
+  return dayjs(date).weekday()
+}
+
+const selectPrevious = () => {
+  let newSelectedDate = dayjs(selectedDate.value).subtract(1, "month")
+  selectedDate.value = newSelectedDate
+}
+
+const selectNext = () => {
+  let newSelectedDate = dayjs(selectedDate.value).add(1, "month")
+  selectedDate.value = newSelectedDate
+}
 </script>
 
 <template>
@@ -79,11 +161,11 @@ const colorList = [
       <div class="container mw-lg">
         <div class="reservation-calendar">
           <div class="calendar-header">
-            <AntiButton variant="" class-name="p-0">
+            <AntiButton variant="" class-name="p-0" @click="selectPrevious">
               <div class="left-angle" />
             </AntiButton>
-            <h5>December 2023</h5>
-            <AntiButton variant="" class-name="p-0">
+            <h5>{{ selectedDate.format("MMMM YYYY") }}</h5>
+            <AntiButton variant="" class-name="p-0" @click="selectNext">
               <div class="right-angle" />
             </AntiButton>
           </div>
@@ -91,53 +173,20 @@ const colorList = [
             <table>
               <thead>
                 <tr>
-                  <th>MON</th>
-                  <th>TUE</th>
-                  <th>WED</th>
-                  <th>THU</th>
-                  <th>FRI</th>
-                  <th>SAT</th>
-                  <th>SUN</th>
+                  <th v-for="(item, i) in days" :key="i">{{ item }}</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>
-                    <div class="date-wrapper available">
-                      <span class="date-number">1</span>
-                      <span class="date-text">Alan Walker</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="date-wrapper">
-                      <span class="date-number">2</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="date-wrapper">
-                      <span class="date-number">3</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="date-wrapper">
-                      <span class="date-number">4</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="date-wrapper">
-                      <span class="date-number">5</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="date-wrapper walk-in">
-                      <span class="date-number">6</span>
-                      <span class="date-text">Walk-in Only</span>
-                    </div>
-                  </td>
-                  <td>
-                    <div class="date-wrapper running-low">
-                      <span class="date-number">7</span>
-                      <span class="date-text">RUNNING LOW🔥</span>
+                <tr v-for="(item, i) in currentWeekList" :key="i">
+                  <td v-for="(item2, j) in item" :key="j">
+                    <div
+                      class="date-wrapper"
+                      :class="item2.isCurrentMonth ? '' : 'd-none'"
+                    >
+                      <span class="date-number">
+                        {{ dayjs(item2.date).format("D") }}
+                      </span>
+                      <!-- <span class="date-text">Alan Walker</span> -->
                     </div>
                   </td>
                 </tr>
