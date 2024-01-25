@@ -33,3 +33,7 @@ export function getEventSlug(title: string, date: Moment) {
 export function formatPrice(value) {
   return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
 }
+
+export function dataLayer(data: object) {
+  if (window.dataLayer) window.dataLayer.push(data)
+}

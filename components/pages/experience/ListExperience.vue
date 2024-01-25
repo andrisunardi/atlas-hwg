@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import ModalExperience from "@/components/global/modal-experience.vue"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
+import { dataLayer } from "@/utils/Utils"
 import { useModal } from "vue-final-modal"
 // import ModalExperience from "./components/HotelModal.vue"
 
@@ -41,6 +42,12 @@ const clickCard = (data: any) => {
   }
   selectedData.value = dataModal
   open()
+
+  dataLayer({
+    event: "click_hotel_partner",
+    content_title: data.title,
+    content_price: data.price,
+  })
 }
 
 const [trigger, anim] = useScrollAnim()
@@ -51,34 +58,45 @@ const [trigger, anim] = useScrollAnim()
     <div class="container">
       <div class="row">
         <div v-for="(item, i) in data.list" class="col-md-4" :key="i">
-          <AntiCard
-            :className="['card-hotel mb-3', anim(i + 3)]"
-            variant="overlay"
-            :img="item.img"
-            imgRatio="r-3-4"
-            :title="item.title"
-            title-class-name="h1 text-uppercase"
-            img-overlay="20"
+          <UtilsTrackVisibility
+            :callback="
+              () =>
+                dataLayer({
+                  event: 'view_hotel_partner',
+                  content_title: item.title,
+                  content_price: item.price,
+                })
+            "
           >
-            <h5>{{ item.price }}</h5>
-            <div class="row row-0 body-wrapper">
-              <div class="col-6">
-                <span>Capacity</span>
-                <p class="mb-0">{{ item.numberPeople }}</p>
-              </div>
-              <div class="col-6">
-                <span>Start From</span>
-                <p class="mb-0">{{ item.price }}</p>
-              </div>
-            </div>
-            <AntiButton
-              variant="primary"
-              className="btn-block"
-              :onClick="() => clickCard(item)"
+            <AntiCard
+              :className="['card-hotel mb-3', anim(i + 3)]"
+              variant="overlay"
+              :img="item.img"
+              imgRatio="r-3-4"
+              :title="item.title"
+              title-class-name="h1 text-uppercase"
+              img-overlay="20"
             >
-              {{ item.buttonText }}
-            </AntiButton>
-          </AntiCard>
+              <h5>{{ item.price }}</h5>
+              <div class="row row-0 body-wrapper">
+                <div class="col-6">
+                  <span>Capacity</span>
+                  <p class="mb-0">{{ item.numberPeople }}</p>
+                </div>
+                <div class="col-6">
+                  <span>Start From</span>
+                  <p class="mb-0">{{ item.price }}</p>
+                </div>
+              </div>
+              <AntiButton
+                variant="primary"
+                className="btn-block"
+                :onClick="() => clickCard(item)"
+              >
+                {{ item.buttonText }}
+              </AntiButton>
+            </AntiCard>
+          </UtilsTrackVisibility>
         </div>
       </div>
     </div>

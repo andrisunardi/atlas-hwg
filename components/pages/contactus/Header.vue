@@ -4,6 +4,7 @@ import { VueTelInput } from "vue-tel-input"
 
 import { useVuelidate } from "@vuelidate/core"
 import { required, email } from "@vuelidate/validators"
+import { dataLayer } from "@/utils/Utils"
 
 const { data } = defineProps({
   data: {
@@ -47,9 +48,9 @@ const submitForm = () => {
     "<b>MESSAGE SENT!</b>\nWe’re gonna get back to you as soon as possible."
   )
   console.log("Form is valid. Submitting...", formData)
-  // window.dataLayer.push({
-  //   event: "contact_us_submit",
-  // })
+  dataLayer({
+    event: "contact_us_submit",
+  })
 }
 </script>
 <template>

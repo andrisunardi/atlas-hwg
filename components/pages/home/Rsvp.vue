@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { formatPrice } from "~/utils/Utils"
+import { dataLayer, formatPrice } from "~/utils/Utils"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
 import { Swiper, SwiperSlide } from "swiper/vue"
@@ -58,6 +58,20 @@ const clickCard = (data: any) => {
   }
   selectedModal.value = dataModal
   open()
+
+  dataLayer({
+    event: "click_venue",
+    content_title: data.title,
+    content_price: data.price,
+  })
+}
+
+const handledatalayer = (data: any) => {
+  dataLayer({
+    event: "view_venue",
+    content_title: data.title,
+    content_price: data.price,
+  })
 }
 </script>
 
@@ -105,7 +119,11 @@ const clickCard = (data: any) => {
         :modules="[Navigation]"
       >
         <swiper-slide v-for="(item, i) in data.list" :key="item">
-          <div :class="anim(1 + i)" key="i">
+          <UtilsTrackVisibility
+            :callback="() => handledatalayer(item)"
+            :class="anim(1 + i)"
+            key="i"
+          >
             <AntiCard
               :className="['card-rsvp hover-anim cursor-pointer']"
               variant="boxless"
@@ -125,7 +143,7 @@ const clickCard = (data: any) => {
                 </div>
               </div>
             </AntiCard>
-          </div>
+          </UtilsTrackVisibility>
         </swiper-slide>
       </swiper>
     </div>

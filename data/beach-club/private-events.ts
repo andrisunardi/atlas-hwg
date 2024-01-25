@@ -32,21 +32,6 @@ export const privateEventsEventsData = () => {
     title2: "YOU’LL NEVER",
     title3: "FORGET",
     text: "Celebrate your special moment at Bali’s most undeniably stylish and deeply rooted in local culture. Atlas Beach Fest is unlike anything else on the island.",
-    buttons: [
-      {
-        text: "Contact Us",
-        variant: "primary",
-        url: "/contact-us",
-        dataLayer: {
-          event: "contact_us_private_event",
-        },
-      },
-      {
-        text: "Download Brochure",
-        variant: "link",
-        url: "https://atlasbeachfest.s3.ap-southeast-3.amazonaws.com/menu/8001/CIGAR.pdf",
-      },
-    ],
     eventList: [
       {
         title: "WEDDING",
@@ -55,6 +40,10 @@ export const privateEventsEventsData = () => {
         button: {
           text: "See Detail",
           link: "/beach-club/vip-private-bookings/wedding-at-atlas",
+          dataLayer: {
+            event: "contact_us_private_event",
+            title: "WEDDING",
+          },
         },
       },
       {
@@ -64,6 +53,10 @@ export const privateEventsEventsData = () => {
         button: {
           text: "Contact Us",
           link: "/beach-club/contact-us",
+          dataLayer: {
+            event: "contact_us_private_event",
+            title: "VIP",
+          },
         },
       },
       {
@@ -73,6 +66,10 @@ export const privateEventsEventsData = () => {
         button: {
           text: "Contact Us",
           link: "/beach-club/contact-us",
+          dataLayer: {
+            event: "contact_us_private_event",
+            title: "BANQUET",
+          },
         },
       },
       {
@@ -82,6 +79,10 @@ export const privateEventsEventsData = () => {
         button: {
           text: "Contact Us",
           link: "/beach-club/contact-us",
+          dataLayer: {
+            event: "contact_us_private_event",
+            title: "CORPORATE",
+          },
         },
       },
     ],

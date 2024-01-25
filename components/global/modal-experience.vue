@@ -1,5 +1,6 @@
 import { link } from 'fs';
 <script setup lang="ts">
+import { dataLayer } from "@/utils/Utils"
 import { VueFinalModal } from "vue-final-modal"
 
 const emit = defineEmits<{
@@ -77,6 +78,14 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
                 variant="primary"
                 class="btn-block mb-3"
                 link="/reservation"
+                @click="
+                  () =>
+                    dataLayer({
+                      event: 'click_book_now_event',
+                      content_title: title,
+                      content_price: price,
+                    })
+                "
               >
                 Book Now
               </AntiButton>

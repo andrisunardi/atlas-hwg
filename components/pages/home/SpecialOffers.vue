@@ -1,13 +1,15 @@
 <script lang="ts" setup>
 import { LottieAnimation } from "lottie-web-vue"
+import { useModal } from "vue-final-modal"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { Swiper, SwiperSlide } from "swiper/vue"
 import "swiper/css"
 
-import vector from "@/assets/lottie/vector-offer.json"
-import { useModal } from "vue-final-modal"
+import { dataLayer } from "@/utils/Utils"
 import ModalPromo from "@/components/global/modal-promo.vue"
+
+import vector from "@/assets/lottie/vector-offer.json"
 
 const { data } = defineProps({
   data: {
@@ -45,7 +47,7 @@ const { open, close } = useModal({
 })
 
 const clickCard = (data: any) => {
-  window.dataLayer.push({
+  dataLayer({
     event: "click_offer",
     content_title: data.title,
   })
@@ -62,6 +64,13 @@ const clickCard = (data: any) => {
   }
   selectedData.value = dataModal
   open()
+}
+
+const handleDatalayer = (data: any) => {
+  dataLayer({
+    event: "view_offer",
+    content_title: data.title,
+  })
 }
 </script>
 
@@ -112,12 +121,14 @@ const clickCard = (data: any) => {
         }"
       >
         <swiper-slide v-for="(item, i) in data.list" :key="i">
-          <AntiRatioImage
-            :src="item.img"
-            :class="['img-fluid offers-item', anim(4, 'revealBlockInUp')]"
-            ratio="r-316-499"
-            @click="clickCard(item)"
-          />
+          <UtilsTrackVisibility :callback="() => handleDatalayer(item)">
+            <AntiRatioImage
+              :src="item.img"
+              :class="['img-fluid offers-item', anim(4, 'revealBlockInUp')]"
+              ratio="r-316-499"
+              @click="clickCard(item)"
+            />
+          </UtilsTrackVisibility>
         </swiper-slide>
       </swiper>
     </div>
