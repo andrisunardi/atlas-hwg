@@ -163,10 +163,10 @@ const submitForm = () => {
                 </div>
 
                 <h5 :class="['text-uppercase', anim(9)]">Contact Details</h5>
-                <p :class="anim(10)">
+                <!-- <p :class="anim(10)">
                   <nuxt-link class="btn login-link"> Login </nuxt-link>
                   to gain points from your booking or continue as guest
-                </p>
+                </p> -->
                 <form :class="['form', anim(11)]" @submit.prevent="submitForm">
                   <div class="form-row">
                     <div class="col-12">

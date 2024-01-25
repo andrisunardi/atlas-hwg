@@ -58,7 +58,7 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
                 <p class="mb-0">{{ price }}</p>
               </div>
               <div v-if="numberPeople" class="col-6">
-                <span>Perfect for</span>
+                <span>Capacity</span>
                 <p class="mb-0">{{ numberPeople }}</p>
               </div>
             </div>

@@ -65,7 +65,7 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
                   <p class="mb-0">{{ price }}</p>
                 </div>
                 <div class="col-md-6">
-                  <h6 class="label">Perfect for</h6>
+                  <h6 class="label">Capacity</h6>
                   <p class="mb-0">{{ numberPeople }}</p>
                 </div>
               </div>

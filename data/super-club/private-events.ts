@@ -53,8 +53,8 @@ export const privateEventsEventsData = () => {
         text: "Celebrate love amidst the soothing sounds of waves, where we turn dreams into cherished memories",
         price: "IDR10.000.000",
         button: {
-          text: "Contact Us",
-          link: "/beach-club/contact-us",
+          text: "See Detail",
+          link: "/super-club/vip-private-bookings/wedding-at-atlas",
         },
       },
       {
@@ -63,7 +63,7 @@ export const privateEventsEventsData = () => {
         price: "IDR10.000.000",
         button: {
           text: "Contact Us",
-          link: "/beach-club/contact-us",
+          link: "/super-club/contact-us",
         },
       },
       {
@@ -72,7 +72,7 @@ export const privateEventsEventsData = () => {
         price: "IDR10.000.000",
         button: {
           text: "Contact Us",
-          link: "/beach-club/contact-us",
+          link: "/super-club/contact-us",
         },
       },
       {
@@ -81,7 +81,7 @@ export const privateEventsEventsData = () => {
         price: "IDR10.000.000",
         button: {
           text: "Contact Us",
-          link: "/beach-club/contact-us",
+          link: "/super-club/contact-us",
         },
       },
     ],

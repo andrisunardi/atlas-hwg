@@ -1,23 +1,23 @@
-import { Moment } from "moment";
+import { Moment } from "moment"
 
 export function isProduction() {
-  const config = useRuntimeConfig();
+  const config = useRuntimeConfig()
   return config.environment == "production"
 }
 
 export function isStaging() {
-  const config = useRuntimeConfig();
+  const config = useRuntimeConfig()
   return config.environment == "staging"
 }
 
 export function isLocal() {
-  const config = useRuntimeConfig();
+  const config = useRuntimeConfig()
   return config.environment == "local"
 }
 
 export function formatTitle(text: string): string {
-  const result = text!.replace(/([A-Z])/g, " $1");
-  return result.charAt(0).toUpperCase() + result.slice(1);
+  const result = text!.replace(/([A-Z])/g, " $1")
+  return result.charAt(0).toUpperCase() + result.slice(1)
 }
 
 export function getEventSlug(title: string, date: Moment) {
@@ -25,7 +25,11 @@ export function getEventSlug(title: string, date: Moment) {
     .toLowerCase()
     .replaceAll("-", "")
     .replaceAll("  ", " ")
-    .replaceAll(" ", "-");
-  const eventDate = date.format("YYYY-MM-DD");
-  return `${eventName}-${eventDate}-at-atlas-beach-fest`;
+    .replaceAll(" ", "-")
+  const eventDate = date.format("YYYY-MM-DD")
+  return `${eventName}-${eventDate}-at-atlas-beach-fest`
+}
+
+export function formatPrice(value) {
+  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
 }
