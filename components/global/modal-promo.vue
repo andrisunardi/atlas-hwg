@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { dataLayer } from "@/utils/Utils"
 import { VueFinalModal } from "vue-final-modal"
 
 const emit = defineEmits<{
@@ -18,6 +19,14 @@ defineProps<{
 
 const router = useRouter()
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
+
+const handleDatalayer = (title: any, price: any) => {
+  dataLayer({
+    event: "click_offer_book_now",
+    content_title: title,
+    content_price: price,
+  })
+}
 </script>
 
 <template>
@@ -80,6 +89,7 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
                     variant="primary"
                     class="btn-block mb-5"
                     link="/reservation"
+                    @click="() => handleDatalayer(title, price)"
                   >
                     Book Now
                   </AntiButton>

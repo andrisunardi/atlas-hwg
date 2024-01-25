@@ -5,6 +5,7 @@ import GlobalMobileMenu from "@/components/global/mobile-menu.vue"
 import { useGlobalStore } from "@/store/global"
 import { superClubMenu, beachClubMenu, defaultMenu } from "@/data/navbar-list"
 import { onClickOutside } from "@vueuse/core"
+import { dataLayer } from "@/utils/Utils"
 
 const { navbarAlt } = defineProps({
   navbarAlt: {
@@ -197,6 +198,12 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
                 variant="outline-light"
                 class="btn-navbar"
                 link="/reservation"
+                @click="
+                  dataLayer({
+                    event: 'click_reserve_header',
+                    content_title: 'reserve',
+                  })
+                "
               >
                 Reserve
               </AntiButton>

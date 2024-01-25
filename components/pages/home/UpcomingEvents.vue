@@ -5,6 +5,7 @@ import { useModal } from "vue-final-modal"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 import ModalEvents from "@/components/global/modal-events.vue"
+import { dataLayer } from "@/utils/Utils"
 
 const { data } = defineProps({
   data: {
@@ -32,6 +33,20 @@ const { open, close } = useModal({
 const cardClick = (data: any) => {
   _controller.clickEvent(data)
   open()
+
+  dataLayer({
+    event: "click_upcoming_event",
+    content_title: data.title,
+    content_date: data.label,
+  })
+}
+
+const handleDatalayer = (data: any) => {
+  dataLayer({
+    event: "view_upcoming_event",
+    content_title: data.title,
+    content_date: data.label,
+  })
 }
 </script>
 
@@ -67,32 +82,34 @@ const cardClick = (data: any) => {
         }"
       >
         <swiper-slide v-for="(item, i) in data.events" :key="i">
-          <AntiCard
-            variant="boxless"
-            :class-name="[
-              'card-events cursor-pointer hover-anim',
-              anim(4, 'revealBlockInUp'),
-            ]"
-            :img="item.img"
-            card-body-class-name="py-2"
-            :title="item.title"
-            title-class-name="text-uppercase text-secondary"
-            :label="item.label"
-            label-class-name="text-uppercase font-size-14px"
-            img-ratio="r-1-1"
-            @click="cardClick(item)"
-          >
-            <ul :class="['label-list', item.theme]">
-              <li
-                v-for="(item2, j) in item.label"
-                :key="j"
-                :class="['label-item', anim(20 + j * 2)]"
-                :style="{ display: 'none' }"
-              >
-                {{ item2 }}
-              </li>
-            </ul>
-          </AntiCard>
+          <UtilsTrackVisibility :callback="() => handleDatalayer(item)">
+            <AntiCard
+              variant="boxless"
+              :class-name="[
+                'card-events cursor-pointer hover-anim',
+                anim(4, 'revealBlockInUp'),
+              ]"
+              :img="item.img"
+              card-body-class-name="py-2"
+              :title="item.title"
+              title-class-name="text-uppercase text-secondary"
+              :label="item.label"
+              label-class-name="text-uppercase font-size-14px"
+              img-ratio="r-1-1"
+              @click="cardClick(item)"
+            >
+              <ul :class="['label-list', item.theme]">
+                <li
+                  v-for="(item2, j) in item.label"
+                  :key="j"
+                  :class="['label-item', anim(20 + j * 2)]"
+                  :style="{ display: 'none' }"
+                >
+                  {{ item2 }}
+                </li>
+              </ul>
+            </AntiCard>
+          </UtilsTrackVisibility>
         </swiper-slide>
       </swiper>
     </div>
