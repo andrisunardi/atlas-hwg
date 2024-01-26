@@ -16,7 +16,7 @@ export const homeBannerData = () => {
           contentMaxWidth: "w-100",
           // revealEffect: true,
           titleLine1: "THE BIGGEST", // editable
-          titleLine2: "Super Club", // editable
+          titleLine2: "NIGHT CLUB", // editable
           titleLine3: "IN BALI",
           text: "", // editable
           buttons: [

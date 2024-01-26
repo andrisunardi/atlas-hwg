@@ -135,11 +135,11 @@ const handledatalayer = (data: any) => {
               <div class="row row-0 body-wrapper">
                 <div class="col-6">
                   <span>Capacity</span>
-                  <p class="mb-0">UP TO {{ item.numberPeople }} Persons</p>
+                  <p class="mb-0">UP TO {{ item.numberPeople }}</p>
                 </div>
                 <div class="col-6">
                   <span>Start From</span>
-                  <p class="mb-0">IDR{{ formatPrice(item.price) }}</p>
+                  <p class="mb-0">{{ formatPrice(item.price) }}</p>
                 </div>
               </div>
             </AntiCard>

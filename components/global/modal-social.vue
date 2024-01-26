@@ -2,6 +2,8 @@ import { link } from 'fs';
 <script setup lang="ts">
 import { VueFinalModal } from "vue-final-modal"
 
+import { dataLayer } from "@/utils/Utils"
+
 const emit = defineEmits<{
   (e: "confirm"): void
 }>()
@@ -61,6 +63,13 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
                 variant="primary"
                 class="btn-block mb-3"
                 link="/reservation"
+                @click="
+                  () =>
+                    dataLayer({
+                      event: 'click_inquiry_social_hub',
+                      content_title: title,
+                    })
+                "
               >
                 Inquiry
               </AntiButton>

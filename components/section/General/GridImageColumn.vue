@@ -47,6 +47,7 @@ type CardProps = {
   className?: string | string[]
   id?: string
   onClick?: () => void
+  viewDataLayer?: () => void
   forwardRef?: string
   content: any
 }
@@ -64,6 +65,7 @@ type Props = {
   fullWidth?: boolean
   buttons?: ButtonProps
   onClick: any
+  viewDataLayer: any
 }
 const props = withDefaults(defineProps<Props>(), {
   title: "Title",
@@ -122,20 +124,24 @@ const [trigger, anim] = useScrollAnim("fadeInUp")
               firstCardLarge && i === 0 ? 'col-lg-6' : 'col-12 col-lg-3'
             }`"
           >
-            <AntiCard
-              v-bind="item"
-              :id="`${props.sectionName}__grid-image-column__item-${i}`"
-              :imgRatio="
-                firstCardLarge && i === 0 && width > 576 ? 'r-126-61' : imgRatio
-              "
-              :title="item.title"
-              :text="item.text"
-              :variant="props.cardVariant"
-              :class="`grid-image-column__item mb-3 ${
-                item?.className || ''
-              } ${anim(i + 3, 'revealBlockInUp')}`"
-              :onClick="() => props.onClick(item)"
-            />
+            <UtilsTrackVisibility :callback="() => viewDataLayer()">
+              <AntiCard
+                v-bind="item"
+                :id="`${props.sectionName}__grid-image-column__item-${i}`"
+                :imgRatio="
+                  firstCardLarge && i === 0 && width > 576
+                    ? 'r-126-61'
+                    : imgRatio
+                "
+                :title="item.title"
+                :text="item.text"
+                :variant="props.cardVariant"
+                :class="`grid-image-column__item mb-3 ${
+                  item?.className || ''
+                } ${anim(i + 3, 'revealBlockInUp')}`"
+                :onClick="() => props.onClick(item)"
+              />
+            </UtilsTrackVisibility>
           </div>
         </div>
       </div>

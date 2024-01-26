@@ -2,7 +2,7 @@
 import { menuListData } from "@/data/super-club/menu"
 
 definePageMeta({
-  layout: "default-alt",
+  layout: "dark-alt",
 })
 </script>
 

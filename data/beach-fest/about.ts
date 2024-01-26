@@ -185,6 +185,9 @@ export const aboutCollaborateData = () => {
           button: {
             text: "REACH US OUT",
             link: "/contact-us",
+            dataLayer: {
+              event: "contact_us",
+            },
           },
         },
       ],

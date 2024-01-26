@@ -55,6 +55,10 @@ export const privateEventsEventsData = () => {
         button: {
           text: "See Detail",
           link: "/super-club/vip-private-bookings/wedding-at-atlas",
+          dataLayer: {
+            event: "contact_us_private_event",
+            title: "WEDDING",
+          },
         },
       },
       {
@@ -64,6 +68,10 @@ export const privateEventsEventsData = () => {
         button: {
           text: "Contact Us",
           link: "/super-club/contact-us",
+          dataLayer: {
+            event: "contact_us_private_event",
+            title: "VIP",
+          },
         },
       },
       {
@@ -73,6 +81,10 @@ export const privateEventsEventsData = () => {
         button: {
           text: "Contact Us",
           link: "/super-club/contact-us",
+          dataLayer: {
+            event: "contact_us_private_event",
+            title: "BANQUET",
+          },
         },
       },
       {
@@ -82,6 +94,10 @@ export const privateEventsEventsData = () => {
         button: {
           text: "Contact Us",
           link: "/super-club/contact-us",
+          dataLayer: {
+            event: "contact_us_private_event",
+            title: "CORPORATE",
+          },
         },
       },
     ],
