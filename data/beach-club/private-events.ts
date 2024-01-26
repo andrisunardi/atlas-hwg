@@ -111,6 +111,9 @@ export const privateEventsWeddingData = () => {
               link: {
                 url: "/beach-club/vip-private-bookings/wedding-at-atlas",
               },
+              dataLayer: {
+                event: "see_detail_private_wedding",
+              },
               variant: "link-alt",
             },
           ],
@@ -183,6 +186,9 @@ export const privateEventsContactData = () => {
                 url: "/beach-club/contact-us",
               },
               size: "lg",
+              dataLayer: {
+                event: "contact_us",
+              },
             },
           ],
         },

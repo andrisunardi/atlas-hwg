@@ -19,6 +19,7 @@ type Props = {
     | "left-alignment-text-only"
   args?: any
   onClick?: any
+  viewDataLayer?: any
 }
 const props = defineProps<Props>()
 </script>
@@ -35,6 +36,7 @@ const props = defineProps<Props>()
         type="four-column"
         v-bind="props.args"
         :onClick="props.onClick"
+        :viewDataLayer="props.viewDataLayer"
       />
     </div>
     <div v-if="props.type === 'four-column-thumbnail'">
@@ -42,6 +44,7 @@ const props = defineProps<Props>()
         variant="thumbnail"
         v-bind="props.args"
         :onClick="props.onClick"
+        :viewDataLayer="props.viewDataLayer"
       />
     </div>
     <div v-if="props.type === 'four-column-full-width'">

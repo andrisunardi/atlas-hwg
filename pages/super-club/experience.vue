@@ -12,6 +12,7 @@ definePageMeta({
 <template>
   <div>
     <AntiSeo />
+    <div class="py-5" />
     <PagesExperienceBanner :data="experienceBannerData()" />
     <PagesExperienceListExperience :data="experienceListData()" />
   </div>

@@ -2,6 +2,8 @@
 import { useModal } from "vue-final-modal"
 import ModalPromo from "@/components/global/modal-promo.vue"
 
+import { dataLayer } from "@/utils/Utils"
+
 const router = useRouter()
 
 const { data } = defineProps({
@@ -36,6 +38,7 @@ const { open, close } = useModal({
 })
 
 const clickCard = (data: any) => {
+  dataLayer({ event: "click_offers", content_title: data.title })
   if (!data.link) {
     const dataModal = {
       img: data.img || "empty",
@@ -56,7 +59,13 @@ const clickCard = (data: any) => {
 </script>
 <template>
   <section class="sc-offers-promos">
-    <SectionGeneral v-bind="data" :onClick="clickCard" />
+    <SectionGeneral
+      v-bind="data"
+      :onClick="clickCard"
+      :viewDataLayer="
+        () => dataLayer({ event: 'view_offers', content_title: data.title })
+      "
+    />
   </section>
 </template>
 

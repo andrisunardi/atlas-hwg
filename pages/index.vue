@@ -2,6 +2,8 @@
 import { Swiper, SwiperSlide } from "swiper/vue"
 import { Mousewheel } from "swiper/modules"
 
+import { dataLayer } from "@/utils/Utils"
+
 definePageMeta({
   layout: "landing",
 })
@@ -19,10 +21,18 @@ const data = [
       {
         text: "Enter Website",
         link: "/beach-club",
+        datalayer: {
+          event: "click_enter_website",
+          content_title: "Atlas Beach Club",
+        },
       },
       {
         text: "Reserve",
-        link: "",
+        link: "/reservation",
+        datalayer: {
+          event: "click_reserve_landing_page",
+          content_title: "Atlas Beach Club",
+        },
       },
     ],
     social: [
@@ -30,21 +40,37 @@ const data = [
         name: "facebook",
         img: "/img/social/img_social-facebook-white.svg",
         link: "https://www.facebook.com/atlasbeachclub/",
+        datalayer: {
+          event: "click_social",
+          platform_name: "facebook",
+        },
       },
       {
         name: "instagram",
         img: "/img/social/img_social-instagram-white.svg",
         link: "https://www.instagram.com/atlasbeachclub/",
+        datalayer: {
+          event: "click_social",
+          platform_name: "instagram",
+        },
       },
       {
         name: "whatsapp",
         img: "/img/social/img_social-whatsapp-white.svg",
         link: "https://wa.me/+6281119082168",
+        datalayer: {
+          event: "click_social",
+          platform_name: "whatsapp",
+        },
       },
       {
         name: "line",
         img: "/img/social/img_social-line-white.svg",
         link: "https://www.facebook.com/atlasbeachclub/",
+        datalayer: {
+          event: "click_social",
+          platform_name: "line",
+        },
       },
     ],
   },
@@ -57,10 +83,18 @@ const data = [
       {
         text: "Enter Website",
         link: "/super-club",
+        datalayer: {
+          event: "click_enter_website",
+          content_title: "Atlas Super Club",
+        },
       },
       {
         text: "Reserve",
-        link: "",
+        link: "/reservation",
+        datalayer: {
+          event: "click_reserve_landing_page",
+          content_title: "Atlas Super Club",
+        },
       },
     ],
     social: [
@@ -68,21 +102,37 @@ const data = [
         name: "facebook",
         img: "/img/social/img_social-facebook-white.svg",
         link: "https://www.facebook.com/atlassuperclub/",
+        datalayer: {
+          event: "click_social",
+          platform_name: "facebook",
+        },
       },
       {
         name: "instagram",
         img: "/img/social/img_social-instagram-white.svg",
         link: "https://www.instagram.com/atlassuperclub/",
+        datalayer: {
+          event: "click_social",
+          platform_name: "instagram",
+        },
       },
       {
         name: "whatsapp",
         img: "/img/social/img_social-whatsapp-white.svg",
         link: "https://wa.me/+6281119082168",
+        datalayer: {
+          event: "click_social",
+          platform_name: "whatsapp",
+        },
       },
       {
         name: "line",
         img: "/img/social/img_social-line-white.svg",
         link: "https://www.facebook.com/atlassuperclub/",
+        datalayer: {
+          event: "click_social",
+          platform_name: "line",
+        },
       },
     ],
   },
@@ -94,13 +144,13 @@ function onSwiper(swiper: any) {
 
 const handleVideoHover = (id: string) => {
   const vid = document.getElementById(id)
-  vid.play()
+  vid?.play()
   // if (vid && width.value >= 768) vid.play()
 }
 
 const handleVideoUnhover = (id: string) => {
   const vid = document.getElementById(id)
-  vid.pause()
+  vid?.pause()
   // if (vid && width.value >= 768) vid.pause()
 }
 
@@ -193,6 +243,7 @@ onMounted(() => {
               v-for="(item2, j) in item.buttons"
               :variant="j % 2 === 0 ? 'primary' : 'outline-light'"
               :link="item2.link"
+              @click="() => dataLayer(item2.datalayer)"
               :key="j"
             >
               {{ item2.text }}
@@ -201,14 +252,15 @@ onMounted(() => {
         </div>
         <div class="row-bottom">
           <div class="social-list fadeInUp d15">
-            <a
+            <div
               v-for="(item2, j) in item.social"
-              :href="item2.link"
-              target="_blank"
               :key="j"
+              @click="() => dataLayer(item2.datalayer)"
             >
-              <img :src="item2.img" :alt="item2.name" class="img-fluid" />
-            </a>
+              <a :href="item2.link" target="_blank">
+                <img :src="item2.img" :alt="item2.name" class="img-fluid" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -281,6 +333,7 @@ onMounted(() => {
                 v-for="(item2, j) in item.buttons"
                 :variant="j % 2 === 0 ? 'primary' : 'outline-light'"
                 :link="item2.link"
+                @click="() => dataLayer(item2.datalayer)"
                 :key="j"
               >
                 {{ item2.text }}
@@ -289,14 +342,15 @@ onMounted(() => {
           </div>
           <div class="row-bottom">
             <div class="social-list fadeInUp d15">
-              <a
+              <div
                 v-for="(item2, j) in item.social"
-                :href="item2.link"
-                target="_blank"
+                @click="() => dataLayer(item2.datalayer)"
                 :key="j"
               >
-                <img :src="item2.img" :alt="item2.name" class="img-fluid" />
-              </a>
+                <a :href="item2.link" target="_blank">
+                  <img :src="item2.img" :alt="item2.name" class="img-fluid" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

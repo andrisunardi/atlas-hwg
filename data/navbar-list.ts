@@ -35,7 +35,7 @@ export const superClubMenu = [
     title: "VIP & Private Bookings",
     link: "/super-club/vip-private-bookings",
   },
-  { title: "Menu", link: "/beach-club/menu" },
+  { title: "Menu", link: "/super-club/menu" },
   { title: "FAQ", link: "/super-club/faq" },
 ]
 

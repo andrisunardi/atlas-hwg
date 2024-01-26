@@ -44,7 +44,7 @@ const clickCard = (data: any) => {
   open()
 
   dataLayer({
-    event: "click_hotel_partner",
+    event: "click_experience",
     content_title: data.title,
     content_price: data.price,
   })
@@ -62,7 +62,7 @@ const [trigger, anim] = useScrollAnim()
             :callback="
               () =>
                 dataLayer({
-                  event: 'view_hotel_partner',
+                  event: 'view_experience',
                   content_title: item.title,
                   content_price: item.price,
                 })

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useScrollAnim } from "@/hooks/useScrollAnim"
+import { dataLayer } from "@/utils/Utils"
 
 const { data } = defineProps({
   data: {
@@ -38,20 +39,31 @@ const [target, anim] = useScrollAnim()
           :class="`col-lg-${data?.list?.length >= 3 ? '4' : '6'}`"
           :key="i"
         >
-          <AntiCard
-            variant="overlay"
-            :class-name="[
-              'menu-card text-uppercase mb-md-4',
-              anim(2 + i, 'revealBlockInUp'),
-            ]"
-            :img="item.img"
-            :img-ratio="data?.list?.length >= 3 ? 'r-4-3' : 'r-16-9'"
-            img-overlay="10"
-            :title="item.title"
-            :text="item.text"
-            :link="item.url"
-            target="_blank"
-          />
+          <UtilsTrackVisibility
+            :callback="
+              () =>
+                dataLayer({ event: 'view_menus', content_title: item.title })
+            "
+          >
+            <AntiCard
+              variant="overlay"
+              :class-name="[
+                'menu-card text-uppercase mb-md-4',
+                anim(2 + i, 'revealBlockInUp'),
+              ]"
+              :img="item.img"
+              :img-ratio="data?.list?.length >= 3 ? 'r-4-3' : 'r-16-9'"
+              img-overlay="10"
+              :title="item.title"
+              :text="item.text"
+              :link="item.url"
+              @click="
+                () =>
+                  dataLayer({ event: 'click_menus', content_title: item.title })
+              "
+              target="_blank"
+            />
+          </UtilsTrackVisibility>
         </div>
       </div>
     </div>

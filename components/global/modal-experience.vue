@@ -81,7 +81,7 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
                 @click="
                   () =>
                     dataLayer({
-                      event: 'click_book_now_event',
+                      event: 'click_book_now_experience',
                       content_title: title,
                       content_price: price,
                     })

@@ -24,6 +24,7 @@ type Props = {
   cardVariant?: string
   firstCardLarge?: Boolean
   onClick: any
+  viewDataLayer: any
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -87,19 +88,21 @@ const setActiveTab = (newActiveTab: string) => {
                 firstCardLarge && i === 0 ? 'col-md-6' : 'col-12 col-md-3'
               } four-column-tabs-content__list-item mb-3 ${anim(4 + i)}`"
             >
-              <AntiCard
-                v-bind="itemList"
-                :id="`${sectionName}__four-column-tabs-content__list-item-${i}`"
-                :title="itemList.title"
-                :text="itemList.text"
-                :variant="cardVariant || isFullWidth ? 'overlay' : 'boxless'"
-                :imgRatio="
-                  firstCardLarge && i === 0
-                    ? `${imgRatio} r-md-126-61`
-                    : imgRatio
-                "
-                :onClick="props.onClick"
-              />
+              <UtilsTrackVisibility :callback="() => viewDataLayer()">
+                <AntiCard
+                  v-bind="itemList"
+                  :id="`${sectionName}__four-column-tabs-content__list-item-${i}`"
+                  :title="itemList.title"
+                  :text="itemList.text"
+                  :variant="cardVariant || isFullWidth ? 'overlay' : 'boxless'"
+                  :imgRatio="
+                    firstCardLarge && i === 0
+                      ? `${imgRatio} r-md-126-61`
+                      : imgRatio
+                  "
+                  :onClick="props.onClick"
+                />
+              </UtilsTrackVisibility>
             </div>
           </div>
         </AntiTabsPane>

@@ -17,7 +17,13 @@ const clickCard = (data: any) => {
 </script>
 <template>
   <section class="sc-news-news-for-you">
-    <SectionGeneral v-bind="data" :onClick="clickCard" />
+    <SectionGeneral
+      v-bind="data"
+      :onClick="clickCard"
+      :viewDataLayer="
+        () => dataLayer({ event: 'view_news', content_title: data.title })
+      "
+    />
   </section>
 </template>
 

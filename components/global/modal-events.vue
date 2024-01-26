@@ -14,6 +14,7 @@ const { selectedEvent } = store
 
 const handleReserve = (title: any, date: any) => {
   dataLayer({
+    event: "click_reserve_event",
     content_title: title,
     content_date: date,
   })
