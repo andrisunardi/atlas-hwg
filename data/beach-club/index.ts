@@ -143,93 +143,93 @@ export const homeRsvpData = (data: any) => {
       url: "/beach-club/experience",
       text: "View All",
     },
-    list: data.section,
-    // list: [
-    //   {
-    //     title: "VVIP & VIP Sofa",
-    //     img: "/img/home/rsvp/beach-club/vvip_vip-sofa.jpg",
-    //     numberPeople: "8 - 12 Persons",
-    //     price: "IDR6.000.000",
-    //     description:
-    //       "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
-    //     inclusions: [
-    //       "Public pool access",
-    //       "Wi-Fi connection",
-    //       "Free towel 4pcs",
-    //     ],
-    //     buttonText: "Reserve",
-    //   },
-    //   {
-    //     title: "Ground Daybed",
-    //     img: "/img/home/rsvp/beach-club/ground-daybed.jpg",
-    //     numberPeople: "4 Persons",
-    //     price: "IDR2.500.000",
-    //     description:
-    //       "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
-    //     inclusions: [
-    //       "Public pool access",
-    //       "Wi-Fi connection",
-    //       "Free towel 4pcs",
-    //     ],
-    //     buttonText: "Reserve",
-    //   },
-    //   {
-    //     title: "Island daybed",
-    //     img: "/img/home/rsvp/beach-club/island-daybed.jpg",
-    //     numberPeople: "4 Persons",
-    //     price: "IDR1.750.000",
-    //     description:
-    //       "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
-    //     inclusions: [
-    //       "Public pool access",
-    //       "Wi-Fi connection",
-    //       "Free towel 4pcs",
-    //     ],
-    //     buttonText: "Reserve",
-    //   },
-    //   {
-    //     title: "Backstage Area",
-    //     img: "/img/home/rsvp/beach-club/backstage-area.jpg",
-    //     numberPeople: "20 Persons",
-    //     price: "IDR9.000.000",
-    //     description:
-    //       "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
-    //     inclusions: [
-    //       "Public pool access",
-    //       "Wi-Fi connection",
-    //       "Free towel 4pcs",
-    //     ],
-    //     buttonText: "Reserve",
-    //   },
-    //   {
-    //     title: "Lagoon Daybed",
-    //     img: "/img/home/rsvp/beach-club/lagoon-daybed.jpg",
-    //     numberPeople: "4 Persons",
-    //     price: "IDR2.000.000",
-    //     description:
-    //       "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
-    //     inclusions: [
-    //       "Public pool access",
-    //       "Wi-Fi connection",
-    //       "Free towel 4pcs",
-    //     ],
-    //     buttonText: "Reserve",
-    //   },
-    //   {
-    //     title: "Sliding Pool Daybed",
-    //     img: "/img/home/rsvp/Sliding-Pool-Daybed.webp",
-    //     numberPeople: "4 Persons",
-    //     price: "IDR2.000.000",
-    //     description:
-    //       "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
-    //     inclusions: [
-    //       "Public pool access",
-    //       "Wi-Fi connection",
-    //       "Free towel 4pcs",
-    //     ],
-    //     buttonText: "Reserve",
-    //   },
-    // ],
+    // list: data.section,
+    list: [
+      {
+        title: "VVIP & VIP Sofa",
+        img: "/img/home/rsvp/beach-club/vvip_vip-sofa.jpg",
+        numberPeople: "8 - 12 Persons",
+        price: "IDR6.000.000",
+        description:
+          "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+        inclusions: [
+          "Public pool access",
+          "Wi-Fi connection",
+          "Free towel 4pcs",
+        ],
+        buttonText: "Reserve",
+      },
+      {
+        title: "Ground Daybed",
+        img: "/img/home/rsvp/beach-club/ground-daybed.jpg",
+        numberPeople: "4 Persons",
+        price: "IDR2.500.000",
+        description:
+          "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+        inclusions: [
+          "Public pool access",
+          "Wi-Fi connection",
+          "Free towel 4pcs",
+        ],
+        buttonText: "Reserve",
+      },
+      {
+        title: "Island daybed",
+        img: "/img/home/rsvp/beach-club/island-daybed.jpg",
+        numberPeople: "4 Persons",
+        price: "IDR1.750.000",
+        description:
+          "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+        inclusions: [
+          "Public pool access",
+          "Wi-Fi connection",
+          "Free towel 4pcs",
+        ],
+        buttonText: "Reserve",
+      },
+      {
+        title: "Backstage Area",
+        img: "/img/home/rsvp/beach-club/backstage-area.jpg",
+        numberPeople: "20 Persons",
+        price: "IDR9.000.000",
+        description:
+          "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+        inclusions: [
+          "Public pool access",
+          "Wi-Fi connection",
+          "Free towel 4pcs",
+        ],
+        buttonText: "Reserve",
+      },
+      {
+        title: "Lagoon Daybed",
+        img: "/img/home/rsvp/beach-club/lagoon-daybed.jpg",
+        numberPeople: "4 Persons",
+        price: "IDR2.000.000",
+        description:
+          "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+        inclusions: [
+          "Public pool access",
+          "Wi-Fi connection",
+          "Free towel 4pcs",
+        ],
+        buttonText: "Reserve",
+      },
+      {
+        title: "Sliding Pool Daybed",
+        img: "/img/home/rsvp/Sliding-Pool-Daybed.webp",
+        numberPeople: "4 Persons",
+        price: "IDR2.000.000",
+        description:
+          "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+        inclusions: [
+          "Public pool access",
+          "Wi-Fi connection",
+          "Free towel 4pcs",
+        ],
+        buttonText: "Reserve",
+      },
+    ],
   }
 }
 
