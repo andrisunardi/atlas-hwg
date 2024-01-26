@@ -49,12 +49,12 @@ export const privateEventsEventsData = () => {
     ],
     eventList: [
       {
-        title: "WEDDING",
-        text: "Celebrate love amidst the soothing sounds of waves, where we turn dreams into cherished memories",
+        title: "PRIVATE ROOM",
+        text: "Exclusive enclave to cherished moments with luxurious atmosphere.",
         price: "IDR10.000.000",
         button: {
           text: "See Detail",
-          link: "/super-club/vip-private-bookings/wedding-at-atlas",
+          link: "/super-club/vip-private-bookings#private-room",
           dataLayer: {
             event: "contact_us_private_event",
             title: "WEDDING",
@@ -126,7 +126,11 @@ export const privateEventsWeddingData = () => {
             {
               text: "See Detail",
               link: {
-                url: "https://reservation.atlasbeachfest.com/",
+                url: "/super-club/vip-private-bookings#private-room",
+              },
+              dataLayer: {
+                event: "click_private_room",
+                content_title: "EXCLUSIVE NIGHTLIFE EXPERIENCE",
               },
               variant: "link-alt",
             },
@@ -214,6 +218,9 @@ export const privateEventsContactData = () => {
               text: "Contact Us",
               link: {
                 url: "/super-club/contact-us",
+              },
+              dataLayer: {
+                event: "contact_us",
               },
               size: "lg",
             },

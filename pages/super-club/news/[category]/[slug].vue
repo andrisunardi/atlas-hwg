@@ -16,9 +16,9 @@ onMounted(() => {
 <template>
   <div>
     <AntiSeo
-      :title="newsStore.selectedNews[0].seo.title"
-      :description="newsStore.selectedNews[0].seo.description"
-      :image="newsStore.selectedNews[0].seo.image"
+      :title="newsStore.selectedNews[0]?.seo?.title"
+      :description="newsStore.selectedNews[0]?.seo?.description"
+      :image="newsStore.selectedNews[0]?.seo?.image"
     />
     <PagesNewsDetailMain :data="newsStore.selectedNews[0]" />
     <PagesNewsDetailOthers :data="NewsOthersData()" />

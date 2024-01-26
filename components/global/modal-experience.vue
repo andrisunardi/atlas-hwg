@@ -65,6 +65,7 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
             </div>
             <div class="body-wrapper">
               <p v-if="description">{{ description }}</p>
+              <h6 class="text-uppercase text-muted">Inclusions</h6>
               <ul v-if="inclusions" class="list-benefit">
                 <li
                   v-for="(item, i) in inclusions"
@@ -89,10 +90,10 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
               >
                 Book Now
               </AntiButton>
-              <div class="navigation-wrapper mb-5">
+              <!-- <div class="navigation-wrapper mb-5">
                 <AntiButton variant="link-secondary prev">Prev</AntiButton>
                 <AntiButton variant="link-secondary next">Next</AntiButton>
-              </div>
+              </div> -->
               <!-- <p class="text-center small text-muted">
                 Booking process will be handled by our customer service through
                 WhatsApp
