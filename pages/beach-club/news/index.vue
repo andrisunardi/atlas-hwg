@@ -77,6 +77,7 @@ watch(
           :records="newsStore.totalData"
           :per-page="12"
           @paginate="handlePagination"
+          :options="{ chunk: 5 }"
         />
       </div>
     </section>

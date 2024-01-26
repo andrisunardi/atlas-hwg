@@ -633,13 +633,37 @@ p,
 }
 
 .VuePagination {
+  padding: 0 1rem;
   .VuePagination__pagination {
     display: flex;
     list-style: none;
     justify-content: center;
     gap: 1rem;
+    padding-left: 0;
+    margin-bottom: 0;
   }
   .VuePagination__count {
+    display: none;
+  }
+  .VuePagination__pagination-item {
+    button {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--gray-100);
+      border-radius: 2px;
+      background-color: unset;
+    }
+    &.active {
+      button {
+        background-color: var(--primary);
+        color: var(--white);
+        border-bottom: 0px;
+        border-color: var(--primary);
+      }
+    }
+  }
+  .VuePagination__pagination-item-prev-chunk,
+  .VuePagination__pagination-item-next-chunk {
     display: none;
   }
 }
@@ -649,7 +673,7 @@ p,
     .VuePagination__pagination {
       .VuePagination__pagination-item {
         button {
-          background-color: var(--dark);
+          color: var(--white);
         }
       }
     }
