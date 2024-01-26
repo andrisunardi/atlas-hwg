@@ -19,14 +19,7 @@ const { data, theme } = defineProps({
   },
 })
 
-const switchTab = ref(0)
-
-const selectedData = computed(() => data.rsvp[switchTab.value])
 const [target, anim] = useScrollAnim()
-
-function switchTabClick(id) {
-  switchTab.value = id
-}
 
 const selectedModal = ref(null)
 
@@ -60,7 +53,7 @@ const clickCard = (data: any) => {
   open()
 
   dataLayer({
-    event: "click_venue",
+    event: "click_experience",
     content_title: data.title,
     content_price: data.price,
   })
@@ -68,7 +61,7 @@ const clickCard = (data: any) => {
 
 const handledatalayer = (data: any) => {
   dataLayer({
-    event: "view_venue",
+    event: "view_experience",
     content_title: data.title,
     content_price: data.price,
   })

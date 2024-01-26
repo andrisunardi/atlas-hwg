@@ -41,8 +41,8 @@ const data = [
         img: "/img/social/img_social-facebook-white.svg",
         link: "https://www.facebook.com/atlasbeachclub/",
         datalayer: {
-          event: "click_social",
-          platform_name: "facebook",
+          event: "click_social_landing_page",
+          platform_name: "Facebook - Atlas Beach Club",
         },
       },
       {
@@ -50,8 +50,8 @@ const data = [
         img: "/img/social/img_social-instagram-white.svg",
         link: "https://www.instagram.com/atlasbeachclub/",
         datalayer: {
-          event: "click_social",
-          platform_name: "instagram",
+          event: "click_social_landing_page",
+          platform_name: "Instagram - Atlas Beach Club",
         },
       },
       {
@@ -59,8 +59,8 @@ const data = [
         img: "/img/social/img_social-whatsapp-white.svg",
         link: "https://wa.me/+6281119082168",
         datalayer: {
-          event: "click_social",
-          platform_name: "whatsapp",
+          event: "click_social_landing_page",
+          platform_name: "Whatsapp - Atlas Beach Club",
         },
       },
       {
@@ -68,8 +68,8 @@ const data = [
         img: "/img/social/img_social-line-white.svg",
         link: "https://www.facebook.com/atlasbeachclub/",
         datalayer: {
-          event: "click_social",
-          platform_name: "line",
+          event: "click_social_landing_page",
+          platform_name: "Line - Atlas Beach Club",
         },
       },
     ],
@@ -103,8 +103,8 @@ const data = [
         img: "/img/social/img_social-facebook-white.svg",
         link: "https://www.facebook.com/atlassuperclub/",
         datalayer: {
-          event: "click_social",
-          platform_name: "facebook",
+          event: "click_social_landing_page",
+          platform_name: "Facebook - Atlas Super Club",
         },
       },
       {
@@ -112,8 +112,8 @@ const data = [
         img: "/img/social/img_social-instagram-white.svg",
         link: "https://www.instagram.com/atlassuperclub/",
         datalayer: {
-          event: "click_social",
-          platform_name: "instagram",
+          event: "click_social_landing_page",
+          platform_name: "Instagram - Atlas Super Club",
         },
       },
       {
@@ -121,8 +121,8 @@ const data = [
         img: "/img/social/img_social-whatsapp-white.svg",
         link: "https://wa.me/+6281119082168",
         datalayer: {
-          event: "click_social",
-          platform_name: "whatsapp",
+          event: "click_social_landing_page",
+          platform_name: "Whatsapp - Atlas Super Club",
         },
       },
       {
@@ -130,8 +130,8 @@ const data = [
         img: "/img/social/img_social-line-white.svg",
         link: "https://www.facebook.com/atlassuperclub/",
         datalayer: {
-          event: "click_social",
-          platform_name: "line",
+          event: "click_social_landing_page",
+          platform_name: "Line - Atlas Super Club",
         },
       },
     ],
