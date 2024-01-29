@@ -52,7 +52,7 @@ export const homeEventsData = (data: any) => {
   }
 }
 
-export const homeRsvpData = () => {
+export const homeRsvpData = (data: any) => {
   return {
     title: "BOOK YOUR TABLE AND MORE",
     text: "Help us help you save a spot for the best night of your life.",
@@ -60,26 +60,27 @@ export const homeRsvpData = () => {
       url: "/super-club/experience",
       text: "View All",
     },
-    list: [
-      {
-        title: "VIP Sofa",
-        img: "/img/home/rsvp/VIP-Sofa-min.jpeg",
-        capacity: "5 - 12 Persons",
-        price: "IDR7.500.000",
-      },
-      {
-        title: "1st Floor Sofa",
-        img: "/img/home/rsvp/1st-floor-sofa.jpeg",
-        capacity: "4 - 8 Persons",
-        price: "IDR6.000.000",
-      },
-      {
-        title: "2nd Floor Sofa",
-        img: "/img/home/rsvp/2nd-floor-sofa.jpeg",
-        capacity: "8 Persons",
-        price: "IDR5.000.000",
-      },
-    ],
+    list: data.section,
+    // list: [
+    //   {
+    //     title: "VIP Sofa",
+    //     img: "/img/home/rsvp/VIP-Sofa-min.jpeg",
+    //     capacity: "5 - 12 Persons",
+    //     price: "IDR7.500.000",
+    //   },
+    //   {
+    //     title: "1st Floor Sofa",
+    //     img: "/img/home/rsvp/1st-floor-sofa.jpeg",
+    //     capacity: "4 - 8 Persons",
+    //     price: "IDR6.000.000",
+    //   },
+    //   {
+    //     title: "2nd Floor Sofa",
+    //     img: "/img/home/rsvp/2nd-floor-sofa.jpeg",
+    //     capacity: "8 Persons",
+    //     price: "IDR5.000.000",
+    //   },
+    // ],
   }
 }
 

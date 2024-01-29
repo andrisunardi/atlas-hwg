@@ -21,18 +21,12 @@ const { data, theme } = defineProps({
 
 const [target, anim] = useScrollAnim()
 
-const selectedModal = ref(null)
+const _controller = useSection()
 
 const { open, close } = useModal({
   component: ModalExperience,
   attrs: computed(() => {
     return {
-      img: selectedModal?.value?.img,
-      title: selectedModal?.value?.title,
-      price: selectedModal?.value?.price,
-      description: selectedModal?.value?.description,
-      numberPeople: selectedModal?.value?.numberPeople,
-      inclusions: selectedModal?.value?.inclusions,
       onConfirm() {
         close()
       },
@@ -41,15 +35,7 @@ const { open, close } = useModal({
 })
 
 const clickCard = (data: any) => {
-  const dataModal = {
-    img: data.img,
-    title: data.title,
-    price: data.price,
-    description: data.description,
-    numberPeople: data.numberPeople,
-    inclusions: data.inclusions,
-  }
-  selectedModal.value = dataModal
+  _controller.clickSection(data)
   open()
 
   dataLayer({
@@ -128,11 +114,11 @@ const handledatalayer = (data: any) => {
               <div class="row row-0 body-wrapper">
                 <div class="col-6">
                   <span>Capacity</span>
-                  <p class="mb-0">UP TO {{ item.numberPeople }}</p>
+                  <p class="mb-0">UP TO {{ item.numberPeople }} PERSONS</p>
                 </div>
                 <div class="col-6">
                   <span>Start From</span>
-                  <p class="mb-0">{{ formatPrice(item.price) }}</p>
+                  <p class="mb-0">IDR{{ formatPrice(item.price) }}</p>
                 </div>
               </div>
             </AntiCard>

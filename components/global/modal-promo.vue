@@ -80,9 +80,11 @@ const handleDatalayer = (title: any, price: any) => {
               </div>
               <p>{{ description }}</p>
               <h6 class="text-muted text-uppercase">Terms & Conditions</h6>
-              <ol class="pl-4">
-                <li v-for="(item, i) in tnc" :key="i">{{ item }}</li>
-              </ol>
+              <ul class="list-benefit">
+                <li v-for="(item, i) in tnc" class="benefit-item" :key="i">
+                  {{ item }}
+                </li>
+              </ul>
               <div class="row">
                 <div class="col-md-10">
                   <AntiButton
