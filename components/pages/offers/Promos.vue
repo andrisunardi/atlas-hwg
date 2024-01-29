@@ -27,36 +27,41 @@ const { open, close } = useModal({
       numberPeople: selectedData?.value?.numberPeople,
       description: selectedData?.value?.description,
       tnc: selectedData?.value?.tnc,
+      button: {
+        label: "Book Now",
+        link: "/beach-club/contact-us",
+      },
       onConfirm() {
         close()
       },
     }
   }),
-  slots: {
-    default: "<p>The content of the modal</p>",
-  },
 })
-
 const clickCard = (data: any) => {
-  dataLayer({ event: "click_offers", content_title: data.title })
-  if (!data.link) {
+  dataLayer({
+    event: "click_offer",
+    content_title: data.title,
+  })
+
+  if (data.link) {
+    router.push(data.link)
+  } else {
     const dataModal = {
-      img: data.img || "empty",
-      title: data.title || "empty",
-      date: data.content.date || "empty",
-      place: data.content.place || "empty",
-      price: data.content.price || "empty",
-      numberPeople: data.content.numberPeople || "empty",
-      description: data.content.description || "empty",
-      tnc: data.content.tnc || "empty",
+      img: data.img,
+      title: data.title,
+      date: data.content.date,
+      place: data.content.place,
+      price: data.content.price,
+      numberPeople: data.content.numberPeople,
+      description: data.content.description,
+      tnc: data.content.tnc,
     }
     selectedData.value = dataModal
     open()
-  } else {
-    router.push({ path: data.link })
   }
 }
 </script>
+
 <template>
   <section class="sc-offers-promos">
     <SectionGeneral

@@ -211,6 +211,19 @@ p,
             margin-bottom: 0;
           }
         }
+        .music-list {
+          display: flex;
+          justify-content: space-around;
+          img {
+            width: 25vw;
+          }
+          @media (min-width: grid.$md) {
+            justify-content: flex-start;
+            img {
+              width: unset;
+            }
+          }
+        }
         .list-benefit {
           // padding-left: 2.5rem;
           list-style: none;
@@ -669,6 +682,12 @@ p,
 }
 
 .bd-dark {
+  .benefit-item {
+    &::before {
+      content: url("/public/img/common/img_icon-check-2.svg") !important;
+    }
+  }
+
   .VuePagination {
     .VuePagination__pagination {
       .VuePagination__pagination-item {

@@ -16,7 +16,7 @@ export const privateEventsBannerData = () => {
           titleLine1: "CELEBRATE",
           titleLine2: "WITH ATLAS",
           contentMaxWidth: "mw-md-100",
-          text: "live up your special moments THROUGH EXCEPTIONAL EXPERIENCE",
+          text: "LIVE UP YOUR SPECIAL MOMENTS THROUGH EXCEPTIONAL EXPERIENCE",
         },
       ],
     },

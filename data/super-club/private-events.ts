@@ -28,6 +28,8 @@ export const privateEventsEventsData = () => {
   return {
     breadcrumb: "/vip-private-bookings",
     imgBg: "/img/private-events/super-club/img_private-events-contact.jpg",
+    imgBgMobile:
+      "/img/private-events/super-club/img_private-events-contact-mobile.jpg",
     title1: "MOMENTS",
     title2: "YOU’LL NEVER",
     title3: "FORGET",

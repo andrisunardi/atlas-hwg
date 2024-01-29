@@ -6,9 +6,12 @@ const { data } = defineProps({
   },
 })
 
+import { useWindowSize } from "@vueuse/core"
+
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { dataLayer } from "@/utils/Utils"
 
+const { width } = useWindowSize()
 const [target, anim] = useScrollAnim()
 </script>
 
@@ -16,7 +19,9 @@ const [target, anim] = useScrollAnim()
   <section :class="['sc-privateevents-events', anim(1)]" ref="target">
     <div
       :class="['cover-bg', anim(1, 'zoomInSm')]"
-      :style="`background-image: url(${data.imgBg})`"
+      :style="`background-image: url(${
+        width > 768 ? data.imgBg : data.imgBgMobile
+      })`"
     />
     <div class="container container-breadcrumb">
       <AntiBreadcrumb className="cover" :path="data.breadcrumb" />
