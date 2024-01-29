@@ -78,6 +78,7 @@ const { selectedSection } = store
                   {{ item }}
                 </li>
               </ul>
+              <slot />
               <AntiButton
                 variant="primary"
                 class="btn-block mb-3"

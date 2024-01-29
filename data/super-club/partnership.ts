@@ -9,7 +9,7 @@ export const partnershipBannerData = () => {
       data: [
         {
           breadcrumb: "/partnership",
-          img: "/img/private-events/bg_events.jpg",
+          img: "/img/partnership/img_partnership-banner.jpg",
           imgOverlay: "10",
           label: "",
           imgHeight: "h-500px",

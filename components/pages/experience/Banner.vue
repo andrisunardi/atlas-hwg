@@ -17,7 +17,7 @@ const [target, anim] = useScrollAnim()
       <div class="row">
         <div class="col-md-7">
           <p class="text-muted mb-0" :class="anim(2)">{{ data.label }}</p>
-          <div class="mb-2">
+          <div class="mb-2 d-md-block d-none">
             <div class="overflow-hidden">
               <h1 class="mb-0" :class="anim(3, 'slideInUp')">
                 {{ data.titleLine1 }}
@@ -29,6 +29,7 @@ const [target, anim] = useScrollAnim()
               </h1>
             </div>
           </div>
+
           <p :class="anim(5)">
             {{ data.text }}
           </p>

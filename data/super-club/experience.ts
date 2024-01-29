@@ -1,6 +1,6 @@
 export const experienceBannerData = () => {
   return {
-    breadcrumb: "/beach-club/experience",
+    breadcrumb: "/experience",
     // label: "SOFAS & DAYBEDS",
     titleLine1: "A Playground Where",
     titleLine2: "The Sun Never Sets",

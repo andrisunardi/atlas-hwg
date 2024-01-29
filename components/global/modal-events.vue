@@ -81,7 +81,7 @@ const handleReserve = (title: any, date: any) => {
                 <h6 class="text-muted">TERMS & CONDITIONS</h6>
                 <div v-html="selectedEvent?.terms_and_condition" />
               </div>
-              <div>
+              <div class="music-list">
                 <a
                   v-if="selectedEvent?.youtube"
                   :href="selectedEvent?.youtube"
