@@ -65,11 +65,11 @@ function toggleDropdownNav() {
 
 function filteredNavbarMenu() {
   if (router.currentRoute.value.path.includes("super-club")) {
-    return superClubMenu
+    return superClubMenu.filter((x) => x.title !== "Home")
   } else if (router.currentRoute.value.path.includes("beach-club")) {
-    return beachClubMenu
+    return beachClubMenu.filter((x) => x.title !== "Home")
   }
-  return defaultMenu
+  return defaultMenu.filter((x) => x.title !== "Home")
 }
 
 function filteredNavbarTitle() {
@@ -197,7 +197,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
               <AntiButton
                 variant="outline-light"
                 class="btn-navbar"
-                link="/reservation"
+                link="https://reservation.atlasbeachfest.com/"
                 @click="
                   dataLayer({
                     event: 'click_reserve_header',

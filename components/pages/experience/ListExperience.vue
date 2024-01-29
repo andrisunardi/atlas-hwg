@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import ModalExperience from "@/components/global/modal-experience.vue"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
-import { dataLayer } from "@/utils/Utils"
 import { useModal } from "vue-final-modal"
+
+import { dataLayer, formatPrice } from "~/utils/Utils"
+
 // import ModalExperience from "./components/HotelModal.vue"
 
 const { data } = defineProps({
@@ -12,18 +14,12 @@ const { data } = defineProps({
   },
 })
 
-const selectedData = ref(null)
+const _controller = useSection()
 
 const { open, close } = useModal({
   component: ModalExperience,
   attrs: computed(() => {
     return {
-      img: selectedData?.value?.img,
-      title: selectedData?.value?.title,
-      price: selectedData?.value?.price,
-      description: selectedData?.value?.description,
-      numberPeople: selectedData?.value?.numberPeople,
-      inclusions: selectedData?.value?.inclusions,
       onConfirm() {
         close()
       },
@@ -32,15 +28,7 @@ const { open, close } = useModal({
 })
 
 const clickCard = (data: any) => {
-  const dataModal = {
-    img: data.img,
-    title: data.title,
-    price: data.price,
-    description: data.description,
-    numberPeople: data.numberPeople,
-    inclusions: data.inclusions,
-  }
-  selectedData.value = dataModal
+  _controller.clickSection(data)
   open()
 
   dataLayer({
@@ -49,12 +37,10 @@ const clickCard = (data: any) => {
     content_price: data.price,
   })
 }
-
-const [trigger, anim] = useScrollAnim()
 </script>
 
 <template>
-  <section class="sc-hotels-partners-list pt-4 pb-main" ref="trigger">
+  <section class="sc-hotels-partners-list pt-4 pb-main">
     <div class="container">
       <div class="row">
         <div v-for="(item, i) in data.list" class="col-md-4" :key="i">
@@ -69,7 +55,7 @@ const [trigger, anim] = useScrollAnim()
             "
           >
             <AntiCard
-              :className="['card-hotel mb-3', anim(i + 3)]"
+              :className="['card-hotel mb-3 fadeInUp', `d${i + 4}`]"
               variant="overlay"
               :img="item.img"
               imgRatio="r-3-4"
@@ -81,11 +67,11 @@ const [trigger, anim] = useScrollAnim()
               <div class="row row-0 body-wrapper">
                 <div class="col-6">
                   <span>Capacity</span>
-                  <p class="mb-0">{{ item.numberPeople }}</p>
+                  <p class="mb-0">{{ item.numberPeople }} PERSONS</p>
                 </div>
                 <div class="col-6">
                   <span>Start From</span>
-                  <p class="mb-0">{{ item.price }}</p>
+                  <p class="mb-0">IDR{{ formatPrice(item.price) }}</p>
                 </div>
               </div>
               <AntiButton
@@ -93,7 +79,7 @@ const [trigger, anim] = useScrollAnim()
                 className="btn-block"
                 :onClick="() => clickCard(item)"
               >
-                {{ item.buttonText }}
+                Reserve
               </AntiButton>
             </AntiCard>
           </UtilsTrackVisibility>

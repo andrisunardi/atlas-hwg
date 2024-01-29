@@ -62,7 +62,7 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
               <AntiButton
                 variant="primary"
                 class="btn-block mb-3"
-                link="/reservation"
+                link="/contact-us"
                 @click="
                   () =>
                     dataLayer({

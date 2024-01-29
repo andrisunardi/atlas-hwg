@@ -90,7 +90,7 @@ const handleDatalayer = (title: any, price: any) => {
                   <AntiButton
                     variant="primary"
                     class="btn-block mb-5"
-                    link="/reservation"
+                    link="https://reservation.atlasbeachfest.com/"
                     @click="() => handleDatalayer(title, price)"
                   >
                     Book Now

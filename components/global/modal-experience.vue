@@ -81,7 +81,7 @@ const { selectedSection } = store
               <AntiButton
                 variant="primary"
                 class="btn-block mb-3"
-                link="/reservation"
+                link="https://reservation.atlasbeachfest.com/"
                 @click="
                   () =>
                     dataLayer({

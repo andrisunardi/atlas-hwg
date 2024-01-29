@@ -41,9 +41,6 @@ const { open, close } = useModal({
       },
     }
   }),
-  slots: {
-    default: "<p>The content of the modal</p>",
-  },
 })
 
 const clickCard = (data: any) => {
@@ -53,14 +50,14 @@ const clickCard = (data: any) => {
   })
 
   const dataModal = {
-    img: data.img || "empty",
-    title: data.title || "empty",
-    date: data.content.date || "empty",
-    place: data.content.place || "empty",
-    price: data.content.price || "empty",
-    numberPeople: data.content.numberPeople || "empty",
-    description: data.content.description || "empty",
-    tnc: data.content.tnc || "empty",
+    img: data.img,
+    title: data.title,
+    date: data.content.date,
+    place: data.content.place,
+    price: data.content.price,
+    numberPeople: data.content.numberPeople,
+    description: data.content.description,
+    tnc: data.content.tnc,
   }
   selectedData.value = dataModal
   open()

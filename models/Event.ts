@@ -43,7 +43,8 @@ export class Event {
     public terms_and_condition: string,
     public apple_music: string,
     public spotify: string,
-    public youtube: string
+    public youtube: string,
+    public url: string
   ) {
     this.RESERVATION_TYPE = ReservationType
     this.RESERVATION_PAYMENT_TYPE = ReservationPaymentType
@@ -98,7 +99,8 @@ export class Event {
       json.terms_and_condition,
       json.apple_music,
       json.spotify,
-      json.youtube
+      json.youtube,
+      json.url
     )
   }
 }

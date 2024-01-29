@@ -107,7 +107,7 @@ const dataLayer = () => {
                 variant="primary"
                 class="btn-block mb-3"
                 @click="dataLayer"
-                link="/reservation"
+                link="https://reservation.atlasbeachfest.com/"
               >
                 Book Now
               </AntiButton>

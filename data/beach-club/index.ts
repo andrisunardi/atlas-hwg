@@ -23,7 +23,7 @@ export const homeBannerData = () => {
             {
               text: "Reserve",
               link: {
-                url: "/reservation",
+                url: "https://reservation.atlasbeachfest.com/",
               },
               size: "lg",
               dataLayer: {
@@ -76,6 +76,10 @@ export const homeOffersData = () => {
             "Pre-order at least 30 days before your visit to get 500K off.",
             "Floating feast will be delivered to your table at requested time.",
           ],
+          button: {
+            label: "Book Now",
+            link: "/beach-club/contact-us",
+          },
         },
       },
       {

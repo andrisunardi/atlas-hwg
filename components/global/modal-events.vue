@@ -69,7 +69,13 @@ const handleReserve = (title: any, date: any) => {
                 {{ selectedEvent?.description }}
               </p>
               <div class="mb-2">
-                <AntiButton variant="link-alt">Watch Teaser</AntiButton>
+                <AntiButton
+                  v-if="selectedEvent.watch_teaser"
+                  variant="link-alt"
+                  :link="selectedEvent.watch_teaser"
+                >
+                  Watch Teaser
+                </AntiButton>
               </div>
               <div class="mb-2" v-if="selectedEvent?.terms_and_condition">
                 <h6 class="text-muted">TERMS & CONDITIONS</h6>
@@ -113,6 +119,7 @@ const handleReserve = (title: any, date: any) => {
               <AntiButton
                 variant="primary"
                 class="btn-block mt-4"
+                link="https://reservation.atlasbeachfest.com/"
                 @click="
                   () => handleReserve(selectedEvent.title, selectedEvent.label)
                 "
