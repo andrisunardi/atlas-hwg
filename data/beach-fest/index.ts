@@ -22,7 +22,7 @@ export const homeBannerData = () => {
             {
               text: "Reserve",
               link: {
-                url: "/reservation",
+                url: "https://reservation.atlasbeachfest.com/",
               },
               size: "lg",
               dataLayer: {
@@ -170,7 +170,7 @@ export const homeRsvpData = () => {
         title: "Daybeds, sofas, and venues.",
         text: "Book ahead to save. Price shown is for non-event days. Payment is 100% included as credits for your purchases while you visit.",
         buttonLeft: {
-          url: "/reservation",
+          url: "https://reservation.atlasbeachfest.com/",
           text: "Reserve",
         },
         buttonRight: {
@@ -221,7 +221,7 @@ export const homeRsvpData = () => {
         title: "Daybeds, sofas, and venues. 2",
         text: "Book ahead to save. Price shown is for non-event days. Payment is 100% included as credits for your purchases while you visit. 2",
         buttonLeft: {
-          url: "/reservation",
+          url: "https://reservation.atlasbeachfest.com/",
           text: "Reserve 2",
         },
         buttonRight: {

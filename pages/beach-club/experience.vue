@@ -8,6 +8,12 @@ import {
 definePageMeta({
   layout: "default-alt",
 })
+
+const _section = useSection()
+
+onMounted(async () => {
+  _section.getSection(BEACH_CLUB_OUTLET_ID)
+})
 </script>
 
 <template>
@@ -15,7 +21,7 @@ definePageMeta({
     <AntiSeo />
     <div class="py-5" />
     <PagesExperienceBanner :data="experienceBannerData()" />
-    <PagesExperienceListExperience :data="experienceListData()" />
+    <PagesExperienceListExperience :data="experienceListData(_section)" />
     <PagesExperienceSocialHubs :data="experienceSocialHubsData()" />
   </div>
 </template>

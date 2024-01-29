@@ -1,43 +1,47 @@
 type SectionDisplay = {
   id: number
-  name: string
+  title: string
+  description: string
   price: number
   capacity: string
-  max_capacity: string
-  image: string
+  numberPeople: string
+  img: string
+  inclusions: any
 }
 
 export const useSection = defineStore("section", {
   state: () => ({
     section: <SectionDisplay[]>[],
+    selectedSection: <SectionDisplay>{},
   }),
   actions: {
-    async getSection() {
+    async getSection(outlet_id: number) {
       const api = useApi()
       try {
         const { data } = await api.get({
-          url: "/api/v1/table-category",
+          url: "/api/v1/atlas-table",
           params: {
-            outlet_id: 76,
-            date: "2024-01-17",
+            outlet_id,
           },
         })
 
-        const limitedSection = data.slice(0, 4)
-
-        this.section = await limitedSection.map((item: any) => {
+        this.section = await data.map((item: any) => {
           return {
             id: item.id,
             title: item.name,
+            description: item.description,
             price: item.price,
             capacity: item.capacity,
             numberPeople: item.max_capacity,
-            img: item.image || "/img/home/rsvp/beach-club/vvip_vip-sofa.jpg",
+            img: item.image_url,
           }
         })
       } catch (error) {
         api.handleError(error)
       }
+    },
+    clickSection(item: any) {
+      this.selectedSection = item
     },
   },
 })

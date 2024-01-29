@@ -15,6 +15,7 @@ type EventDisplay = {
   apple_music: string
   spotify: string
   youtube: string
+  watch_teaser: string
   className: string
 }
 
@@ -42,7 +43,7 @@ export const useEvents = defineStore("events", {
             label: moment(item.event_date).format("ddd DD MMMM YYYY"),
             outlet: item.outlet_name,
             theme: item.outlet == BEACH_CLUB_OUTLET_ID ? "dark" : "light",
-            // link: `https://reservation.atlasbeachfest.com/events/${item.id}/${slug}`,
+            watch_teaser: item.url,
             description: item.description,
             terms_and_condition: item.terms_and_condition,
             apple_music: item.apple_music,
@@ -69,10 +70,10 @@ export const useEvents = defineStore("events", {
           return {
             img: item.imageUrl,
             title: item.name,
-            label: item.event_date.format("ddd DD MMMM YYYY"),
+            label: item.event_date.format("ddd, DD MMM YYYY"),
             outlet: item.outlet_name,
             theme: item.outlet == BEACH_CLUB_OUTLET_ID ? "dark" : "light",
-            // link: `https://reservation.atlasbeachfest.com/events/${item.id}/${slug}`,
+            watch_teaser: item.url,
             description: item.description,
             terms_and_condition: item.terms_and_condition,
             apple_music: item.apple_music,

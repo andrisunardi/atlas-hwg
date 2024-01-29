@@ -20,7 +20,7 @@ export const weddingAtAtlasBannerData = () => {
               text: "BOOK NOW",
               variant: "primary",
               link: {
-                url: "/reservation",
+                url: "https://reservation.atlasbeachfest.com/",
               },
               dataLayer: {
                 event: "book_now_wedding",

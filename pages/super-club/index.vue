@@ -16,8 +16,10 @@ definePageMeta({
 })
 
 const _controller = useEvents()
+const _section = useSection()
 
 onMounted(() => {
+  _section.getSection(NIGHT_CLUB_OUTLET_ID)
   _controller.getFeatured(NIGHT_CLUB_OUTLET_ID)
 })
 </script>
@@ -27,7 +29,7 @@ onMounted(() => {
     <AntiSeo />
     <PagesHomeBanner id-scroll="event" :data="homeBannerData()" />
     <PagesHomeUpcomingEvents :data="homeEventsData(_controller)" />
-    <PagesHomeRsvp :data="homeRsvpData()" theme="dark" />
+    <PagesHomeRsvp :data="homeRsvpData(_section)" theme="dark" />
     <PagesAboutMap :data="homeMapData()" />
     <PagesHomeMenu :data="homeMenuData()" />
     <PagesHomeAccess :data="homeAccessData()" />

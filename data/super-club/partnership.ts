@@ -31,7 +31,7 @@ export const partnershipCollaborateData = () => {
     type: "three-column-grid-image",
     args: {
       sectionName: "sc-about-collaborate",
-      label: "COLLABORATIVE",
+      label: "COLLABORATE",
       title: "UNLOCK BOUNDLESS OPPORTUNITIES",
       text: "",
       cardPerView: "3",
@@ -78,7 +78,7 @@ export const partnershipContactData = () => {
             {
               text: "Contact Us",
               link: {
-                url: "/contact-us",
+                url: "/super-club/contact-us",
               },
               size: "lg",
               dataLayer: {

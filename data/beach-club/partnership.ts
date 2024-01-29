@@ -9,7 +9,7 @@ export const partnershipBannerData = () => {
       data: [
         {
           breadcrumb: "/partnership",
-          img: "/img/private-events/bg_events.jpg",
+          img: "/img/partnership/img_partnership-banner.jpg",
           imgOverlay: "10",
           label: "",
           imgHeight: "h-500px",
@@ -17,7 +17,7 @@ export const partnershipBannerData = () => {
           titleLine1: "BECOME",
           titleLine2: "OUR PARTNER",
           contentMaxWidth: "mw-md-100",
-          text: "live up your special moments THROUGH EXCEPTIONAL EXPERIENCE",
+          text: "LIVE UP YOUR SPECIAL MOMENTS THROUGH EXCEPTIONAL EXPERIENCE",
         },
       ],
     },
@@ -31,7 +31,7 @@ export const partnershipCollaborateData = () => {
     type: "three-column-grid-image",
     args: {
       sectionName: "sc-about-collaborate",
-      label: "COLLABORATIVE",
+      label: "COLLABORATE",
       title: "UNLOCK BOUNDLESS OPPORTUNITIES",
       text: "",
       cardPerView: "3",
@@ -78,7 +78,7 @@ export const partnershipContactData = () => {
             {
               text: "Contact Us",
               link: {
-                url: "/contact-us",
+                url: "/beach-club/contact-us",
               },
               size: "lg",
               dataLayer: {

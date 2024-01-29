@@ -15,6 +15,7 @@ defineProps<{
   numberPeople?: string
   description?: string
   tnc?: any
+  button?: any
 }>()
 
 const router = useRouter()
@@ -80,18 +81,20 @@ const handleDatalayer = (title: any, price: any) => {
               </div>
               <p>{{ description }}</p>
               <h6 class="text-muted text-uppercase">Terms & Conditions</h6>
-              <ol class="pl-4">
-                <li v-for="(item, i) in tnc" :key="i">{{ item }}</li>
-              </ol>
+              <ul class="list-benefit">
+                <li v-for="(item, i) in tnc" class="benefit-item" :key="i">
+                  {{ item }}
+                </li>
+              </ul>
               <div class="row">
                 <div class="col-md-10">
                   <AntiButton
                     variant="primary"
                     class="btn-block mb-5"
-                    link="/reservation"
+                    :link="button.link"
                     @click="() => handleDatalayer(title, price)"
                   >
-                    Book Now
+                    {{ button.label }}
                   </AntiButton>
                 </div>
               </div>

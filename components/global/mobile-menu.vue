@@ -113,15 +113,6 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
       </div>
       <ul class="nav-list">
         <li
-          :class="[
-            'nav-item',
-            currentPath === '/' ? 'active' : '',
-            props.open ? `fadeInUp d${2}` : `fadeOutUp d${2}`,
-          ]"
-        >
-          <nuxt-link @click="toggleMobileNav" to="/"> Home </nuxt-link>
-        </li>
-        <li
           v-for="(item, i) in filteredNavbarMenu()"
           :key="i"
           :class="[
@@ -145,7 +136,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
             'btn-outline-white menu-button',
             props.open ? `fadeInDown d${3}` : `fadeOutDown d${3}`,
           ]"
-          link="/reservation"
+          link="https://reservation.atlasbeachfest.com/"
         >
           BOOK RESERVATION
         </AntiButton>

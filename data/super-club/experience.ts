@@ -29,66 +29,67 @@ export const experienceBannerData = () => {
   }
 }
 
-export const experienceListData = () => {
+export const experienceListData = (data: any) => {
   return {
     type: "experience",
-    list: [
-      {
-        img: "/img/experience/img_experience-list-1.jpg",
-        title: "VIP & VVIP SOFA",
-        price: "IDR9.500.000",
-        numberPeople: "8-12 Persons",
-        description:
-          "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
-        inclusions: [
-          "Public pool access",
-          "Wi-Fi connection",
-          "Free towel 4pcs",
-        ],
-        buttonText: "Reserve",
-      },
-      {
-        img: "/img/experience/img_experience-list-1.jpg",
-        title: "VIP & VVIP SOFA",
-        price: "IDR9.500.000",
-        numberPeople: "8-12 Persons",
-        description:
-          "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
-        inclusions: [
-          "Public pool access",
-          "Wi-Fi connection",
-          "Free towel 4pcs",
-        ],
-        buttonText: "Reserve",
-      },
-      {
-        img: "/img/experience/img_experience-list-1.jpg",
-        title: "VIP & VVIP SOFA",
-        price: "IDR9.500.000",
-        numberPeople: "8-12 Persons",
-        description:
-          "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
-        inclusions: [
-          "Public pool access",
-          "Wi-Fi connection",
-          "Free towel 4pcs",
-        ],
-        buttonText: "Reserve",
-      },
-      {
-        img: "/img/experience/img_experience-list-1.jpg",
-        title: "VIP & VVIP SOFA",
-        price: "IDR9.500.000",
-        numberPeople: "8-12 Persons",
-        description:
-          "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
-        inclusions: [
-          "Public pool access",
-          "Wi-Fi connection",
-          "Free towel 4pcs",
-        ],
-        buttonText: "Reserve",
-      },
-    ],
+    list: data.section,
+    // list: [
+    //   {
+    //     img: "/img/experience/img_experience-list-1.jpg",
+    //     title: "VIP & VVIP SOFA",
+    //     price: "IDR9.500.000",
+    //     numberPeople: "8-12 Persons",
+    //     description:
+    //       "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+    //     inclusions: [
+    //       "Public pool access",
+    //       "Wi-Fi connection",
+    //       "Free towel 4pcs",
+    //     ],
+    //     buttonText: "Reserve",
+    //   },
+    //   {
+    //     img: "/img/experience/img_experience-list-1.jpg",
+    //     title: "VIP & VVIP SOFA",
+    //     price: "IDR9.500.000",
+    //     numberPeople: "8-12 Persons",
+    //     description:
+    //       "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+    //     inclusions: [
+    //       "Public pool access",
+    //       "Wi-Fi connection",
+    //       "Free towel 4pcs",
+    //     ],
+    //     buttonText: "Reserve",
+    //   },
+    //   {
+    //     img: "/img/experience/img_experience-list-1.jpg",
+    //     title: "VIP & VVIP SOFA",
+    //     price: "IDR9.500.000",
+    //     numberPeople: "8-12 Persons",
+    //     description:
+    //       "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+    //     inclusions: [
+    //       "Public pool access",
+    //       "Wi-Fi connection",
+    //       "Free towel 4pcs",
+    //     ],
+    //     buttonText: "Reserve",
+    //   },
+    //   {
+    //     img: "/img/experience/img_experience-list-1.jpg",
+    //     title: "VIP & VVIP SOFA",
+    //     price: "IDR9.500.000",
+    //     numberPeople: "8-12 Persons",
+    //     description:
+    //       "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+    //     inclusions: [
+    //       "Public pool access",
+    //       "Wi-Fi connection",
+    //       "Free towel 4pcs",
+    //     ],
+    //     buttonText: "Reserve",
+    //   },
+    // ],
   }
 }

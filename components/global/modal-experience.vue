@@ -1,23 +1,17 @@
 import { link } from 'fs';
 <script setup lang="ts">
-import { dataLayer } from "@/utils/Utils"
+import { dataLayer, formatPrice } from "~/utils/Utils"
 import { VueFinalModal } from "vue-final-modal"
 
 const emit = defineEmits<{
   (e: "confirm"): void
 }>()
 
-defineProps<{
-  img?: string
-  title?: string
-  price?: string
-  description?: string
-  numberPeople?: string
-  inclusions?: any
-}>()
-
 const router = useRouter()
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
+
+const store = useSection()
+const { selectedSection } = store
 </script>
 
 <template>
@@ -44,31 +38,40 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
         <div class="row row-5 h-100">
           <div class="col-md-5 col-left pt-4 pt-md-0">
             <AntiRatioImage
-              v-if="img"
-              :src="img"
-              alt="Seminyak"
+              v-if="selectedSection.img"
+              :src="selectedSection.img"
+              alt="Image"
               ratio="r-1-1 r-md-4-5"
               class="img-fluid mb-4 mb-md-0"
             />
           </div>
           <div class="col-md-7 col-right">
-            <h2 v-if="title" class="events-title mb-0">{{ title }}</h2>
+            <h2 v-if="selectedSection.title" class="events-title mb-0">
+              {{ selectedSection.title }}
+            </h2>
             <div class="row row-0 header-content">
-              <div v-if="price" class="col-6">
+              <div v-if="selectedSection.price" class="col-6">
                 <span>Start From</span>
-                <p class="mb-0">{{ price }}</p>
+                <p class="mb-0">IDR{{ formatPrice(selectedSection.price) }}</p>
               </div>
-              <div v-if="numberPeople" class="col-6">
+              <div v-if="selectedSection.numberPeople" class="col-6">
                 <span>Capacity</span>
-                <p class="mb-0">{{ numberPeople }}</p>
+                <p class="mb-0">{{ selectedSection.numberPeople }} Persons</p>
               </div>
             </div>
             <div class="body-wrapper">
-              <p v-if="description">{{ description }}</p>
-              <h6 class="text-uppercase text-muted">Inclusions</h6>
-              <ul v-if="inclusions" class="list-benefit">
+              <p v-if="selectedSection.description">
+                {{ selectedSection.description }}
+              </p>
+              <h6
+                v-if="selectedSection.inclusions"
+                class="text-uppercase text-muted"
+              >
+                Inclusions
+              </h6>
+              <ul v-if="selectedSection.inclusions" class="list-benefit">
                 <li
-                  v-for="(item, i) in inclusions"
+                  v-for="(item, i) in selectedSection.inclusions"
                   class="benefit-item"
                   :key="i"
                 >
@@ -78,13 +81,13 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
               <AntiButton
                 variant="primary"
                 class="btn-block mb-3"
-                link="/reservation"
+                link="https://reservation.atlasbeachfest.com/"
                 @click="
                   () =>
                     dataLayer({
                       event: 'click_book_now_experience',
-                      content_title: title,
-                      content_price: price,
+                      content_title: selectedSection.title,
+                      content_price: selectedSection.price,
                     })
                 "
               >

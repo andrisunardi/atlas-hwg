@@ -26,6 +26,25 @@
   .card-hotel {
     color: var(--white);
 
+    .card-body {
+      position: relative;
+      &::before {
+        content: "";
+        background-color: black;
+        opacity: 0.25;
+        position: absolute;
+        left: 0;
+        bottom: 1rem;
+        width: 100%;
+        height: 40%;
+        filter: blur(1rem);
+        border-radius: 50%;
+      }
+      .card-title {
+        position: relative;
+      }
+    }
+
     .body-wrapper {
       margin-bottom: 0.75rem;
       width: 100%;
