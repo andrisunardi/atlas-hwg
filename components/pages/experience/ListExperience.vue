@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import ModalExperience from "@/components/global/modal-experience.vue"
-import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { useModal } from "vue-final-modal"
 
 import { dataLayer, formatPrice } from "~/utils/Utils"

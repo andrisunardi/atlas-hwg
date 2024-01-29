@@ -16,8 +16,8 @@ const _event = useEvents()
 const _section = useSection()
 
 onMounted(async () => {
-  _section.getSection(BEACH_CLUB_OUTLET_ID)
-  _event.getFeatured(BEACH_CLUB_OUTLET_ID)
+  await _section.getSection(BEACH_CLUB_OUTLET_ID)
+  await _event.getFeatured(BEACH_CLUB_OUTLET_ID)
 })
 </script>
 <template>

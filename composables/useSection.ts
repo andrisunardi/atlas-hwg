@@ -33,6 +33,7 @@ export const useSection = defineStore("section", {
             price: item.price,
             capacity: item.capacity,
             numberPeople: item.max_capacity,
+            inclusions: item.inclusions,
             img: item.image_url,
           }
         })

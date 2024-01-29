@@ -2,7 +2,7 @@
 import {
   hotelPartnersBannerData,
   hotelListData,
-} from "@/data/beach-fest/hotel-partners"
+} from "@/data/beach-club/hotel-partners"
 </script>
 
 <template>
