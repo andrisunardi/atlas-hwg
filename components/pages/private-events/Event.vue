@@ -13,15 +13,19 @@ import { dataLayer } from "@/utils/Utils"
 
 const { width } = useWindowSize()
 const [target, anim] = useScrollAnim()
+
+const imgBg = ref(null)
+
+onMounted(() => {
+  if (width) imgBg.value = width.value >= 768 ? data.imgBg : data.imgBgMobile
+})
 </script>
 
 <template>
   <section :class="['sc-privateevents-events', anim(1)]" ref="target">
     <div
       :class="['cover-bg', anim(1, 'zoomInSm')]"
-      :style="`background-image: url(${
-        width > 768 ? data.imgBg : data.imgBgMobile
-      })`"
+      :style="`background-image: url(${imgBg})`"
     />
     <div class="container container-breadcrumb">
       <AntiBreadcrumb className="cover" :path="data.breadcrumb" />

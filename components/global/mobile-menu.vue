@@ -117,7 +117,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
           :key="i"
           :class="[
             'nav-item',
-            currentPath.includes(item.link) ? 'active' : '',
+            currentPath === item.link ? 'active' : '',
             props.open ? `fadeInUp d${3 + i}` : `fadeOutUp d${3 + i}`,
           ]"
         >
