@@ -14,6 +14,8 @@ defineProps<{
   price?: string
   text?: string
   label?: string
+  location?: string
+  button?: any
 }>()
 
 const router = useRouter()
@@ -56,13 +58,19 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
             <p v-if="label" class="text-secondary">{{ label }}</p>
             <div class="body-wrapper">
               <p v-if="text" class="mb-2">{{ text }}</p>
-              <AntiButton variant="link-alt" size="sm" class-name="mb-3">
+              <AntiButton
+                v-if="location"
+                :link="location"
+                variant="link-alt"
+                size="sm"
+                class-name="mb-3"
+              >
                 VIEW LOCATION ON 360°
               </AntiButton>
               <AntiButton
                 variant="primary"
                 class="btn-block mb-3"
-                link="/contact-us"
+                :link="button.link"
                 @click="
                   () =>
                     dataLayer({
@@ -71,7 +79,7 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
                     })
                 "
               >
-                Inquiry
+                {{ button.label }}
               </AntiButton>
             </div>
           </div>

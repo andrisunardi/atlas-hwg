@@ -19,6 +19,7 @@ const { data } = defineProps({
   },
 })
 
+const router = useRouter()
 const selectedData = ref(null)
 const animationData = ref(vector)
 
@@ -36,6 +37,10 @@ const { open, close } = useModal({
       numberPeople: selectedData?.value?.numberPeople,
       description: selectedData?.value?.description,
       tnc: selectedData?.value?.tnc,
+      button: {
+        label: "Book Now",
+        link: "/beach-club/contact-us",
+      },
       onConfirm() {
         close()
       },
@@ -49,18 +54,22 @@ const clickCard = (data: any) => {
     content_title: data.title,
   })
 
-  const dataModal = {
-    img: data.img,
-    title: data.title,
-    date: data.content.date,
-    place: data.content.place,
-    price: data.content.price,
-    numberPeople: data.content.numberPeople,
-    description: data.content.description,
-    tnc: data.content.tnc,
+  if (data.link) {
+    router.push(data.link)
+  } else {
+    const dataModal = {
+      img: data.img,
+      title: data.title,
+      date: data.content.date,
+      place: data.content.place,
+      price: data.content.price,
+      numberPeople: data.content.numberPeople,
+      description: data.content.description,
+      tnc: data.content.tnc,
+    }
+    selectedData.value = dataModal
+    open()
   }
-  selectedData.value = dataModal
-  open()
 }
 
 const handleDatalayer = (data: any) => {

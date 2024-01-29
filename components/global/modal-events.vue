@@ -116,16 +116,19 @@ const handleReserve = (title: any, date: any) => {
                   />
                 </a>
               </div>
-              <AntiButton
-                variant="primary"
-                class="btn-block mt-4"
-                link="https://reservation.atlasbeachfest.com/"
-                @click="
-                  () => handleReserve(selectedEvent.title, selectedEvent.label)
-                "
-              >
-                Reserve
-              </AntiButton>
+              <div class="mb-5">
+                <AntiButton
+                  variant="primary"
+                  class="btn-block mt-4"
+                  link="https://reservation.atlasbeachfest.com/"
+                  @click="
+                    () =>
+                      handleReserve(selectedEvent.title, selectedEvent.label)
+                  "
+                >
+                  Reserve
+                </AntiButton>
+              </div>
               <!-- <div
                 v-if="props.type === 'multiple-date'"
                 class="multiple-events"

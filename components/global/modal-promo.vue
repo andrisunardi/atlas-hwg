@@ -15,6 +15,7 @@ defineProps<{
   numberPeople?: string
   description?: string
   tnc?: any
+  button?: any
 }>()
 
 const router = useRouter()
@@ -90,10 +91,10 @@ const handleDatalayer = (title: any, price: any) => {
                   <AntiButton
                     variant="primary"
                     class="btn-block mb-5"
-                    link="https://reservation.atlasbeachfest.com/"
+                    :link="button.link"
                     @click="() => handleDatalayer(title, price)"
                   >
-                    Book Now
+                    {{ button.label }}
                   </AntiButton>
                 </div>
               </div>

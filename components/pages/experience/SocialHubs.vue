@@ -24,6 +24,11 @@ const { open, close } = useModal({
       title: selectedData?.value?.title,
       label: selectedData?.value?.label,
       text: selectedData?.value?.text,
+      location: "",
+      button: {
+        label: "Inquiry",
+        link: "/beach-club/contact-us",
+      },
       onConfirm() {
         close()
       },

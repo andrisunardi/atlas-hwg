@@ -61,9 +61,7 @@ const clickCard = (data: any) => {
               imgRatio="r-3-4"
               :title="item.title"
               title-class-name="h1 text-uppercase"
-              img-overlay="20"
             >
-              <h5>{{ item.price }}</h5>
               <div class="row row-0 body-wrapper">
                 <div class="col-6">
                   <span>Capacity</span>

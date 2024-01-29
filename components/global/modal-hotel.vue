@@ -58,7 +58,7 @@ const dataLayer = () => {
             <AntiRatioImage
               src="/img/hotelspartners/img_hotelspartners-dummy-1.jpg"
               alt="Seminyak"
-              ratio="r-1-1 r-md-9-16"
+              ratio="r-3-4"
               class="img-fluid mb-4 mb-md-0"
             />
           </div>

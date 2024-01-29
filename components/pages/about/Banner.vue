@@ -10,11 +10,11 @@ const { data } = defineProps({
 <template>
   <section class="sc-about-banner">
     <SectionCover v-bind="data" />
-    <img
+    <!-- <img
       src="/img/about/img_about-gfx.svg"
       alt="gfx"
       class="img-gfx img-fluid scroll-slideInLeft slideInLeft d1"
-    />
+    /> -->
   </section>
 </template>
 

@@ -70,7 +70,7 @@ export const useEvents = defineStore("events", {
           return {
             img: item.imageUrl,
             title: item.name,
-            label: item.event_date.format("ddd DD MMMM YYYY"),
+            label: item.event_date.format("ddd, DD MMM YYYY"),
             outlet: item.outlet_name,
             theme: item.outlet == BEACH_CLUB_OUTLET_ID ? "dark" : "light",
             watch_teaser: item.url,

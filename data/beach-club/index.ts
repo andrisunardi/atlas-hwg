@@ -103,6 +103,7 @@ export const homeOffersData = () => {
       {
         img: "/img/offers/img-offers-3.jpg",
         title: "The Lost Blue Pearl",
+        link: "/beach-club/offers/hotel-partners",
         content: {
           date: "31 December 2023",
           place: "Atlas Super Club",
