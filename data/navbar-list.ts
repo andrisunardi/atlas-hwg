@@ -153,7 +153,7 @@ export const superClubSocial = [
   {
     name: "facebook",
     img: "/img/social/img_social-facebook-white.svg",
-    link: "https://www.facebook.com/atlassuperclub/",
+    link: "https://www.facebook.com/profile.php?id=100088709696030",
     datalayer: {
       event: "click_social",
       platform_name: "Facebook - Atlas Super Club",

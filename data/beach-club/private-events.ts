@@ -27,7 +27,8 @@ export const privateEventsBannerData = () => {
 export const privateEventsEventsData = () => {
   return {
     breadcrumb: "/vip-private-bookings",
-    imgBg: "/img/private-events/bg_events.jpg",
+    imgBg: "/img/private-events/bg_events-2.jpg",
+    imgBgMobile: "/img/private-events/bg_events-2-mobile.jpg",
     title1: "MOMENTS",
     title2: "YOU’LL NEVER",
     title3: "FORGET",
