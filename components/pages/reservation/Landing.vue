@@ -10,10 +10,6 @@ import ReservationStep from "@/components/global/reservation-step.vue"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
-definePageMeta({
-  layout: "reservation",
-})
-
 const [target, anim] = useScrollAnim("fadeInUp", 0.15)
 
 const { open: openDate, close: closeDate } = useModal({
@@ -86,7 +82,7 @@ const submitForm = () => {
 </script>
 
 <template>
-  <div class="overflow-hidden">
+  <div>
     <section class="sc-reservation-landing" ref="target">
       <ReservationStep :active="0" :class="['d-md-none', anim(1)]" />
       <div class="container">
@@ -154,10 +150,10 @@ const submitForm = () => {
               </ul>
               <div class="form-body mb-4">
                 <div class="mb-4">
-                  <h2 :class="['text-secondary mb-0', anim(7)]">
+                  <h2 :class="['title-secondary mb-0', anim(7)]">
                     FILL IN YOUR DETAILS
                   </h2>
-                  <p :class="['text-secondary', anim(8)]">
+                  <p :class="['title-secondary', anim(8)]">
                     Review your booking before you proceed to payment
                   </p>
                 </div>
@@ -304,7 +300,7 @@ const submitForm = () => {
                   </div>
                   <div class="booking-total mb-3">
                     <h5 class="font-weight-normal mb-0">Subtotal**</h5>
-                    <h4 class="text-secondary mb-0">IDR4.000.000</h4>
+                    <h4 class="mb-0 subtotal">IDR4.000.000</h4>
                   </div>
                   <div class="additional-info mb-3">
                     <div class="info-wrapper">

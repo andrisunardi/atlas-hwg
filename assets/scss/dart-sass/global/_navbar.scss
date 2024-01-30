@@ -409,7 +409,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  background-color: var(--white);
+  background-color: var(--bd-wrapper);
   z-index: 1000;
   .container {
     display: flex;
@@ -437,7 +437,7 @@
         .nav-item {
           .nav-button {
             text-transform: capitalize;
-            color: var(--dark);
+            // color: var(--dark);
           }
           .currency-wrapper {
             position: relative;
@@ -447,7 +447,7 @@
             align-items: center;
             gap: 0.5rem;
             display: flex;
-            background-color: var(--white);
+            background-color: var(--bd-wrapper);
             .col-left {
               width: 24px;
             }
@@ -458,7 +458,7 @@
               background-color: var(--primary);
             }
             .currency-dropdown {
-              background-color: var(--white);
+              background-color: var(--bd-wrapper);
               position: absolute;
               width: 100%;
               left: 0;
@@ -475,7 +475,7 @@
                 gap: 0.5rem;
                 margin-bottom: 0.5rem;
                 transition: var(--transition-base);
-                background-color: var(--white);
+                background-color: var(--bd-wrapper);
                 &:hover {
                   filter: brightness(95%);
                 }

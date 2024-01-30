@@ -17,7 +17,7 @@
     margin-bottom: 2rem;
     .plan-item {
       position: relative;
-      background-color: var(--white);
+      background-color: var(--bd-wrapper);
       padding: 1.25rem;
       display: flex;
       justify-content: space-between;
@@ -39,7 +39,7 @@
         gap: 1rem;
         color: var(--secondary);
         .check-wrapper {
-          background-color: var(--white);
+          background-color: var(--bd-wrapper);
           border-radius: 50%;
           width: 28px;
           height: 28px;
@@ -94,7 +94,10 @@
       &.active {
         background-color: var(--secondary);
         .col-left {
-          color: var(--white);
+          h4,
+          p {
+            color: var(--bd-wrapper);
+          }
           .check-wrapper {
             display: flex;
           }
@@ -121,9 +124,12 @@
       }
     }
     .form-body {
-      background-color: var(--white);
+      background-color: var(--bd-wrapper);
       padding: 1.25rem;
 
+      .title-secondary {
+        color: var(--secondary);
+      }
       .login-link {
         text-transform: capitalize;
         padding: 0;
@@ -131,14 +137,14 @@
         border-bottom: 2px solid var(--secondary);
       }
     }
-    input,
-    textarea {
-      color: var(--dark);
-    }
+    // input,
+    // textarea {
+    //   color: var(--dark);
+    // }
   }
   .booking-info {
     border: 1px solid var(--gray-100);
-    background-color: var(--white);
+    background-color: var(--bd-wrapper);
     padding: 1rem;
     h6 {
       text-transform: uppercase;
@@ -168,6 +174,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      .subtotal {
+        color: var(--secondary);
+      }
     }
     .additional-info {
       .info-wrapper {
@@ -202,7 +211,7 @@
     }
     width: 100%;
     padding: 1rem;
-    background-color: var(--white);
+    background-color: var(--bd-wrapper);
     border: 1px solid var(--gray-100);
     .col-right {
       display: flex;
@@ -211,7 +220,7 @@
     }
   }
   .payment-wrapper {
-    background-color: var(--white);
+    background-color: var(--bd-wrapper);
     padding: 1rem;
     .verification-wrapper {
       background-color: var(--cyan-light);
@@ -231,7 +240,7 @@
       .pay-item {
         color: var(--secondary);
         border: 1px solid var(--secondary);
-        background-color: var(--white);
+        background-color: var(--bd-wrapper);
         padding: 6px 1rem;
         border-radius: 50px;
         transition: var(--transition-base);
@@ -256,7 +265,7 @@
 }
 
 .reservation-step {
-  background-color: var(--white);
+  background-color: var(--bd-wrapper);
   padding: 0.5rem 1rem;
   display: flex;
   overflow: auto;
@@ -312,7 +321,7 @@
   }
   .modal-body-wrapper {
     position: relative;
-    background-color: var(--white);
+    background-color: var(--bd-wrapper);
     width: 100%;
     padding: 1.25rem 0;
     .close {
@@ -368,7 +377,7 @@
         .right-angle {
           width: 14px;
           height: 18px;
-          background-color: var(--white);
+          background-color: var(--bd-wrapper);
           clip-path: polygon(0 50%, 100% 100%, 100% 0);
         }
         .right-angle {
@@ -419,14 +428,17 @@
                 }
                 &.available {
                   background-color: var(--primary);
+                  border-color: var(--primary);
                   color: var(--white);
                 }
                 &.walk-in {
                   background-color: var(--secondary);
+                  border-color: var(--secondary);
                   color: var(--white);
                 }
                 &.running-low {
                   background-color: var(--orange);
+                  border-color: var(--orange);
                   color: var(--white);
                 }
               }
@@ -460,7 +472,7 @@
           filter: brightness(98%);
         }
         &.active {
-          background-color: var(--white);
+          background-color: var(--bd-wrapper);
         }
       }
     }
@@ -477,7 +489,7 @@
       .section-item {
         color: var(--gray-400);
         border: 1px solid var(--gray-400);
-        background-color: var(--white);
+        background-color: var(--bd-wrapper);
         padding: 6px 1rem;
         border-radius: 50px;
         transition: var(--transition-base);
@@ -527,7 +539,7 @@
         position: absolute;
         right: 0;
         top: 100%;
-        background-color: var(--white);
+        background-color: var(--bd-wrapper);
         border: 1px solid var(--gray-100);
         padding: 1rem;
         opacity: 0;
@@ -739,7 +751,7 @@
       margin-bottom: 2rem;
       .payment-body {
         position: relative;
-        background-color: var(--white);
+        background-color: var(--bd-wrapper);
         border: 1px solid var(--gray-100);
         padding: 1rem;
         display: flex;
@@ -795,7 +807,7 @@
             gap: 1rem;
             margin-bottom: 1rem;
             position: relative;
-            background-color: var(--white);
+            background-color: var(--bd-wrapper);
             transition: var(--transition-base);
             cursor: pointer;
             &:hover {
@@ -900,7 +912,7 @@
                 background-color: var(--danger);
               }
               &.selected {
-                background-color: var(--white);
+                background-color: var(--bd-wrapper);
                 border: 2px solid var(--primary);
               }
             }
@@ -922,7 +934,7 @@
               color: var(--white);
             }
             &.selected {
-              background-color: var(--white);
+              background-color: var(--bd-wrapper);
               border: 2px solid var(--primary);
             }
           }
@@ -946,7 +958,7 @@
     margin-bottom: 2rem;
     .voucher-body {
       position: relative;
-      background-color: var(--white);
+      background-color: var(--bd-wrapper);
       border: 1px solid var(--gray-100);
       padding: 1rem;
       display: flex;
@@ -972,7 +984,7 @@
     margin-bottom: 2rem;
     .payment-body {
       position: relative;
-      background-color: var(--white);
+      background-color: var(--bd-wrapper);
       border: 1px solid var(--gray-100);
       padding: 1rem;
       display: flex;
@@ -1049,7 +1061,7 @@
     }
     .booking-info {
       border: 1px solid var(--gray-100);
-      background-color: var(--white);
+      background-color: var(--bd-wrapper);
       padding: 1rem;
       h6 {
         text-transform: uppercase;
