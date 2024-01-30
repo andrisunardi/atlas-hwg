@@ -4,6 +4,9 @@ type HotelDisplay = {
   description: string
   price: number
   img: string
+  inclusions: any
+  benefits: any
+  max_capacity: number
 }
 
 export const useHotel = defineStore("hotel", {
@@ -26,6 +29,10 @@ export const useHotel = defineStore("hotel", {
             title: item.name,
             description: item.description,
             img: item.picture,
+            price: item.price,
+            inclusions: item.inclusions,
+            benefits: item.benefits,
+            max_capacity: item.max_capacity,
           }
         })
       } catch (error) {

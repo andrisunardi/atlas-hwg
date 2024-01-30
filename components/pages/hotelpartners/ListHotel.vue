@@ -3,6 +3,8 @@ import HotelModal from "@/components/global/modal-hotel.vue"
 import { useModal } from "vue-final-modal"
 // import HotelModal from "./components/HotelModal.vue"
 
+import { dataLayer, formatPrice } from "~/utils/Utils"
+
 const { data } = defineProps({
   data: {
     type: Object,
@@ -48,7 +50,7 @@ const clickCard = (data: any) => {
             :title="item.title"
           >
             <div class="position-relative w-100">
-              <h5>{{ item.price }}</h5>
+              <h5>IDR{{ formatPrice(item.price) }}</h5>
               <div v-if="data.type === 'hotel'" class="d-flex mb-3">
                 <img
                   src="/img/common/img_icon-people.svg"
@@ -56,7 +58,7 @@ const clickCard = (data: any) => {
                   class="img-fluid"
                 />
                 <p class="mb-0 ml-2 text-white">
-                  Up for {{ item.numberPeople }} people
+                  Up for {{ item.max_capacity }} people
                 </p>
               </div>
               <AntiButton
