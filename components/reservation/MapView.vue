@@ -11,7 +11,6 @@ const props = defineProps<{
     type: boolean
     default: false
   }
-  chosenDate: string
 }>()
 
 const emit = defineEmits(["chooseTable"])
@@ -106,34 +105,34 @@ function setCypressId(table: TableMap): string {
   return table.area ? `map_${snakeCase(table.area)}` : `map_${table.tableId}`
 }
 
-function changeStyle(event) {
+function changeStyle(event: any) {
   event.target.classList.add("table-hover")
 }
 
-function removeStyle(event) {
+function removeStyle(event: any) {
   event.target.classList.remove("table-hover")
 }
 </script>
 
 <template>
-  <div class="absolute w-full z-[11]">
+  <div class="map-controller">
     <div class="container">
       <div class="map-ctrl">
         <button type="button" class="btn-map-ctrl" @click="panzoom?.reset">
-          <Iconify icon="ic:baseline-refresh" class="text-sm lg:text-xl" />
+          <i class="air ai-redo" />
         </button>
         <button type="button" class="btn-map-ctrl" @click="panzoom?.zoomIn">
-          <Iconify icon="ic:baseline-plus" class="text-sm lg:text-xl" />
+          <i class="air ai-plus" />
         </button>
         <button type="button" class="btn-map-ctrl" @click="panzoom?.zoomOut">
-          <Iconify icon="ic:baseline-minus" class="text-sm lg:text-xl" />
+          <i class="air ai-minus" />
         </button>
       </div>
     </div>
   </div>
 
-  <div ref="map" class="relative h-auto">
-    <div class="absolute top-0 left-0 w-full h-full z-10">
+  <div ref="map" class="map-view">
+    <div class="map-layout">
       <svg :viewBox="props.layout.ratio" preserveAspectRatio="none">
         <template v-for="(table, index) in tables" :key="index">
           <polygon
@@ -181,7 +180,7 @@ function removeStyle(event) {
         </template>
       </svg>
     </div>
-    <img id="base" :src="areaMap" class="mx-auto z-0 rounded-lg" />
+    <img id="base" :src="areaMap" class="img-fluid" />
   </div>
 </template>
 

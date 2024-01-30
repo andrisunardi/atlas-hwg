@@ -2,6 +2,8 @@
 import { VueFinalModal, useModal } from "vue-final-modal"
 
 import ModalAge from "@/components/global/modal-reservation-age.vue"
+import mapList from "@/utils/layout/production"
+import { MapLayout } from "@/models/MapLayout"
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -23,40 +25,46 @@ const { open: openTable, close: closeTable } = useModal({
   }),
 })
 
+const selectSection = ref(0)
+
 const sectionList = [
   {
-    value: "all",
+    value: 0,
     text: "All Section",
   },
   {
-    value: "left-section",
+    value: 1,
     text: "Left Section",
   },
   {
-    value: "mid-section",
+    value: 2,
     text: "Mid Section",
   },
   {
-    value: "right-section",
-    text: "Right Section",
+    value: 3,
+    text: "Backstage",
   },
   {
-    value: "sliding-pool",
-    text: "Sliding Pool",
-  },
-  {
-    value: "poolbar-section",
-    text: "Poolbar Section",
-  },
-  {
-    value: "vvip",
+    value: 4,
     text: "VVIP",
   },
   {
-    value: "backstage",
-    text: "Backstage",
+    value: 5,
+    text: "Right Section",
+  },
+  {
+    value: 7,
+    text: "Sliding Pool",
+  },
+  {
+    value: 8,
+    text: "Poolbar Section",
   },
 ]
+
+const currentLayout = computed(() =>
+  MapLayout.fromJson(mapList[selectSection.value])
+)
 </script>
 
 <template>
@@ -210,7 +218,11 @@ const sectionList = [
         <ul class="section-list">
           <li
             v-for="(item, i) in sectionList"
-            :class="['section-item', item.value === 'all' ? 'active' : '']"
+            :class="[
+              'section-item',
+              item.value === selectSection ? 'active' : '',
+            ]"
+            @click="() => (selectSection = item.value)"
             :key="i"
           >
             {{ item.text }}
@@ -272,12 +284,16 @@ const sectionList = [
             </div>
           </div>
         </div>
-        <div v-if="viewType === 'map'" class="map-body w-100 h-100">
-          <img
+        <div
+          v-if="viewType === 'map'"
+          class="map-body position-relative overflow-hidden"
+        >
+          <ReservationMapView :layout="currentLayout" />
+          <!-- <img
             src="/img/reservation/img_reservation-map.jpg"
             class="img-fluid"
             alt="Map dummy"
-          />
+          /> -->
         </div>
       </div>
     </div>
