@@ -101,4 +101,13 @@ $btn-hover-bg-darken-custom: $btn-hover-bg-darken; // EDIT THIS AS NEEDED (Defau
   &:hover {
     color: var(--white);
   }
+  .el-block {
+    background: var(--primary);
+  }
+}
+
+.bd-dark {
+  .btn-outline-primary {
+    background-color: var(--bd-wrapper);
+  }
 }

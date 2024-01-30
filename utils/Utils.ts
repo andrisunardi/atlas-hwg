@@ -30,10 +30,18 @@ export function getEventSlug(title: string, date: Moment) {
   return `${eventName}-${eventDate}-at-atlas-beach-fest`
 }
 
-export function formatPrice(value) {
+export function formatPrice(value: number | string) {
   return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
 }
 
 export function dataLayer(data: object) {
   if (window.dataLayer) window.dataLayer.push(data)
+}
+
+export function snakeCase(inputString: string) {
+  if (typeof inputString !== "string") {
+    throw new Error("Input should be a string")
+  }
+
+  return inputString.replace(/\s+/g, "_").toLowerCase()
 }

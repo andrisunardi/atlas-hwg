@@ -22,30 +22,31 @@ export const hotelPartnersBannerData = () => {
   }
 }
 
-export const hotelListData = () => {
+export const hotelListData = (data: any) => {
   return {
     type: "hotel",
-    list: [
-      {
-        img: "/img/hotelspartners/img_hotelspartners-dummy-1.jpg",
-        title: "ALOFT BALI SEMINYAK",
-        price: "IDR9.500.000",
-        numberPeople: 4,
-        inclusions: [
-          "1 (one) night stay",
-          "Welcome drink for 4 pax",
-          "Free breakfast for 4 pax",
-          "Early check-in and late check-out",
-          "Free pick up from Ngurah Rai International Airport to hotel",
-        ],
-        benefits: [
-          "Shuttle service to Atlas Beach Fest",
-          "1 (one) bottle selected of wine",
-          "Free fruit platter",
-          "Food and beverage credit IDR 5,000,000 to spend in Atlas Beach Club and Atlas Super Club",
-          "Priority food & beverage delivery and dedicated service staff",
-        ],
-      },
-    ],
+    list: data.hotels,
+    // list: [
+    //   {
+    //     img: "/img/hotelspartners/img_hotelspartners-dummy-1.jpg",
+    //     title: "ALOFT BALI SEMINYAK",
+    //     price: "IDR9.500.000",
+    //     numberPeople: 4,
+    //     inclusions: [
+    //       "1 (one) night stay",
+    //       "Welcome drink for 4 pax",
+    //       "Free breakfast for 4 pax",
+    //       "Early check-in and late check-out",
+    //       "Free pick up from Ngurah Rai International Airport to hotel",
+    //     ],
+    //     benefits: [
+    //       "Shuttle service to Atlas Beach Fest",
+    //       "1 (one) bottle selected of wine",
+    //       "Free fruit platter",
+    //       "Food and beverage credit IDR 5,000,000 to spend in Atlas Beach Club and Atlas Super Club",
+    //       "Priority food & beverage delivery and dedicated service staff",
+    //     ],
+    //   },
+    // ],
   }
 }

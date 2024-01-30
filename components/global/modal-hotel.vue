@@ -2,19 +2,15 @@ import { link } from 'fs';
 <script setup lang="ts">
 import { VueFinalModal } from "vue-final-modal"
 
+import { formatPrice } from "~/utils/Utils"
+
 const emit = defineEmits<{
   (e: "confirm"): void
 }>()
 
-const props = defineProps<{
-  img?: string
-  title?: string
-  price?: string
-  inclusions?: any
-  benefits?: any
-}>()
+const { selectedHotel } = useHotel()
 
-const switchTab = ref({ type: "inclusions", list: props.inclusions })
+const switchTab = ref({ type: "inclusions", list: selectedHotel.inclusions })
 
 function switchTabClick(data: any) {
   switchTab.value = data
@@ -26,8 +22,8 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
 const dataLayer = () => {
   window.dataLayer?.push({
     event: "click_hotel_partner_booknow",
-    content_title: props.title,
-    content_price: props.price,
+    content_title: selectedHotel.title,
+    content_price: selectedHotel.price,
   })
 }
 </script>
@@ -56,18 +52,19 @@ const dataLayer = () => {
         <div class="row row-5 h-100">
           <div class="col-md-5 col-left">
             <AntiRatioImage
-              src="/img/hotelspartners/img_hotelspartners-dummy-1.jpg"
-              alt="Seminyak"
+              :src="selectedHotel.img"
+              :alt="selectedHotel.title"
               ratio="r-3-4"
               class="img-fluid mb-4 mb-md-0"
             />
           </div>
           <div class="col-md-7 col-right">
-            <h2 class="events-title mb-0">{{ title }}</h2>
+            <h2 class="events-title mb-0">{{ selectedHotel.title }}</h2>
             <div class="date-wrapper">
-              <h4 class="date">{{ price }}</h4>
+              <h4 class="date">IDR{{ formatPrice(selectedHotel.price) }}</h4>
             </div>
             <div class="body-wrapper">
+              <!-- <div v-html="selectedHotel.description" /> -->
               <div class="atlas-switch-wrapper">
                 <ul :class="['atlas-switch']">
                   <li
@@ -76,7 +73,10 @@ const dataLayer = () => {
                       switchTab.type === 'inclusions' ? 'active' : '',
                     ]"
                     @click="
-                      switchTabClick({ type: 'inclusions', list: inclusions })
+                      switchTabClick({
+                        type: 'inclusions',
+                        list: selectedHotel.inclusions,
+                      })
                     "
                   >
                     HOTEL INCLUSIONS
@@ -87,7 +87,10 @@ const dataLayer = () => {
                       switchTab.type === 'benefits' ? 'active' : '',
                     ]"
                     @click="
-                      switchTabClick({ type: 'benefits', list: benefits })
+                      switchTabClick({
+                        type: 'benefits',
+                        list: selectedHotel.benefits,
+                      })
                     "
                   >
                     ATLAS BENEFITS
@@ -107,7 +110,7 @@ const dataLayer = () => {
                 variant="primary"
                 class="btn-block mb-3"
                 @click="dataLayer"
-                link="https://reservation.atlasbeachfest.com/"
+                link="/beach-club/contact-us"
               >
                 Book Now
               </AntiButton>

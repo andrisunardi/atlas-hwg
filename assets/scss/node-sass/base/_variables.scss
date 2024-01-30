@@ -106,6 +106,7 @@ $warning:       $yellow;
 $danger:        $red;
 $light:         $gray-20; // Antikode
 $dark:          $gray-900; // Antikode
+$bd-wrapper:    $white;
 
 $theme-colors: (
   "gray-10":    $gray-10, // Antikode
@@ -148,6 +149,7 @@ $theme-colors: map-merge(
     "danger":     $danger,
     "light":      $light,
     "dark":       $dark
+    "bd-wrapper": $bd-wrapper,
   ),
   $theme-colors
 );

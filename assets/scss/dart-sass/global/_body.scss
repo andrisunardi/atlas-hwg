@@ -28,6 +28,18 @@
     }
   }
 
+  .btn-outline-primary {
+    border-color: var(--primary) !important;
+
+    .el-block {
+      background-color: #c77c1b !important;
+    }
+
+    &:hover {
+      border-color: #c77c1b !important;
+    }
+  }
+
   .body-wrapper p {
     color: var(--white) !important;
   }

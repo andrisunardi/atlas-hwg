@@ -181,7 +181,12 @@ const selectNext = () => {
                   <td v-for="(item2, j) in item" :key="j">
                     <div
                       class="date-wrapper"
-                      :class="item2.isCurrentMonth ? '' : 'd-none'"
+                      :class="[
+                        item2.isCurrentMonth ? '' : 'd-none',
+                        i === 1 && j === 5 ? 'available' : '',
+                        i === 2 && j === 1 ? 'walk-in' : '',
+                        i === 1 && j === 3 ? 'running-low' : '',
+                      ]"
                     >
                       <span class="date-number">
                         {{ dayjs(item2.date).format("D") }}
