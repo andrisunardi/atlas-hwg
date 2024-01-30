@@ -14,6 +14,8 @@ const props = defineProps<{
   benefits?: any
 }>()
 
+const { selectedHotel } = useHotel()
+
 const switchTab = ref({ type: "inclusions", list: props.inclusions })
 
 function switchTabClick(data: any) {
@@ -56,19 +58,20 @@ const dataLayer = () => {
         <div class="row row-5 h-100">
           <div class="col-md-5 col-left">
             <AntiRatioImage
-              src="/img/hotelspartners/img_hotelspartners-dummy-1.jpg"
-              alt="Seminyak"
+              :src="selectedHotel.img"
+              :alt="selectedHotel.title"
               ratio="r-3-4"
               class="img-fluid mb-4 mb-md-0"
             />
           </div>
           <div class="col-md-7 col-right">
-            <h2 class="events-title mb-0">{{ title }}</h2>
+            <h2 class="events-title mb-0">{{ selectedHotel.title }}</h2>
             <div class="date-wrapper">
-              <h4 class="date">{{ price }}</h4>
+              <h4 class="date">{{ selectedHotel.price }}</h4>
             </div>
             <div class="body-wrapper">
-              <div class="atlas-switch-wrapper">
+              <div v-html="selectedHotel.description" />
+              <!-- <div class="atlas-switch-wrapper">
                 <ul :class="['atlas-switch']">
                   <li
                     :class="[
@@ -102,7 +105,7 @@ const dataLayer = () => {
                 >
                   {{ item }}
                 </li>
-              </ul>
+              </ul> -->
               <AntiButton
                 variant="primary"
                 class="btn-block mb-3"
