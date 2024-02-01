@@ -10,7 +10,6 @@ const newsStore = useNews()
 const page = ref(Number(route.query.page || 1))
 const category = ref(Number(route.query.category) || 0)
 
-console.log("category", category.value)
 const listTab = [
   {
     name: "All",

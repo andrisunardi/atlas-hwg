@@ -21,6 +21,6 @@ onMounted(() => {
       :image="newsStore.selectedNews[0]?.seo?.image"
     />
     <PagesNewsDetailMain :data="newsStore.selectedNews[0]" />
-    <PagesNewsDetailOthers :data="NewsOthersData()" />
+    <!-- <PagesNewsDetailOthers :data="NewsOthersData()" /> -->
   </div>
 </template>
