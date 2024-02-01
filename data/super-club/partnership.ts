@@ -9,7 +9,7 @@ export const partnershipBannerData = () => {
       data: [
         {
           breadcrumb: "/partnership",
-          img: "/img/partnership/img_partnership-banner.jpg",
+          img: "/img/partnership/img_partnership-banner-super.jpg",
           imgOverlay: "10",
           label: "",
           imgHeight: "h-500px",
@@ -40,15 +40,15 @@ export const partnershipCollaborateData = () => {
       cardVariant: "overlay",
       data: [
         {
-          img: "/img/about/img_about-collaborate-1.jpg",
+          img: "/img/partnership/img_partnership-super-1.jpg",
           title: "BRAND PLACEMENT",
         },
         {
-          img: "/img/about/img_about-collaborate-2.jpg",
+          img: "/img/partnership/img_partnership-super-2.jpg",
           title: "EVENT",
         },
         {
-          img: "/img/about/img_about-collaborate-1.jpg",
+          img: "/img/partnership/img_partnership-super-3.jpg",
           title: "MEDIA PARTNERSHIPS",
         },
       ],
