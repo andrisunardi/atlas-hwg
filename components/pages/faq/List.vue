@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Form } from "vee-validate"
 import {
   CAccordion,
   CAccordionItem,
@@ -7,48 +6,13 @@ import {
   CAccordionHeader,
 } from "@coreui/vue"
 
-import { useGlobalStore } from "@/store/global"
-
-const store = useGlobalStore()
-
-const faqList = [
-  {
-    title: "Reservation",
-    list: [
-      {
-        title: "How to reserve a table at Atlas?",
-        description:
-          "Simply click Reserve button that we have on the top right of the page or pick your preferred event or sofa/daybeds and you’ll be directed right away to book your table.",
-      },
-      {
-        title: "How to reserve a table at Atlas?",
-        description:
-          "Simply click Reserve button that we have on the top right of the page or pick your preferred event or sofa/daybeds and you’ll be directed right away to book your table.",
-      },
-    ],
-  },
-  {
-    title: "BEACH CLUB",
-    list: [
-      {
-        title: "How much it costs for beach club general admission?",
-        description:
-          "Simply click Reserve button that we have on the top right of the page or pick your preferred event or sofa/daybeds and you’ll be directed right away to book your table.",
-      },
-      {
-        title: "How much it costs for beach club general admission?",
-        description:
-          "Simply click Reserve button that we have on the top right of the page or pick your preferred event or sofa/daybeds and you’ll be directed right away to book your table.",
-      },
-    ],
-  },
-]
+const { data } = defineProps(["data"])
 
 // Submit handler
-function onSubmit(values: object) {
-  // Submit to API
-  console.log(values)
-}
+// function onSubmit(values: object) {
+//   // Submit to API
+//   console.log(values)
+// }
 </script>
 <template>
   <section class="sc-faq-content py-main">
@@ -57,7 +21,7 @@ function onSubmit(values: object) {
       <div class="row row-5">
         <div class="col-lg-4">
           <h1 class="faq-title">FAQ</h1>
-          <Form class="form-newsletter mb-5" @submit="onSubmit">
+          <!-- <Form class="form-newsletter mb-5" @submit="onSubmit">
             <AntiVeeFormInput
               name="text"
               type="text"
@@ -68,14 +32,14 @@ function onSubmit(values: object) {
                 <i class="air ai-search" />
               </AntiButton>
             </div>
-          </Form>
+          </Form> -->
         </div>
         <div class="col-lg-8">
           <ul class="faq-list">
-            <li v-for="(item, i) in faqList" class="faq-item" :key="i">
-              <h2 class="title">{{ item.title }}</h2>
+            <li v-for="(item, i) in data" class="faq-item" :key="i">
+              <h2 class="title">{{ item.name }}</h2>
               <CAccordion flush>
-                <CAccordionItem v-for="(item2, j) in item.list" :key="j">
+                <CAccordionItem v-for="(item2, j) in item.faqs" :key="j">
                   <CAccordionHeader> {{ item2.title }} </CAccordionHeader>
                   <CAccordionBody>
                     <p>
