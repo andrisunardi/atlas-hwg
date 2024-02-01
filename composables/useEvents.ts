@@ -8,7 +8,6 @@ type EventDisplay = {
   title: string
   label: string
   theme: string
-  // link: string
   outlet: string
   description: string
   terms_and_condition: string

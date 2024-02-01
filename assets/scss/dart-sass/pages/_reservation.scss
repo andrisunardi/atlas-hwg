@@ -650,8 +650,10 @@
             &.second-half {
               background-color: var(--secondary);
             }
-            .col-left {
+            .type-col-left {
               font-size: 12px;
+              display: flex;
+              flex-direction: column;
               .label {
                 text-transform: uppercase;
                 margin-bottom: 0;
@@ -660,7 +662,9 @@
                 font-weight: bold;
               }
             }
-            .col-right {
+            .type-col-right {
+              display: flex;
+              align-items: center;
               font-size: 14px;
               font-weight: bold;
             }

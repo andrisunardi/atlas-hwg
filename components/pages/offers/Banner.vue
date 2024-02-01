@@ -95,11 +95,11 @@ const clickCard = (data: any) => {
       :theme="data.args.theme"
       :reveal-effect="dataCover.revealEffect"
     >
-      <div class="overflow-hidden mt-4">
+      <!-- <div class="overflow-hidden mt-4">
         <AntiButton variant="link-alt" size="lg" @click="clickCard(dataCover)">
           See Detail
         </AntiButton>
-      </div>
+      </div> -->
     </AntiCover>
   </section>
 </template>

@@ -253,29 +253,29 @@ const currentLayout = computed(() =>
                 </div>
                 <ul class="type-list">
                   <div class="type-item all-day" @click="openTable">
-                    <div class="col-left">
+                    <div class="type-col-left">
                       <span class="label">All Day</span>
                       <span class="time">(10AM - 2AM)</span>
                     </div>
-                    <div class="col-right">
+                    <div class="type-col-right">
                       <span class="price"> IDR 8.500.000 </span>
                     </div>
                   </div>
                   <div class="type-item first-half">
-                    <div class="col-left">
-                      <span class="label">All Day</span>
+                    <div class="type-col-left">
+                      <span class="label">1st Half</span>
                       <span class="time">(10AM - 2AM)</span>
                     </div>
-                    <div class="col-right">
+                    <div class="type-col-right">
                       <span class="price"> IDR 8.500.000 </span>
                     </div>
                   </div>
                   <div class="type-item second-half">
-                    <div class="col-left">
-                      <span class="label">All Day</span>
+                    <div class="type-col-left">
+                      <span class="label">2nd Half</span>
                       <span class="time">(10AM - 2AM)</span>
                     </div>
-                    <div class="col-right">
+                    <div class="type-col-right">
                       <span class="price"> IDR 8.500.000 </span>
                     </div>
                   </div>

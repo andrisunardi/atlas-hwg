@@ -10,6 +10,8 @@ import ReservationStep from "@/components/global/reservation-step.vue"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
+const store = useReservation()
+
 const [target, anim] = useScrollAnim("fadeInUp")
 
 const { open: openDate, close: closeDate } = useModal({
@@ -20,7 +22,7 @@ const { open: openDate, close: closeDate } = useModal({
         closeDate()
       },
       onSelect(val) {
-        selectDate.value = val
+        store.clickDate(val)
         closeDate()
       },
     }
@@ -35,7 +37,9 @@ const { open: openSection, close: closeSection } = useModal({
         closeSection()
       },
       onSelect(val) {
-        selectSection.value = val
+        console.log("val", val)
+        store.clickSection(val)
+
         closeSection()
       },
     }
@@ -53,29 +57,25 @@ const { open: openPackage, close: closePackage } = useModal({
   }),
 })
 
-const selectDate = ref(null)
-const selectSection = ref(null)
-const selectPackage = ref(null)
-
 const menuList = computed(() => [
   {
     title: "Date",
     desc: "Max 7-day booking window from today",
     func: () => openDate(),
-    selected: selectDate.value,
+    selected: store.selectedDate.date,
   },
   {
     title: "Section",
     desc: "Pick your spot to enjoy the view & party",
     func: () => openSection(),
-    selected: selectSection.value,
+    selected: store.selectedSection.id,
   },
   {
     title: "Package",
     desc: "Pick the most suitable package for you",
     func: () => openPackage(),
-    selected: selectPackage.value,
-    isSectionSelected: !selectSection.value,
+    selected: store.selectedPackage.id,
+    isSectionSelected: !store.selectedSection.id,
   },
 ])
 
@@ -95,6 +95,10 @@ const nationalityOptions = [
 const submitForm = () => {
   console.log("submit", formData.value)
 }
+
+onMounted(async () => {
+  await store.getTable()
+})
 </script>
 
 <template>
