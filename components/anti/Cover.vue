@@ -1,24 +1,6 @@
 <script setup lang="ts">
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
-type ButtonProps = {
-  variant?:
-    | "primary"
-    | "secondary"
-    | "outline-primary"
-    | "outline-secondary"
-    | "info"
-    | "outline-info"
-    | "danger"
-    | "outline-danger"
-    | "success"
-    | "outline-success"
-    | "link"
-  link: { url: string }
-  className?: string
-  text: string
-  size?: "sm" | "lg" | ""
-}
 type Props = {
   variant?: "basic" | "responsive" | "fluid"
   theme?: "light" | "dark"
@@ -41,13 +23,13 @@ type Props = {
   buttons?: ButtonProps[]
   contentMaxWidth?: string
   contentPosition?:
-    | "middle-right"
-    | "middle-center"
-    | "middle-left"
-    | "bottom-right"
-    | "bottom-center"
-    | "bottom-right"
-    | "bottom-left"
+  | "middle-right"
+  | "middle-center"
+  | "middle-left"
+  | "bottom-right"
+  | "bottom-center"
+  | "bottom-right"
+  | "bottom-left"
   containerClassName?: string
   className?: string
   children?: string | string[] | Record<string, any>
@@ -73,76 +55,50 @@ const bgOverlay = () => `bg-overlay-${props.imgOverlay}`
 const [target, anim, targetIsVisible] = useScrollAnim()
 
 const dataLayer = (data: object) => {
-  window.dataLayer.push(data)
+  window.dataLayer?.push(data)
 }
 </script>
 <template>
-  <div
-    :class="['cover', `cover-${props.variant}`, coverTheme(), props.className]"
-    ref="target"
-  >
+  <div :class="['cover', `cover-${props.variant}`, coverTheme(), props.className]" ref="target">
     <div v-if="breadcrumb" class="breadcrumb-wrapper">
       <AntiBreadcrumb :path="props.breadcrumb" />
     </div>
     <div :class="['cover-bg-wrapper', anim(1)]">
       <!-- Image responsive for MD Up -->
-      <div
-        v-if="!video"
-        :class="`cover-bg ${anim(
-          2,
-          'zoomInSm'
-        )} ${imgHeight} d-block d-md-none`"
-      >
+      <div v-if="!video" :class="`cover-bg ${anim(
+        2,
+        'zoomInSm'
+      )} ${imgHeight} d-block d-md-none`">
         <div :class="`bg-overlay ${bgOverlay()}`"></div>
         <AntiImage :src="props.img" alt="img-cover-alt" />
       </div>
-      <div
-        v-if="!video"
-        :class="`cover-bg ${anim(2, 'zoomInSm')} ${
-          props.imgHeight
-        } d-none d-md-block`"
-      >
+      <div v-if="!video" :class="`cover-bg ${anim(2, 'zoomInSm')} ${props.imgHeight
+        } d-none d-md-block`">
         <div :class="`bg-overlay ${bgOverlay()}`"></div>
-        <AntiImage
-          :src="props.imgMd ? props.imgMd : props.img"
-          alt="img-cover-alt"
-        />
+        <AntiImage :src="props.imgMd ? props.imgMd : props.img" alt="img-cover-alt" />
       </div>
-      <div
-        v-if="video"
-        :class="`cover-bg ${anim(2, 'zoomInSm')} ${props.imgHeight}`"
-      >
+      <div v-if="video" :class="`cover-bg ${anim(2, 'zoomInSm')} ${props.imgHeight}`">
         <div :class="`bg-overlay ${bgOverlay()}`"></div>
         <AntiVideo v-if="video && targetIsVisible" :videoSrc="props.video" />
       </div>
     </div>
     <div class="cover-body">
-      <div
-        :class="['container', props.containerClassName, props.contentPosition]"
-      >
+      <div :class="['container', props.containerClassName, props.contentPosition]">
         <div :class="['cover-content', props.contentMaxWidth]">
           <div class="overflow-hidden">
-            <p
-              v-if="props.label"
-              :class="[
-                props.labelClassName,
-                'overflow-hidden',
-                anim(4, 'slideInUp'),
-              ]"
-            >
+            <p v-if="props.label" :class="[
+              props.labelClassName,
+              'overflow-hidden',
+              anim(4, 'slideInUp'),
+            ]">
               <span class="d-block">{{ label }}</span>
             </p>
           </div>
-          <h1
-            v-if="props.title && !titleLine1 && !titleLine2"
-            :class="[props.titleClassName, 'overflow-hidden', 'cover-title']"
-          >
+          <h1 v-if="props.title && !titleLine1 && !titleLine2"
+            :class="[props.titleClassName, 'overflow-hidden', 'cover-title']">
             <span :class="['d-block', anim(5, 'slideInUp')]">{{ title }}</span>
           </h1>
-          <h1
-            v-if="titleLine1 && titleLine2"
-            :class="[props.titleClassName, 'cover-title overflow-hidden']"
-          >
+          <h1 v-if="titleLine1 && titleLine2" :class="[props.titleClassName, 'cover-title overflow-hidden']">
             <div class="overflow-hidden mb-1">
               <span :class="['d-block', anim(6, 'slideInUp')]">{{
                 props.titleLine1
@@ -166,19 +122,13 @@ const dataLayer = (data: object) => {
           </div>
           <div v-if="props.buttons" class="btn-group">
             <div v-for="(button, i) in buttons" :key="i">
-              <div
-                :class="[
-                  'overflow-hidden',
-                  button.variant === 'link-alt' ? 'pr-5' : '',
-                ]"
-              >
-                <AntiButton
-                  :variant="button.variant || 'primary'"
-                  :link="button.link.url"
-                  :class="[button.className, anim(10, 'slideInUp')] || ''"
-                  :size="button.size"
-                  @click="button.dataLayer && dataLayer(button.dataLayer)"
-                >
+              <div :class="[
+                'overflow-hidden',
+                button.variant === 'link-alt' ? 'pr-5' : '',
+              ]">
+                <AntiButton :variant="button.variant || 'primary'" :link="button.link.url"
+                  :class="[button.className, anim(10, 'slideInUp')] || ''" :size="button.size"
+                  @click="button.dataLayer && dataLayer(button.dataLayer)">
                   {{ button.text }}
                 </AntiButton>
               </div>
