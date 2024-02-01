@@ -40,15 +40,15 @@ export const partnershipCollaborateData = () => {
       cardVariant: "overlay",
       data: [
         {
-          img: "/img/about/img_about-collaborate-1.jpg",
+          img: "/img/partnership/img_partnership-1.jpg",
           title: "BRAND PLACEMENT",
         },
         {
-          img: "/img/about/img_about-collaborate-2.jpg",
+          img: "/img/partnership/img_partnership-2.jpg",
           title: "EVENT",
         },
         {
-          img: "/img/about/img_about-collaborate-1.jpg",
+          img: "/img/about/img_about-collaborate-3.jpg",
           title: "MEDIA PARTNERSHIPS",
         },
       ],
