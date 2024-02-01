@@ -41,7 +41,6 @@ export const useNews = defineStore("news", {
         outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
 
       const totalDataHeader = response.headers.get("X-WP-Total")
-      console.log("category dalam", category)
       this.totalData =
         totalDataHeader !== null ? parseInt(totalDataHeader, 10) : 0
 

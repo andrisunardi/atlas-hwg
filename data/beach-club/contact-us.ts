@@ -1,7 +1,8 @@
-export const contactUsHeaderData = () => {
+export const contactUsHeaderData = (data: any) => {
   return {
     title: "SAY HELLO",
     text: "We're delighted to connect with you! Whether you have questions, inquiries, or just want to share a sunny thought, our team is here to make your experience extraordinary.",
+    subjectList: data,
     contactList: [
       {
         label: "Hotline",

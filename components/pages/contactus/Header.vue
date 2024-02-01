@@ -6,16 +6,22 @@ import { useVuelidate } from "@vuelidate/core"
 import { required, email } from "@vuelidate/validators"
 import { dataLayer } from "@/utils/Utils"
 
-const { data } = defineProps({
+const { data, outlet_id } = defineProps({
   data: {
     type: Object,
     required: true,
   },
+  outlet_id: {
+    type: Number,
+    required: true,
+  },
 })
 
-const subjectList = ["Private Event", "Partnership", "Bulk Booking", "Others"]
+const _contact = useContact()
 
 // Submit handler
+
+const submitting = ref(false)
 
 const formData = reactive({
   name: "",
@@ -35,22 +41,51 @@ const rules = {
 
 const v$ = useVuelidate(rules, formData)
 
-const submitForm = () => {
-  v$.value.$touch() // Trigger validation
+const submitForm = async () => {
+  try {
+    submitting.value = true
+    v$.value.$touch() // Trigger validation
 
-  if (v$.value.$pending || v$.value.$error) {
-    // If there are pending validations or errors, don't submit the form
-    return
+    if (v$.value.$pending || v$.value.$error) {
+      // If there are pending validations or errors, don't submit the form
+      return
+    }
+
+    const postData = {
+      outlet_id: outlet_id,
+      name: formData.name,
+      phone: formData.mobileNumber,
+      email: formData.email,
+      contact_subject_id: formData?.subject?.code,
+      message: formData.message,
+    }
+
+    const submitForm = await _contact.handleSubmit(postData)
+    // Your form submission logic here
+
+    if (submitForm.status === 200) {
+      useNuxtApp().$toast["success"](
+        `<b>MESSAGE SENT!</b>\n${submitForm.message}`
+      )
+      dataLayer({
+        event: "contact_us_submit",
+      })
+
+      formData.name = ""
+      formData.mobileNumber = ""
+      formData.email = ""
+      formData.subject = ""
+      formData.message = ""
+
+      v$.value.$reset()
+    } else {
+      useNuxtApp().$toast["error"](
+        "<b>OOPS! SOMETHING WENT WRONG.</b>\nPlease try again later."
+      )
+    }
+  } finally {
+    submitting.value = false
   }
-
-  // Your form submission logic here
-  useNuxtApp().$toast["success"](
-    "<b>MESSAGE SENT!</b>\nWe’re gonna get back to you as soon as possible."
-  )
-  console.log("Form is valid. Submitting...", formData)
-  dataLayer({
-    event: "contact_us_submit",
-  })
 }
 </script>
 <template>
@@ -141,7 +176,7 @@ const submitForm = () => {
                 <div class="input-wrapper">
                   <vSelect
                     v-model="formData.subject"
-                    :options="subjectList"
+                    :options="data.subjectList"
                     id="subject"
                     name="subject"
                     placeholder="Subject"
@@ -187,6 +222,7 @@ const submitForm = () => {
                   variant="primary"
                   className="float-right"
                   type="submit"
+                  :disabled="submitting"
                 >
                   Send Message
                 </AntiButton>
