@@ -64,10 +64,10 @@ export const homeOffersData = () => {
         img: "/img/offers/img-offers-1.jpg",
         title: "50% OFF FOR 3 MONTHS IN ADVANCE RSVP",
         content: {
-          date: "31 December 2023",
-          place: "Atlas Beach Club",
-          price: "IDR1.000.000",
-          numberPeople: "2 People",
+          date: "",
+          place: "",
+          price: "",
+          numberPeople: "",
           description:
             "Book earlier, save later! Plan your trip ahead to get a crazy deal of our facilities, including VIP Sofa and Daybed experience.",
           tnc: [
@@ -93,10 +93,10 @@ export const homeOffersData = () => {
         img: "/img/offers/img-offers-2.jpg",
         title: "SIP & DIP",
         content: {
-          date: "31 December 2023",
-          place: "Atlas Super Club",
-          price: "IDR1.000.000",
-          numberPeople: "2 People",
+          date: "",
+          place: "",
+          price: "",
+          numberPeople: "",
           description:
             "Everyday is a celebration at our beach club! Join us for Happy Hour from 10 AM to 5 PM and let the good times roll with refreshing drinks and beachfront vibes. Sip, relax, and soak up the joy – your daily dose of happiness awaits!",
           tnc: [
@@ -118,10 +118,10 @@ export const homeOffersData = () => {
         img: "/img/offers/img-offers-4.jpg",
         title: "The Lost Blue Pearl",
         content: {
-          date: "31 December 2023",
-          place: "Atlas Super Club",
-          price: "IDR1.000.000",
-          numberPeople: "2 People",
+          date: "",
+          place: "",
+          price: "",
+          numberPeople: "",
           description: "Pre-order your floating feast now for IDR500K off!",
           tnc: [
             "Orders must be placed in advance.",
