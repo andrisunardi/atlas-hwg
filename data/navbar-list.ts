@@ -138,15 +138,15 @@ export const beachClubSocial = [
       platform_name: "Whatsapp - Atlas Beach Club",
     },
   },
-  {
-    name: "line",
-    img: "/img/social/img_social-line-white.svg",
-    link: "https://www.facebook.com/atlasbeachclub/",
-    datalayer: {
-      event: "click_social",
-      platform_name: "Line - Atlas Beach Club",
-    },
-  },
+  // {
+  //   name: "line",
+  //   img: "/img/social/img_social-line-white.svg",
+  //   link: "https://www.facebook.com/atlasbeachclub/",
+  //   datalayer: {
+  //     event: "click_social",
+  //     platform_name: "Line - Atlas Beach Club",
+  //   },
+  // },
 ]
 
 export const superClubSocial = [
@@ -177,13 +177,13 @@ export const superClubSocial = [
       platform_name: "Whatsapp - Atlas Super Club",
     },
   },
-  {
-    name: "line",
-    img: "/img/social/img_social-line-white.svg",
-    link: "https://www.facebook.com/atlassuperclub/",
-    datalayer: {
-      event: "click_social",
-      platform_name: "Line - Atlas Super Club",
-    },
-  },
+  // {
+  //   name: "line",
+  //   img: "/img/social/img_social-line-white.svg",
+  //   link: "https://www.facebook.com/atlassuperclub/",
+  //   datalayer: {
+  //     event: "click_social",
+  //     platform_name: "Line - Atlas Super Club",
+  //   },
+  // },
 ]
