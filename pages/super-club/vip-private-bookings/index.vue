@@ -16,7 +16,7 @@ definePageMeta({
   <div>
     <AntiSeo title="VIP & Private Bookings | Atlas Beach Fest" />
     <!-- <PagesPrivateEventsBanner :data="privateEventsBannerData()" /> -->
-    <PagesPrivateEventsEvent :data="privateEventsEventsData()" />
+    <!-- <PagesPrivateEventsEvent :data="privateEventsEventsData()" /> -->
     <PagesPrivateEventsWedding :data="privateEventsWeddingData()" />
     <PagesPrivateEventsStories :data="privateEventsStoriesData()" />
     <PagesPrivateEventsContact :data="privateEventsContactData()" />

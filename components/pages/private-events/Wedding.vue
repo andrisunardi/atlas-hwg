@@ -24,9 +24,9 @@ const { open, close } = useModal({
       },
     }
   }),
-  slots: {
-    default: "<p>And many more...</p>",
-  },
+  // slots: {
+  //   default: "<p>And many more...</p>",
+  // },
 })
 
 watch(
@@ -34,17 +34,22 @@ watch(
   (val) => {
     if (val === "#private-room") {
       _controller.clickSection({
-        img: "/img/private-events/super-club/img_private-events-private-new-2.jpg",
+        img: "/img/private-events/super-club/img_private-events-private-detail.jpg",
         title: "Private Room",
         price: 30000000,
         capacity: 50,
         numberPeople: 50,
         inclusions: [
+          "Perfect for 50 pax",
+          "Choice for Karaoke / DJ",
           "Personal butler and assistant",
-          "Choice for karaoke/DJ",
-          "Private bar",
           "Free valet service for 3 vehicles",
+          "Private bar",
+          "Wi-fi connection",
           "Exclusive bottle packages",
+          "Secret dining table",
+          "Premium private room",
+          "Private toilet access",
         ],
       })
 
