@@ -122,7 +122,8 @@ export const homeOffersData = () => {
           place: "",
           price: "",
           numberPeople: "",
-          description: "Pre-order your floating feast now for IDR500K off!",
+          description:
+            "Dive into indulgence with our Instagrammable Floating Feast experience. Savor a symphony of flavors while you float on our expansive pool, surrounded by tropical paradise.",
           tnc: [
             "Orders must be placed in advance.",
             "Default package will be for 2 pax for IDR 1,000,000 nett.",
