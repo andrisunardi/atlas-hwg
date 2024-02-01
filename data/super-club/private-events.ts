@@ -119,7 +119,7 @@ export const privateEventsWeddingData = () => {
           breadcrumb: "/super-club/vip-private-bookings",
           img: "/img/private-events/super-club/img_private-events-contact.jpg",
           imgOverlay: 30,
-          imgHeight: "100vh",
+          imgHeight: "h-vh-100",
           label: "LVL 3 PRIVATE SPACE",
           variant: "basic",
           contentMaxWidth: "mw-md-100",
