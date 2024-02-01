@@ -116,14 +116,16 @@ export const privateEventsWeddingData = () => {
       showArrow: false,
       data: [
         {
-          img: "/img/private-events/super-club/img_private-events-private-new-2.jpg",
+          breadcrumb: "/super-club/vip-private-bookings",
+          img: "/img/private-events/super-club/img_private-events-contact.jpg",
           imgOverlay: 30,
-          label: "PRIVATE ROOM",
+          imgHeight: "100vh",
+          label: "LVL 3 PRIVATE SPACE",
           variant: "basic",
           contentMaxWidth: "mw-md-100",
           titleLine1: "EXCLUSIVE",
           titleLine2: "NIGHTLIFE EXPERIENCE",
-          text: "Prepare to experience nightlife at its most exclusive with our nightclub private room. Unlock the door to luxury, elegance, and indulgence.",
+          text: "Welcome to the pinnacle of party perfection. Why settle for ordinary when our 3rd floor offers the extraordinary? Imagine an intimate space where every laugh and beat resonates with your favorite people. A playful night out indeed!",
           buttons: [
             {
               text: "See Detail",
