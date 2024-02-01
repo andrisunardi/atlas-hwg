@@ -62,19 +62,25 @@ export const homeOffersData = () => {
     list: [
       {
         img: "/img/offers/img-offers-1.jpg",
-        title: "The Lost Blue Pearl",
+        title: "50% OFF FOR 3 MONTHS IN ADVANCE RSVP",
         content: {
           date: "31 December 2023",
-          place: "Atlas Super Club",
+          place: "Atlas Beach Club",
           price: "IDR1.000.000",
           numberPeople: "2 People",
-          description: "Pre-order your floating feast now for IDR500K off!",
+          description:
+            "Book earlier, save later! Plan your trip ahead to get a crazy deal of our facilities, including VIP Sofa and Daybed experience.",
           tnc: [
-            "Orders must be placed in advance.",
-            "Default package will be for 2 pax for IDR 1,000,000 nett.",
-            "Additional package is available for IDR 750,000 nett.",
-            "Pre-order at least 30 days before your visit to get 500K off.",
-            "Floating feast will be delivered to your table at requested time.",
+            "Valid for regular days only. Not valid for event days.",
+            "Get Discount 10% MC Sofa/Daybed/Lagoon 1 month before",
+            "Get Discount 30% MC Sofa/Daybed/Lagoon 2 month before",
+            "Get Discount 50% MC Sofa/Daybed/Lagoon 3 month before",
+            "Booking via Email or Whatsapp Customer Service",
+            "Full payment in advance and cannot be refundable and non cancellation",
+            "Pax depends on booking area",
+            "Theres no time limit to arrive/check-in, and no late check-in policy",
+            "No time limit to stay at the beach club",
+            "Rescheduling is only allowed for certain situations by providing evidence, and only allowed to reschedule to a date after the original reservation date",
           ],
           button: {
             label: "Book Now",
@@ -82,21 +88,24 @@ export const homeOffersData = () => {
           },
         },
       },
+
       {
         img: "/img/offers/img-offers-2.jpg",
-        title: "The Lost Blue Pearl",
+        title: "SIP & DIP",
         content: {
           date: "31 December 2023",
           place: "Atlas Super Club",
           price: "IDR1.000.000",
           numberPeople: "2 People",
-          description: "Pre-order your floating feast now for IDR500K off!",
+          description:
+            "Everyday is a celebration at our beach club! Join us for Happy Hour from 10 AM to 5 PM and let the good times roll with refreshing drinks and beachfront vibes. Sip, relax, and soak up the joy – your daily dose of happiness awaits!",
           tnc: [
-            "Orders must be placed in advance.",
-            "Default package will be for 2 pax for IDR 1,000,000 nett.",
-            "Additional package is available for IDR 750,000 nett.",
-            "Pre-order at least 30 days before your visit to get 500K off.",
-            "Floating feast will be delivered to your table at requested time.",
+            "Valid for regular days only. Not valid for event days.",
+            "Promo Available from 10am - 5pm everyday",
+            "Promo unavailable for selected Special events date",
+            "Spirit Bottle and house pour liquor Promotion already included with mixers",
+            "Price is excluded with goverment tax and service tax",
+            "FlyHWG apps member discount is not applicable for this promotion",
           ],
         },
       },
@@ -104,20 +113,6 @@ export const homeOffersData = () => {
         img: "/img/offers/img-offers-3.jpg",
         title: "The Lost Blue Pearl",
         link: "/beach-club/offers/hotel-partners",
-        content: {
-          date: "31 December 2023",
-          place: "Atlas Super Club",
-          price: "IDR1.000.000",
-          numberPeople: "2 People",
-          description: "Pre-order your floating feast now for IDR500K off!",
-          tnc: [
-            "Orders must be placed in advance.",
-            "Default package will be for 2 pax for IDR 1,000,000 nett.",
-            "Additional package is available for IDR 750,000 nett.",
-            "Pre-order at least 30 days before your visit to get 500K off.",
-            "Floating feast will be delivered to your table at requested time.",
-          ],
-        },
       },
       {
         img: "/img/offers/img-offers-4.jpg",

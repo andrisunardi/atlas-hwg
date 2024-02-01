@@ -41,8 +41,8 @@ const handleReserve = (title: any, date: any) => {
         class="img-fluid img-gfx"
         alt="gfx"
       />
-      <div class="container h-100 py-main">
-        <div class="row row-5 h-100">
+      <div class="container modal-container h-100">
+        <div class="row row-5">
           <div class="col-md-5 col-left">
             <AntiRatioImage
               v-if="selectedEvent.img"

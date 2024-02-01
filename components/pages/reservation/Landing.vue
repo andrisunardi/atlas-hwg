@@ -10,13 +10,17 @@ import ReservationStep from "@/components/global/reservation-step.vue"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
-const [target, anim] = useScrollAnim("fadeInUp", 0.15)
+const [target, anim] = useScrollAnim("fadeInUp")
 
 const { open: openDate, close: closeDate } = useModal({
   component: ModalDate,
   attrs: computed(() => {
     return {
       onConfirm() {
+        closeDate()
+      },
+      onSelect(val) {
+        selectDate.value = val
         closeDate()
       },
     }
@@ -28,6 +32,10 @@ const { open: openSection, close: closeSection } = useModal({
   attrs: computed(() => {
     return {
       onConfirm() {
+        closeSection()
+      },
+      onSelect(val) {
+        selectSection.value = val
         closeSection()
       },
     }
@@ -45,23 +53,31 @@ const { open: openPackage, close: closePackage } = useModal({
   }),
 })
 
-const menuList = [
+const selectDate = ref(null)
+const selectSection = ref(null)
+const selectPackage = ref(null)
+
+const menuList = computed(() => [
   {
     title: "Date",
     desc: "Max 7-day booking window from today",
     func: () => openDate(),
+    selected: selectDate.value,
   },
   {
     title: "Section",
     desc: "Pick your spot to enjoy the view & party",
     func: () => openSection(),
+    selected: selectSection.value,
   },
   {
     title: "Package",
     desc: "Pick the most suitable package for you",
     func: () => openPackage(),
+    selected: selectPackage.value,
+    isSectionSelected: !selectSection.value,
   },
-]
+])
 
 const formData = ref({
   name: "",
@@ -105,11 +121,14 @@ const submitForm = () => {
         <div class="form-wrapper">
           <div class="row">
             <div class="col-lg-8">
-              <ul class="reservation-plan">
+              <ul class="reservation-plan" :class="anim(4)">
                 <li
                   v-for="(item, i) in menuList"
                   class="plan-item"
-                  :class="anim(4 + i)"
+                  :class="[
+                    item.selected ? 'active' : '',
+                    item.isSectionSelected ? 'disabled' : '',
+                  ]"
                   :key="i"
                 >
                   <div class="menu-asset">
@@ -134,11 +153,19 @@ const submitForm = () => {
                   </div>
                   <div class="col-right">
                     <AntiButton
+                      v-if="item.title === 'Section' && item.selected"
                       variant="outline-primary"
                       class-name="btn-block"
                       @click="item.func"
                     >
-                      Choose {{ item.title }}
+                      Choose your Spot
+                    </AntiButton>
+                    <AntiButton
+                      variant="outline-primary"
+                      class-name="btn-block mt-0"
+                      @click="item.func"
+                    >
+                      {{ item.active ? `Edit` : `Choose ${item.title}` }}
                     </AntiButton>
                   </div>
                   <div class="info-section">

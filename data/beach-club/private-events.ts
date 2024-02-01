@@ -36,7 +36,7 @@ export const privateEventsEventsData = () => {
     eventList: [
       {
         title: "WEDDING",
-        text: "Celebrate love amidst the soothing sounds of waves, where we turn dreams into cherished memories",
+        text: "Exchange vows amidst the whispers of the ocean breeze and the golden glow of the setting sun. Our intimate wedding banquets redefine romance, with the vast beach as your canvas and the world's largest beach club as your backdrop.",
         price: "IDR10.000.000",
         button: {
           text: "See Detail",
@@ -48,8 +48,8 @@ export const privateEventsEventsData = () => {
         },
       },
       {
-        title: "VIP",
-        text: "Elevate your stay with our VIP service, tailored to provide a lavish experience in our beach club",
+        title: "CORPORATE GATHERING",
+        text: "Our exclusive service offers a professional oasis where business meets luxury, with cutting-edge facilities and personalized services. Blending productivity with the unparalleled beauty of Bali's beachfront sophistication.",
         price: "IDR10.000.000",
         button: {
           text: "Contact Us",
@@ -61,8 +61,8 @@ export const privateEventsEventsData = () => {
         },
       },
       {
-        title: "BANQUET",
-        text: "From intimate celebrations to grand feasts, we promise a delightful culinary journey in a picturesque setting",
+        title: "PRIVATE PARTY",
+        text: "Transform our expansive beachfront or luxurious poolside into your personal playground, where every corner is infused with playful energy. From birthday, to bachelorette parties, you name it. Dive into the ultimate celebration, where your private occasion becomes an unforgettable tropical escapade.",
         price: "IDR10.000.000",
         button: {
           text: "Contact Us",
@@ -73,19 +73,19 @@ export const privateEventsEventsData = () => {
           },
         },
       },
-      {
-        title: "CORPORATE",
-        text: "Host impactful events fostering innovation and collaboration merge with a seaside relaxation",
-        price: "IDR10.000.000",
-        button: {
-          text: "Contact Us",
-          link: "/beach-club/contact-us",
-          dataLayer: {
-            event: "contact_us_private_event",
-            title: "CORPORATE",
-          },
-        },
-      },
+      // {
+      //   title: "CORPORATE",
+      //   text: "Host impactful events fostering innovation and collaboration merge with a seaside relaxation",
+      //   price: "IDR10.000.000",
+      //   button: {
+      //     text: "Contact Us",
+      //     link: "/beach-club/contact-us",
+      //     dataLayer: {
+      //       event: "contact_us_private_event",
+      //       title: "CORPORATE",
+      //     },
+      //   },
+      // },
     ],
   }
 }

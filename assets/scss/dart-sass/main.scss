@@ -147,9 +147,9 @@ p,
         padding-top: 5rem;
         @media (min-width: grid.$md) {
           padding-top: 0rem;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
+          // display: flex;
+          // flex-direction: column;
+          // justify-content: center;
           width: 100%;
         }
       }
@@ -157,11 +157,16 @@ p,
         display: flex;
         flex-direction: column;
         justify-content: center;
+
+        @media (min-width: grid.$md) {
+          height: 100vh;
+        }
       }
       .col-right {
         display: flex;
         flex-direction: column;
         @media (min-width: grid.$lg) {
+          padding-top: 5rem;
           justify-content: center;
         }
         .events-title {

@@ -57,7 +57,7 @@ const handleDatalayer = (title: any, price: any) => {
               :src="img"
               alt="promo"
               ratio="r-316-499"
-              class="img-fluid mb-4"
+              class="img-fluid img-modal mb-4"
             />
           </div>
           <div class="col-md-7 col-right">
