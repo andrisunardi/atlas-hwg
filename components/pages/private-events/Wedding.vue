@@ -34,7 +34,7 @@ watch(
   (val) => {
     if (val === "#private-room") {
       _controller.clickSection({
-        img: "/img/private-events/super-club/img_private-events-private-detail.jpg",
+        img: "/img/private-events/super-club/img_private-events-private-new-2.jpg",
         title: "Private Room",
         price: 30000000,
         capacity: 50,
