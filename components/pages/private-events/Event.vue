@@ -49,14 +49,14 @@ onMounted(() => {
           </div>
         </div>
         <div class="row event-list">
-          <div v-for="(item, i) in data.eventList" class="col-lg-3" :key="i">
+          <div v-for="(item, i) in data.eventList" class="col-lg-4" :key="i">
             <div class="event-item">
               <h2>{{ item.title }}</h2>
-              <p>{{ item.text }}</p>
-              <small class="text-uppercase font-weight-bold">
+              <p class="mb-4">{{ item.text }}</p>
+              <!-- <small class="text-uppercase font-weight-bold">
                 PRICING StartS from
               </small>
-              <p class="mb-5 mb-lg-0">{{ item.price }}</p>
+              <p class="mb-5 mb-lg-0">{{ item.price }}</p> -->
               <div @click="() => dataLayer(item.button.dataLayer)">
                 <AntiButton
                   variant="link-alt"

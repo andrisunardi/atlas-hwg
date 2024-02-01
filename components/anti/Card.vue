@@ -25,7 +25,7 @@ type Props = {
   id?: string
   onClick?: () => void
   forwardRef?: string
-  content: any
+  content?: any
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -46,41 +46,24 @@ const cardVariant = computed(() => {
 </script>
 
 <template>
-  <nuxt-link
-    :to="props.link"
-    :target="props.target"
-    :id="props.id"
-    :class="['card', cardVariant, props.className]"
-    :ref="props.forwardRef"
-    @click="onClick"
-  >
+  <nuxt-link :to="props.link" :target="props.target" :id="props.id" :class="['card', cardVariant, props.className]"
+    :ref="props.forwardRef" @click="onClick">
     <div class="row row-0">
       <div v-if="props.icon || props.img" :class="[`col-bg`, props.colLeft]">
         <div v-if="icon" :class="['card-icon', props.cardIconClassName]">
-          <AntiImage
-            :src="props.icon || ''"
-            :class="['img-fluid', 'card-icon-img', props.iconWidth]"
-            :alt="props.title || 'Icon'"
-          />
+          <AntiImage :src="props.icon || ''" :class="['img-fluid', 'card-icon-img', props.iconWidth]"
+            :alt="props.title || 'Icon'" />
         </div>
         <div v-if="props.img" :class="['card-bg', props.cardBgClassName]">
           <div :class="['card-bg-img', props.imgHeight]">
             <div :class="['bg-overlay', `bg-overlay-${props.imgOverlay}`]" />
-            <AntiRatioImage
-              :src="props.img"
-              :ratio="props.imgRatio"
-              :alt="props.imgAlt"
-            />
+            <AntiRatioImage :src="props.img" :ratio="props.imgRatio" :alt="props.imgAlt" />
           </div>
         </div>
       </div>
       <div :class="['col-body', props.colRight]">
         <div :class="['card-body', props.cardBodyClassName]">
-          <span
-            v-if="props.label"
-            :class="['card-label', props.labelClassName]"
-            >{{ props.label }}</span
-          >
+          <span v-if="props.label" :class="['card-label', props.labelClassName]">{{ props.label }}</span>
           <h4 v-if="title" :class="['card-title', props.titleClassName]">
             {{ props.title }}
           </h4>

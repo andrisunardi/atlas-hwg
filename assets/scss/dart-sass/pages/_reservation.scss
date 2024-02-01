@@ -52,13 +52,20 @@
         }
       }
       .col-right {
-        @media (min-width: grid.$lg) {
-          width: 200px;
-        }
+        display: flex;
+        gap: 0.5rem;
+        // @media (min-width: grid.$lg) {
+        //   width: 200px;
+        // }
 
         &:disabled {
           background-color: var(--gray-200);
           color: var(--white);
+        }
+
+        button {
+          white-space: nowrap;
+          min-width: 200px;
         }
       }
       .info-section {
@@ -411,6 +418,7 @@
               .date-wrapper {
                 position: relative;
                 border: 1.5px solid var(--gray-100);
+                border-color: rgba(#ffffff, 0);
                 background-color: var(--gray-100);
                 padding: 0.5rem;
                 width: 100%;
@@ -418,6 +426,12 @@
                 display: flex;
                 flex-direction: column;
                 justify-content: space-between;
+                transition: var(--transition-base);
+                cursor: pointer;
+                &:hover {
+                  filter: brightness(95%);
+                  border-color: var(--primary);
+                }
                 .date-number {
                   display: flex;
                   justify-content: flex-end;
@@ -428,17 +442,17 @@
                 }
                 &.available {
                   background-color: var(--primary);
-                  border-color: var(--primary);
+                  // border-color: var(--primary);
                   color: var(--white);
                 }
                 &.walk-in {
                   background-color: var(--secondary);
-                  border-color: var(--secondary);
+                  // border-color: var(--secondary);
                   color: var(--white);
                 }
                 &.running-low {
                   background-color: var(--orange);
-                  border-color: var(--orange);
+                  // border-color: var(--orange);
                   color: var(--white);
                 }
               }
@@ -636,8 +650,10 @@
             &.second-half {
               background-color: var(--secondary);
             }
-            .col-left {
+            .type-col-left {
               font-size: 12px;
+              display: flex;
+              flex-direction: column;
               .label {
                 text-transform: uppercase;
                 margin-bottom: 0;
@@ -646,7 +662,9 @@
                 font-weight: bold;
               }
             }
-            .col-right {
+            .type-col-right {
+              display: flex;
+              align-items: center;
               font-size: 14px;
               font-weight: bold;
             }

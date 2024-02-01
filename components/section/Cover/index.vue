@@ -1,21 +1,4 @@
 <script setup lang="ts">
-type ButtonProps = {
-  variant?:
-    | "primary"
-    | "secondary"
-    | "outline-primary"
-    | "outline-secondary"
-    | "info"
-    | "outline-info"
-    | "danger"
-    | "outline-danger"
-    | "success"
-    | "outline-success"
-    | "link"
-  link: { url: string }
-  className?: string
-  text: string
-}
 type CoverProps = {
   variant?: "basic" | "responsive" | "fluid"
   theme?: "light" | "dark"
@@ -50,13 +33,13 @@ type CarouselProps = {
   className?: string
   sectionName: string
   variant?:
-    | "middle-right"
-    | "middle-center"
-    | "middle-left"
-    | "bottom-right"
-    | "bottom-center"
-    | "bottom-right"
-    | "bottom-left"
+  | "middle-right"
+  | "middle-center"
+  | "middle-left"
+  | "bottom-right"
+  | "bottom-center"
+  | "bottom-right"
+  | "bottom-left"
   showArrow: boolean
   theme?: "light" | "dark"
 }
@@ -67,10 +50,7 @@ type Props = {
 const props = defineProps<Props>()
 </script>
 <template>
-  <div
-    :id="`cover-${props.type}-${props.args.sectionName}`"
-    :class="`sc-cover-${props.type}`"
-  >
+  <div :id="`cover-${props.type}-${props.args.sectionName}`" :class="`sc-cover-${props.type}`">
     <div v-if="props.type === 'fullscreen'">
       <SectionCoverFullscreen v-bind="props.args">
         <slot></slot>

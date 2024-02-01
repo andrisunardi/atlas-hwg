@@ -10,6 +10,7 @@ dayjs.extend(weekOfYear)
 
 const emit = defineEmits<{
   (e: "confirm"): void
+  (e: "select"): void
 }>()
 
 const colorList = [
@@ -131,6 +132,10 @@ const selectNext = () => {
   let newSelectedDate = dayjs(selectedDate.value).add(1, "month")
   selectedDate.value = newSelectedDate
 }
+
+const handleSelect = (data: any) => {
+  emit("select", data)
+}
 </script>
 
 <template>
@@ -187,6 +192,7 @@ const selectNext = () => {
                         i === 2 && j === 1 ? 'walk-in' : '',
                         i === 1 && j === 3 ? 'running-low' : '',
                       ]"
+                      @click="handleSelect(item2)"
                     >
                       <span class="date-number">
                         {{ dayjs(item2.date).format("D") }}

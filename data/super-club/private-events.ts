@@ -51,57 +51,57 @@ export const privateEventsEventsData = () => {
     ],
     eventList: [
       {
-        title: "PRIVATE ROOM",
-        text: "Exclusive enclave to cherished moments with luxurious atmosphere.",
+        title: "LVL3 PRIVATE SPACE",
+        text: "Welcome to the pinnacle of party perfection. Why settle for ordinary when our 3rd floor offers the extraordinary? Imagine an intimate space where every laugh and beat resonates with your favorite people. A playful night out indeed!",
         price: "IDR10.000.000",
         button: {
           text: "See Detail",
           link: "/super-club/vip-private-bookings#private-room",
           dataLayer: {
             event: "contact_us_private_event",
-            title: "WEDDING",
+            title: "LVL3 PRIVATE SPACE",
           },
         },
       },
-      {
-        title: "VIP",
-        text: "Elevate your stay with our VIP service, tailored to provide a lavish experience in our beach club",
-        price: "IDR10.000.000",
-        button: {
-          text: "Contact Us",
-          link: "/super-club/contact-us",
-          dataLayer: {
-            event: "contact_us_private_event",
-            title: "VIP",
-          },
-        },
-      },
-      {
-        title: "BANQUET",
-        text: "From intimate celebrations to grand feasts, we promise a delightful culinary journey in a picturesque setting",
-        price: "IDR10.000.000",
-        button: {
-          text: "Contact Us",
-          link: "/super-club/contact-us",
-          dataLayer: {
-            event: "contact_us_private_event",
-            title: "BANQUET",
-          },
-        },
-      },
-      {
-        title: "CORPORATE",
-        text: "Host impactful events fostering innovation and collaboration merge with a seaside relaxation",
-        price: "IDR10.000.000",
-        button: {
-          text: "Contact Us",
-          link: "/super-club/contact-us",
-          dataLayer: {
-            event: "contact_us_private_event",
-            title: "CORPORATE",
-          },
-        },
-      },
+      // {
+      //   title: "VIP",
+      //   text: "Elevate your stay with our VIP service, tailored to provide a lavish experience in our beach club",
+      //   price: "IDR10.000.000",
+      //   button: {
+      //     text: "Contact Us",
+      //     link: "/super-club/contact-us",
+      //     dataLayer: {
+      //       event: "contact_us_private_event",
+      //       title: "VIP",
+      //     },
+      //   },
+      // },
+      // {
+      //   title: "BANQUET",
+      //   text: "From intimate celebrations to grand feasts, we promise a delightful culinary journey in a picturesque setting",
+      //   price: "IDR10.000.000",
+      //   button: {
+      //     text: "Contact Us",
+      //     link: "/super-club/contact-us",
+      //     dataLayer: {
+      //       event: "contact_us_private_event",
+      //       title: "BANQUET",
+      //     },
+      //   },
+      // },
+      // {
+      //   title: "CORPORATE",
+      //   text: "Host impactful events fostering innovation and collaboration merge with a seaside relaxation",
+      //   price: "IDR10.000.000",
+      //   button: {
+      //     text: "Contact Us",
+      //     link: "/super-club/contact-us",
+      //     dataLayer: {
+      //       event: "contact_us_private_event",
+      //       title: "CORPORATE",
+      //     },
+      //   },
+      // },
     ],
   }
 }
@@ -116,7 +116,7 @@ export const privateEventsWeddingData = () => {
       showArrow: false,
       data: [
         {
-          img: "/img/private-events/super-club/img_private-events-private-new.jpg",
+          img: "/img/private-events/super-club/img_private-events-private-new-2.jpg",
           imgOverlay: 30,
           label: "PRIVATE ROOM",
           variant: "basic",
