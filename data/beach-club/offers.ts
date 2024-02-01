@@ -69,10 +69,10 @@ export const offersPromoData = () => {
           img: "/img/offers/img-offers-1.jpg",
           title: "50% OFF FOR 3 MONTHS IN ADVANCE RSVP",
           content: {
-            date: "31 December 2023",
-            place: "Atlas Beach Club",
-            price: "IDR1.000.000",
-            numberPeople: "2 People",
+            date: "",
+            place: "",
+            price: "",
+            numberPeople: "",
             description:
               "Book earlier, save later! Plan your trip ahead to get a crazy deal of our facilities, including VIP Sofa and Daybed experience.",
             tnc: [
@@ -98,10 +98,10 @@ export const offersPromoData = () => {
           img: "/img/offers/img-offers-2.jpg",
           title: "SIP & DIP",
           content: {
-            date: "31 December 2023",
-            place: "Atlas Super Club",
-            price: "IDR1.000.000",
-            numberPeople: "2 People",
+            date: "",
+            place: "",
+            price: "",
+            numberPeople: "",
             description:
               "Everyday is a celebration at our beach club! Join us for Happy Hour from 10 AM to 5 PM and let the good times roll with refreshing drinks and beachfront vibes. Sip, relax, and soak up the joy – your daily dose of happiness awaits!",
             tnc: [
@@ -123,10 +123,10 @@ export const offersPromoData = () => {
           img: "/img/offers/img-offers-4.jpg",
           title: "The Lost Blue Pearl",
           content: {
-            date: "31 December 2023",
-            place: "Atlas Super Club",
-            price: "IDR1.000.000",
-            numberPeople: "2 People",
+            date: "",
+            place: "",
+            price: "",
+            numberPeople: "",
             description: "Pre-order your floating feast now for IDR500K off!",
             tnc: [
               "Orders must be placed in advance.",
@@ -134,6 +134,26 @@ export const offersPromoData = () => {
               "Additional package is available for IDR 750,000 nett.",
               "Pre-order at least 30 days before your visit to get 500K off.",
               "Floating feast will be delivered to your table at requested time.",
+            ],
+          },
+        },
+        {
+          img: "/img/offers/img-offers-5.webp",
+          title: "NYE 2024 MEGA EARLY BIRD",
+          content: {
+            date: "31 August 2024",
+            place: "",
+            price: "IDR.1.000.000",
+            numberPeople: "",
+            description:
+              "Here’s a chance for you to spend the biggest New Year’s Eve 2024 celebration with only IDR 1 million! Dedicated to our beloved festival crowd with General Admission tickets. We will announce the headliner in August 2024.",
+            tnc: [
+              "This price is valid only until 31 August 2024.",
+              "This price is applied for General Admission tickets only (standing, with no seat).",
+              "This price cannot be applied for a daybed and/sofa.",
+              "100% refund is available until 31 August 2024.",
+              "There will be a limited quota of tickets. So make sure to grab it fast!",
+              "Transaction will only be valid through Atlas official account on Megatix.",
             ],
           },
         },

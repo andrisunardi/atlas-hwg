@@ -65,27 +65,29 @@ const handleDatalayer = (title: any, price: any) => {
               {{ title }}
             </h2>
             <div class="date-wrapper">
-              <h4 class="date mb-0">VALID UNTIL {{ date }}</h4>
-              <p class="place">{{ place }}</p>
+              <h4 v-if="date" class="date">VALID UNTIL {{ date }}</h4>
+              <!-- <p class="place">{{ place }}</p> -->
             </div>
             <div class="body-wrapper">
               <div class="row mb-3">
-                <div class="col-md-6">
+                <div v-if="price" class="col-md-6">
                   <h6 class="label">Start from</h6>
                   <p class="mb-0">{{ price }}</p>
                 </div>
-                <div class="col-md-6">
+                <div v-if="numberPeople" class="col-md-6">
                   <h6 class="label">Capacity</h6>
                   <p class="mb-0">{{ numberPeople }}</p>
                 </div>
               </div>
-              <p>{{ description }}</p>
+              <p v-if="description">{{ description }}</p>
               <h6 class="text-muted text-uppercase">Terms & Conditions</h6>
-              <ul class="list-benefit">
-                <li v-for="(item, i) in tnc" class="benefit-item" :key="i">
-                  {{ item }}
-                </li>
-              </ul>
+              <div v-if="tnc">
+                <ul class="list-benefit">
+                  <li v-for="(item, i) in tnc" class="benefit-item" :key="i">
+                    {{ item }}
+                  </li>
+                </ul>
+              </div>
               <div class="row">
                 <div class="col-md-10">
                   <AntiButton

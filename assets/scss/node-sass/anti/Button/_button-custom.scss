@@ -112,3 +112,15 @@ $btn-hover-bg-darken-custom: $btn-hover-bg-darken; // EDIT THIS AS NEEDED (Defau
     background-color: var(--bd-wrapper);
   }
 }
+
+.btn-primary-night {
+  background-color: #ee9522 !important;
+  border-color: #ee9522 !important;
+  color: var(--white);
+  &:hover {
+    color: var(--white);
+  }
+  .el-block {
+    background-color: #c77c1b !important;
+  }
+}

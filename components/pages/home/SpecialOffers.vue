@@ -67,7 +67,6 @@ const clickCard = (data: any) => {
       description: data.content.description,
       tnc: data.content.tnc,
     }
-    console.log("dataModal", dataModal)
     selectedData.value = dataModal
     open()
   }

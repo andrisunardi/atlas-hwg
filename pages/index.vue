@@ -21,6 +21,7 @@ const data = [
       {
         text: "Enter Website",
         link: "/beach-club",
+        variant: "primary",
         datalayer: {
           event: "click_enter_website",
           content_title: "Atlas Beach Club",
@@ -29,6 +30,7 @@ const data = [
       {
         text: "Reserve",
         link: "https://reservation.atlasbeachfest.com/",
+        variant: "outline-light",
         datalayer: {
           event: "click_reserve_landing_page",
           content_title: "Atlas Beach Club",
@@ -63,15 +65,15 @@ const data = [
           platform_name: "Whatsapp - Atlas Beach Club",
         },
       },
-      {
-        name: "line",
-        img: "/img/social/img_social-line-white.svg",
-        link: "https://www.facebook.com/atlasbeachclub/",
-        datalayer: {
-          event: "click_social_landing_page",
-          platform_name: "Line - Atlas Beach Club",
-        },
-      },
+      // {
+      //   name: "line",
+      //   img: "/img/social/img_social-line-white.svg",
+      //   link: "https://www.facebook.com/atlasbeachclub/",
+      //   datalayer: {
+      //     event: "click_social_landing_page",
+      //     platform_name: "Line - Atlas Beach Club",
+      //   },
+      // },
     ],
   },
   {
@@ -83,6 +85,8 @@ const data = [
       {
         text: "Enter Website",
         link: "/super-club",
+        variant: "primary-night",
+        // class: "btn-primary-night",
         datalayer: {
           event: "click_enter_website",
           content_title: "Atlas Super Club",
@@ -91,6 +95,7 @@ const data = [
       {
         text: "Reserve",
         link: "https://reservation.atlasbeachfest.com/",
+        variant: "outline-light",
         datalayer: {
           event: "click_reserve_landing_page",
           content_title: "Atlas Super Club",
@@ -125,15 +130,15 @@ const data = [
           platform_name: "Whatsapp - Atlas Super Club",
         },
       },
-      {
-        name: "line",
-        img: "/img/social/img_social-line-white.svg",
-        link: "https://www.facebook.com/atlassuperclub/",
-        datalayer: {
-          event: "click_social_landing_page",
-          platform_name: "Line - Atlas Super Club",
-        },
-      },
+      // {
+      //   name: "line",
+      //   img: "/img/social/img_social-line-white.svg",
+      //   link: "https://www.facebook.com/atlassuperclub/",
+      //   datalayer: {
+      //     event: "click_social_landing_page",
+      //     platform_name: "Line - Atlas Super Club",
+      //   },
+      // },
     ],
   },
 ]
@@ -241,7 +246,8 @@ onMounted(() => {
           <div class="button-wrapper fadeInUp d12">
             <AntiButton
               v-for="(item2, j) in item.buttons"
-              :variant="j % 2 === 0 ? 'primary' : 'outline-light'"
+              :variant="item2.variant"
+              :class="item2.class"
               :link="item2.link"
               @click="() => dataLayer(item2.datalayer)"
               :key="j"
@@ -331,7 +337,7 @@ onMounted(() => {
             <div class="button-wrapper fadeInUp d12">
               <AntiButton
                 v-for="(item2, j) in item.buttons"
-                :variant="j % 2 === 0 ? 'primary' : 'outline-light'"
+                :variant="item2.variant"
                 :link="item2.link"
                 @click="() => dataLayer(item2.datalayer)"
                 :key="j"
