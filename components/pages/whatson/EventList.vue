@@ -24,7 +24,6 @@ const { open, close } = useModal({
 })
 
 const clickCard = (data: any) => {
-  console.log("data", data)
   _controller.clickEvent(data)
 
   open()

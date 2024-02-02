@@ -37,7 +37,6 @@ const { open: openSection, close: closeSection } = useModal({
         closeSection()
       },
       onSelect(val) {
-        console.log("val", val)
         store.clickSection(val)
 
         closeSection()
