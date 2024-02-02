@@ -22,7 +22,6 @@ export const useHotel = defineStore("hotel", {
           url: "/api/v1/hotel",
         })
 
-        console.log("data hotel", data)
         this.hotels = await data.map((item: any) => {
           return {
             id: item.id,

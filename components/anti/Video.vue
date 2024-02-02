@@ -21,8 +21,6 @@ const props = withDefaults(defineProps<Props>(), {
   preload: "auto",
   type: "video/mp4",
 })
-
-console.log("props.poster", props)
 </script>
 
 <template>

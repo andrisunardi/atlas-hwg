@@ -10,8 +10,6 @@ const { data } = defineProps({
 
 const router = useRoute()
 const [target, anim] = useScrollAnim()
-
-console.log("router", router)
 </script>
 <template>
   <section class="sc-news-detail-main py-main" ref="target">
