@@ -32,13 +32,13 @@ type Props = {
   data: CoverProps[]
   className?: string
   variant?:
-  | "middle-right"
-  | "middle-center"
-  | "middle-left"
-  | "bottom-right"
-  | "bottom-center"
-  | "bottom-right"
-  | "bottom-left"
+    | "middle-right"
+    | "middle-center"
+    | "middle-left"
+    | "bottom-right"
+    | "bottom-center"
+    | "bottom-right"
+    | "bottom-left"
   showArrow: boolean
   theme?: "light" | "dark"
 }
