@@ -9,6 +9,7 @@ export const homeBannerData = () => {
       data: [
         {
           video: "/video/home/night-club.mp4", // editable
+          img: "/img/home/img_home-video-super.jpg",
           label: "Welcome To",
           variant: "basic",
           imgHeight: "h-vh-100",

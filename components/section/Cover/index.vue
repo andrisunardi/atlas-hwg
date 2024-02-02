@@ -33,13 +33,13 @@ type CarouselProps = {
   className?: string
   sectionName: string
   variant?:
-  | "middle-right"
-  | "middle-center"
-  | "middle-left"
-  | "bottom-right"
-  | "bottom-center"
-  | "bottom-right"
-  | "bottom-left"
+    | "middle-right"
+    | "middle-center"
+    | "middle-left"
+    | "bottom-right"
+    | "bottom-center"
+    | "bottom-right"
+    | "bottom-left"
   showArrow: boolean
   theme?: "light" | "dark"
 }
@@ -50,7 +50,10 @@ type Props = {
 const props = defineProps<Props>()
 </script>
 <template>
-  <div :id="`cover-${props.type}-${props.args.sectionName}`" :class="`sc-cover-${props.type}`">
+  <div
+    :id="`cover-${props.type}-${props.args.sectionName}`"
+    :class="`sc-cover-${props.type}`"
+  >
     <div v-if="props.type === 'fullscreen'">
       <SectionCoverFullscreen v-bind="props.args">
         <slot></slot>
