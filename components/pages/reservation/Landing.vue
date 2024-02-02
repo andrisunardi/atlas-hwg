@@ -9,6 +9,7 @@ import ModalPackage from "@/components/global/modal-reservation-package.vue"
 import ReservationStep from "@/components/global/reservation-step.vue"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
+import dayjs from "dayjs"
 
 const store = useReservation()
 
@@ -58,10 +59,14 @@ const { open: openPackage, close: closePackage } = useModal({
 
 const menuList = computed(() => [
   {
-    title: "Date",
-    desc: "Max 7-day booking window from today",
+    title: store.selectedDate.date
+      ? dayjs(store.selectedDate.date).format("ddd, DD MMM YYYY")
+      : "DATE",
+    desc: store.selectedDate.date
+      ? "DATE"
+      : "Max 7-day booking window from today",
     func: () => openDate(),
-    selected: store.selectedDate.date,
+    selected: store.selectedDate.date ? store.selectedDate : null,
   },
   {
     title: "Section",
@@ -168,7 +173,7 @@ onMounted(async () => {
                       class-name="btn-block mt-0"
                       @click="item.func"
                     >
-                      {{ item.active ? `Edit` : `Choose ${item.title}` }}
+                      {{ item.selected ? `Edit` : `Choose ${item.title}` }}
                     </AntiButton>
                   </div>
                   <div class="info-section">
