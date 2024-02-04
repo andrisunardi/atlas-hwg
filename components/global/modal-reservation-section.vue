@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { VueFinalModal, useModal } from "vue-final-modal"
+import dayjs from "dayjs"
 
 import ModalAge from "@/components/global/modal-reservation-age.vue"
 import mapList from "@/utils/layout/production"
@@ -13,6 +14,8 @@ const openFilter = ref(false)
 const viewType = ref("card")
 
 const handleEmptyFunc = () => {}
+
+const store = useReservation()
 
 const { open: openTable, close: closeTable } = useModal({
   component: ModalAge,
@@ -64,6 +67,28 @@ const sectionList = [
 
 const currentLayout = computed(() =>
   MapLayout.fromJson(mapList[selectSection.value])
+)
+
+onMounted(async () => {
+  const getDate = store.selectedDate.date
+    ? dayjs(store.selectedDate.date).format("YYYY-MM-DD")
+    : dayjs().format("YYYY-MM-DD")
+
+  await store.getTable(BEACH_CLUB_OUTLET_ID, getDate)
+})
+
+watch(
+  () => selectSection.value,
+  (val) => {
+    if (selectSection.value !== 0) {
+      const cobaMapping = currentLayout.value
+      cobaMapping.maps.forEach((item) => {
+        const dataMapping = store.tables.find((x) => x.id === item.tableId)
+        item.table = dataMapping
+        item.status = dataMapping.status
+      })
+    }
+  }
 )
 </script>
 

@@ -1,7 +1,4 @@
-import dayjs from "dayjs"
-import moment, { Moment } from "moment"
-
-import { Event } from "~/models/Event"
+import { Moment } from "moment"
 
 type EventDisplay = {
   img: string
@@ -32,7 +29,7 @@ export const useReservation = defineStore("reservation", {
     events: <EventDisplay[]>[],
     schedule: <ScheduleDisplay[]>[],
     tables: [],
-    selectedDate: {},
+    selectedDate: <ScheduleDisplay>{},
     selectedSection: {},
     selectedPackage: {},
   }),
@@ -61,18 +58,14 @@ export const useReservation = defineStore("reservation", {
         api.handleError(error)
       }
     },
-    async getTable() {
+    async getTable(outlet_id: number, date: string) {
       const api = useApi()
-
-      const date = dayjs().format("YYYY-MM-DD")
-      const time = dayjs().format("HH:MM")
 
       try {
         const { data } = await api.get({
           url: "/api/v1/relay/reservations/available-table",
           params: {
-            outlet_id: 76,
-            time,
+            outlet_id,
             date,
           },
         })

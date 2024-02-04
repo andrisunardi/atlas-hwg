@@ -1,5 +1,6 @@
 <script setup>
 import { useModal } from "vue-final-modal"
+import dayjs from "dayjs"
 import vSelect from "vue-select"
 import { VueTelInput } from "vue-tel-input"
 
@@ -9,7 +10,6 @@ import ModalPackage from "@/components/global/modal-reservation-package.vue"
 import ReservationStep from "@/components/global/reservation-step.vue"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
-import dayjs from "dayjs"
 
 const store = useReservation()
 
@@ -100,16 +100,16 @@ const submitForm = () => {
   console.log("submit", formData.value)
 }
 
-onMounted(async () => {
-  await store.getTable()
-})
+// onMounted(async () => {
+//   await store.getTable()
+// })
 </script>
 
 <template>
   <div>
     <section class="sc-reservation-landing" ref="target">
       <ReservationStep :active="0" :class="['d-md-none', anim(1)]" />
-      <div class="container">
+      <div class="container-fluid">
         <div class="row">
           <div class="col-lg-6">
             <h1 :class="['reservation-title mb-0', anim(1)]">
