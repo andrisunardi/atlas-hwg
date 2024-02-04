@@ -1,3 +1,4 @@
+import { TableMap } from "models/TableMap"
 import { Moment } from "moment"
 
 type EventDisplay = {
@@ -30,7 +31,7 @@ export const useReservation = defineStore("reservation", {
     schedule: <ScheduleDisplay[]>[],
     tables: [],
     selectedDate: <ScheduleDisplay>{},
-    selectedSection: {},
+    selectedSection: <TableMap>{},
     selectedPackage: {},
   }),
   actions: {

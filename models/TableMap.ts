@@ -1,9 +1,9 @@
-import { MapAction } from "@/utils/TableLayoutTypes";
-import { TABLE_MAP_STATUS } from "~~/utils/Types";
-import { Table } from "./Table";
+import { MapAction } from "@/utils/TableLayoutTypes"
+import { TABLE_MAP_STATUS } from "~~/utils/Types"
+import { Table } from "./Table"
 
 export class TableMap {
-  public STATUS;
+  public STATUS
   constructor(
     public tableId: number,
     public coordinates: string,
@@ -11,37 +11,38 @@ export class TableMap {
     public status: number = 1,
     public table: Table | null = null,
     public action: number = MapAction.POPUP,
-    public area?: string | null
+    public area?: string | null,
+    public layout?: number | null
   ) {
-    this.STATUS = TABLE_MAP_STATUS;
+    this.STATUS = TABLE_MAP_STATUS
   }
 
   public get tableColor() {
     if (this.action == MapAction.CHANGE_MAP) {
-      return "table-topview";
+      return "table-topview"
     }
 
     if (this.status == this.STATUS.Reservation) {
-      return "table-available";
+      return "table-available"
     }
 
     if (this.status == this.STATUS.WalkInWa) {
-      return "table-walkin";
+      return "table-walkin"
     }
 
     if (this.status == this.STATUS.Unknown) {
-      return "table-unkown";
+      return "table-unkown"
     }
 
     if (this.status == this.STATUS.Choosen) {
-      return "table-choosen";
+      return "table-choosen"
     }
 
     if (this.status == this.STATUS.WaitingForPayment) {
-      return "table-waiting";
+      return "table-waiting"
     }
 
-    return "table-unavailable";
+    return "table-unavailable"
   }
 
   public static fromJson(json: any) {
@@ -52,7 +53,8 @@ export class TableMap {
       json.status,
       json.table ?? null,
       json.action ?? MapAction.POPUP,
-      json.area
-    );
+      json.area,
+      json.layout
+    )
   }
 }

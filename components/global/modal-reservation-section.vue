@@ -4,7 +4,9 @@ import dayjs from "dayjs"
 
 import ModalAge from "@/components/global/modal-reservation-age.vue"
 import mapList from "@/utils/layout/production"
+
 import { MapLayout } from "@/models/MapLayout"
+import { TableMap } from "~~/models/TableMap"
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -14,21 +16,6 @@ const openFilter = ref(false)
 const viewType = ref("card")
 
 const handleEmptyFunc = () => {}
-
-const store = useReservation()
-
-const { open: openTable, close: closeTable } = useModal({
-  component: ModalAge,
-  attrs: computed(() => {
-    return {
-      onConfirm() {
-        closeTable()
-      },
-    }
-  }),
-})
-
-const selectSection = ref(0)
 
 const sectionList = [
   {
@@ -65,28 +52,63 @@ const sectionList = [
   },
 ]
 
+const store = useReservation()
+
+const { open: openTable, close: closeTable } = useModal({
+  component: ModalAge,
+  attrs: computed(() => {
+    return {
+      onConfirm() {
+        closeTable()
+      },
+    }
+  }),
+})
+
+const selectSection = ref(0)
+
 const currentLayout = computed(() =>
   MapLayout.fromJson(mapList[selectSection.value])
 )
 
-onMounted(async () => {
-  const getDate = store.selectedDate.date
-    ? dayjs(store.selectedDate.date).format("YYYY-MM-DD")
-    : dayjs().format("YYYY-MM-DD")
+const chooseTable = (table: TableMap) => {
+  if (table.action === 2) {
+    selectSection.value = table.tableId
+  } else {
+    table.status = TABLE_MAP_STATUS.Choosen
+    console.log("table", table)
+    store.clickSection(table)
+    emit("confirm")
+  }
+}
 
+const getDate = store.selectedDate.date
+  ? dayjs(store.selectedDate.date).format("YYYY-MM-DD")
+  : dayjs().format("YYYY-MM-DD")
+
+const handleMapping = () => {
+  const layoutMapping = currentLayout.value.maps
+  layoutMapping.forEach((item) => {
+    const dataMapping = store.tables.find((x) => x.id === item.tableId)
+    item.table = dataMapping
+    item.status =
+      store.selectedSection.tableId === item.tableId
+        ? TABLE_MAP_STATUS.Choosen
+        : dataMapping?.status
+    item.layout = selectSection.value
+  })
+}
+
+onMounted(async () => {
   await store.getTable(BEACH_CLUB_OUTLET_ID, getDate)
+  handleMapping()
 })
 
 watch(
   () => selectSection.value,
-  (val) => {
+  async () => {
     if (selectSection.value !== 0) {
-      const cobaMapping = currentLayout.value
-      cobaMapping.maps.forEach((item) => {
-        const dataMapping = store.tables.find((x) => x.id === item.tableId)
-        item.table = dataMapping
-        item.status = dataMapping.status
-      })
+      handleMapping()
     }
   }
 )
@@ -313,7 +335,10 @@ watch(
           v-if="viewType === 'map'"
           class="map-body position-relative overflow-hidden"
         >
-          <ReservationMapView :layout="currentLayout" />
+          <ReservationMapView
+            :layout="currentLayout"
+            @choose-table="chooseTable"
+          />
           <!-- <img
             src="/img/reservation/img_reservation-map.jpg"
             class="img-fluid"

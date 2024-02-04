@@ -145,7 +145,6 @@ const handleSchedule = () => {
       ...getScheduleDay,
     }
   })
-  console.log("daysListSchedule", daysListSchedule.value)
 }
 
 const scheduleStatus = (data: any) => {
