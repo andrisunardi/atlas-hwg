@@ -45,3 +45,19 @@ export function snakeCase(inputString: string) {
 
   return inputString.replace(/\s+/g, "_").toLowerCase()
 }
+
+export function countWords(text: string) {
+  // Remove leading and trailing whitespaces
+  text = text.trim()
+
+  // Handle empty input
+  if (text === "") {
+    return 0
+  }
+
+  // Split the text into words using regular expression
+  var words = text.split(/\s+/)
+
+  // Count the number of words
+  return words.length
+}

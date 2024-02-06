@@ -4,7 +4,7 @@ import { VueTelInput } from "vue-tel-input"
 
 import { useVuelidate } from "@vuelidate/core"
 import { required, email } from "@vuelidate/validators"
-import { dataLayer } from "@/utils/Utils"
+import { countWords, dataLayer } from "@/utils/Utils"
 
 const { data, outlet_id } = defineProps({
   data: {
@@ -78,10 +78,6 @@ const submitForm = async () => {
       formData.message = ""
 
       v$.value.$reset()
-    } else {
-      useNuxtApp().$toast["error"](
-        "<b>OOPS! SOMETHING WENT WRONG.</b>\nPlease try again later."
-      )
     }
   } finally {
     submitting.value = false
@@ -105,7 +101,15 @@ const submitForm = async () => {
               :key="i"
             >
               <label>{{ item.label }}</label>
-              <p>{{ item.text }}</p>
+              <div>
+                <a
+                  :href="item.url"
+                  target="_blank"
+                  class="btn-link contact-link"
+                >
+                  {{ item.text }}
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -202,7 +206,7 @@ const submitForm = async () => {
                     type="textarea"
                     id="message"
                     name="message"
-                    placeholder="Message (e.g. I want to know the rate for private event"
+                    placeholder="Message (e.g. I want to know the rate for private event)"
                     rows="5"
                     :class="{ error: v$.message.$errors.length }"
                   />
@@ -215,6 +219,9 @@ const submitForm = async () => {
                       {{ error.$message }}
                     </span>
                   </div>
+                  <span class="font-size-12px"
+                    >Total Words: {{ countWords(formData.message) }}</span
+                  >
                 </div>
               </div>
               <div class="col-lg-12">
