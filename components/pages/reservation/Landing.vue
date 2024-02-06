@@ -12,9 +12,9 @@ import ReservationStep from "@/components/global/reservation-step.vue"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
 const store = useReservation()
-
 const [target, anim] = useScrollAnim("fadeInUp")
 
+// ==================== DEFINE MODAL ====================
 const { open: openDate, close: closeDate } = useModal({
   component: ModalDate,
   attrs: computed(() => {
@@ -56,6 +56,10 @@ const { open: openPackage, close: closePackage } = useModal({
     }
   }),
 })
+// ==================== DEFINE MODAL ====================
+
+// ==================== DEFINE STATE ====================
+const renderMenu = ref(false)
 
 const menuList = computed(() => [
   {
@@ -66,13 +70,15 @@ const menuList = computed(() => [
       ? "DATE"
       : "Max 7-day booking window from today",
     func: () => openDate(),
-    selected: store.selectedDate.date ? store.selectedDate : null,
+    selected: store.selectedDate,
+    active: store.dateActive,
   },
   {
     title: "Section",
     desc: "Pick your spot to enjoy the view & party",
     func: () => openSection(),
-    selected: store.selectedSection.tableId ? store.selectedSection : null,
+    selected: store.selectedSection,
+    active: store.sectionActive,
   },
   {
     title: "Package",
@@ -80,6 +86,7 @@ const menuList = computed(() => [
     func: () => openPackage(),
     selected: store.selectedPackage.id,
     isSectionSelected: !store.selectedSection.tableId,
+    active: store.packageActive,
   },
 ])
 
@@ -95,14 +102,19 @@ const nationalityOptions = [
   { value: "Indonesia", label: "Indonesia" },
   { value: "Singapore", label: "Singapore" },
 ]
+// ==================== DEFINE STATE ====================
 
+// ==================== DEFINE FUNCTION ====================
 const submitForm = () => {
   console.log("submit", formData.value)
 }
+// ==================== DEFINE FUNCTION ====================
 
-// onMounted(async () => {
-//   await store.getTable()
-// })
+// ==================== DEFINE LIFESYCLE ====================
+onMounted(() => {
+  renderMenu.value = true
+})
+// ==================== DEFINE LIFESYCLE ====================
 </script>
 
 <template>
@@ -129,12 +141,12 @@ const submitForm = () => {
         <div class="form-wrapper">
           <div class="row">
             <div class="col-lg-8">
-              <ul class="reservation-plan" :class="anim(4)">
+              <ul v-if="renderMenu" class="reservation-plan" :class="anim(4)">
                 <li
                   v-for="(item, i) in menuList"
                   class="plan-item"
                   :class="[
-                    item.selected ? 'active' : '',
+                    item.active,
                     item.isSectionSelected ? 'disabled' : '',
                   ]"
                   :key="i"
@@ -161,7 +173,7 @@ const submitForm = () => {
                   </div>
                   <div class="col-right">
                     <AntiButton
-                      v-if="item.title === 'Section' && item.selected"
+                      v-if="item.title === 'Section' && item.active"
                       variant="outline-primary"
                       class-name="btn-block"
                       @click="item.func"
