@@ -13,7 +13,16 @@ import {
 } from "@/data/navbar-list"
 import { dataLayer } from "@/utils/Utils"
 
+const { outlet_id } = defineProps({
+  outlet_id: {
+    type: Number,
+    required: true,
+  },
+})
+
+const _contact = useContact()
 const router = useRouter()
+const submitting = ref(false)
 
 const validationSchema = toTypedSchema(
   yup.object({
@@ -22,14 +31,34 @@ const validationSchema = toTypedSchema(
 )
 
 // Submit handler
-function onSubmit(values: object) {
+async function onSubmit(values: any, { resetForm }) {
   // Submit to API
   console.log(values)
+  submitting.value = true
+
+  try {
+    const postData = {
+      outlet_id: outlet_id,
+      email: values.email,
+    }
+
+    const submitForm = await _contact.handleNewsLetter(postData)
+
+    if (submitForm.status === 200) {
+      resetForm()
+      useNuxtApp().$toast["success"](
+        `<b>SUBSCRIBE SUCCESS!</b>\n${submitForm.message}`
+      )
+
+      window.dataLayer?.push({
+        event: "subscribe_newsletter",
+      })
+    }
+  } finally {
+    submitting.value = false
+  }
 
   // after integration done, need to move this datalayer into success state
-  window.dataLayer?.push({
-    event: "subscribe_newsletter",
-  })
 }
 
 function filteredFooterMenu() {
@@ -97,7 +126,9 @@ const clickLink = (data: any) => {
               placeholder="Input your email here"
             />
             <div class="btn-submit">
-              <AntiButton variant="" type="submit"> Submit </AntiButton>
+              <AntiButton variant="" type="submit" :disabled="submitting">
+                Submit
+              </AntiButton>
             </div>
           </Form>
         </div>

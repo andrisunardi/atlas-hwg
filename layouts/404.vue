@@ -5,7 +5,7 @@
     <div :class="loaderState ? 'd-none' : ''">
       <GlobalNavbar />
       <slot />
-      <GlobalFooter />
+      <GlobalFooter :outlet_id="BEACH_CLUB_OUTLET_ID" />
     </div>
     <ModalsContainer />
   </div>

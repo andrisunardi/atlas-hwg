@@ -12,6 +12,11 @@ interface SubmitData {
   message: string
 }
 
+interface SubscribeData {
+  outlet_id: number
+  email: string
+}
+
 export const useContact = defineStore("contact", {
   state: () => ({
     subjectList: <DisplaySubject[]>[],
@@ -56,6 +61,27 @@ export const useContact = defineStore("contact", {
 
         useNuxtApp().$toast["error"](
           `<b>OOPS! SOMETHING WENT WRONG.</b>\n${listError[0]}`
+        )
+        api.handleError(error)
+      }
+    },
+    async handleNewsLetter(params: SubscribeData) {
+      const api = useApi()
+      try {
+        const { data } = await api.post({
+          url: "/api/v1/newsletter/create",
+          params,
+        })
+
+        return data
+      } catch (error: any) {
+        const { outlet_id, email, data } = error.response.data
+
+        const listError = [...(email || []), ...(outlet_id || [])]
+        const getError = listError[0] || data?.message
+
+        useNuxtApp().$toast["error"](
+          `<b>OOPS! SOMETHING WENT WRONG.</b>\n${getError}`
         )
         api.handleError(error)
       }

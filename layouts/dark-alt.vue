@@ -5,7 +5,7 @@
     <div v-if="!loaderState">
       <GlobalNavbar navbarAlt />
       <slot />
-      <GlobalFooter />
+      <GlobalFooter :outlet_id="NIGHT_CLUB_OUTLET_ID" />
       <AntiButton
         variant="link"
         :class="['btn btn-whatsapp', waScroll ? 'show' : '']"
