@@ -34,6 +34,14 @@ export const useReservation = defineStore("reservation", {
     selectedSection: <TableMap>{},
     selectedPackage: {},
   }),
+  persist: {
+    storage: persistedState.sessionStorage,
+  },
+  getters: {
+    dateActive: (state) => (state.selectedDate.date ? "active" : ""),
+    sectionActive: (state) => (state.selectedSection.tableId ? "active" : ""),
+    packageActive: (state) => (state.selectedPackage.id ? "active" : ""),
+  },
   actions: {
     async getSchedule(outlet_id: number) {
       const api = useApi()

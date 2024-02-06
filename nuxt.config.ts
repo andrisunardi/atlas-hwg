@@ -6,7 +6,12 @@ export default defineNuxtConfig({
     "vue-final-modal/style.css",
   ],
   devtools: { enabled: true },
-  modules: ["@nuxt/image", "@nuxt/image-edge", "@pinia/nuxt"],
+  modules: [
+    "@nuxt/image",
+    "@nuxt/image-edge",
+    "@pinia/nuxt",
+    "@pinia-plugin-persistedstate/nuxt",
+  ],
   pinia: {
     autoImports: ["defineStore", ["defineStore", "definePiniaStore"]],
   },
