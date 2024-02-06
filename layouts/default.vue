@@ -5,7 +5,7 @@
     <div :class="loaderState ? 'd-none' : ''">
       <GlobalNavbar />
       <slot />
-      <GlobalFooter />
+      <GlobalFooter :outlet_id="BEACH_CLUB_OUTLET_ID" />
       <AntiButton
         variant="link"
         :class="['btn btn-whatsapp', waScroll ? 'show' : '']"
