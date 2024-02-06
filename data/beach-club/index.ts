@@ -309,7 +309,7 @@ export const homeAccessData = () => {
         text: "IDR150.000",
       },
       {
-        label: "FIRST DRINK CHARGE*",
+        label: "FIRST DRINK CHARGE**",
         text: "IDR250.000",
       },
     ],

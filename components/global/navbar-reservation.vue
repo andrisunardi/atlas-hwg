@@ -43,7 +43,7 @@ onClickOutside(dropdownRef, () => (dropdownCurrency.value = false))
 
 <template>
   <nav class="navbar-reservation">
-    <div class="container">
+    <div class="container-fluid">
       <div class="col-left">
         <img
           src="/img/navbar/img_navbar-primary.png"

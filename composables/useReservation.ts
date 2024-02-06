@@ -1,7 +1,5 @@
-import dayjs from "dayjs"
-import moment, { Moment } from "moment"
-
-import { Event } from "~/models/Event"
+import { TableMap } from "models/TableMap"
+import { Moment } from "moment"
 
 type EventDisplay = {
   img: string
@@ -9,47 +7,66 @@ type EventDisplay = {
   event_date: Moment
 }
 
+type BandDisplay = {
+  id: number
+  name: string
+  image_url: string
+}
+
+type ScheduleDisplay = {
+  outlet_id: number
+  date: string
+  reservation_available: boolean
+  walkin_available: boolean
+  is_on_event: boolean
+  is_reserved: boolean
+  cover_image: string
+  reservation_payment_type: number
+  bands: BandDisplay[]
+}
+
 export const useReservation = defineStore("reservation", {
   state: () => ({
     events: <EventDisplay[]>[],
+    schedule: <ScheduleDisplay[]>[],
     tables: [],
-    selectedDate: {},
-    selectedSection: {},
+    selectedDate: <ScheduleDisplay>{},
+    selectedSection: <TableMap>{},
     selectedPackage: {},
   }),
   actions: {
-    async getEventList() {
+    async getSchedule(outlet_id: number) {
       const api = useApi()
       try {
         const { data } = await api.get({
-          url: "/api/v1/relay/whats-ons/events/hot",
+          url: "/api/v1/relay/reservations/off-schedule",
+          params: {
+            outlet_id,
+          },
         })
-        const events: Event[] = data.map((item: any) => Event.fromJson(item))
-        const limitedEvents = events.slice(0, 4)
-
-        this.events = limitedEvents.map((item) => {
-          return {
-            img: item.imageUrl,
-            title: item.name,
-            event_date: item.event_date,
-          }
-        })
+        this.schedule = data.map((item: any) => ({
+          outlet_id: item.outlet_id,
+          date: item.date,
+          reservation_available: item.reservation_available,
+          walkin_available: item.walkin_available,
+          is_on_event: item.is_on_event,
+          is_reserved: item.is_reserved,
+          cover_image: item.cover_image,
+          reservation_payment_type: item.reservation_payment_type,
+          bands: item.bands,
+        }))
       } catch (error) {
         api.handleError(error)
       }
     },
-    async getTable() {
+    async getTable(outlet_id: number, date: string) {
       const api = useApi()
-
-      const date = dayjs().format("YYYY-MM-DD")
-      const time = dayjs().format("HH:MM")
 
       try {
         const { data } = await api.get({
           url: "/api/v1/relay/reservations/available-table",
           params: {
-            outlet_id: 76,
-            time,
+            outlet_id,
             date,
           },
         })

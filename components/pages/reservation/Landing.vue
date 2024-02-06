@@ -1,5 +1,6 @@
 <script setup>
 import { useModal } from "vue-final-modal"
+import dayjs from "dayjs"
 import vSelect from "vue-select"
 import { VueTelInput } from "vue-tel-input"
 
@@ -58,23 +59,27 @@ const { open: openPackage, close: closePackage } = useModal({
 
 const menuList = computed(() => [
   {
-    title: "Date",
-    desc: "Max 7-day booking window from today",
+    title: store.selectedDate.date
+      ? dayjs(store.selectedDate.date).format("ddd, DD MMM YYYY")
+      : "DATE",
+    desc: store.selectedDate.date
+      ? "DATE"
+      : "Max 7-day booking window from today",
     func: () => openDate(),
-    selected: store.selectedDate.date,
+    selected: store.selectedDate.date ? store.selectedDate : null,
   },
   {
     title: "Section",
     desc: "Pick your spot to enjoy the view & party",
     func: () => openSection(),
-    selected: store.selectedSection.id,
+    selected: store.selectedSection.tableId ? store.selectedSection : null,
   },
   {
     title: "Package",
     desc: "Pick the most suitable package for you",
     func: () => openPackage(),
     selected: store.selectedPackage.id,
-    isSectionSelected: !store.selectedSection.id,
+    isSectionSelected: !store.selectedSection.tableId,
   },
 ])
 
@@ -95,16 +100,16 @@ const submitForm = () => {
   console.log("submit", formData.value)
 }
 
-onMounted(async () => {
-  await store.getTable()
-})
+// onMounted(async () => {
+//   await store.getTable()
+// })
 </script>
 
 <template>
   <div>
     <section class="sc-reservation-landing" ref="target">
       <ReservationStep :active="0" :class="['d-md-none', anim(1)]" />
-      <div class="container">
+      <div class="container-fluid">
         <div class="row">
           <div class="col-lg-6">
             <h1 :class="['reservation-title mb-0', anim(1)]">
@@ -168,7 +173,7 @@ onMounted(async () => {
                       class-name="btn-block mt-0"
                       @click="item.func"
                     >
-                      {{ item.active ? `Edit` : `Choose ${item.title}` }}
+                      {{ item.selected ? `Edit` : `Choose ${item.title}` }}
                     </AntiButton>
                   </div>
                   <div class="info-section">
@@ -292,16 +297,25 @@ onMounted(async () => {
                       />
                       <p class="mb-0">Atlas Beach Club</p>
                     </div>
-                    <div class="place-time-item">
+                    <div v-if="store.selectedDate.date" class="place-time-item">
                       <img
                         src="/img/reservation/img_reservation-calendar.svg"
                         alt="calendar"
                         class="img-fluid"
                       />
-                      <p class="mb-0">Sun, 14 December 2023</p>
+                      <p class="mb-0">
+                        {{
+                          dayjs(store.selectedDate.date).format(
+                            "ddd, DD MMMM YYYY"
+                          )
+                        }}
+                      </p>
                     </div>
                   </div>
-                  <div class="booking-list mb-3">
+                  <div
+                    v-if="store.selectedSection.tableId"
+                    class="booking-list mb-3"
+                  >
                     <div class="booking-item">
                       <div class="col-left w-100">
                         <AntiImage
@@ -328,29 +342,31 @@ onMounted(async () => {
                       <p class="font-size-18px mb-0">IDR4.000.000</p>
                     </div>
                   </div>
-                  <div class="booking-total mb-3">
-                    <h5 class="font-weight-normal mb-0">Subtotal**</h5>
-                    <h4 class="mb-0 subtotal">IDR4.000.000</h4>
-                  </div>
-                  <div class="additional-info mb-3">
-                    <div class="info-wrapper">
-                      <i class="air ai-info-circle" />
-                      <div>
-                        <p class="mb-0 text-uppercase">
-                          YOU MAY GET 400 HWG POINTS FROM THIS BOOKING
-                        </p>
-                        <a href="/"> Learn MORE aBOUT HWG POINTS </a>
-                      </div>
+                  <div v-if="store.selectedSection.tableId">
+                    <div class="booking-total mb-3">
+                      <h5 class="font-weight-normal mb-0">Subtotal**</h5>
+                      <h4 class="mb-0 subtotal">IDR4.000.000</h4>
                     </div>
-                  </div>
-                  <hr class="my-4" />
-                  <div class="booking-total mb-1">
-                    <h5 class="font-weight-normal mb-0">Down Payment</h5>
-                    <h4 class="mb-0">IDR2.000.000</h4>
-                  </div>
-                  <div class="info">
-                    <p class="mb-0">*Minimum charge/spending</p>
-                    <p class="mb-0">**Before 10% service fee and 10% tax</p>
+                    <!-- <div class="additional-info mb-3">
+                      <div class="info-wrapper">
+                        <i class="air ai-info-circle" />
+                        <div>
+                          <p class="mb-0 text-uppercase">
+                            YOU MAY GET 400 HWG POINTS FROM THIS BOOKING
+                          </p>
+                          <a href="/"> Learn MORE aBOUT HWG POINTS </a>
+                        </div>
+                      </div>
+                    </div> -->
+                    <hr class="my-4" />
+                    <div class="booking-total mb-1">
+                      <h5 class="font-weight-normal mb-0">Down Payment</h5>
+                      <h4 class="mb-0">IDR2.000.000</h4>
+                    </div>
+                    <div class="info">
+                      <p class="mb-0">*Minimum charge/spending</p>
+                      <p class="mb-0">**Before 10% service fee and 10% tax</p>
+                    </div>
                   </div>
                 </div>
               </div>

@@ -26,6 +26,12 @@ const dataLayer = () => {
     content_price: selectedHotel.price,
   })
 }
+
+const handleRouter = (url: string) => {
+  emit("confirm")
+  dataLayer()
+  router.push(url)
+}
 </script>
 
 <template>
@@ -48,7 +54,7 @@ const dataLayer = () => {
         class="img-fluid img-gfx"
         alt="gfx"
       />
-      <div class="container h-100 py-main">
+      <div class="container h-100">
         <div class="row row-5 h-100">
           <div class="col-md-5 col-left">
             <AntiRatioImage
@@ -60,9 +66,19 @@ const dataLayer = () => {
           </div>
           <div class="col-md-7 col-right">
             <h2 class="events-title mb-0">{{ selectedHotel.title }}</h2>
-            <div class="date-wrapper">
-              <h4 class="date">IDR{{ formatPrice(selectedHotel.price) }}</h4>
+            <div class="row row-0 header-content">
+              <div v-if="selectedHotel.price" class="col-6">
+                <span>Price</span>
+                <p class="mb-0">IDR{{ formatPrice(selectedHotel.price) }}</p>
+              </div>
+              <div v-if="selectedHotel.max_capacity" class="col-6">
+                <span>Up To</span>
+                <p class="mb-0">{{ selectedHotel.max_capacity }} Persons</p>
+              </div>
             </div>
+            <!-- <div class="date-wrapper">
+              <h4 class="date">IDR{{ formatPrice(selectedHotel.price) }}</h4>
+            </div> -->
             <div class="body-wrapper">
               <!-- <div v-html="selectedHotel.description" /> -->
               <div class="atlas-switch-wrapper">
@@ -109,8 +125,7 @@ const dataLayer = () => {
               <AntiButton
                 variant="primary"
                 class="btn-block mb-3"
-                @click="dataLayer"
-                link="/beach-club/contact-us"
+                @click="handleRouter('/beach-club/contact-us')"
               >
                 Book Now
               </AntiButton>

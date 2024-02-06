@@ -44,7 +44,19 @@ export const useContact = defineStore("contact", {
         })
 
         return data
-      } catch (error) {
+      } catch (error: any) {
+        const { name, phone, email, contact_subject_id } = error.response.data
+
+        const listError = [
+          ...(name || []),
+          ...(phone || []),
+          ...(email || []),
+          ...(contact_subject_id || []),
+        ]
+
+        useNuxtApp().$toast["error"](
+          `<b>OOPS! SOMETHING WENT WRONG.</b>\n${listError[0]}`
+        )
         api.handleError(error)
       }
     },

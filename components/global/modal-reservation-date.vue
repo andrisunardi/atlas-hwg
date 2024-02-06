@@ -8,10 +8,14 @@ import { VueFinalModal } from "vue-final-modal"
 dayjs.extend(weekday)
 dayjs.extend(weekOfYear)
 
+const store = useReservation()
+
 const emit = defineEmits<{
   (e: "confirm"): void
   (e: "select"): void
 }>()
+
+const daysListSchedule = ref<any>([])
 
 const colorList = [
   {
@@ -108,7 +112,7 @@ const currentDaysList = computed(() => [
   ...nextMonthDays.value,
 ])
 
-const currentWeekList = computed(() => groupArray(currentDaysList.value, 7))
+const currentWeekList = computed(() => groupArray(daysListSchedule.value, 7))
 
 const groupArray = (arr: any, groupSize: number) => {
   let result = []
@@ -133,9 +137,40 @@ const selectNext = () => {
   selectedDate.value = newSelectedDate
 }
 
+const handleSchedule = () => {
+  daysListSchedule.value = currentDaysList.value.map((item: any) => {
+    const getScheduleDay = store.schedule.find((x) => x.date === item.date)
+    return {
+      ...item,
+      ...getScheduleDay,
+    }
+  })
+}
+
+const scheduleStatus = (data: any) => {
+  const { reservation_available, walkin_available, is_on_event } = data
+
+  if (is_on_event) return "available"
+  else if (!reservation_available && walkin_available) return "walk-in"
+  else if (!reservation_available && !walkin_available) return "unavailable"
+  else return ""
+}
+
 const handleSelect = (data: any) => {
   emit("select", data)
 }
+
+onMounted(async () => {
+  await store.getSchedule(BEACH_CLUB_OUTLET_ID)
+  handleSchedule()
+})
+
+watch(
+  () => selectedDate.value,
+  (val) => {
+    handleSchedule()
+  }
+)
 </script>
 
 <template>
@@ -175,6 +210,13 @@ const handleSelect = (data: any) => {
             </AntiButton>
           </div>
           <div class="calendar-body">
+            <div v-if="currentWeekList.length <= 0" class="img-wrapper">
+              <img
+                src="/img/navbar/img_navbar-primary.svg"
+                class="img-fluid img-loading"
+                alt="logo"
+              />
+            </div>
             <table>
               <thead>
                 <tr>
@@ -188,16 +230,16 @@ const handleSelect = (data: any) => {
                       class="date-wrapper"
                       :class="[
                         item2.isCurrentMonth ? '' : 'd-none',
-                        i === 1 && j === 5 ? 'available' : '',
-                        i === 2 && j === 1 ? 'walk-in' : '',
-                        i === 1 && j === 3 ? 'running-low' : '',
+                        scheduleStatus(item2),
                       ]"
                       @click="handleSelect(item2)"
                     >
                       <span class="date-number">
                         {{ dayjs(item2.date).format("D") }}
                       </span>
-                      <!-- <span class="date-text">Alan Walker</span> -->
+                      <span v-if="item2.bands" class="date-text">
+                        {{ item2.bands[0]?.name }}
+                      </span>
                     </div>
                   </td>
                 </tr>

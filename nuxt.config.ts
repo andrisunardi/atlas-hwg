@@ -15,6 +15,7 @@ export default defineNuxtConfig({
     enviroment: "DEVELOPMENT",
     public: {
       baseUrl: "https://dev-panelcustomer-atlas.holywings.id",
+      // baseUrl: "https://customer.atlasbeachfest.com",
     },
   },
   image: {
