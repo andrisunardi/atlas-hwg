@@ -9,6 +9,7 @@ import ModalSection from "@/components/global/modal-reservation-section.vue"
 import ModalPackage from "@/components/global/modal-reservation-package.vue"
 import ReservationStep from "@/components/global/reservation-step.vue"
 
+import { currencyConverter } from "~/utils/Utils"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
 const store = useReservation()
@@ -60,6 +61,7 @@ const { open: openPackage, close: closePackage } = useModal({
 
 // ==================== DEFINE STATE ====================
 const renderMenu = ref(false)
+const selectedSection = store.selectedSection
 
 const menuList = computed(() => [
   {
@@ -74,8 +76,12 @@ const menuList = computed(() => [
     active: store.dateActive,
   },
   {
-    title: "Section",
-    desc: "Pick your spot to enjoy the view & party",
+    title: store.selectedSection.tableId
+      ? store.selectedSection.table.category.name
+      : "Section",
+    desc: store.selectedSection.tableId
+      ? store.selectedSection.layout.text.toUpperCase()
+      : "Pick your spot to enjoy the view & party",
     func: () => openSection(),
     selected: store.selectedSection,
     active: store.sectionActive,
@@ -90,12 +96,13 @@ const menuList = computed(() => [
   },
 ])
 
+const currentForm = store.formData
 const formData = ref({
-  name: "",
-  mobileNumber: "",
-  email: "",
-  nationality: "",
-  message: "",
+  name: currentForm.name || "",
+  mobileNumber: currentForm.mobileNumber || "",
+  email: currentForm.email || "",
+  nationality: currentForm.nationality || "",
+  message: currentForm.message || "",
 })
 
 const nationalityOptions = [
@@ -106,13 +113,15 @@ const nationalityOptions = [
 
 // ==================== DEFINE FUNCTION ====================
 const submitForm = () => {
-  console.log("submit", formData.value)
+  store.submitForm(formData.value)
 }
 // ==================== DEFINE FUNCTION ====================
 
 // ==================== DEFINE LIFESYCLE ====================
 onMounted(() => {
   renderMenu.value = true
+
+  console.log("selectedSection", selectedSection)
 })
 // ==================== DEFINE LIFESYCLE ====================
 </script>
@@ -164,7 +173,15 @@ onMounted(() => {
                     </div>
                     <div class="row">
                       <div class="col-12 title-col">
-                        <h4 class="mb-0 text-uppercase">{{ item.title }}</h4>
+                        <h4 class="mb-0 text-uppercase">
+                          {{ item.title }}
+                        </h4>
+                        <span
+                          v-if="item.selected?.table?.name"
+                          class="table-id"
+                        >
+                          {{ item.selected?.table?.name }}
+                        </span>
                       </div>
                       <div class="col-12">
                         <p class="mb-0">{{ item.desc }}</p>
@@ -173,7 +190,7 @@ onMounted(() => {
                   </div>
                   <div class="col-right">
                     <AntiButton
-                      v-if="item.title === 'Section' && item.active"
+                      v-if="item.active === 'active table'"
                       variant="outline-primary"
                       class-name="btn-block"
                       @click="item.func"
@@ -324,10 +341,7 @@ onMounted(() => {
                       </p>
                     </div>
                   </div>
-                  <div
-                    v-if="store.selectedSection.tableId"
-                    class="booking-list mb-3"
-                  >
+                  <div v-if="selectedSection.tableId" class="booking-list mb-3">
                     <div class="booking-item">
                       <div class="col-left w-100">
                         <AntiImage
@@ -336,14 +350,28 @@ onMounted(() => {
                           alt="image"
                         />
                         <div class="body-wrapper w-100">
-                          <p class="font-size-14px mb-1">
-                            MID SECTION (FOR 4 PEOPLE)
+                          <p class="font-size-14px text-uppercase mb-1">
+                            {{ selectedSection.layout.text }} (FOR
+                            {{
+                              selectedSection.table.category.maximum_capacity
+                            }}
+                            PEOPLE)
                           </p>
-                          <h5 class="mb-1">Regular B (MS-14)</h5>
-                          <h5 class="mb-1">Silver Package</h5>
+                          <h5 class="mb-1">
+                            {{ selectedSection.table?.category?.name }}
+                            <span v-if="selectedSection.table?.name">
+                              ({{ selectedSection.table?.name }})
+                            </span>
+                          </h5>
+                          <h5 class="mb-1">Silver Package (belum ada)</h5>
                           <div class="w-100 d-flex justify-content-between">
                             <p class="font-size-14px mb-0 d-md-none">
-                              IDR4.000.000
+                              {{
+                                currencyConverter(
+                                  selectedSection.table?.down_payment,
+                                  store.currency
+                                )
+                              }}
                             </p>
                           </div>
                         </div>
@@ -351,13 +379,27 @@ onMounted(() => {
                     </div>
                     <div class="d-flex w-100 justify-content-between">
                       <p class="font-size-14px mb-0">x1</p>
-                      <p class="font-size-18px mb-0">IDR4.000.000</p>
+                      <p class="font-size-18px mb-0">
+                        {{
+                          currencyConverter(
+                            selectedSection.table?.down_payment,
+                            store.currency
+                          )
+                        }}
+                      </p>
                     </div>
                   </div>
                   <div v-if="store.selectedSection.tableId">
                     <div class="booking-total mb-3">
                       <h5 class="font-weight-normal mb-0">Subtotal**</h5>
-                      <h4 class="mb-0 subtotal">IDR4.000.000</h4>
+                      <h4 class="mb-0 subtotal">
+                        {{
+                          currencyConverter(
+                            selectedSection.table?.down_payment,
+                            store.currency
+                          )
+                        }}
+                      </h4>
                     </div>
                     <!-- <div class="additional-info mb-3">
                       <div class="info-wrapper">
@@ -373,7 +415,14 @@ onMounted(() => {
                     <hr class="my-4" />
                     <div class="booking-total mb-1">
                       <h5 class="font-weight-normal mb-0">Down Payment</h5>
-                      <h4 class="mb-0">IDR2.000.000</h4>
+                      <h4 class="mb-0">
+                        {{
+                          currencyConverter(
+                            selectedSection.table?.down_payment,
+                            store.currency
+                          )
+                        }}
+                      </h4>
                     </div>
                     <div class="info">
                       <p class="mb-0">*Minimum charge/spending</p>
@@ -387,11 +436,30 @@ onMounted(() => {
                   <div class="row">
                     <div class="col-7">
                       <p class="mb-1">Down Payment</p>
-                      <h4>IDR2.000.000</h4>
-                      <p class="font-size-12px mb-0">Subtotal IDR4.000.000</p>
+                      <h4>
+                        {{
+                          currencyConverter(
+                            selectedSection.table?.down_payment,
+                            store.currency
+                          )
+                        }}
+                      </h4>
+                      <p class="font-size-12px mb-0">
+                        Subtotal
+                        {{
+                          currencyConverter(
+                            selectedSection.table?.down_payment,
+                            store.currency
+                          )
+                        }}
+                      </p>
                     </div>
                     <div class="col-5 col-right">
-                      <AntiButton variant="primary" class-name="btn-block">
+                      <AntiButton
+                        variant="primary"
+                        class-name="btn-block"
+                        @click="submitForm"
+                      >
                         Check Out
                       </AntiButton>
                     </div>

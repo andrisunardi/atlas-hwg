@@ -1,4 +1,5 @@
 import { Moment } from "moment"
+import { CURRENCY_LIST } from "./Types"
 
 export function isProduction() {
   const config = useRuntimeConfig()
@@ -30,10 +31,6 @@ export function getEventSlug(title: string, date: Moment) {
   return `${eventName}-${eventDate}-at-atlas-beach-fest`
 }
 
-export function formatPrice(value: number | string) {
-  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
-}
-
 export function dataLayer(data: object) {
   if (window.dataLayer) window.dataLayer.push(data)
 }
@@ -60,4 +57,15 @@ export function countWords(text: string) {
 
   // Count the number of words
   return words.length
+}
+
+export function formatPrice(value: number | string) {
+  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+}
+
+export function currencyConverter(value: number, currency: string) {
+  const selectCurrency: any = CURRENCY_LIST.find((x) => x.currency === currency)
+  const newValue = value * selectCurrency.rate
+
+  return `${selectCurrency.currency} ${formatPrice(newValue)}`
 }

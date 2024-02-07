@@ -122,6 +122,17 @@
           }
           .title-col {
             order: 13;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            .table-id {
+              color: var(--white);
+              font-weight: normal;
+              font-size: 12px;
+              border: 1px solid var(--white);
+              padding: 0.25rem;
+              border-radius: 4px;
+            }
           }
         }
         .menu-asset {
