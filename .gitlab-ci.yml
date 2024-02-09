@@ -21,15 +21,6 @@ Pull:
   only:
     - release
 
-Install_Module:
-  stage: Install Module 
-  script:
-    - ssh $DEPLOY_USER@$DEPLOY_SERVER "cd $DEPLOY_PATH && sudo npm i"
-  environment:
-    name: staging
-  only:
-    - release
-
 Build:
   stage: Build
   script:
