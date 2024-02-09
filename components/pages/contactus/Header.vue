@@ -219,9 +219,9 @@ const submitForm = async () => {
                       {{ error.$message }}
                     </span>
                   </div>
-                  <span class="font-size-12px"
-                    >Total Words: {{ countWords(formData.message) }}</span
-                  >
+                  <span class="font-size-12px">
+                    Total characters: {{ formData.message.length }}
+                  </span>
                 </div>
               </div>
               <div class="col-lg-12">

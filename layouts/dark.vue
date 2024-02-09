@@ -9,7 +9,7 @@
       <AntiButton
         variant="link"
         :class="['btn btn-whatsapp', waScroll ? 'show' : '']"
-        link="https://wa.me/+6281119082168"
+        link="https://wa.me/6281119171168"
         target="_blank"
       >
         <img src="/img/common/img_icon-wa.svg" class="img-fluid" alt="wa" />

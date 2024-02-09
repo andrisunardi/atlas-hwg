@@ -132,7 +132,7 @@ export const beachClubSocial = [
   {
     name: "whatsapp",
     img: "/img/social/img_social-whatsapp-white.svg",
-    link: "https://wa.me/+6281119082168",
+    link: "https://api.whatsapp.com/send?fbclid=PAAaaSUYuChoj1zFQ38F5ZVeYebmoBh8Zf5PxCvvfGY9wGzOa0s4Ykyp22kmo_aem_Abzfd1qPBBF33tFX-jU1EZ2pvVaYTZUkIRCdp3ujEOgf68AYLOF-jTr-pYwQMnfH5cI&phone=6281119082168",
     datalayer: {
       event: "click_social",
       platform_name: "Whatsapp - Atlas Beach Club",
@@ -171,7 +171,7 @@ export const superClubSocial = [
   {
     name: "whatsapp",
     img: "/img/social/img_social-whatsapp-white.svg",
-    link: "https://wa.me/+6281119082168",
+    link: "https://wa.me/6281119171168",
     datalayer: {
       event: "click_social",
       platform_name: "Whatsapp - Atlas Super Club",

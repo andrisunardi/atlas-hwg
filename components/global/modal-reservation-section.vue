@@ -7,6 +7,7 @@ import mapList from "@/utils/layout/production"
 
 import { MapLayout } from "@/models/MapLayout"
 import { TableMap } from "~~/models/TableMap"
+import { SECTION_LIST } from "@/utils/Types"
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -14,43 +15,6 @@ const emit = defineEmits<{
 
 const openFilter = ref(false)
 const viewType = ref("card")
-
-const handleEmptyFunc = () => {}
-
-const sectionList = [
-  {
-    value: 0,
-    text: "All Section",
-  },
-  {
-    value: 1,
-    text: "Left Section",
-  },
-  {
-    value: 2,
-    text: "Mid Section",
-  },
-  {
-    value: 3,
-    text: "Backstage",
-  },
-  {
-    value: 4,
-    text: "VVIP",
-  },
-  {
-    value: 5,
-    text: "Right Section",
-  },
-  {
-    value: 7,
-    text: "Sliding Pool",
-  },
-  {
-    value: 8,
-    text: "Poolbar Section",
-  },
-]
 
 const store = useReservation()
 
@@ -65,26 +29,27 @@ const { open: openTable, close: closeTable } = useModal({
   }),
 })
 
-const selectSection = ref(0)
+const selectSection = ref(SECTION_LIST[0])
 
 const currentLayout = computed(() =>
-  MapLayout.fromJson(mapList[selectSection.value])
+  MapLayout.fromJson(mapList[selectSection.value.value])
 )
-
-const chooseTable = (table: TableMap) => {
-  if (table.action === 2) {
-    selectSection.value = table.tableId
-  } else {
-    table.status = TABLE_MAP_STATUS.Choosen
-    console.log("table", table)
-    store.clickSection(table)
-    emit("confirm")
-  }
-}
 
 const getDate = store.selectedDate.date
   ? dayjs(store.selectedDate.date).format("YYYY-MM-DD")
   : dayjs().format("YYYY-MM-DD")
+
+const handleEmptyFunc = () => {}
+
+const chooseTable = (table: TableMap) => {
+  if (table.action === 2) {
+    selectSection.value.value = table.tableId
+  } else {
+    table.status = TABLE_MAP_STATUS.Choosen
+    store.clickSection(table)
+    emit("confirm")
+  }
+}
 
 const handleMapping = () => {
   const layoutMapping = currentLayout.value.maps
@@ -105,9 +70,9 @@ onMounted(async () => {
 })
 
 watch(
-  () => selectSection.value,
+  () => selectSection.value.value,
   async () => {
-    if (selectSection.value !== 0) {
+    if (selectSection.value.value !== 0) {
       handleMapping()
     }
   }
@@ -264,12 +229,12 @@ watch(
       <div class="container">
         <ul class="section-list">
           <li
-            v-for="(item, i) in sectionList"
+            v-for="(item, i) in SECTION_LIST"
             :class="[
               'section-item',
-              item.value === selectSection ? 'active' : '',
+              item.value === selectSection.value ? 'active' : '',
             ]"
-            @click="() => (selectSection = item.value)"
+            @click="() => (selectSection = item)"
             :key="i"
           >
             {{ item.text }}

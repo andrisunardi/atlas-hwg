@@ -25,6 +25,14 @@ type ScheduleDisplay = {
   bands: BandDisplay[]
 }
 
+type FormDisplay = {
+  name: string
+  mobileNumber: string
+  email: string
+  nationality: any
+  message: string
+}
+
 export const useReservation = defineStore("reservation", {
   state: () => ({
     events: <EventDisplay[]>[],
@@ -33,13 +41,16 @@ export const useReservation = defineStore("reservation", {
     selectedDate: <ScheduleDisplay>{},
     selectedSection: <TableMap>{},
     selectedPackage: {},
+    formData: <FormDisplay>{},
+    currency: "IDR",
   }),
   persist: {
     storage: persistedState.sessionStorage,
   },
   getters: {
     dateActive: (state) => (state.selectedDate.date ? "active" : ""),
-    sectionActive: (state) => (state.selectedSection.tableId ? "active" : ""),
+    sectionActive: (state) =>
+      state.selectedSection.tableId ? "active table" : "",
     packageActive: (state) => (state.selectedPackage.id ? "active" : ""),
   },
   actions: {
@@ -84,6 +95,9 @@ export const useReservation = defineStore("reservation", {
         api.handleError(error)
       }
     },
+    submitForm(postData: FormDisplay) {
+      this.formData = postData
+    },
     clickDate(item: any) {
       this.selectedDate = item
     },
@@ -92,6 +106,9 @@ export const useReservation = defineStore("reservation", {
     },
     clickPackage(item: any) {
       this.selectedPackage = item
+    },
+    setCurrency(item: string) {
+      this.currency = item
     },
   },
 })

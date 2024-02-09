@@ -12,7 +12,7 @@ export class TableMap {
     public table: Table | null = null,
     public action: number = MapAction.POPUP,
     public area?: string | null,
-    public layout?: number | null
+    public layout?: any | null
   ) {
     this.STATUS = TABLE_MAP_STATUS
   }

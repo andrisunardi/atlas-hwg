@@ -1,6 +1,14 @@
 <script setup>
 import { onClickOutside } from "@vueuse/core"
+import { CURRENCY_LIST } from "@/utils/Types"
 
+const _controller = useReservation()
+
+const currentCurrency = computed(() =>
+  CURRENCY_LIST.find((x) => x.currency === _controller.currency)
+)
+
+const renderCurrency = ref(false)
 const dropdownRef = ref(null)
 const dropdownCurrency = ref(false)
 
@@ -19,24 +27,17 @@ const navList = [
   },
 ]
 
-const currencies = [
-  {
-    title: "IDR",
-    flag: "/img/reservation/flags/id.svg",
-  },
-  {
-    title: "USD",
-    flag: "/img/reservation/flags/us.svg",
-  },
-  {
-    title: "EUR",
-    flag: "/img/reservation/flags/eu.svg",
-  },
-]
-
 function toggleDropdownCurrency() {
   dropdownCurrency.value = !dropdownCurrency.value
 }
+
+function handleCurrency(data) {
+  _controller.setCurrency(data)
+}
+
+onMounted(() => {
+  renderCurrency.value = true
+})
 
 onClickOutside(dropdownRef, () => (dropdownCurrency.value = false))
 </script>
@@ -58,7 +59,11 @@ onClickOutside(dropdownRef, () => (dropdownCurrency.value = false))
               {{ item.title }}
             </AntiButton>
           </li>
-          <li class="nav-item d-flex align-items-center" ref="dropdownRef">
+          <li
+            v-if="renderCurrency"
+            class="nav-item d-flex align-items-center"
+            ref="dropdownRef"
+          >
             <span class="font-weight-bold nav-button mr-2"> Currency </span>
             <button
               class="currency-wrapper"
@@ -66,24 +71,21 @@ onClickOutside(dropdownRef, () => (dropdownCurrency.value = false))
               @click="toggleDropdownCurrency"
             >
               <div class="col-left">
-                <img
-                  src="/img/reservation/flags/id.svg"
-                  class="img-fluid"
-                  alt="IDR"
-                />
+                <img :src="currentCurrency.flag" class="img-fluid" alt="IDR" />
               </div>
-              <span>IDR</span>
+              <span>{{ currentCurrency.currency }}</span>
               <div class="arrow-down" />
               <ul class="currency-dropdown">
                 <li
-                  v-for="(item, i) in currencies"
+                  v-for="(item, i) in CURRENCY_LIST"
                   class="currency-item"
+                  @click="handleCurrency(item.currency)"
                   :key="i"
                 >
                   <div class="col-left">
                     <img :src="item.flag" class="img-fluid" :alt="item.title" />
                   </div>
-                  <span>{{ item.title }}</span>
+                  <span>{{ item.currency }}</span>
                 </li>
               </ul>
             </button>
