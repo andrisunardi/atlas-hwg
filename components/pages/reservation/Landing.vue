@@ -202,7 +202,7 @@ onMounted(() => {
                       class-name="btn-block mt-0"
                       @click="item.func"
                     >
-                      {{ item.selected ? `Edit` : `Choose ${item.title}` }}
+                      {{ item.active ? `Edit` : `Choose ${item.title}` }}
                     </AntiButton>
                   </div>
                   <div class="info-section">

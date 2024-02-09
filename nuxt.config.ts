@@ -12,9 +12,6 @@ export default defineNuxtConfig({
     "@pinia/nuxt",
     "@pinia-plugin-persistedstate/nuxt",
   ],
-  pinia: {
-    autoImports: ["defineStore", ["defineStore", "definePiniaStore"]],
-  },
   runtimeConfig: {
     version: "0.9.0",
     enviroment: "DEVELOPMENT",

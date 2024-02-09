@@ -44,9 +44,9 @@ export const useReservation = defineStore("reservation", {
     formData: <FormDisplay>{},
     currency: "IDR",
   }),
-  persist: {
-    storage: persistedState.sessionStorage,
-  },
+  // persist: {
+  //   storage: persistedState.sessionStorage,
+  // },
   getters: {
     dateActive: (state) => (state.selectedDate.date ? "active" : ""),
     sectionActive: (state) =>
