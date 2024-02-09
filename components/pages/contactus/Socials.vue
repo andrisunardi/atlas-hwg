@@ -26,9 +26,9 @@ const { data } = defineProps({
                 <h6 class="item-title mb-0">{{ item.title }}</h6>
                 <AntiButton
                   variant="link"
-                  class-name="item-text mb-0"
+                  class-name="item-text text-lowercase mb-0"
                   target="_blank"
-                  link="https://instagram.com/atlasbeachfest"
+                  :link="item.link"
                 >
                   {{ item.username }}
                 </AntiButton>

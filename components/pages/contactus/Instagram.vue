@@ -4,13 +4,6 @@ import { Autoplay } from "swiper/modules"
 
 import "swiper/css"
 
-const instagramDummy = [
-  "/img/contact-us/img_contactus-instagram-1.jpg",
-  "/img/contact-us/img_contactus-instagram-2.jpg",
-  "/img/contact-us/img_contactus-instagram-3.jpg",
-  "/img/contact-us/img_contactus-instagram-4.jpg",
-]
-
 const { data } = defineProps({
   data: {
     type: Object,
@@ -24,7 +17,9 @@ const { data } = defineProps({
     <div class="container">
       <div class="instagram-header mb-3">
         <p class="font-weight-normal mb-0">FOLLOW OUR INSTAGRAM</p>
-        <h2 class="h1 instagram-username mb-0">{{ data.username }}</h2>
+        <a :href="data.link" target="_blank">
+          <h2 class="h1 instagram-username mb-0">{{ data.username }}</h2>
+        </a>
       </div>
       <swiper
         :slides-per-view="1.15"

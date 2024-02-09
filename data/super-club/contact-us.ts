@@ -31,7 +31,8 @@ export const contactUsLocationData = () => {
 
 export const contactUsInstagramData = () => {
   return {
-    username: "@ATLASBEACHFEST",
+    username: "@atlassuperclub",
+    link: "https://www.instagram.com/atlassuperclub/",
     gallery: [
       "/img/contact-us/img_contactus-instagram-1.jpg",
       "/img/contact-us/img_contactus-instagram-2.jpg",
@@ -46,18 +47,15 @@ export const contactUsListData = () => {
     list: [
       {
         title: "Facebook",
-        username: "/atlasbeachfest",
+        username: "/atlassuperclub",
+        link: "https://www.facebook.com/people/Atlas-Super-Club/100088709696030/?refid=13",
         icon: "facebook",
       },
       {
         title: "Whatsapp",
-        username: "+62 8111 9088 2168",
+        username: "+6281119171168",
+        link: "https://wa.me/6281119171168",
         icon: "whatsapp",
-      },
-      {
-        title: "Line",
-        username: "@atlasbeachfest",
-        icon: "line",
       },
     ],
   }

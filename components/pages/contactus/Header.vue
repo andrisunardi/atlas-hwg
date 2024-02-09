@@ -3,7 +3,7 @@ import vSelect from "vue-select"
 import { VueTelInput } from "vue-tel-input"
 
 import { useVuelidate } from "@vuelidate/core"
-import { required, email } from "@vuelidate/validators"
+import { required, email, maxLength } from "@vuelidate/validators"
 import { countWords, dataLayer } from "@/utils/Utils"
 
 const { data, outlet_id } = defineProps({
@@ -36,7 +36,7 @@ const rules = {
   mobileNumber: { required },
   email: { required, email },
   subject: { required },
-  message: { required },
+  message: { required, maxLength: maxLength(1000) },
 }
 
 const v$ = useVuelidate(rules, formData)
