@@ -1,5 +1,7 @@
-import { TableMap } from "models/TableMap"
 import { Moment } from "moment"
+
+import { TableMap } from "models/TableMap"
+import { MapAction } from "@/utils/TableLayoutTypes"
 
 type EventDisplay = {
   img: string
@@ -39,13 +41,24 @@ type NationalityDisplay = {
   id: number
 }
 
+type SectionDisplay = {
+  tableId: number
+  coordinates: [number]
+  shape: string
+  status: number
+  table: any
+  action: number
+  area?: string | null
+  layout?: any | null
+}
+
 export const useReservation = defineStore("reservation", {
   state: () => ({
     events: <EventDisplay[]>[],
     schedule: <ScheduleDisplay[]>[],
     tables: [],
     selectedDate: <ScheduleDisplay>{},
-    selectedSection: <TableMap>{},
+    selectedSection: <SectionDisplay>{},
     selectedPackage: {},
     formData: <FormDisplay>{},
     currency: "IDR",
