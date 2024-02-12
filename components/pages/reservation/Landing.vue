@@ -44,7 +44,6 @@ const { open: openSection, close: closeSection } = useModal({
       },
       onSelect(val) {
         store.clickSection(val)
-
         closeSection()
       },
     }
@@ -65,7 +64,6 @@ const { open: openPackage, close: closePackage } = useModal({
 
 // ==================== DEFINE STATE ====================
 const renderMenu = ref(false)
-const selectedSection = store.selectedSection
 
 const menuList = computed(() => [
   {
@@ -142,7 +140,7 @@ onMounted(async () => {
 
 <template>
   <div>
-    <section class="sc-reservation-landing" ref="target">
+    <section v-if="renderMenu" class="sc-reservation-landing" ref="target">
       <ReservationStep :active="0" :class="['d-md-none', anim(1)]" />
       <div class="container-fluid">
         <div class="row">
@@ -164,7 +162,7 @@ onMounted(async () => {
         <div class="form-wrapper">
           <div class="row">
             <div class="col-lg-8">
-              <ul v-if="renderMenu" class="reservation-plan" :class="anim(4)">
+              <ul class="reservation-plan" :class="anim(4)">
                 <li
                   v-for="(item, i) in menuList"
                   class="plan-item"
@@ -394,7 +392,10 @@ onMounted(async () => {
                       </p>
                     </div>
                   </div>
-                  <div v-if="selectedSection.tableId" class="booking-list mb-3">
+                  <div
+                    v-if="store.selectedSection.tableId"
+                    class="booking-list mb-3"
+                  >
                     <div class="booking-item">
                       <div class="col-left w-100">
                         <AntiImage
@@ -404,16 +405,17 @@ onMounted(async () => {
                         />
                         <div class="body-wrapper w-100">
                           <p class="font-size-14px text-uppercase mb-1">
-                            {{ selectedSection.layout.text }} (FOR
+                            {{ store.selectedSection.layout.text }} (FOR
                             {{
-                              selectedSection.table.category.maximum_capacity
+                              store.selectedSection.table.category
+                                .maximum_capacity
                             }}
                             PEOPLE)
                           </p>
                           <h5 class="mb-1">
-                            {{ selectedSection.table?.category?.name }}
-                            <span v-if="selectedSection.table?.name">
-                              ({{ selectedSection.table?.name }})
+                            {{ store.selectedSection.table?.category?.name }}
+                            <span v-if="store.selectedSection.table?.name">
+                              ({{ store.selectedSection.table?.name }})
                             </span>
                           </h5>
                           <h5 class="mb-1">Silver Package (belum ada)</h5>
@@ -421,7 +423,7 @@ onMounted(async () => {
                             <p class="font-size-14px mb-0 d-md-none">
                               {{
                                 currencyConverter(
-                                  selectedSection.table?.down_payment,
+                                  store.selectedSection.table?.down_payment,
                                   store.currency
                                 )
                               }}
@@ -431,14 +433,14 @@ onMounted(async () => {
                       </div>
                     </div>
                     <div
-                      v-if="selectedSection.table?.down_payment"
+                      v-if="store.selectedSection.table?.down_payment"
                       class="d-flex w-100 justify-content-between"
                     >
                       <p class="font-size-14px mb-0">x1</p>
                       <p class="font-size-18px mb-0">
                         {{
                           currencyConverter(
-                            selectedSection.table?.down_payment,
+                            store.selectedSection.table?.down_payment,
                             store.currency
                           )
                         }}
@@ -447,14 +449,14 @@ onMounted(async () => {
                   </div>
                   <div v-if="store.selectedSection.tableId">
                     <div
-                      v-if="selectedSection.table?.down_payment"
+                      v-if="store.selectedSection.table?.down_payment"
                       class="booking-total mb-3"
                     >
                       <h5 class="font-weight-normal mb-0">Subtotal**</h5>
                       <h4 class="mb-0 subtotal">
                         {{
                           currencyConverter(
-                            selectedSection.table?.down_payment,
+                            store.selectedSection.table?.down_payment,
                             store.currency
                           )
                         }}
@@ -477,7 +479,7 @@ onMounted(async () => {
                       <h4 class="mb-0">
                         {{
                           currencyConverter(
-                            selectedSection.table?.down_payment,
+                            store.selectedSection.table?.down_payment,
                             store.currency
                           )
                         }}
@@ -490,15 +492,24 @@ onMounted(async () => {
                   </div>
                 </div>
               </div>
-              <div class="position-relative h-600px">
-                <div :class="['checkout-wrapper', anim(13)]">
+            </div>
+          </div>
+        </div>
+        <div
+          v-if="store.dateActive && store.sectionActive"
+          class="sticky-checkout"
+        >
+          <div class="container-fluid">
+            <div class="row">
+              <div class="offset-lg-8 col-lg-4">
+                <div :class="['checkout-wrapper', anim(1)]">
                   <div class="row">
                     <div class="col-7">
                       <p class="mb-1">Down Payment</p>
                       <h4>
                         {{
                           currencyConverter(
-                            selectedSection.table?.down_payment,
+                            store.selectedSection.table?.down_payment,
                             store.currency
                           )
                         }}
@@ -507,7 +518,7 @@ onMounted(async () => {
                         Subtotal
                         {{
                           currencyConverter(
-                            selectedSection.table?.down_payment,
+                            store.selectedSection.table?.down_payment,
                             store.currency
                           )
                         }}

@@ -41,13 +41,13 @@ const getDate = store.selectedDate.date
 
 const handleEmptyFunc = () => {}
 
-const chooseTable = (table: TableMap) => {
+const chooseTable = (table: any) => {
   if (table.action === 2) {
     selectSection.value.value = table.tableId
   } else {
     table.status = TABLE_MAP_STATUS.Choosen
-    store.clickSection(table)
-    emit("confirm")
+    // store.clickSection(table)
+    emit("Select", table)
   }
 }
 
