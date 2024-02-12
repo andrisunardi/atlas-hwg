@@ -33,6 +33,12 @@ type FormDisplay = {
   message: string
 }
 
+type NationalityDisplay = {
+  label: string
+  value: string
+  id: number
+}
+
 export const useReservation = defineStore("reservation", {
   state: () => ({
     events: <EventDisplay[]>[],
@@ -43,10 +49,11 @@ export const useReservation = defineStore("reservation", {
     selectedPackage: {},
     formData: <FormDisplay>{},
     currency: "IDR",
+    nationality: <NationalityDisplay[]>[],
   }),
-  // persist: {
-  //   storage: persistedState.sessionStorage,
-  // },
+  persist: {
+    storage: persistedState.sessionStorage,
+  },
   getters: {
     dateActive: (state) => (state.selectedDate.date ? "active" : ""),
     sectionActive: (state) =>
@@ -95,8 +102,39 @@ export const useReservation = defineStore("reservation", {
         api.handleError(error)
       }
     },
+    async getNationality() {
+      const api = useApi()
+
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/nationality",
+        })
+
+        this.nationality = data.map((item: any) => ({
+          label: item.name,
+          value: item.name,
+          id: item.id,
+        }))
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
     submitForm(postData: FormDisplay) {
       this.formData = postData
+    },
+    async handleProceed(postData: any) {
+      const api = useApi()
+
+      try {
+        const { data } = await api.post({
+          url: "api/v1/relay/v2/reservations/create-multiple-table-reservation",
+          params: { ...postData },
+        })
+
+        return data
+      } catch (error) {
+        api.handleError(error)
+      }
     },
     clickDate(item: any) {
       this.selectedDate = item

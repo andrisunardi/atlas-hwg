@@ -52,7 +52,7 @@ export const useApi = defineStore("api", () => {
     })
   }
 
-  function handleError(error: any): boolean {
+  async function handleError(error: any): Promise<boolean> {
     let handled = false
     console.error(error)
     if (!error.response) {
@@ -112,8 +112,10 @@ export const useApi = defineStore("api", () => {
         // snackbar.error({
         //   title: error.response.data.data.message,
         // });
-
-        alert(error.response.data.data.message)
+        useNuxtApp().$toast["error"](
+          `<b>SOMETHING WENT WRONG.</b> \n${error.response.data.data.message}`
+        )
+        // alert(error.response.data.data.message)
 
         handled = true
       }

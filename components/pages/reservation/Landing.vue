@@ -4,6 +4,9 @@ import dayjs from "dayjs"
 import vSelect from "vue-select"
 import { VueTelInput } from "vue-tel-input"
 
+import { useVuelidate } from "@vuelidate/core"
+import { required, email, maxLength } from "@vuelidate/validators"
+
 import ModalDate from "@/components/global/modal-reservation-date.vue"
 import ModalSection from "@/components/global/modal-reservation-section.vue"
 import ModalPackage from "@/components/global/modal-reservation-package.vue"
@@ -12,6 +15,7 @@ import ReservationStep from "@/components/global/reservation-step.vue"
 import { currencyConverter } from "~/utils/Utils"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
+const router = useRouter()
 const store = useReservation()
 const [target, anim] = useScrollAnim("fadeInUp")
 
@@ -88,7 +92,7 @@ const menuList = computed(() => [
   },
   {
     title: "Package",
-    desc: "Pick the most suitable package for you",
+    desc: "Pick the most suitable package for you (belum ada api)",
     func: () => openPackage(),
     selected: store.selectedPackage.id,
     isSectionSelected: !store.selectedSection.tableId,
@@ -105,23 +109,33 @@ const formData = ref({
   message: currentForm.message || "",
 })
 
-const nationalityOptions = [
-  { value: "Indonesia", label: "Indonesia" },
-  { value: "Singapore", label: "Singapore" },
-]
+const rules = {
+  name: { required },
+  mobileNumber: { required },
+  email: { required, email },
+  nationality: { required },
+}
+
+const v$ = useVuelidate(rules, formData)
 // ==================== DEFINE STATE ====================
 
 // ==================== DEFINE FUNCTION ====================
 const submitForm = () => {
+  v$.value.$touch() // Trigger validation
+
+  if (v$.value.$pending || v$.value.$error) {
+    // If there are pending validations or errors, don't submit the form
+    return
+  }
   store.submitForm(formData.value)
+  router.push("/beach-club/reservation/confirm")
 }
 // ==================== DEFINE FUNCTION ====================
 
 // ==================== DEFINE LIFESYCLE ====================
-onMounted(() => {
+onMounted(async () => {
   renderMenu.value = true
-
-  console.log("selectedSection", selectedSection)
+  store.getNationality()
 })
 // ==================== DEFINE LIFESYCLE ====================
 </script>
@@ -238,14 +252,35 @@ onMounted(() => {
                           name="name"
                           placeholder="Name"
                         />
+                        <div
+                          class="input-errors"
+                          v-for="error of v$.name.$errors"
+                          :key="error.$uid"
+                        >
+                          <span class="font-size-12px text-danger">
+                            {{ error.$message }}
+                          </span>
+                        </div>
                       </div>
                     </div>
                     <div class="col-md-12">
                       <div class="input-wrapper">
                         <VueTelInput
                           v-model="formData.mobileNumber"
-                          :inputOptions="{ placeholder: 'Mobile Number' }"
+                          :inputOptions="{
+                            placeholder: 'Mobile Number',
+                          }"
+                          mode="international"
                         />
+                        <div
+                          class="input-errors"
+                          v-for="error of v$.mobileNumber.$errors"
+                          :key="error.$uid"
+                        >
+                          <span class="font-size-12px text-danger">
+                            {{ error.$message }}
+                          </span>
+                        </div>
                       </div>
                     </div>
                     <!-- <div class="col-md-12">
@@ -272,19 +307,37 @@ onMounted(() => {
                           Reservation confirmation will be sent to this email
                           after payment is complete.
                         </p>
+                        <div
+                          class="input-errors"
+                          v-for="error of v$.email.$errors"
+                          :key="error.$uid"
+                        >
+                          <span class="font-size-12px text-danger">
+                            {{ error.$message }}
+                          </span>
+                        </div>
                       </div>
                     </div>
                     <div class="col-md-12">
                       <div class="input-wrapper">
                         <vSelect
                           v-model="formData.nationality"
-                          :options="nationalityOptions"
+                          :options="store.nationality"
                           id="nationality"
                           name="nationality"
                           placeholder="Nationality"
-                          :searchable="false"
+                          :searchable="true"
                           :clearable="false"
                         />
+                        <div
+                          class="input-errors"
+                          v-for="error of v$.nationality.$errors"
+                          :key="error.$uid"
+                        >
+                          <span class="font-size-12px text-danger">
+                            {{ error.$message }}
+                          </span>
+                        </div>
                       </div>
                     </div>
                     <div class="col-md-12">
@@ -377,7 +430,10 @@ onMounted(() => {
                         </div>
                       </div>
                     </div>
-                    <div class="d-flex w-100 justify-content-between">
+                    <div
+                      v-if="selectedSection.table?.down_payment"
+                      class="d-flex w-100 justify-content-between"
+                    >
                       <p class="font-size-14px mb-0">x1</p>
                       <p class="font-size-18px mb-0">
                         {{
@@ -390,7 +446,10 @@ onMounted(() => {
                     </div>
                   </div>
                   <div v-if="store.selectedSection.tableId">
-                    <div class="booking-total mb-3">
+                    <div
+                      v-if="selectedSection.table?.down_payment"
+                      class="booking-total mb-3"
+                    >
                       <h5 class="font-weight-normal mb-0">Subtotal**</h5>
                       <h4 class="mb-0 subtotal">
                         {{

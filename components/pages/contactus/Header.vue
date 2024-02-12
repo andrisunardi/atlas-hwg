@@ -143,6 +143,7 @@ const submitForm = async () => {
                     v-model="formData.mobileNumber"
                     :inputOptions="{ placeholder: 'Mobile Number' }"
                     :class="{ error: v$.mobileNumber.$errors.length }"
+                    mode="international"
                   />
                   <div
                     class="input-errors"
