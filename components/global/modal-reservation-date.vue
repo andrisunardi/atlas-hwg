@@ -157,7 +157,7 @@ const scheduleStatus = (data: any) => {
 }
 
 const handleSelect = (data: any) => {
-  emit("select", data)
+  if (scheduleStatus(data) !== "unavailable") emit("select", data)
 }
 
 onMounted(async () => {

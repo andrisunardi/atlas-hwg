@@ -65,7 +65,7 @@ export function formatPrice(value: number | string) {
 
 export function currencyConverter(value: number, currency: string) {
   const selectCurrency: any = CURRENCY_LIST.find((x) => x.currency === currency)
-  const newValue = value * selectCurrency.rate
+  const newValue = value ? value * selectCurrency.rate : 0
 
   return `${selectCurrency.currency} ${formatPrice(newValue)}`
 }

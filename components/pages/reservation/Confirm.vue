@@ -1,6 +1,7 @@
 <script setup>
 import { VueToggles } from "vue-toggles"
 import { useModal } from "vue-final-modal"
+import dayjs from "dayjs"
 
 import ReservationStep from "@/components/global/reservation-step.vue"
 import ModalVoucher from "@/components/global/modal-reservation-voucher.vue"
@@ -9,7 +10,12 @@ import ModalPayment from "@/components/global/modal-reservation-payment.vue"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
 const [target, anim] = useScrollAnim()
+const isSubmiting = ref(false)
 
+const store = useReservation()
+const selectedSection = store.selectedSection
+
+// ==================== DEFINE MODAL ====================
 const { open: openVoucher, close: closeVoucher } = useModal({
   component: ModalVoucher,
   attrs: computed(() => {
@@ -31,12 +37,46 @@ const { open: openPayment, close: closePayment } = useModal({
     }
   }),
 })
+// ==================== DEFINE MODAL ====================
+
+// ==================== DEFINE FUNCTION ====================
+const handleSubmit = async () => {
+  try {
+    isSubmiting.value = true
+    const postData = {
+      name: store.formData.name,
+      phone_number: store.formData.mobileNumber,
+      email: store.formData.email,
+      date: dayjs(store.selectedDate.date).format("YYYY-MM-DD"),
+      time: "10:00", // belum ada
+      tables: [
+        {
+          table_id: store.selectedSection.tableId,
+          pax: 1,
+        },
+      ],
+      notes: store.formData.message,
+      payment_type:
+        store.selectedSection.table.category.outlet.reservation_payment_type,
+    }
+
+    const submitForm = await store.handleProceed(postData)
+
+    if (submitForm.payment.invoice_url)
+      window.open(submitForm.payment.invoice_url, "_blank")
+  } catch (error) {
+    console.log("error")
+  } finally {
+    isSubmiting.value = false
+  }
+}
+// ==================== DEFINE FUNCTION ====================
 </script>
 
 <template>
   <section class="sc-reservation-landing sc-reservation-confirm" ref="target">
     <ReservationStep :active="1" :class="['d-md-none', anim(1)]" />
-    <div class="container">
+    <div class="container-fluid">
       <div class="row">
         <div class="col-lg-6">
           <h1 :class="['reservation-title', anim(1)]">CONFIRM YOUR BOOKING</h1>
@@ -68,16 +108,20 @@ const { open: openPayment, close: closePayment } = useModal({
                   />
                   <p class="mb-0">Atlas Beach Club</p>
                 </div>
-                <div class="place-time-item">
+                <div v-if="store.selectedDate.date" class="place-time-item">
                   <img
                     src="/img/reservation/img_reservation-calendar.svg"
                     alt="calendar"
                     class="img-fluid"
                   />
-                  <p class="mb-0">Sun, 14 December 2023</p>
+                  <p class="mb-0">
+                    {{
+                      dayjs(store.selectedDate.date).format("ddd, DD MMMM YYYY")
+                    }}
+                  </p>
                 </div>
               </div>
-              <div class="booking-list mb-3">
+              <div v-if="selectedSection.tableId" class="booking-list mb-3">
                 <div class="booking-item">
                   <div class="col-left w-100">
                     <AntiImage
@@ -86,47 +130,88 @@ const { open: openPayment, close: closePayment } = useModal({
                       alt="image"
                     />
                     <div class="body-wrapper w-100">
-                      <p class="font-size-14px mb-1">
-                        MID SECTION (FOR 4 PEOPLE)
+                      <p class="font-size-14px text-uppercase mb-1">
+                        {{ selectedSection.layout.text }} (FOR
+                        {{ selectedSection.table.category.maximum_capacity }}
+                        PEOPLE)
                       </p>
-                      <h5 class="mb-1">Regular B (MS-14)</h5>
-                      <h5 class="mb-1">Silver Package</h5>
+                      <h5 class="mb-1">
+                        {{ selectedSection.table?.category?.name }}
+                        <span v-if="selectedSection.table?.name">
+                          ({{ selectedSection.table?.name }})
+                        </span>
+                      </h5>
+                      <h5 class="mb-1">Silver Package (belum ada)</h5>
                       <div class="w-100 d-flex justify-content-between">
                         <p class="font-size-14px mb-0 d-md-none">
-                          IDR4.000.000
+                          {{
+                            currencyConverter(
+                              selectedSection.table?.down_payment,
+                              store.currency
+                            )
+                          }}
                         </p>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="d-flex w-100 justify-content-between">
+                <div
+                  v-if="selectedSection.table?.down_payment"
+                  class="d-flex w-100 justify-content-between"
+                >
                   <p class="font-size-14px mb-0">x1</p>
-                  <p class="font-size-18px mb-0">IDR4.000.000</p>
+                  <p class="font-size-18px mb-0">
+                    {{
+                      currencyConverter(
+                        selectedSection.table?.down_payment,
+                        store.currency
+                      )
+                    }}
+                  </p>
                 </div>
               </div>
-              <div class="booking-total mb-3">
-                <h5 class="font-weight-normal mb-0">Subtotal**</h5>
-                <h4 class="text-secondary mb-0">IDR4.000.000</h4>
-              </div>
-              <div class="additional-info mb-3">
-                <div class="info-wrapper">
-                  <i class="air ai-info-circle" />
-                  <div>
-                    <p class="mb-0 text-uppercase">
-                      YOU MAY GET 400 HWG POINTS FROM THIS BOOKING
-                    </p>
-                    <a href="/"> Learn MORE aBOUT HWG POINTS </a>
-                  </div>
+              <div v-if="store.selectedSection.tableId">
+                <div
+                  v-if="selectedSection.table?.down_payment"
+                  class="booking-total mb-3"
+                >
+                  <h5 class="font-weight-normal mb-0">Subtotal**</h5>
+                  <h4 class="mb-0 subtotal">
+                    {{
+                      currencyConverter(
+                        selectedSection.table?.down_payment,
+                        store.currency
+                      )
+                    }}
+                  </h4>
                 </div>
-              </div>
-              <hr class="my-4" />
-              <div class="booking-total mb-1">
-                <h5 class="font-weight-normal mb-0">Down Payment</h5>
-                <h4 class="mb-0">IDR2.000.000</h4>
-              </div>
-              <div class="info">
-                <p class="mb-0">*Minimum charge/spending</p>
-                <p class="mb-0">**Before 10% service fee and 10% tax</p>
+                <!-- <div class="additional-info mb-3">
+                      <div class="info-wrapper">
+                        <i class="air ai-info-circle" />
+                        <div>
+                          <p class="mb-0 text-uppercase">
+                            YOU MAY GET 400 HWG POINTS FROM THIS BOOKING
+                          </p>
+                          <a href="/"> Learn MORE aBOUT HWG POINTS </a>
+                        </div>
+                      </div>
+                    </div> -->
+                <hr class="my-4" />
+                <div class="booking-total mb-1">
+                  <h5 class="font-weight-normal mb-0">Down Payment</h5>
+                  <h4 class="mb-0">
+                    {{
+                      currencyConverter(
+                        selectedSection.table?.down_payment,
+                        store.currency
+                      )
+                    }}
+                  </h4>
+                </div>
+                <div class="info">
+                  <p class="mb-0">*Minimum charge/spending</p>
+                  <p class="mb-0">**Before 10% service fee and 10% tax</p>
+                </div>
               </div>
             </div>
           </div>
@@ -135,13 +220,13 @@ const { open: openPayment, close: closePayment } = useModal({
           <div :class="['contact-details mb-4', anim(5)]">
             <h5 class="text-uppercase mb-3">CONTACT DETAILS</h5>
 
-            <p class="mb-1 font-weight-bold">Jennifer</p>
-            <p class="mb-0">+62 1234567890</p>
-            <p class="mb-0">jennifer@gmail.com</p>
-            <p>Indonesian</p>
-            <p>Notes: I want my table as near as possible to the stage</p>
+            <p class="mb-1 font-weight-bold">{{ store.formData.name }}</p>
+            <p class="mb-0">{{ store.formData.mobileNumber }}</p>
+            <p class="mb-0">{{ store.formData.email }}</p>
+            <p>{{ store.formData.nationality.label }}</p>
+            <p>Notes: {{ store.formData.message }}</p>
           </div>
-          <div :class="['voucher-wrapper', anim(6)]">
+          <!-- <div :class="['voucher-wrapper', anim(6)]">
             <h5 class="text-uppercase mb-3">Voucher</h5>
             <div class="voucher-body" @click="openVoucher">
               <img
@@ -151,8 +236,8 @@ const { open: openPayment, close: closePayment } = useModal({
               />
               <p class="mb-0">Use voucher to get discounts</p>
             </div>
-          </div>
-          <div :class="['payment-method', anim(7)]">
+          </div> -->
+          <!-- <div :class="['payment-method', anim(7)]">
             <h5 class="text-uppercase mb-3">Payment Method</h5>
             <div class="payment-body">
               <div class="col-left">
@@ -183,18 +268,22 @@ const { open: openPayment, close: closePayment } = useModal({
               </div>
               <VueToggles :width="50" checkedBg="#12C9D3" />
             </div>
-          </div>
+          </div> -->
           <AntiButton
             variant="primary"
             :class-name="['btn-block mb-3', anim(8)]"
+            @click="handleSubmit"
           >
-            Proceed to Payment
+            <span v-if="!isSubmiting">Proceed to Payment</span>
+            <div v-if="isSubmiting" class="ai-spin-anim">
+              <i class="ail ai-spinner-third" />
+            </div>
           </AntiButton>
           <p :class="['text-center mb-5', anim(9)]">
             By proceeding to payment, I agree to
-            <nuxt-link to="/" class="tnc-button">
+            <AntiButton variant="link" to="/" class="tnc-button">
               HWG Booking Terms and Conditions
-            </nuxt-link>
+            </AntiButton>
           </p>
         </div>
       </div>
