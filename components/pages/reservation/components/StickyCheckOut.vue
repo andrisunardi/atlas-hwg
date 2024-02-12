@@ -1,0 +1,60 @@
+<script setup lang="ts">
+import dayjs from "dayjs"
+
+import { currencyConverter } from "~/utils/Utils"
+import { useScrollAnim } from "@/hooks/useScrollAnim"
+
+const { dateActive, sectionActive, selectedSection, currency, submitForm } =
+  defineProps<{
+    dateActive?: any
+    sectionActive?: any
+    selectedSection?: any
+    currency?: any
+    submitForm?: any
+  }>()
+
+const [target, anim] = useScrollAnim("fadeInUp")
+</script>
+<template>
+  <div v-if="dateActive && sectionActive" class="sticky-checkout" ref="target">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="offset-lg-8 col-lg-4">
+          <div :class="['checkout-wrapper', anim(1)]">
+            <div class="row">
+              <div class="col-7">
+                <p class="mb-1">Down Payment</p>
+                <h4>
+                  {{
+                    currencyConverter(
+                      selectedSection.table?.down_payment,
+                      currency
+                    )
+                  }}
+                </h4>
+                <p class="font-size-12px mb-0">
+                  Subtotal
+                  {{
+                    currencyConverter(
+                      selectedSection.table?.down_payment,
+                      currency
+                    )
+                  }}
+                </p>
+              </div>
+              <div class="col-5 col-right">
+                <AntiButton
+                  variant="primary"
+                  class-name="btn-block"
+                  @click="submitForm"
+                >
+                  Check Out
+                </AntiButton>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

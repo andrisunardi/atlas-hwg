@@ -14,7 +14,6 @@ import vector from "@/assets/lottie/vector-offer.json"
 const { data } = defineProps({
   data: {
     type: Object,
-
     required: true,
   },
 })
