@@ -247,12 +247,12 @@ export const homeMapData = () => {
         {
           img: "/img/about/bg_about-360-map.jpg",
           imgHeight: "h-350px h-md-400px",
-          contentMaxWidth: "mw-md-550px",
+          contentMaxWidth: "mw-md-600px",
           variant: "basic",
           imgOverlay: 10,
           label: "",
           titleLine1: "EXPERIENCE",
-          titleLine2: "ATLAS BEACH FEST",
+          titleLine2: "ATLAS BEACH CLUB",
           text: "",
           buttons: [
             {

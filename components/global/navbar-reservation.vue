@@ -54,7 +54,11 @@ onClickOutside(dropdownRef, () => (dropdownCurrency.value = false))
       </div>
       <div class="col-right">
         <ul class="list-nav">
-          <li v-for="(item, i) in navList" class="nav-item" :key="i">
+          <li
+            v-for="(item, i) in navList"
+            class="nav-item d-md-block d-none"
+            :key="i"
+          >
             <AntiButton variant="link" class="nav-button" :link="item.link">
               {{ item.title }}
             </AntiButton>

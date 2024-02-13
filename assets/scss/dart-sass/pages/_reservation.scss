@@ -31,10 +31,12 @@
       position: relative;
       background-color: var(--bd-wrapper);
       padding: 1.25rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       margin-bottom: 1rem;
+      @media (min-width: grid.$md) {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
       .menu-asset {
         position: absolute;
         right: 0;
@@ -50,6 +52,10 @@
         align-items: center;
         gap: 1rem;
         color: var(--secondary);
+        margin-bottom: 1rem;
+        @media (min-width: grid.$md) {
+          margin-bottom: 0rem;
+        }
         .check-wrapper {
           background-color: var(--bd-wrapper);
           border-radius: 50%;
@@ -64,11 +70,10 @@
         }
       }
       .col-right {
-        display: flex;
-        gap: 0.5rem;
-        // @media (min-width: grid.$lg) {
-        //   width: 200px;
-        // }
+        @media (min-width: grid.$lg) {
+          display: flex;
+          gap: 0.5rem;
+        }
 
         &:disabled {
           background-color: var(--gray-200);
@@ -78,6 +83,10 @@
         button {
           white-space: nowrap;
           min-width: 200px;
+          margin-bottom: 0.5rem;
+          @media (min-width: grid.$lg) {
+            margin-bottom: 0;
+          }
         }
       }
       .info-section {
@@ -775,6 +784,8 @@
     }
     .package-card {
       border: 1px solid var(--gray-100);
+      min-height: 300px;
+      position: relative;
       .package-body {
         padding: 1rem;
         .package-item {
@@ -782,6 +793,28 @@
           gap: 1rem;
           margin-bottom: 0.25rem;
         }
+        .package-inclusions {
+          padding-left: 1rem;
+        }
+        .best-deal {
+          position: absolute;
+          right: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          background-color: rgba(#12c9d3, 0.1);
+          border-radius: 4px;
+          padding: 0 0.5rem;
+          color: #12c9d3;
+          span {
+            font-size: 12px;
+            font-weight: bold;
+          }
+        }
+      }
+      .btn {
+        position: absolute;
+        left: 0;
+        bottom: 0;
       }
       &.disabled {
         filter: grayscale(1);

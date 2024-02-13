@@ -1,0 +1,131 @@
+<script setup lang="ts">
+import dayjs from "dayjs"
+
+import { currencyConverter } from "~/utils/Utils"
+import { useScrollAnim } from "@/hooks/useScrollAnim"
+
+const { selectedDate, selectedSection, currency } = defineProps<{
+  selectedDate?: any
+  selectedSection?: any
+  currency?: any
+}>()
+
+const [target, anim] = useScrollAnim("fadeInUp")
+</script>
+
+<template>
+  <div :class="['booking-info', anim(12)]" ref="target">
+    <h6 class="booking-title mb-0">Your Booking</h6>
+    <!-- ********** State when the booking isn't set yet ********** -->
+    <!-- <p class="font-size-14px text-muted mb-0">
+                  Your booking summary will show up here after you fill up your
+                  visit plan
+                </p> -->
+    <!-- ********** State when the booking isn't set yet ********** -->
+    <div class="booking-detail">
+      <div class="booking-place-time py-3">
+        <div class="place-time-item">
+          <img
+            src="/img/reservation/img_reservation-location.svg"
+            alt="location"
+            class="img-fluid"
+          />
+          <p class="mb-0">Atlas Beach Club</p>
+        </div>
+        <div v-if="selectedDate.date" class="place-time-item">
+          <img
+            src="/img/reservation/img_reservation-calendar.svg"
+            alt="calendar"
+            class="img-fluid"
+          />
+          <p class="mb-0">
+            {{ dayjs(selectedDate.date).format("ddd, DD MMMM YYYY") }}
+          </p>
+        </div>
+      </div>
+      <div v-if="selectedSection.tableId" class="booking-list mb-3">
+        <div class="booking-item">
+          <div class="col-left w-100">
+            <AntiImage
+              src="/img/reservation/img_reservation-booking.jpg"
+              class-name="img-fluid"
+              alt="image"
+            />
+            <div class="body-wrapper w-100">
+              <p class="font-size-14px text-uppercase mb-1">
+                {{ selectedSection.layout.text }} (FOR
+                {{ selectedSection.table.category.maximum_capacity }}
+                PEOPLE)
+              </p>
+              <h5 class="mb-1">
+                {{ selectedSection.table?.category?.name }}
+                <span v-if="selectedSection.table?.name">
+                  ({{ selectedSection.table?.name }})
+                </span>
+              </h5>
+              <h5 class="mb-1">Silver Package (belum ada)</h5>
+              <div class="w-100 d-flex justify-content-between">
+                <p class="font-size-14px mb-0 d-md-none">
+                  {{
+                    currencyConverter(
+                      selectedSection.table?.down_payment,
+                      currency
+                    )
+                  }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          v-if="selectedSection.table?.down_payment"
+          class="d-flex w-100 justify-content-between"
+        >
+          <p class="font-size-14px mb-0">x1</p>
+          <p class="font-size-18px mb-0">
+            {{
+              currencyConverter(selectedSection.table?.down_payment, currency)
+            }}
+          </p>
+        </div>
+      </div>
+      <div v-if="selectedSection.tableId">
+        <div
+          v-if="selectedSection.table?.down_payment"
+          class="booking-total mb-3"
+        >
+          <h5 class="font-weight-normal mb-0">Subtotal**</h5>
+          <h4 class="mb-0 subtotal">
+            {{
+              currencyConverter(selectedSection.table?.down_payment, currency)
+            }}
+          </h4>
+        </div>
+        <!-- <div class="additional-info mb-3">
+                      <div class="info-wrapper">
+                        <i class="air ai-info-circle" />
+                        <div>
+                          <p class="mb-0 text-uppercase">
+                            YOU MAY GET 400 HWG POINTS FROM THIS BOOKING
+                          </p>
+                          <a href="/"> Learn MORE aBOUT HWG POINTS </a>
+                        </div>
+                      </div>
+                    </div> -->
+        <hr class="my-4" />
+        <div class="booking-total mb-1">
+          <h5 class="font-weight-normal mb-0">Down Payment</h5>
+          <h4 class="mb-0">
+            {{
+              currencyConverter(selectedSection.table?.down_payment, currency)
+            }}
+          </h4>
+        </div>
+        <div class="info">
+          <p class="mb-0">*Minimum charge/spending</p>
+          <p class="mb-0">**Before 10% service fee and 10% tax</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

@@ -52,14 +52,24 @@ type SectionDisplay = {
   layout?: any | null
 }
 
+type PacakageDisplay = {
+  id: number
+  name: string
+  price: number
+  inclusions: [string]
+  limit: any
+  is_best_deal: boolean
+}
+
 export const useReservation = defineStore("reservation", {
   state: () => ({
     events: <EventDisplay[]>[],
     schedule: <ScheduleDisplay[]>[],
     tables: [],
+    packages: <PacakageDisplay[]>[],
     selectedDate: <ScheduleDisplay>{},
     selectedSection: <SectionDisplay>{},
-    selectedPackage: {},
+    selectedPackage: <PacakageDisplay>{},
     formData: <FormDisplay>{},
     currency: "IDR",
     nationality: <NationalityDisplay[]>[],
@@ -128,6 +138,22 @@ export const useReservation = defineStore("reservation", {
           value: item.name,
           id: item.id,
         }))
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
+    async getPackage(outlet_id: number) {
+      const api = useApi()
+
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/table/package",
+          params: {
+            outlet_id,
+          },
+        })
+
+        this.packages = data
       } catch (error) {
         api.handleError(error)
       }
