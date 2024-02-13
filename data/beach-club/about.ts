@@ -97,7 +97,8 @@ export const about360MapData = () => {
           variant: "basic",
           imgOverlay: 10,
           label: "",
-          title: "EXPERIENCE ATLAS BEACH CLUB",
+          titleLine1: "EXPERIENCE",
+          titleLine2: "ATLAS BEACH CLUB",
           text: "",
           buttons: [
             {

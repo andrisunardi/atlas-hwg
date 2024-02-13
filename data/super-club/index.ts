@@ -97,11 +97,12 @@ export const homeMapData = () => {
         {
           img: "/img/about/super-club/img_about-360-super.jpg",
           imgHeight: "h-350px h-md-400px",
-          contentMaxWidth: "mw-md-550px",
+          contentMaxWidth: "mw-md-600px",
           variant: "basic",
           imgOverlay: 10,
           label: "",
-          title: "EXPERIENCE ATLAS NIGHT CLUB",
+          titleLine1: "EXPERIENCE",
+          titleLine2: "ATLAS SUPER CLUB",
           text: "",
           buttons: [
             {
