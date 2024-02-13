@@ -1,100 +1,16 @@
 <script setup>
-import { useModal } from "vue-final-modal"
-import dayjs from "dayjs"
-
 import { useVuelidate } from "@vuelidate/core"
 import { required, email } from "@vuelidate/validators"
 
-import ModalDate from "@/components/global/modal-reservation-date.vue"
-import ModalSection from "@/components/global/modal-reservation-section.vue"
-import ModalPackage from "@/components/global/modal-reservation-package.vue"
 import ReservationStep from "@/components/global/reservation-step.vue"
 
-import { currencyConverter } from "~/utils/Utils"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
+// ==================== DEFINE STATE ====================
 const router = useRouter()
 const store = useReservation()
 const [target, anim] = useScrollAnim("fadeInUp")
-
-// ==================== DEFINE MODAL ====================
-const { open: openDate, close: closeDate } = useModal({
-  component: ModalDate,
-  attrs: computed(() => {
-    return {
-      onConfirm() {
-        closeDate()
-      },
-      onSelect(val) {
-        store.clickDate(val)
-        closeDate()
-      },
-    }
-  }),
-})
-
-const { open: openSection, close: closeSection } = useModal({
-  component: ModalSection,
-  attrs: computed(() => {
-    return {
-      onConfirm() {
-        closeSection()
-      },
-      onSelect(val) {
-        store.clickSection(val)
-        closeSection()
-      },
-    }
-  }),
-})
-
-const { open: openPackage, close: closePackage } = useModal({
-  component: ModalPackage,
-  attrs: computed(() => {
-    return {
-      onConfirm() {
-        closePackage()
-      },
-    }
-  }),
-})
-// ==================== DEFINE MODAL ====================
-
-// ==================== DEFINE STATE ====================
 const renderMenu = ref(false)
-
-const menuList = computed(() => [
-  {
-    title: store.selectedDate.date
-      ? dayjs(store.selectedDate.date).format("ddd, DD MMM YYYY")
-      : "DATE",
-    desc: store.selectedDate.date
-      ? "DATE"
-      : "Max 7-day booking window from today",
-    func: () => openDate(),
-    selected: store.selectedDate,
-    active: store.dateActive,
-  },
-  {
-    title: store.selectedSection.tableId
-      ? store.selectedSection.table.category.name
-      : "Section",
-    desc: store.selectedSection.tableId
-      ? store.selectedSection.layout.text.toUpperCase()
-      : "Pick your spot to enjoy the view & party",
-    func: () => openSection(),
-    selected: store.selectedSection,
-    active: store.sectionActive,
-  },
-  {
-    title: "Package",
-    desc: "Pick the most suitable package for you (belum ada api)",
-    func: () => openPackage(),
-    selected: store.selectedPackage.id,
-    isSectionSelected: !store.selectedSection.tableId,
-    active: store.packageActive,
-  },
-])
 
 const currentForm = store.formData
 const formData = ref({
@@ -123,6 +39,7 @@ const submitForm = () => {
     // If there are pending validations or errors, don't submit the form
     return
   }
+
   store.submitForm(formData.value)
   router.push("/beach-club/reservation/confirm")
 }
@@ -160,7 +77,7 @@ onMounted(async () => {
         <div class="form-wrapper">
           <div class="row">
             <div class="col-lg-8">
-              <PagesReservationComponentsMenu :data="menuList" />
+              <PagesReservationComponentsMenu />
               <PagesReservationComponentsForm
                 :validate="v$"
                 :formData="formData"

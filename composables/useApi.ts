@@ -57,7 +57,8 @@ export const useApi = defineStore("api", () => {
     console.error(error)
     if (!error.response) {
       // snackbar.error({ title: "Failed to fetch data." });
-      alert("Failed to fetch data.")
+      // alert("Failed to fetch data.")
+      useNuxtApp().$toast["error"](`<b>Failed to fetch data.</b>`)
       return true
     }
 
@@ -81,14 +82,20 @@ export const useApi = defineStore("api", () => {
       //   title: "Server under maintenance. Please try again later.",
       // });
 
-      alert("Server under maintenance. Please try again later.")
+      // alert("Server under maintenance. Please try again later.")
+      useNuxtApp().$toast["error"](
+        `<b>Server under maintenance. Please try again later.</b>`
+      )
       handled = true
     } else if (error.response?.status >= 500) {
-      const message = "Server error. Please try again later."
+      // const message = "Server error. Please try again later."
       // snackbar.error({
       //   title: message,
       // });
-      alert(message)
+      // alert(message)
+      useNuxtApp().$toast["error"](
+        `<b>Server error. Please try again later.</b>`
+      )
       handled = true
     } else if (error.response?.status == 401) {
       // snackbar.error({
