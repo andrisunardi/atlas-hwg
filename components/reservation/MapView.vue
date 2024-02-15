@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from "vue"
 import Panzoom, { PanzoomObject } from "@panzoom/panzoom"
 import { MapLayout } from "~~/models/MapLayout"
 import { TableMap } from "~~/models/TableMap"
-import { snakeCase } from "~/utils/Utils"
+import { isSuperClub, snakeCase } from "~/utils/Utils"
 
 const props = defineProps<{
   layout: MapLayout
@@ -35,8 +35,8 @@ function setupPanzoom() {
     panzoom.value = Panzoom(map.value, {
       startX: 0,
       maxScale: 4,
-      minScale: 0.75 /* 1 -> disable zoomout */,
-      //   minScale: isNightClub() ? 0.5 : 0.75 /* 1 -> disable zoomout */,
+      // minScale: 0.75 /* 1 -> disable zoomout */,
+      minScale: isSuperClub() ? 0.5 : 0.75 /* 1 -> disable zoomout */,
       panOnlyWhenZoomed: true,
       pinchAndPan: true,
       overflow: "scroll",
@@ -50,7 +50,7 @@ function setX(area: TableMap) {
   const tableId = area.tableId
   const coordinateX = parseInt(area.coordinates[0])
 
-  const mappedCoordinates = {
+  const mappedCoordinates: any = {
     1: coordinateX,
     2: coordinateX + 80,
     3: coordinateX - 120,
@@ -67,7 +67,7 @@ function setY(area: TableMap) {
   const tableId = area.tableId
   const coordinateY = parseInt(area.coordinates[1])
 
-  const mappedCoordinates = {
+  const mappedCoordinates: any = {
     1: coordinateY + 170,
     2: coordinateY + 275,
     3: coordinateY + 240,
@@ -132,55 +132,57 @@ function removeStyle(event: any) {
   </div>
 
   <div ref="map" class="map-view">
-    <div class="map-layout">
-      <svg :viewBox="props.layout.ratio" preserveAspectRatio="none">
-        <template v-for="(table, index) in tables" :key="index">
-          <polygon
-            v-if="table.shape == 'polygon'"
-            stroke="#000"
-            :stroke-width="setStrokeWidth(table)"
-            :name="`table-${table.tableId}`"
-            :points="table.coordinates"
-            class="polygon"
-            :data-atlasid="setCypressId(table)"
-            :class="table.tableColor"
-            @click="emit('chooseTable', table)"
-            @mouseenter="changeStyle"
-            @mouseout="removeStyle"
-          />
-          <circle
-            v-else-if="table.shape == 'circle'"
-            stroke="#000"
-            :stroke-width="setStrokeWidth(table)"
-            :cx="table.coordinates[0]"
-            :cy="table.coordinates[1]"
-            :r="table.coordinates[2]"
-            class="polygon"
-            :data-atlasid="setCypressId(table)"
-            :class="table.tableColor"
-            @click="emit('chooseTable', table)"
-            @mouseenter="changeStyle"
-            @mouseout="removeStyle"
-          />
+    <div class="position-relative">
+      <div class="map-layout">
+        <svg :viewBox="props.layout.ratio" preserveAspectRatio="none">
+          <template v-for="(table, index) in tables" :key="index">
+            <polygon
+              v-if="table.shape == 'polygon'"
+              stroke="#000"
+              :stroke-width="setStrokeWidth(table)"
+              :name="`table-${table.tableId}`"
+              :points="table.coordinates"
+              class="polygon"
+              :data-atlasid="setCypressId(table)"
+              :class="table.tableColor"
+              @click="emit('chooseTable', table)"
+              @mouseenter="changeStyle"
+              @mouseout="removeStyle"
+            />
+            <circle
+              v-else-if="table.shape == 'circle'"
+              stroke="#000"
+              :stroke-width="setStrokeWidth(table)"
+              :cx="table.coordinates[0]"
+              :cy="table.coordinates[1]"
+              :r="table.coordinates[2]"
+              class="polygon"
+              :data-atlasid="setCypressId(table)"
+              :class="table.tableColor"
+              @click="emit('chooseTable', table)"
+              @mouseenter="changeStyle"
+              @mouseout="removeStyle"
+            />
 
-          <text
-            v-if="table.area"
-            :x="setX(table)"
-            :y="setY(table)"
-            class="cursor-pointer font-courgette-r"
-            font-size="22"
-            fill="rgba(24, 24, 24, 0.6)"
-            text-anchor="middle"
-            :style="rotateText(table)"
-            style="stroke: #1d1d1d; stroke-width: 0.5px"
-            @click="emit('chooseTable', table)"
-          >
-            {{ table.area }}
-          </text>
-        </template>
-      </svg>
+            <text
+              v-if="table.area"
+              :x="setX(table)"
+              :y="setY(table)"
+              class="cursor-pointer font-courgette-r"
+              font-size="22"
+              fill="rgba(24, 24, 24, 0.6)"
+              text-anchor="middle"
+              :style="rotateText(table)"
+              style="stroke: #1d1d1d; stroke-width: 0.5px"
+              @click="emit('chooseTable', table)"
+            >
+              {{ table.area }}
+            </text>
+          </template>
+        </svg>
+      </div>
+      <img id="base" :src="areaMap" class="img-fluid" />
     </div>
-    <img id="base" :src="areaMap" class="img-fluid" />
   </div>
 </template>
 

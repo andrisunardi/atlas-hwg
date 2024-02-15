@@ -4,7 +4,7 @@ export const NIGHT_CLUB_OUTLET_ID = 102
 export const NEWS_PRESS_RELEASE_ID = 124
 export const NEWS_ARTICLE = 132
 
-export const SECTION_LIST = [
+export const BEACH_CLUB_SECTION_LIST = [
   { value: 0, text: "All Section" },
   { value: 1, text: "Left Section" },
   { value: 2, text: "Mid Section" },
@@ -13,6 +13,11 @@ export const SECTION_LIST = [
   { value: 5, text: "Right Section" },
   { value: 7, text: "Sliding Pool" },
   { value: 8, text: "Poolbar Section" },
+]
+
+export const SUPER_CLUB_SECTION_LIST = [
+  { value: 0, text: "Ground Floor" },
+  { value: 1, text: "Second Floor" },
 ]
 
 export const CURRENCY_LIST = [

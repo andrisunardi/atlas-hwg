@@ -6,8 +6,6 @@ import ModalAge from "@/components/global/modal-reservation-age.vue"
 
 import { MapLayout } from "@/models/MapLayout"
 
-import mapList from "@/utils/layout/production"
-import { SECTION_LIST } from "@/utils/Constants"
 import { TABLE_MAP_STATUS } from "@/utils/types/Reservation"
 
 const emit = defineEmits<{
@@ -31,10 +29,10 @@ const { open: openTable, close: closeTable } = useModal({
   }),
 })
 
-const selectSection = ref(SECTION_LIST[0])
+const selectSection = ref(store.getLayout.listTab[0])
 
 const currentLayout = computed(() =>
-  MapLayout.fromJson(mapList[selectSection.value.value])
+  MapLayout.fromJson(store.getLayout.layout[selectSection.value.value])
 )
 
 const getDate = store.selectedDate.date
@@ -45,7 +43,7 @@ const handleEmptyFunc = () => {}
 
 const chooseTable = (table: any) => {
   if (table.action === 2) {
-    selectSection.value = SECTION_LIST[table.tableId]
+    selectSection.value = store.getLayout.listTab[table.tableId]
   } else if (table.status === 1) {
     table.status = TABLE_MAP_STATUS.Choosen
     // store.clickSection(table)
@@ -74,9 +72,7 @@ onMounted(async () => {
 watch(
   () => selectSection.value.value,
   async () => {
-    if (selectSection.value.value !== 0) {
-      handleMapping()
-    }
+    handleMapping()
   }
 )
 </script>
@@ -230,10 +226,9 @@ watch(
       </div>
       <div class="container">
         {{ selectSection }}
-        {{ SECTION_LIST }}
         <ul class="section-list">
           <li
-            v-for="(item, i) in SECTION_LIST"
+            v-for="(item, i) in store.getLayout.listTab"
             :class="[
               'section-item',
               item.value === selectSection.value ? 'active' : '',
@@ -318,3 +313,4 @@ watch(
     </div>
   </VueFinalModal>
 </template>
+utils/layout/beach-club

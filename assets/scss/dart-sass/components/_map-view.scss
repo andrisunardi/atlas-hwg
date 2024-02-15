@@ -26,6 +26,9 @@
 .map-view {
   position: relative;
   height: auto;
+  display: flex;
+  justify-content: center;
+  overflow: scroll;
   .map-layout {
     position: absolute;
     top: 0;
