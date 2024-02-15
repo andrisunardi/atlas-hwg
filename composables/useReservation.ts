@@ -7,6 +7,13 @@ import {
   SectionDisplay,
 } from "~~/utils/types/Reservation"
 
+import BEACH_CLUB_LAYOUT from "@/utils/layout/beach-club"
+import SUPER_CLUB_LAYOUT from "@/utils/layout/super-club"
+import {
+  BEACH_CLUB_SECTION_LIST,
+  SUPER_CLUB_SECTION_LIST,
+} from "@/utils/Constants"
+
 export const useReservation = defineStore("reservation", {
   state: () => ({
     events: <EventDisplay[]>[],
@@ -28,6 +35,13 @@ export const useReservation = defineStore("reservation", {
     sectionActive: (state) =>
       state.selectedSection.tableId ? "active table" : "",
     packageActive: (state) => (state.selectedPackage.id ? "active" : ""),
+    getLayout: () => {
+      const outlet_id = useCookie<number>("outlet_id")
+      if (outlet_id.value === NIGHT_CLUB_OUTLET_ID)
+        return { layout: SUPER_CLUB_LAYOUT, listTab: SUPER_CLUB_SECTION_LIST }
+
+      return { layout: BEACH_CLUB_LAYOUT, listTab: BEACH_CLUB_SECTION_LIST }
+    },
   },
   actions: {
     async getSchedule(outlet_id: number) {
