@@ -9,7 +9,18 @@ const { data } = defineProps({
   },
 })
 
+type LVL3Display = {
+  image_url: string
+  name: string
+  price: number
+  max_capacity: number
+  capacity: number
+  inclusions: [string]
+}
+
 const _controller = useSection()
+
+const getLVL3Data = ref<LVL3Display>(null)
 
 const route = useRoute()
 const router = useRouter()
@@ -24,9 +35,6 @@ const { open, close } = useModal({
       },
     }
   }),
-  // slots: {
-  //   default: "<p>And many more...</p>",
-  // },
 })
 
 watch(
@@ -34,23 +42,12 @@ watch(
   (val) => {
     if (val === "#private-room") {
       _controller.clickSection({
-        img: "/img/private-events/super-club/img_private-events-private-detail.jpg",
-        title: "LVL3 PRIVATE SPACE",
-        price: 30000000,
-        capacity: 50,
-        numberPeople: 50,
-        inclusions: [
-          "Perfect for 50 pax",
-          "Choice for Karaoke / DJ",
-          "Personal butler and assistant",
-          "Free valet service for 3 vehicles",
-          "Private bar",
-          "Wi-fi connection",
-          "Exclusive bottle packages",
-          "Secret dining table",
-          "Premium private room",
-          "Private toilet access",
-        ],
+        img: getLVL3Data.value.image_url,
+        title: getLVL3Data.value.name,
+        price: getLVL3Data.value.price,
+        capacity: getLVL3Data.value.max_capacity,
+        numberPeople: getLVL3Data.value.capacity,
+        inclusions: getLVL3Data.value.inclusions,
       })
 
       open()
@@ -58,9 +55,13 @@ watch(
   }
 )
 
-onMounted(() => {
+onMounted(async () => {
   if (route.hash === "#private-room") {
     router.push("/super-club/vip-private-bookings")
+  }
+  if (!getLVL3Data.value) {
+    const fetchData = await _controller.getLVL3()
+    getLVL3Data.value = fetchData
   }
 })
 </script>
