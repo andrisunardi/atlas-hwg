@@ -1,5 +1,5 @@
 import { Moment } from "moment"
-import { CURRENCY_LIST } from "./Types"
+import { CURRENCY_LIST } from "./Constants"
 
 export function isProduction() {
   const config = useRuntimeConfig()

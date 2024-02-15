@@ -1,22 +1,24 @@
 <script setup lang="ts">
-import { VueFinalModal, useModal } from "vue-final-modal"
 import dayjs from "dayjs"
+import { VueFinalModal, useModal } from "vue-final-modal"
 
 import ModalAge from "@/components/global/modal-reservation-age.vue"
-import mapList from "@/utils/layout/production"
 
 import { MapLayout } from "@/models/MapLayout"
-import { TableMap } from "~~/models/TableMap"
-import { SECTION_LIST } from "@/utils/Types"
+
+import mapList from "@/utils/layout/production"
+import { SECTION_LIST } from "@/utils/Constants"
+import { TABLE_MAP_STATUS } from "@/utils/types/Reservation"
 
 const emit = defineEmits<{
   (e: "confirm"): void
 }>()
 
+const outlet_id = useCookie<number>("outlet_id")
+const store = useReservation()
+
 const openFilter = ref(false)
 const viewType = ref("card")
-
-const store = useReservation()
 
 const { open: openTable, close: closeTable } = useModal({
   component: ModalAge,
@@ -43,8 +45,8 @@ const handleEmptyFunc = () => {}
 
 const chooseTable = (table: any) => {
   if (table.action === 2) {
-    selectSection.value.value = table.tableId
-  } else {
+    selectSection.value = SECTION_LIST[table.tableId]
+  } else if (table.status === 1) {
     table.status = TABLE_MAP_STATUS.Choosen
     // store.clickSection(table)
     emit("Select", table)
@@ -65,7 +67,7 @@ const handleMapping = () => {
 }
 
 onMounted(async () => {
-  await store.getTable(BEACH_CLUB_OUTLET_ID, getDate)
+  await store.getTable(outlet_id.value, getDate)
   handleMapping()
 })
 
@@ -227,6 +229,8 @@ watch(
         </div>
       </div>
       <div class="container">
+        {{ selectSection }}
+        {{ SECTION_LIST }}
         <ul class="section-list">
           <li
             v-for="(item, i) in SECTION_LIST"

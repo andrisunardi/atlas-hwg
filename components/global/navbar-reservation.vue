@@ -1,6 +1,6 @@
 <script setup>
 import { onClickOutside } from "@vueuse/core"
-import { CURRENCY_LIST } from "@/utils/Types"
+import { CURRENCY_LIST } from "@/utils/Constants"
 
 const _controller = useReservation()
 

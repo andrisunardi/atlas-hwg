@@ -8,8 +8,8 @@ import rightSection from "~/assets/img/map_layouts/atlas-new/right.webp"
 import slidingSection from "~/assets/img/map_layouts/atlas-new/sliding.webp"
 import poolbarSection from "~/assets/img/map_layouts/atlas-new/poolbar.webp"
 
-import { Layout, Map, MapAction } from "../TableLayoutTypes"
-import { TABLE_MAP_STATUS } from "../Types"
+import { Layout, Map, MapAction } from "../types/Map"
+import { TABLE_MAP_STATUS } from "../types/Reservation"
 
 export default <Layout[]>[
   {

@@ -1,5 +1,5 @@
-import { MapAction } from "@/utils/TableLayoutTypes"
-import { TABLE_MAP_STATUS } from "~~/utils/Types"
+import { MapAction } from "@/utils/types/Map"
+import { TABLE_MAP_STATUS } from "~~/utils/types/Reservation"
 import { Table } from "./Table"
 
 export class TableMap {
