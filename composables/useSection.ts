@@ -41,6 +41,20 @@ export const useSection = defineStore("section", {
         api.handleError(error)
       }
     },
+    async getLVL3() {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/atlas-table/private-room?outlet_id=102",
+        })
+
+        console.log("data", data)
+
+        return await data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
     clickSection(item: any) {
       this.selectedSection = item
     },

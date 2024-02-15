@@ -1,4 +1,3 @@
-import { link } from 'fs';
 <script setup lang="ts">
 import { dataLayer, formatPrice } from "~/utils/Utils"
 import { VueFinalModal } from "vue-final-modal"
@@ -20,6 +19,7 @@ const { selectedSection } = store
     content-class="modal-atlas-wrapper"
     overlay-transition="vfm-fade"
     content-transition="vfm-fade"
+    :esc-to-close="false"
   >
     <div class="close">
       <AntiButton variant="" @click="emit('confirm')">
