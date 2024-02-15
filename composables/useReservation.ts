@@ -1,65 +1,11 @@
-import { Moment } from "moment"
-
-import { TableMap } from "models/TableMap"
-import { MapAction } from "@/utils/TableLayoutTypes"
-
-type EventDisplay = {
-  img: string
-  title: string
-  event_date: Moment
-}
-
-type BandDisplay = {
-  id: number
-  name: string
-  image_url: string
-}
-
-type ScheduleDisplay = {
-  outlet_id: number
-  date: string
-  reservation_available: boolean
-  walkin_available: boolean
-  is_on_event: boolean
-  is_reserved: boolean
-  cover_image: string
-  reservation_payment_type: number
-  bands: BandDisplay[]
-}
-
-type FormDisplay = {
-  name: string
-  mobileNumber: string
-  email: string
-  nationality: any
-  message: string
-}
-
-type NationalityDisplay = {
-  label: string
-  value: string
-  id: number
-}
-
-type SectionDisplay = {
-  tableId: number
-  coordinates: [number]
-  shape: string
-  status: number
-  table: any
-  action: number
-  area?: string | null
-  layout?: any | null
-}
-
-type PacakageDisplay = {
-  id: number
-  name: string
-  price: number
-  inclusions: [string]
-  limit: any
-  is_best_deal: boolean
-}
+import {
+  EventDisplay,
+  FormDisplay,
+  NationalityDisplay,
+  PacakageDisplay,
+  ScheduleDisplay,
+  SectionDisplay,
+} from "~~/utils/types/Reservation"
 
 export const useReservation = defineStore("reservation", {
   state: () => ({
@@ -71,7 +17,7 @@ export const useReservation = defineStore("reservation", {
     selectedSection: <SectionDisplay>{},
     selectedPackage: <PacakageDisplay>{},
     formData: <FormDisplay>{},
-    currency: "IDR",
+    currency: <string>"IDR",
     nationality: <NationalityDisplay[]>[],
   }),
   persist: {
@@ -120,6 +66,7 @@ export const useReservation = defineStore("reservation", {
           },
         })
 
+        console.log("table", data)
         this.tables = data.tables
       } catch (error) {
         api.handleError(error)

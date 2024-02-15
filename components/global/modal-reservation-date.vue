@@ -15,6 +15,7 @@ const emit = defineEmits<{
   (e: "select"): void
 }>()
 
+const outlet_id = useCookie<number>("outlet_id")
 const daysListSchedule = ref<any>([])
 
 const colorList = [
@@ -161,7 +162,7 @@ const handleSelect = (data: any) => {
 }
 
 onMounted(async () => {
-  await store.getSchedule(BEACH_CLUB_OUTLET_ID)
+  await store.getSchedule(outlet_id.value)
   handleSchedule()
 })
 
