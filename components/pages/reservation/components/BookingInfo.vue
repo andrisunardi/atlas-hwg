@@ -4,11 +4,13 @@ import dayjs from "dayjs"
 import { currencyConverter } from "~/utils/Utils"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
-const { selectedDate, selectedSection, currency } = defineProps<{
-  selectedDate?: any
-  selectedSection?: any
-  currency?: any
-}>()
+const { selectedDate, selectedSection, selectedPackage, currency } =
+  defineProps<{
+    selectedDate?: any
+    selectedSection?: any
+    selectedPackage?: any
+    currency?: any
+  }>()
 
 const [target, anim] = useScrollAnim("fadeInUp")
 </script>
@@ -18,9 +20,8 @@ const [target, anim] = useScrollAnim("fadeInUp")
     <h6 class="booking-title mb-0">Your Booking</h6>
     <!-- ********** State when the booking isn't set yet ********** -->
     <!-- <p class="font-size-14px text-muted mb-0">
-                  Your booking summary will show up here after you fill up your
-                  visit plan
-                </p> -->
+      Your booking summary will show up here after you fill up your visit plan
+    </p> -->
     <!-- ********** State when the booking isn't set yet ********** -->
     <div class="booking-detail">
       <div class="booking-place-time py-3">
@@ -63,7 +64,10 @@ const [target, anim] = useScrollAnim("fadeInUp")
                   ({{ selectedSection.table?.name }})
                 </span>
               </h5>
-              <h5 class="mb-1">Silver Package (belum ada)</h5>
+
+              <h5 v-if="selectedPackage.name" class="mb-1">
+                {{ selectedPackage.name }}
+              </h5>
               <div class="w-100 d-flex justify-content-between">
                 <p class="font-size-14px mb-0 d-md-none">
                   {{
@@ -88,6 +92,23 @@ const [target, anim] = useScrollAnim("fadeInUp")
             }}
           </p>
         </div>
+      </div>
+      <div class="d-flex justify-content-end">
+        <button
+          class="btn d-flex p-0"
+          v-tooltip="{
+            triggers: ['hover', 'click'],
+            content:
+              'The currency conversion is an approximation; the exact charge depends on the current exchange rate.',
+          }"
+        >
+          <h6 class="mb-0 text-secondary">ESTIMATED PRICE</h6>
+          <img
+            src="/img/common/img_icon-info-round.svg"
+            class="img-fluid ml-2"
+            alt="info"
+          />
+        </button>
       </div>
       <div v-if="selectedSection.tableId">
         <div

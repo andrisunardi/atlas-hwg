@@ -4,6 +4,7 @@ import dayjs from "dayjs"
 
 import ModalDate from "@/components/global/modal-reservation-date.vue"
 import ModalSection from "@/components/global/modal-reservation-section.vue"
+import ModalSpot from "@/components/global/modal-reservation-spot.vue"
 import ModalPackage from "@/components/global/modal-reservation-package.vue"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
@@ -19,7 +20,7 @@ const { open: openDate, close: closeDate } = useModal({
       onConfirm() {
         closeDate()
       },
-      onSelect(val) {
+      onSelect(val: any) {
         store.clickDate(val)
         closeDate()
       },
@@ -34,9 +35,24 @@ const { open: openSection, close: closeSection } = useModal({
       onConfirm() {
         closeSection()
       },
-      onSelect(val) {
+      onSelect(val: any) {
         store.clickSection(val)
         closeSection()
+      },
+    }
+  }),
+})
+
+const { open: openSpot, close: closeSpot } = useModal({
+  component: ModalSpot,
+  attrs: computed(() => {
+    return {
+      onConfirm() {
+        closeSpot()
+      },
+      onSelect(val: any) {
+        // store.clickSpot(val)
+        closeSpot()
       },
     }
   }),
@@ -49,7 +65,7 @@ const { open: openPackage, close: closePackage } = useModal({
       onConfirm() {
         closePackage()
       },
-      onSelect(val) {
+      onSelect(val: any) {
         store.clickPackage(val)
         closePackage()
       },
@@ -134,7 +150,7 @@ const menuList = computed(() => [
           v-if="item.active === 'active table'"
           variant="outline-primary"
           class-name="btn-block"
-          @click="item.func"
+          @click="() => openSpot()"
         >
           Choose your Spot
         </AntiButton>

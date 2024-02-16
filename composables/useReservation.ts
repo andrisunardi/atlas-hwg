@@ -28,7 +28,7 @@ export const useReservation = defineStore("reservation", {
     nationality: <NationalityDisplay[]>[],
   }),
   persist: {
-    storage: persistedState.sessionStorage,
+    storage: persistedState.localStorage,
   },
   getters: {
     dateActive: (state) => (state.selectedDate.date ? "active" : ""),
@@ -80,7 +80,6 @@ export const useReservation = defineStore("reservation", {
           },
         })
 
-        console.log("table", data)
         this.tables = data.tables
       } catch (error) {
         api.handleError(error)
