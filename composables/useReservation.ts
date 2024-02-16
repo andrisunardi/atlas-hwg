@@ -1,5 +1,4 @@
 import {
-  EventDisplay,
   FormDisplay,
   NationalityDisplay,
   PacakageDisplay,
@@ -16,7 +15,6 @@ import {
 
 export const useReservation = defineStore("reservation", {
   state: () => ({
-    events: <EventDisplay[]>[],
     schedule: <ScheduleDisplay[]>[],
     tables: [],
     packages: <PacakageDisplay[]>[],
@@ -136,7 +134,27 @@ export const useReservation = defineStore("reservation", {
       }
     },
     clickDate(item: any) {
+      console.log("click date", item)
       this.selectedDate = item
+    },
+    async clickDateFromEvent(outlet_id: number, date: string) {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/relay/reservations/off-schedule",
+          params: {
+            outlet_id,
+          },
+        })
+
+        const getEvent = await data.find(
+          (x: ScheduleDisplay) => x.date === date
+        )
+
+        return getEvent
+      } catch (error) {
+        api.handleError(error)
+      }
     },
     clickSection(item: any) {
       this.selectedSection = item

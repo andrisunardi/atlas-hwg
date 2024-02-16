@@ -1,11 +1,12 @@
 // import { getEventSlug } from "~/utils/Utils"
 import { Event } from "~/models/Event"
 import { BEACH_CLUB_OUTLET_ID } from "~/utils/Constants"
-import moment from "moment"
+import moment, { Moment } from "moment"
 
 type EventDisplay = {
   img: string
   title: string
+  date: Moment
   label: string
   theme: string
   outlet: string
@@ -34,11 +35,14 @@ export const useEvents = defineStore("events", {
         const events: Event[] = data.map((item: any) => Event.fromJson(item))
         const limitedEvents = events.slice(0, 4)
 
+        console.log("events", events)
+
         this.events = limitedEvents.map((item) => {
           // const slug = getEventSlug(item.name, item.event_date)
           return {
             img: item.imageUrl,
             title: item.name,
+            date: item.event_date,
             label: moment(item.event_date).format("ddd DD MMMM YYYY"),
             outlet: item.outlet_name,
             theme: item.outlet == BEACH_CLUB_OUTLET_ID ? "dark" : "light",

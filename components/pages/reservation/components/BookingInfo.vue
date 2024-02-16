@@ -93,7 +93,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
           </p>
         </div>
       </div>
-      <div class="d-flex justify-content-end">
+      <div v-if="selectedSection.tableId" class="d-flex justify-content-end">
         <button
           class="btn d-flex p-0"
           v-tooltip="{
