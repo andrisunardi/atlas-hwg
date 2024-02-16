@@ -225,7 +225,6 @@ watch(
         </div>
       </div>
       <div class="container">
-        {{ selectSection }}
         <ul class="section-list">
           <li
             v-for="(item, i) in store.getLayout.listTab"

@@ -718,3 +718,13 @@ p,
 .ai-spin-anim {
   animation: fa-spin 2s infinite linear;
 }
+
+.v-popper__popper {
+  .v-popper__wrapper {
+    .v-popper__inner {
+      background-color: var(--secondary);
+      border-radius: 0;
+      border: 1px solid var(--dark);
+    }
+  }
+}

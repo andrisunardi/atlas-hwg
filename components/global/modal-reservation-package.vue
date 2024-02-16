@@ -10,14 +10,21 @@ const emit = defineEmits<{
 const store = useReservation()
 
 const selectPackage = (data: any) => {
-  emit("select", data)
+  if (data.id === store.selectedPackage.id) emit("select", {})
+  else emit("select", data)
+}
+
+const handleButtonLabel = (data: any) => {
+  if (data.limit === 0) return "SOLD OUT"
+  else if (data.id === store.selectedPackage.id) return "REMOVE"
+  else return "BOOK"
 }
 
 onMounted(() => {
   store.getPackage(BEACH_CLUB_OUTLET_ID)
 })
 
-console.log("store.selectedSection", store.packages)
+console.log("store.selectedSection", store.selectedPackage)
 </script>
 
 <template>
@@ -166,10 +173,11 @@ console.log("store.selectedSection", store.packages)
                     :class-name="[
                       'btn-block',
                       item.limit === 0 ? 'disabled' : '',
+                      item.id === store.selectedPackage.id ? 'btn-danger' : '',
                     ]"
                     @click="() => selectPackage(item)"
                   >
-                    Book
+                    {{ handleButtonLabel(item) }}
                   </AntiButton>
                 </div>
               </swiper-slide>
