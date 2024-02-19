@@ -315,7 +315,7 @@ export const homeAccessData = () => {
     ],
     notes: [
       "*Free entry for children under 120cm. Children are not allowed on the beach club area after 9 PM.",
-      "**IDR 150k during low season (Jan-Mar 2024). Include selected welcome drink at Atlas Beach Club.",
+      "**IDR 150.000 during low season (Jan-Mar 2024). Include selected welcome drink at Atlas Beach Club.",
     ],
   }
 }
