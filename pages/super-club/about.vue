@@ -5,6 +5,7 @@ import {
   aboutGalleryData,
   aboutCollaborateData,
   aboutEntertainmentData,
+  aboutDescriptionData,
 } from "@/data/super-club/about"
 
 definePageMeta({
@@ -16,6 +17,10 @@ definePageMeta({
   <div>
     <AntiSeo title="About | Atlas Beach Fest" />
     <PagesAboutBanner :data="aboutBannerData()" />
+    <PagesAboutDescription
+      :data="aboutDescriptionData()"
+      :outlet_id="NIGHT_CLUB_OUTLET_ID"
+    />
     <PagesAboutEntertainmentDestination :data="aboutEntertainmentData()" />
     <PagesAboutGallery :data="aboutGalleryData()" />
     <!-- <PagesAboutExperienceView :data="aboutExperienceData()" /> -->

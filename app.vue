@@ -3,6 +3,9 @@ import "vue3-toastify/dist/index.css"
 import "vue-select/dist/vue-select.css"
 import "vue-tel-input/vue-tel-input.css"
 
+import "splitting/dist/splitting.css"
+import "splitting/dist/splitting-cells.css"
+
 const nuxtApp = useNuxtApp()
 
 nuxtApp.hook("page:finish", () => {

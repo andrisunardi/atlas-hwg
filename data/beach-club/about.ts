@@ -28,6 +28,12 @@ export const aboutBannerData = () => {
   return data
 }
 
+export const aboutDescriptionData = () => {
+  return {
+    text: "Spread across 2.9 hectares of coastal paradise, Atlas is the biggest beach club in the world. Providing an immersive island experience and delicate service - all while offering world-class entertainment and events, as well as daily authentic cultural performances. Diversity thrives in every corner by consistently celebrating the local and global traditions.",
+  }
+}
+
 export const aboutEntertainmentData = () => {
   return {
     titleLine1: "MOST HYPED",

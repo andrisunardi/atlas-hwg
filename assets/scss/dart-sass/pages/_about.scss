@@ -37,6 +37,24 @@
   }
 }
 
+.sc-about-description {
+  position: relative;
+  background-color: var(--primary);
+  color: var(--white);
+  .img-gfx {
+    position: absolute;
+    right: 0;
+    top: 0;
+    &.gfx-2 {
+      right: unset;
+      top: unset;
+      left: 0;
+      bottom: 0;
+      transform: rotate(180deg);
+    }
+  }
+}
+
 .sc-about-entertainment-destination {
   .about-entertainment-destination__title {
     text-align: center;
