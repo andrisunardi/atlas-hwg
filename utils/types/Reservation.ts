@@ -3,8 +3,8 @@ import { Event } from "models/Event"
 
 export type EventDisplay = {
   img: string
+  image_url: string
   title: string
-  event_date: Moment
   date: Moment
   label: string
   theme: string

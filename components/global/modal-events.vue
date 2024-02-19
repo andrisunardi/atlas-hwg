@@ -40,9 +40,12 @@ const handleReserve = async (title: any, date: string, momentDate: Moment) => {
   )
 
   if (eventReservation) {
+    const outlet_slug =
+      outlet_id.value === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
+
     _reservation.$reset()
     _reservation.clickDate(eventReservation)
-    router.push("/beach-club/reservation")
+    router.push(`/${outlet_slug}/reservation`)
     isSubmiting.value = false
   }
 }

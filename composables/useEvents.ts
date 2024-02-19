@@ -2,23 +2,7 @@
 import { Event } from "~/models/Event"
 import { BEACH_CLUB_OUTLET_ID } from "~/utils/Constants"
 import moment, { Moment } from "moment"
-
-type EventDisplay = {
-  img: string
-  image_url: string
-  title: string
-  date: Moment
-  label: string
-  theme: string
-  outlet: string
-  description: string
-  terms_and_condition: string
-  apple_music: string
-  spotify: string
-  youtube: string
-  watch_teaser: string
-  className: string
-}
+import { EventDisplay } from "~/utils/types/Reservation"
 
 export const useEvents = defineStore("events", {
   state: () => ({
@@ -30,13 +14,11 @@ export const useEvents = defineStore("events", {
       const api = useApi()
       try {
         const { data } = await api.get({
-          url: "/api/v1/relay/whats-ons/events/hot",
+          url: "/api/v1/event/hot",
           params: { outlet_id },
         })
         const events: Event[] = data.map((item: any) => Event.fromJson(item))
         const limitedEvents = events.slice(0, 4)
-
-        console.log("events", events)
 
         this.events = limitedEvents.map((item) => {
           // const slug = getEventSlug(item.name, item.event_date)
@@ -64,7 +46,7 @@ export const useEvents = defineStore("events", {
       const api = useApi()
       try {
         const { data } = await api.get({
-          url: "/api/v1/relay/whats-ons/events",
+          url: "/api/v1/event",
           params: { outlet_id },
         })
         const events: Event[] = data.map((item: any) => Event.fromJson(item))
