@@ -53,6 +53,10 @@ onMounted(() => {
   document.documentElement.style.setProperty("--secondary", "#374299")
   document.documentElement.style.setProperty("--modal-bg", "#ffffff")
   document.documentElement.style.setProperty("--cyan-light", "#F3F9FA")
+
+  const getCookie = useCookie("outlet_id")
+  getCookie.value = BEACH_CLUB_OUTLET_ID
+
   setTimeout(() => {
     store.loader = false
   }, 1500)

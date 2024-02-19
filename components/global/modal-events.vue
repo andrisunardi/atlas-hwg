@@ -1,23 +1,53 @@
 <script setup lang="ts">
 import { VueFinalModal } from "vue-final-modal"
 import { dataLayer } from "@/utils/Utils"
+import moment, { Moment } from "moment"
 
 const emit = defineEmits<{
   (e: "confirm"): void
+  (e: "submit"): void
+}>()
+
+const { type } = defineProps<{
+  type: string
 }>()
 
 const router = useRouter()
+const outlet_id = useCookie<number>("outlet_id")
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const isSubmiting = ref(false)
 
 const store = useEvents()
+const _reservation = useReservation()
+
 const { selectedEvent } = store
 
-const handleReserve = (title: any, date: any) => {
+const onSubmit = () => {
+  emit("submit")
+}
+
+const handleReserve = async (title: any, date: string, momentDate: Moment) => {
+  isSubmiting.value = true
   dataLayer({
     event: "click_reserve_event",
     content_title: title,
     content_date: date,
   })
+
+  const eventReservation = await _reservation.clickDateFromEvent(
+    outlet_id.value,
+    moment(momentDate).format("YYYY-MM-DD")
+  )
+
+  if (eventReservation) {
+    const outlet_slug =
+      outlet_id.value === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
+
+    _reservation.$reset()
+    _reservation.clickDate(eventReservation)
+    router.push(`/${outlet_slug}/reservation`)
+    isSubmiting.value = false
+  }
 }
 </script>
 
@@ -45,8 +75,8 @@ const handleReserve = (title: any, date: any) => {
         <div class="row row-5">
           <div class="col-md-5 col-left">
             <AntiRatioImage
-              v-if="selectedEvent.img"
-              :src="selectedEvent.img"
+              v-if="selectedEvent.img || selectedEvent.image_url"
+              :src="selectedEvent.img || selectedEvent.image_url"
               alt="Alan Walker"
               ratio="r-1-1"
               class="img-fluid my-3 my-md-0"
@@ -117,16 +147,28 @@ const handleReserve = (title: any, date: any) => {
                 </a>
               </div>
               <div class="mb-5">
+                <!-- @click="
+                    () => {
+                      if (type === 'reservation') {
+                        onSubmit()
+                      } else {
+                        handleReserve(
+                          selectedEvent.title,
+                          selectedEvent.label,
+                          selectedEvent.date
+                        )
+                      }
+                    }
+                  " -->
                 <AntiButton
                   variant="primary"
                   class="btn-block mt-4"
                   link="https://reservation.atlasbeachfest.com/"
-                  @click="
-                    () =>
-                      handleReserve(selectedEvent.title, selectedEvent.label)
-                  "
                 >
-                  Reserve
+                  <span v-if="!isSubmiting">Reserve</span>
+                  <div v-if="isSubmiting" class="ai-spin-anim">
+                    <i class="ail ai-spinner-third" />
+                  </div>
                 </AntiButton>
               </div>
               <!-- <div

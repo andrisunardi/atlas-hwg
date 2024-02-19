@@ -141,7 +141,10 @@ const submitForm = async () => {
                 <div class="input-wrapper">
                   <VueTelInput
                     v-model="formData.mobileNumber"
-                    :inputOptions="{ placeholder: 'Mobile Number' }"
+                    :inputOptions="{
+                      placeholder: 'Mobile Number',
+                      showDialCode: true,
+                    }"
                     :class="{ error: v$.mobileNumber.$errors.length }"
                     mode="international"
                   />

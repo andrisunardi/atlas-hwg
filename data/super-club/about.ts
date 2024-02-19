@@ -28,6 +28,12 @@ export const aboutBannerData = () => {
   return data
 }
 
+export const aboutDescriptionData = () => {
+  return {
+    text: "A true nightclub is more than just lights and sounds. Atlas Super Club’s massive laser show, detailed aesthetic theming, immersive lighting, and gigantic visual wall are all supported by the only kinetics technology rigging display in bali.",
+  }
+}
+
 export const aboutEntertainmentData = () => {
   return {
     titleLine1: "BIGGEST NIGHT CLUB",

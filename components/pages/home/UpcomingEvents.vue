@@ -51,7 +51,12 @@ const handleDatalayer = (data: any) => {
 </script>
 
 <template>
-  <section id="event" class="sc-home-events py-main" ref="target">
+  <section
+    v-if="data.events.length > 0"
+    id="event"
+    class="sc-home-events py-main"
+    ref="target"
+  >
     <div class="container">
       <div class="d-md-flex flex-column align-items-center mb-4">
         <div class="overflow-hidden">

@@ -59,6 +59,10 @@ onMounted(() => {
   document.documentElement.style.setProperty("--secondary", "#ffffff")
   document.documentElement.style.setProperty("--modal-bg", "#000000")
   document.documentElement.style.setProperty("--cyan-light", "#1e1e1e")
+
+  const getCookie = useCookie("outlet_id")
+  getCookie.value = NIGHT_CLUB_OUTLET_ID
+
   setTimeout(() => {
     store.loader = false
   }, 1500)
