@@ -15,6 +15,7 @@ import {
 
 export const useReservation = defineStore("reservation", {
   state: () => ({
+    reservation_id: <number | null>null,
     schedule: <ScheduleDisplay[]>[],
     tables: [],
     packages: <PacakageDisplay[]>[],
@@ -29,16 +30,23 @@ export const useReservation = defineStore("reservation", {
     storage: persistedState.localStorage,
   },
   getters: {
-    dateActive: (state) => (state.selectedDate.date ? "active" : ""),
+    dateActive: (state) => (state?.selectedDate?.date ? "active" : ""),
     sectionActive: (state) =>
-      state.selectedSection.tableId ? "active table" : "",
-    packageActive: (state) => (state.selectedPackage.id ? "active" : ""),
+      state?.selectedSection?.tableId ? "active table" : "",
+    packageActive: (state) => (state?.selectedPackage?.id ? "active" : ""),
     getLayout: () => {
       const outlet_id = useCookie<number>("outlet_id")
       if (outlet_id.value === NIGHT_CLUB_OUTLET_ID)
         return { layout: SUPER_CLUB_LAYOUT, listTab: SUPER_CLUB_SECTION_LIST }
 
       return { layout: BEACH_CLUB_LAYOUT, listTab: BEACH_CLUB_SECTION_LIST }
+    },
+    isNotEmpty: (state) => {
+      const { selectedDate, selectedSection, selectedPackage } = state
+
+      if (selectedDate.date || selectedSection.tableId || selectedPackage.id)
+        return true
+      return false
     },
   },
   actions: {
@@ -135,9 +143,6 @@ export const useReservation = defineStore("reservation", {
         api.handleError(error)
       }
     },
-    clickDate(item: any) {
-      this.selectedDate = item
-    },
     async clickDateFromEvent(outlet_id: number, date: string) {
       const api = useApi()
       try {
@@ -157,11 +162,21 @@ export const useReservation = defineStore("reservation", {
         api.handleError(error)
       }
     },
+    setOutletState() {
+      const outlet_id = useCookie<number>("outlet_id")
+      this.reservation_id = outlet_id.value
+    },
+    clickDate(item: any) {
+      this.selectedDate = item
+      this.setOutletState()
+    },
     clickSection(item: any) {
       this.selectedSection = item
+      this.setOutletState()
     },
     clickPackage(item: any) {
       this.selectedPackage = item
+      this.setOutletState()
     },
     setCurrency(item: string) {
       this.currency = item

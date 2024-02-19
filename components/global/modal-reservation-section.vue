@@ -35,7 +35,7 @@ const currentLayout = computed(() =>
   MapLayout.fromJson(store.getLayout.layout[selectSection.value.value])
 )
 
-const getDate = store.selectedDate.date
+const getDate = store?.selectedDate?.date
   ? dayjs(store.selectedDate.date).format("YYYY-MM-DD")
   : dayjs().format("YYYY-MM-DD")
 
@@ -57,7 +57,7 @@ const handleMapping = () => {
     const dataMapping = store.tables.find((x) => x.id === item.tableId)
     item.table = dataMapping
     item.status =
-      store.selectedSection.tableId === item.tableId
+      store?.selectedSection?.tableId === item.tableId
         ? TABLE_MAP_STATUS.Choosen
         : dataMapping?.status
     item.layout = selectSection.value
