@@ -147,10 +147,7 @@ const handleReserve = async (title: any, date: string, momentDate: Moment) => {
                 </a>
               </div>
               <div class="mb-5">
-                <AntiButton
-                  variant="primary"
-                  class="btn-block mt-4"
-                  @click="
+                <!-- @click="
                     () => {
                       if (type === 'reservation') {
                         onSubmit()
@@ -162,7 +159,11 @@ const handleReserve = async (title: any, date: string, momentDate: Moment) => {
                         )
                       }
                     }
-                  "
+                  " -->
+                <AntiButton
+                  variant="primary"
+                  class="btn-block mt-4"
+                  link="https://reservation.atlasbeachfest.com/"
                 >
                   <span v-if="!isSubmiting">Reserve</span>
                   <div v-if="isSubmiting" class="ai-spin-anim">

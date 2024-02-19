@@ -305,7 +305,7 @@ export const homeAccessData = () => {
     title2: "WITHOUT BOOKING",
     accessPrice: [
       {
-        label: "GENERAL ADMISSION*",
+        label: "ONE DAY PASS*",
         text: "IDR150.000",
       },
       {
@@ -315,7 +315,7 @@ export const homeAccessData = () => {
     ],
     notes: [
       "*Free entry for children under 120cm. Children are not allowed on the beach club area after 9 PM.",
-      "**Includes a welcome drink (infused water), regular tumblr, brochure guide, and a redeemable for selected drink at Atlas Beach Club.",
+      "**IDR 150k during low season (Jan-Mar 2024). Include selected welcome drink at Atlas Beach Club.",
     ],
   }
 }
