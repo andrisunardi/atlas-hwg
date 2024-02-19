@@ -162,7 +162,7 @@ export const homeAccessData = () => {
       },
       {
         label: "FRIDAY TO SATURDAY",
-        text: "IDR250.000",
+        text: "IDR150.000",
       },
     ],
     notes: [

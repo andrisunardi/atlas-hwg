@@ -88,7 +88,7 @@ export const homeOffersData = () => {
     },
     list: [
       {
-        img: "/img/home/offers/home-offer-1.webp",
+        img: "/img/home/offers/home-offer-new.jpg",
         title: "The Lost Blue Pearl",
         content: {
           date: "31 December 2023",
