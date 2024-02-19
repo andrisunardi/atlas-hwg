@@ -5,6 +5,7 @@ import moment, { Moment } from "moment"
 
 type EventDisplay = {
   img: string
+  image_url: string
   title: string
   date: Moment
   label: string

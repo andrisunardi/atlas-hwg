@@ -5,6 +5,11 @@ import moment, { Moment } from "moment"
 
 const emit = defineEmits<{
   (e: "confirm"): void
+  (e: "submit"): void
+}>()
+
+const { type } = defineProps<{
+  type: string
 }>()
 
 const router = useRouter()
@@ -16,6 +21,10 @@ const store = useEvents()
 const _reservation = useReservation()
 
 const { selectedEvent } = store
+
+const onSubmit = () => {
+  emit("submit")
+}
 
 const handleReserve = async (title: any, date: string, momentDate: Moment) => {
   isSubmiting.value = true
@@ -63,8 +72,8 @@ const handleReserve = async (title: any, date: string, momentDate: Moment) => {
         <div class="row row-5">
           <div class="col-md-5 col-left">
             <AntiRatioImage
-              v-if="selectedEvent.img"
-              :src="selectedEvent.img"
+              v-if="selectedEvent.img || selectedEvent.image_url"
+              :src="selectedEvent.img || selectedEvent.image_url"
               alt="Alan Walker"
               ratio="r-1-1"
               class="img-fluid my-3 my-md-0"
@@ -139,12 +148,17 @@ const handleReserve = async (title: any, date: string, momentDate: Moment) => {
                   variant="primary"
                   class="btn-block mt-4"
                   @click="
-                    () =>
-                      handleReserve(
-                        selectedEvent.title,
-                        selectedEvent.label,
-                        selectedEvent.date
-                      )
+                    () => {
+                      if (type === 'reservation') {
+                        onSubmit()
+                      } else {
+                        handleReserve(
+                          selectedEvent.title,
+                          selectedEvent.label,
+                          selectedEvent.date
+                        )
+                      }
+                    }
                   "
                 >
                   <span v-if="!isSubmiting">Reserve</span>

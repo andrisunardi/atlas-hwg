@@ -51,6 +51,7 @@ export const useReservation = defineStore("reservation", {
             outlet_id,
           },
         })
+
         this.schedule = data.map((item: any) => ({
           outlet_id: item.outlet_id,
           date: item.date,
@@ -61,6 +62,7 @@ export const useReservation = defineStore("reservation", {
           cover_image: item.cover_image,
           reservation_payment_type: item.reservation_payment_type,
           bands: item.bands,
+          event: item.event,
         }))
       } catch (error) {
         api.handleError(error)
@@ -134,7 +136,6 @@ export const useReservation = defineStore("reservation", {
       }
     },
     clickDate(item: any) {
-      console.log("click date", item)
       this.selectedDate = item
     },
     async clickDateFromEvent(outlet_id: number, date: string) {

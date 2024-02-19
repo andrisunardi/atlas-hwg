@@ -1,9 +1,21 @@
 import { Moment } from "moment"
+import { Event } from "models/Event"
 
 export type EventDisplay = {
   img: string
   title: string
   event_date: Moment
+  date: Moment
+  label: string
+  theme: string
+  outlet: string
+  description: string
+  terms_and_condition: string
+  apple_music: string
+  spotify: string
+  youtube: string
+  watch_teaser: string
+  className: string
 }
 
 export type BandDisplay = {
@@ -22,6 +34,7 @@ export type ScheduleDisplay = {
   cover_image: string
   reservation_payment_type: number
   bands: BandDisplay[]
+  event: Event
 }
 
 export type FormDisplay = {

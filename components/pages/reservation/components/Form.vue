@@ -53,6 +53,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
               v-model="formData.mobileNumber"
               :inputOptions="{
                 placeholder: 'Mobile Number',
+                showDialCode: true,
               }"
               mode="international"
             />
@@ -102,6 +103,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
               placeholder="Nationality"
               :searchable="true"
               :clearable="false"
+              onselect="(val) => console.log('val', val)"
             />
             <div
               class="input-errors"

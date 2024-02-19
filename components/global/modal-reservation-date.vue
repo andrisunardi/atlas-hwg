@@ -2,19 +2,38 @@
 import dayjs from "dayjs"
 import weekday from "dayjs/plugin/weekday"
 import weekOfYear from "dayjs/plugin/weekOfYear"
+import { useModal, VueFinalModal } from "vue-final-modal"
 
-import { VueFinalModal } from "vue-final-modal"
+import ModalEvents from "@/components/global/modal-events.vue"
 
 dayjs.extend(weekday)
 dayjs.extend(weekOfYear)
 
 const store = useReservation()
+const _event = useEvents()
 
 const emit = defineEmits<{
   (e: "confirm"): void
   (e: "select"): void
 }>()
 
+const { open, close } = useModal({
+  component: ModalEvents,
+  attrs: computed(() => {
+    return {
+      type: "reservation",
+      onConfirm() {
+        close()
+      },
+      onSubmit() {
+        emit("select", dataTemp.value)
+        close()
+      },
+    }
+  }),
+})
+
+const dataTemp = ref({})
 const outlet_id = useCookie<number>("outlet_id")
 const daysListSchedule = ref<any>([])
 
@@ -158,7 +177,13 @@ const scheduleStatus = (data: any) => {
 }
 
 const handleSelect = (data: any) => {
-  if (scheduleStatus(data) !== "unavailable") emit("select", data)
+  if (scheduleStatus(data) !== "unavailable") {
+    if (data.event) {
+      dataTemp.value = data
+      _event.clickEvent(data.event)
+      open()
+    } else emit("select", data)
+  }
 }
 
 onMounted(async () => {
