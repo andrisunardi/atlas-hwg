@@ -4,20 +4,25 @@ import {
   PacakageDisplay,
   ScheduleDisplay,
   SectionDisplay,
+  SectionList,
+  TableCard,
 } from "~~/utils/types/Reservation"
 
 import BEACH_CLUB_LAYOUT from "@/utils/layout/beach-club"
 import SUPER_CLUB_LAYOUT from "@/utils/layout/super-club"
-import {
-  BEACH_CLUB_SECTION_LIST,
-  SUPER_CLUB_SECTION_LIST,
-} from "@/utils/Constants"
+
+// import {
+//   BEACH_CLUB_SECTION_LIST,
+//   SUPER_CLUB_SECTION_LIST,
+// } from "@/utils/Constants"
 
 export const useReservation = defineStore("reservation", {
   state: () => ({
     reservation_id: <number | null>null,
     schedule: <ScheduleDisplay[]>[],
     tables: [],
+    tablesCard: <TableCard[]>[],
+    tableSection: <SectionList[]>[],
     packages: <PacakageDisplay[]>[],
     selectedDate: <ScheduleDisplay>{},
     selectedSection: <SectionDisplay>{},
@@ -26,20 +31,26 @@ export const useReservation = defineStore("reservation", {
     currency: <string>"IDR",
     nationality: <NationalityDisplay[]>[],
   }),
-  persist: {
-    storage: persistedState.localStorage,
-  },
+  // persist: {
+  //   storage: persistedState.localStorage,
+  // },
   getters: {
     dateActive: (state) => (state?.selectedDate?.date ? "active" : ""),
     sectionActive: (state) =>
       state?.selectedSection?.tableId ? "active table" : "",
     packageActive: (state) => (state?.selectedPackage?.id ? "active" : ""),
-    getLayout: () => {
+    getLayout: (state) => {
       const outlet_id = useCookie<number>("outlet_id")
-      if (outlet_id.value === NIGHT_CLUB_OUTLET_ID)
-        return { layout: SUPER_CLUB_LAYOUT, listTab: SUPER_CLUB_SECTION_LIST }
 
-      return { layout: BEACH_CLUB_LAYOUT, listTab: BEACH_CLUB_SECTION_LIST }
+      const layout =
+        outlet_id.value === NIGHT_CLUB_OUTLET_ID
+          ? SUPER_CLUB_LAYOUT
+          : BEACH_CLUB_LAYOUT
+
+      return {
+        layout,
+        listTab: state.tableSection,
+      }
     },
     isNotEmpty: (state) => {
       const { selectedDate, selectedSection, selectedPackage } = state
@@ -76,7 +87,50 @@ export const useReservation = defineStore("reservation", {
         api.handleError(error)
       }
     },
-    async getTable(outlet_id: number, date: string) {
+    async getTableSection(outlet_id: number) {
+      const api = useApi()
+
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/table/section",
+          params: {
+            outlet_id,
+          },
+        })
+
+        const sectionList = data.map((item: any) => ({
+          value: item.id,
+          text: item.name,
+        }))
+
+        this.tableSection = sectionList
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
+    async getTableCardList(
+      outlet_id: number,
+      section_id: number,
+      date: string
+    ) {
+      const api = useApi()
+
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/table/category",
+          params: {
+            outlet_id,
+            section_id,
+            date,
+          },
+        })
+
+        this.tablesCard = data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
+    async getTableMapList(outlet_id: number, date: string) {
       const api = useApi()
 
       try {

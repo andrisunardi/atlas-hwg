@@ -6,7 +6,7 @@ import ModalAge from "@/components/global/modal-reservation-age.vue"
 
 import { MapLayout } from "@/models/MapLayout"
 
-import { TABLE_MAP_STATUS } from "@/utils/types/Reservation"
+import { SectionList, TABLE_MAP_STATUS } from "@/utils/types/Reservation"
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -15,8 +15,10 @@ const emit = defineEmits<{
 const outlet_id = useCookie<number>("outlet_id")
 const store = useReservation()
 
+const isLoading = ref(false)
 const openFilter = ref(false)
 const viewType = ref("card")
+const selectSection = ref<SectionList>({ value: 0, text: "All Section" })
 
 const { open: openTable, close: closeTable } = useModal({
   component: ModalAge,
@@ -28,8 +30,6 @@ const { open: openTable, close: closeTable } = useModal({
     }
   }),
 })
-
-const selectSection = ref(store.getLayout.listTab[0])
 
 const currentLayout = computed(() =>
   MapLayout.fromJson(store.getLayout.layout[selectSection.value.value])
@@ -46,7 +46,6 @@ const chooseTable = (table: any) => {
     selectSection.value = store.getLayout.listTab[table.tableId]
   } else if (table.status === 1) {
     table.status = TABLE_MAP_STATUS.Choosen
-    // store.clickSection(table)
     emit("Select", table)
   }
 }
@@ -64,8 +63,23 @@ const handleMapping = () => {
   })
 }
 
+const priceClass = (name: string) => {
+  if (name === "All Day") return "all-day"
+  else if (name === "First Seating") return "first-half"
+  else if (name === "Second Seating") return "second-half"
+  else return ""
+}
+
 onMounted(async () => {
-  await store.getTable(outlet_id.value, getDate)
+  await store.getTableMapList(outlet_id.value, getDate)
+  await store.getTableSection(outlet_id.value)
+  await store.getTableCardList(
+    outlet_id.value,
+    store.tableSection[0].value,
+    getDate
+  )
+
+  selectSection.value = store.tableSection[0]
   handleMapping()
 })
 
@@ -73,6 +87,12 @@ watch(
   () => selectSection.value.value,
   async () => {
     handleMapping()
+    await store.getTableCardList(
+      outlet_id.value,
+      selectSection.value.value,
+      getDate
+    )
+    isLoading.value = false
   }
 )
 </script>
@@ -224,6 +244,7 @@ watch(
           </div>
         </div>
       </div>
+
       <div class="container">
         <ul class="section-list">
           <li
@@ -232,84 +253,96 @@ watch(
               'section-item',
               item.value === selectSection.value ? 'active' : '',
             ]"
-            @click="() => (selectSection = item)"
+            @click="
+              () => {
+                selectSection = item
+                isLoading = true
+              }
+            "
             :key="i"
           >
             {{ item.text }}
           </li>
         </ul>
-        <div v-if="viewType === 'card'" class="section-body">
-          <div class="row row-0">
-            <div
-              v-for="(item, i) in [...Array(7)]"
-              class="col-6 col-lg-4"
-              :key="i"
-            >
-              <AntiCard
-                variant="basic"
-                class-name="card-section mb-3 mx-1"
-                img="/img/reservation/img_reservation-section.jpg"
-                title="Mid Section regular A"
-                title-class-name="h5"
-                @click="handleEmptyFunc"
+        <div v-if="store.getLayout.listTab.length > 0 && !isLoading">
+          <div v-if="viewType === 'card'" class="section-body">
+            <div class="row row-0">
+              <div
+                v-for="(item, i) in store.tablesCard"
+                class="col-6 col-lg-4"
+                :key="i"
               >
-                <div class="people-info">
-                  <img
-                    src="/img/common/img_icon-people.svg"
-                    class="img-fluid"
-                    alt="people"
-                  />
-                  <p class="mb-0">Up to 4 People</p>
-                </div>
-                <ul class="type-list">
-                  <div class="type-item all-day" @click="openTable">
-                    <div class="type-col-left">
-                      <span class="label">All Day</span>
-                      <span class="time">(10AM - 2AM)</span>
-                    </div>
-                    <div class="type-col-right">
-                      <span class="price"> IDR 8.500.000 </span>
-                    </div>
+                <AntiCard
+                  variant="basic"
+                  class-name="card-section mb-3 mx-1"
+                  :img="item.image_url"
+                  :title="item.name"
+                  title-class-name="h5"
+                  @click="handleEmptyFunc"
+                >
+                  <div class="people-info">
+                    <img
+                      src="/img/common/img_icon-people.svg"
+                      class="img-fluid"
+                      alt="people"
+                    />
+                    <p class="mb-0">Up to {{ item.maximum_capacity }} People</p>
                   </div>
-                  <div class="type-item first-half">
-                    <div class="type-col-left">
-                      <span class="label">1st Half</span>
-                      <span class="time">(10AM - 2AM)</span>
-                    </div>
-                    <div class="type-col-right">
-                      <span class="price"> IDR 8.500.000 </span>
-                    </div>
-                  </div>
-                  <div class="type-item second-half">
-                    <div class="type-col-left">
-                      <span class="label">2nd Half</span>
-                      <span class="time">(10AM - 2AM)</span>
-                    </div>
-                    <div class="type-col-right">
-                      <span class="price"> IDR 8.500.000 </span>
-                    </div>
-                  </div>
-                </ul>
-              </AntiCard>
+                  <ul class="type-list">
+                    <li
+                      v-for="(item2, j) in item.prices"
+                      class="type-item all-day"
+                      :class="priceClass(item2.group.name)"
+                      @click="openTable"
+                      :key="j"
+                    >
+                      <div class="type-col-left">
+                        <span class="label">{{ item2.group.name }}</span>
+                        <span class="time">
+                          ({{ convertTo12HourFormat(item2.group.start_time) }} -
+                          {{ convertTo12HourFormat(item2.group.start_time) }})
+                        </span>
+                      </div>
+                      <div class="type-col-right">
+                        <span class="price">
+                          {{ item2.price }}
+                          <!-- {{ currencyConverter(item2.price, store.currency) }} -->
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </AntiCard>
+              </div>
             </div>
           </div>
+          <div
+            v-if="viewType === 'map'"
+            class="map-body position-relative overflow-hidden"
+          >
+            <ReservationMapView
+              :layout="currentLayout"
+              @choose-table="chooseTable"
+            />
+            <!-- <img
+              src="/img/reservation/img_reservation-map.jpg"
+              class="img-fluid"
+              alt="Map dummy"
+            /> -->
+          </div>
         </div>
-        <div
-          v-if="viewType === 'map'"
-          class="map-body position-relative overflow-hidden"
-        >
-          <ReservationMapView
-            :layout="currentLayout"
-            @choose-table="chooseTable"
+      </div>
+      <div
+        v-if="store.getLayout.listTab.length <= 0 || isLoading"
+        class="container position-relative h-75"
+      >
+        <div class="atlas-loading">
+          <img
+            src="/img/navbar/img_navbar-primary.svg"
+            class="img-fluid img-loading"
+            alt="logo"
           />
-          <!-- <img
-            src="/img/reservation/img_reservation-map.jpg"
-            class="img-fluid"
-            alt="Map dummy"
-          /> -->
         </div>
       </div>
     </div>
   </VueFinalModal>
 </template>
-utils/layout/beach-club

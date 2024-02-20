@@ -12,6 +12,17 @@
   }
 }
 
+.atlas-loading {
+  z-index: 100;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  .img-loading {
+    animation: rotateImg 2s ease-in-out infinite;
+  }
+}
+
 .sc-reservation-landing {
   padding-top: 5rem;
   @media (min-width: grid.$md) {
@@ -435,15 +446,6 @@
         overflow: auto;
         position: relative;
         min-height: 500px;
-        .img-wrapper {
-          position: absolute;
-          left: 50%;
-          top: 50%;
-          transform: translate(-50%, -50%);
-          .img-loading {
-            animation: rotateImg 2s ease-in-out infinite;
-          }
-        }
         table {
           min-width: 740px;
           width: 100%;

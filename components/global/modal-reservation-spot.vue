@@ -46,7 +46,7 @@ const handleMapping = () => {
 }
 
 onMounted(async () => {
-  await store.getTable(outlet_id.value, getDate)
+  await store.getTableMapList(outlet_id.value, getDate)
   handleMapping()
 })
 
