@@ -16,7 +16,7 @@ const data = [
     background: "/img/home/about/Atlas-Beach-Fest.jpg",
     video: "/video/landing-page/video-landing-beach-club.mp4",
     logo: "/img/navbar/img_navbar-white-2.png",
-    title: ["The Biggest", "Beach Club", "In the World"],
+    title: ["CALMING", "POOLSIDE", "BY DAY"],
     buttons: [
       {
         text: "Enter Website",
@@ -80,7 +80,7 @@ const data = [
     background: "/img/about/super-club/img_about-banner-super.jpg",
     video: "/video/landing-page/video-landing-super-club.mp4",
     logo: "/img/navbar/img_navbar-super.png",
-    title: ["The Biggest", "Night Club", "In Bali"],
+    title: ["ELECTRIC", "DANCEFLOOR", "BY NIGHT"],
     buttons: [
       {
         text: "Enter Website",

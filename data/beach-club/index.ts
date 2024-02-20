@@ -116,21 +116,22 @@ export const homeOffersData = () => {
         link: "/beach-club/offers/hotel-partners",
       },
       {
-        img: "/img/offers/img-offers-4.jpg",
-        title: "The Lost Blue Pearl",
+        img: "/img/home/offers/home-offer-1-new.jpg",
+        title: "ATLAS NYE 2024 MEGA EARLY BIRD",
         content: {
           date: "",
           place: "",
           price: "",
           numberPeople: "",
           description:
-            "Dive into indulgence with our Instagrammable Floating Feast experience. Savor a symphony of flavors while you float on our expansive pool, surrounded by tropical paradise.",
+            "Here is a chance for you get a Mega Early Bird Price with only IDR 1 million. Dedicated to our beloved festival crowd with General Admission ticket (standing, with no seat).\n\n We will announce the headliner in August 2024. Come spend your NYE not only with the best, but the biggest beach club in the world.",
           tnc: [
-            "Orders must be placed in advance.",
-            "Default package will be for 2 pax for IDR 1,000,000 nett.",
-            "Additional package is available for IDR 750,000 nett.",
-            "Pre-order at least 30 days before your visit to get 500K off.",
-            "Floating feast will be delivered to your table at requested time.",
+            "This price is valid only until 31 August 2024.",
+            "⁠This price is applied for General Admission ticket only (standing, with no seat).",
+            "⁠This price cannot be applied for daybed and/or sofa.",
+            "⁠100% refund is available until 31 August 2024.",
+            "⁠There will be limited quota of the tickets. So make sure to grab it fast!",
+            "Transaction will only be valid through Atlas official account on Megatix.",
           ],
         },
       },
@@ -305,17 +306,13 @@ export const homeAccessData = () => {
     title2: "WITHOUT BOOKING",
     accessPrice: [
       {
-        label: "ONE DAY PASS*",
+        label: "ONE DAY PASS",
         text: "IDR150.000",
-      },
-      {
-        label: "FIRST DRINK CHARGE**",
-        text: "IDR250.000",
       },
     ],
     notes: [
-      "*Free entry for children under 120cm. Children are not allowed on the beach club area after 9 PM.",
-      "**IDR 150.000 during low season (Jan-Mar 2024). Include selected welcome drink at Atlas Beach Club.",
+      "Free entry for children under 120cm. Children are not allowed on the beach club area after 9 PM.",
+      "IDR 150.000 during low season (Jan-Mar 2024). Include selected welcome drink at Atlas Beach Club.",
     ],
   }
 }
