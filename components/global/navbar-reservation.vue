@@ -2,6 +2,17 @@
 import { onClickOutside } from "@vueuse/core"
 import { CURRENCY_LIST } from "@/utils/Constants"
 
+const { navList, path } = defineProps({
+  navList: {
+    type: Object,
+    required: true,
+  },
+  path: {
+    type: String,
+    required: true,
+  },
+})
+
 const _controller = useReservation()
 
 const currentCurrency = computed(() =>
@@ -11,21 +22,6 @@ const currentCurrency = computed(() =>
 const renderCurrency = ref(false)
 const dropdownRef = ref(null)
 const dropdownCurrency = ref(false)
-
-const navList = [
-  {
-    title: "Main",
-    link: "/",
-  },
-  {
-    title: "FAQ",
-    link: "/faq",
-  },
-  {
-    title: "Contact Us",
-    link: "/contact-us",
-  },
-]
 
 function toggleDropdownCurrency() {
   dropdownCurrency.value = !dropdownCurrency.value
@@ -46,11 +42,13 @@ onClickOutside(dropdownRef, () => (dropdownCurrency.value = false))
   <nav class="navbar-reservation">
     <div class="container-fluid">
       <div class="col-left">
-        <img
-          src="/img/navbar/img_navbar-primary.png"
-          class="img-fluid navbar-img"
-          alt="Navbar"
-        />
+        <nuxt-link :to="path">
+          <img
+            src="/img/navbar/img_navbar-primary.png"
+            class="img-fluid navbar-img"
+            alt="Navbar"
+          />
+        </nuxt-link>
       </div>
       <div class="col-right">
         <ul class="list-nav">

@@ -76,3 +76,24 @@ export function isSuperClub() {
   if (outlet_id.value === NIGHT_CLUB_OUTLET_ID) return true
   return false
 }
+
+export function convertTo12HourFormat(time24: string) {
+  // Split the time string into hours and minutes
+  var [hours, minutes] = time24.split(":").map(Number)
+
+  // Determine AM or PM
+  var period = hours >= 12 ? "PM" : "AM"
+
+  // Convert hours to 12-hour format
+  hours = hours % 12 || 12 // '|| 12' ensures that 0 gets converted to 12
+
+  // Format the time
+  var time12 =
+    hours.toString().padStart(2, "0") +
+    ":" +
+    minutes.toString().padStart(2, "0") +
+    " " +
+    period
+
+  return time12
+}

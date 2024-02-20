@@ -37,6 +37,11 @@ export type ScheduleDisplay = {
   event: Event
 }
 
+export type SectionList = {
+  value: number
+  text: string
+}
+
 export type FormDisplay = {
   name: string
   mobileNumber: string
@@ -69,6 +74,33 @@ export type PacakageDisplay = {
   inclusions: [string]
   limit: any
   is_best_deal: boolean
+}
+
+export type TablePriceGroup = {
+  end_time: string
+  id: number
+  is_full_day: boolean
+  name: string
+  start_time: string
+}
+
+export type TableCardPrice = {
+  id: number
+  minimum_cost: number
+  minimum_cost_weekday: number
+  minimum_cost_weekend: number
+  price: number
+  price_weekday: number
+  price_weekend: number
+  group: TablePriceGroup
+}
+
+export type TableCard = {
+  id: number
+  image_url: string
+  maximum_capacity: number
+  name: string
+  prices: TableCardPrice[]
 }
 
 export enum TABLE_MAP_STATUS {

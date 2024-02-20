@@ -236,7 +236,7 @@ watch(
             </AntiButton>
           </div>
           <div class="calendar-body">
-            <div v-if="currentWeekList.length <= 0" class="img-wrapper">
+            <div v-if="currentWeekList.length <= 0" class="atlas-loading">
               <img
                 src="/img/navbar/img_navbar-primary.svg"
                 class="img-fluid img-loading"

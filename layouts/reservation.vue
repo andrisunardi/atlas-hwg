@@ -1,19 +1,57 @@
 <template>
   <div>
     <NuxtLoadingIndicator />
-    <NavbarReservation />
-    <slot />
+    <NavbarReservation :navList="navList" path="/beach-club" />
+    <div v-if="!isWarning">
+      <slot />
+    </div>
     <ModalsContainer />
   </div>
 </template>
 
 <script setup>
-import { ModalsContainer } from "vue-final-modal"
+import { ModalsContainer, useModal } from "vue-final-modal"
 
 import "swiper/css"
 import "swiper/css/navigation"
 import NavbarReservation from "@/components/global/navbar-reservation.vue"
-// import GlobalFooter from "@/components/global/footer.vue"
+import ModalWarning from "@/components/global/modal-reservation-warning.vue"
+
+const navList = [
+  {
+    title: "Main",
+    link: "/beach-club/",
+  },
+  {
+    title: "FAQ",
+    link: "/beach-club/faq",
+  },
+  {
+    title: "Contact Us",
+    link: "/beach-club/contact-us",
+  },
+]
+
+const store = useReservation()
+const router = useRouter()
+const isWarning = ref(false)
+
+const { open: openWarning, close: closeWarning } = useModal({
+  component: ModalWarning,
+  attrs: computed(() => {
+    return {
+      onFinish() {
+        closeWarning()
+        router.push("/super-club/reservation")
+      },
+      onContinue() {
+        isWarning.value = false
+        store.$reset()
+        closeWarning()
+      },
+    }
+  }),
+})
 
 useHead({
   bodyAttrs: {
@@ -29,6 +67,13 @@ onMounted(() => {
 
   const getCookie = useCookie("outlet_id")
   getCookie.value = BEACH_CLUB_OUTLET_ID
+
+  const isNotEmpty = store.isNotEmpty
+  if (!isNotEmpty) getCookie.value = BEACH_CLUB_OUTLET_ID
+  else if (getCookie.value !== store.reservation_id) {
+    isWarning.value = true
+    openWarning()
+  }
 })
 </script>
 
