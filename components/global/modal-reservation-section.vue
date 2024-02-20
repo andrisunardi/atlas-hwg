@@ -18,7 +18,7 @@ const store = useReservation()
 const isLoading = ref(false)
 const openFilter = ref(false)
 const viewType = ref("card")
-const selectSection = ref<SectionList>({ value: 0, text: "All Section" })
+const selectSection = ref<SectionList>({ value: null, text: null })
 
 const { open: openTable, close: closeTable } = useModal({
   component: ModalAge,
@@ -71,6 +71,7 @@ const priceClass = (name: string) => {
 }
 
 onMounted(async () => {
+  isLoading.value = true
   await store.getTableMapList(outlet_id.value, getDate)
   await store.getTableSection(outlet_id.value)
   await store.getTableCardList(
@@ -86,6 +87,7 @@ onMounted(async () => {
 watch(
   () => selectSection.value.value,
   async () => {
+    isLoading.value = true
     handleMapping()
     await store.getTableCardList(
       outlet_id.value,
@@ -256,7 +258,6 @@ watch(
             @click="
               () => {
                 selectSection = item
-                isLoading = true
               }
             "
             :key="i"
@@ -291,7 +292,7 @@ watch(
                   <ul class="type-list">
                     <li
                       v-for="(item2, j) in item.prices"
-                      class="type-item all-day"
+                      class="type-item"
                       :class="priceClass(item2.group.name)"
                       @click="openTable"
                       :key="j"
@@ -305,8 +306,7 @@ watch(
                       </div>
                       <div class="type-col-right">
                         <span class="price">
-                          {{ item2.price }}
-                          <!-- {{ currencyConverter(item2.price, store.currency) }} -->
+                          {{ currencyConverter(item2.price, store.currency) }}
                         </span>
                       </div>
                     </li>
@@ -323,11 +323,6 @@ watch(
               :layout="currentLayout"
               @choose-table="chooseTable"
             />
-            <!-- <img
-              src="/img/reservation/img_reservation-map.jpg"
-              class="img-fluid"
-              alt="Map dummy"
-            /> -->
           </div>
         </div>
       </div>

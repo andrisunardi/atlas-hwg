@@ -155,7 +155,7 @@ const handleSubmit = async () => {
                     </div>
                   </div>
                 </div>
-                <div
+                <!-- <div
                   v-if="selectedSection.table?.down_payment"
                   class="d-flex w-100 justify-content-between"
                 >
@@ -168,7 +168,7 @@ const handleSubmit = async () => {
                       )
                     }}
                   </p>
-                </div>
+                </div> -->
               </div>
               <div v-if="store.selectedSection.tableId">
                 <div
