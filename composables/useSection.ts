@@ -7,6 +7,7 @@ type SectionDisplay = {
   numberPeople: string
   img: string
   inclusions: any
+  button: any
 }
 
 export const useSection = defineStore("section", {
@@ -47,8 +48,6 @@ export const useSection = defineStore("section", {
         const { data } = await api.get({
           url: "/api/v1/atlas-table/private-room?outlet_id=102",
         })
-
-        console.log("data", data)
 
         return await data
       } catch (error) {
