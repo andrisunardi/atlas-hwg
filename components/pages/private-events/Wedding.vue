@@ -48,8 +48,11 @@ watch(
         capacity: getLVL3Data.value.max_capacity,
         numberPeople: getLVL3Data.value.capacity,
         inclusions: getLVL3Data.value.inclusions,
+        button: {
+          label: "Book Now",
+          link: "https://wa.me/6281119171168",
+        },
       })
-
       open()
     }
   }
