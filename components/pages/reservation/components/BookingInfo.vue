@@ -81,7 +81,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
             </div>
           </div>
         </div>
-        <div
+        <!-- <div
           v-if="selectedSection.table?.down_payment"
           class="d-flex w-100 justify-content-between"
         >
@@ -91,7 +91,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
               currencyConverter(selectedSection.table?.down_payment, currency)
             }}
           </p>
-        </div>
+        </div> -->
       </div>
       <div v-if="selectedSection.tableId" class="d-flex justify-content-end">
         <button

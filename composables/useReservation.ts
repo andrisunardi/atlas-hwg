@@ -31,13 +31,13 @@ export const useReservation = defineStore("reservation", {
     currency: <string>"IDR",
     nationality: <NationalityDisplay[]>[],
   }),
-  // persist: {
-  //   storage: persistedState.localStorage,
-  // },
+  persist: {
+    storage: persistedState.localStorage,
+  },
   getters: {
     dateActive: (state) => (state?.selectedDate?.date ? "active" : ""),
     sectionActive: (state) =>
-      state?.selectedSection?.tableId ? "active table" : "",
+      state?.selectedSection?.id ? "active table" : "",
     packageActive: (state) => (state?.selectedPackage?.id ? "active" : ""),
     getLayout: (state) => {
       const outlet_id = useCookie<number>("outlet_id")
@@ -65,7 +65,7 @@ export const useReservation = defineStore("reservation", {
       const api = useApi()
       try {
         const { data } = await api.get({
-          url: "/api/v1/relay/reservations/off-schedule",
+          url: "/api/v1/reservation/calendar",
           params: {
             outlet_id,
           },
@@ -98,12 +98,15 @@ export const useReservation = defineStore("reservation", {
           },
         })
 
-        const sectionList = data.map((item: any) => ({
+        const getSectionList = data.map((item: any) => ({
           value: item.id,
           text: item.name,
         }))
 
+        let sectionList = [{ value: 0, text: "All Section" }, ...getSectionList]
+
         this.tableSection = sectionList
+        return sectionList
       } catch (error) {
         api.handleError(error)
       }
@@ -120,7 +123,7 @@ export const useReservation = defineStore("reservation", {
           url: "/api/v1/table/category",
           params: {
             outlet_id,
-            section_id,
+            section_id: section_id !== 0 ? section_id : undefined,
             date,
           },
         })
@@ -225,6 +228,7 @@ export const useReservation = defineStore("reservation", {
       this.setOutletState()
     },
     clickSection(item: any) {
+      console.log("section", item)
       this.selectedSection = item
       this.setOutletState()
     },

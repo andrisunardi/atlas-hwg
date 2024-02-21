@@ -660,93 +660,6 @@
       overflow-y: auto;
       width: 100%;
     }
-    .card-section {
-      .card-body {
-        padding: 0.5rem;
-        @media (min-width: grid.$md) {
-          padding: 1rem;
-        }
-        .card-title {
-          color: var(--dark);
-          text-transform: uppercase;
-          margin-bottom: 0.5rem;
-        }
-        .people-info {
-          color: var(--dark);
-          display: flex;
-          gap: 0.5rem;
-          font-size: 14px;
-          margin-bottom: 0.75rem;
-        }
-        .type-list {
-          padding-left: 0;
-          list-style: none;
-          .type-item {
-            z-index: 1000;
-            color: var(--white);
-            padding: 0.5rem 1rem;
-            margin-bottom: 0.35rem;
-            transition: var(--transition-base);
-            @media (min-width: grid.$md) {
-              display: flex;
-              justify-content: space-between;
-            }
-            cursor: pointer;
-            &:hover {
-              filter: brightness(95%);
-            }
-            &.all-day {
-              background-color: #00b252;
-            }
-            &.first-half {
-              background-color: var(--orange);
-            }
-            &.second-half {
-              background-color: var(--secondary);
-            }
-            .type-col-left {
-              font-size: 12px;
-              display: flex;
-              flex-direction: column;
-              .label {
-                text-transform: uppercase;
-                margin-bottom: 0;
-              }
-              .time {
-                font-weight: bold;
-              }
-            }
-            .type-col-right {
-              display: flex;
-              align-items: center;
-              font-size: 14px;
-              font-weight: bold;
-            }
-          }
-        }
-        // .all-day {
-        //   background-color: var(--primary);
-        //   padding: 0.5rem 0.75rem;
-        //   color: var(--white);
-        //   text-align: center;
-        //   .label {
-        //     font-size: 14px;
-        //     text-transform: uppercase;
-        //     margin-bottom: 0;
-        //   }
-        // }
-        .per-time {
-          border: 1px solid var(--gray-100);
-          color: var(--dark);
-          padding: 0.25rem;
-          text-align: center;
-          margin-bottom: 0.5rem;
-          .label {
-            font-size: 14px;
-          }
-        }
-      }
-    }
     .section-package {
       position: relative;
       width: 100%;
@@ -1212,6 +1125,94 @@
           font-size: 12px;
           color: var(--gray-500);
         }
+      }
+    }
+  }
+}
+
+.card-section {
+  .card-body {
+    padding: 0.5rem;
+    @media (min-width: grid.$md) {
+      padding: 1rem;
+    }
+    .card-title {
+      color: var(--dark);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .people-info {
+      color: var(--dark);
+      display: flex;
+      gap: 0.5rem;
+      font-size: 14px;
+      margin-bottom: 0.75rem;
+    }
+    .type-list {
+      padding-left: 0;
+      list-style: none;
+      .type-item {
+        z-index: 1000;
+        color: var(--white);
+        padding: 0.5rem 1rem;
+        margin-bottom: 0.35rem;
+        transition: var(--transition-base);
+        @media (min-width: grid.$md) {
+          display: flex;
+          justify-content: space-between;
+        }
+        cursor: pointer;
+        &:hover {
+          filter: brightness(95%);
+        }
+        &.all-day {
+          background-color: #00b252;
+        }
+        &.first-half {
+          background-color: var(--orange);
+        }
+        &.second-half {
+          background-color: var(--secondary);
+        }
+        .type-col-left {
+          font-size: 12px;
+          display: flex;
+          flex-direction: column;
+          .label {
+            text-transform: uppercase;
+            margin-bottom: 0;
+          }
+          .time {
+            font-weight: bold;
+          }
+        }
+        .type-col-right {
+          display: flex;
+          align-items: center;
+          font-size: 14px;
+          font-weight: bold;
+        }
+      }
+    }
+    // .all-day {
+    //   background-color: var(--primary);
+    //   padding: 0.5rem 0.75rem;
+    //   color: var(--white);
+    //   text-align: center;
+    //   .label {
+    //     font-size: 14px;
+    //     text-transform: uppercase;
+    //     margin-bottom: 0;
+    //   }
+    // }
+    .per-time {
+      border: 1px solid var(--gray-100);
+      color: var(--dark);
+      padding: 0.25rem;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      .label {
+        font-size: 14px;
       }
     }
   }

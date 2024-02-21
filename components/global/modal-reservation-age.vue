@@ -2,23 +2,9 @@
 import { VueFinalModal } from "vue-final-modal"
 
 const emit = defineEmits<{
+  (e: "close"): void
   (e: "confirm"): void
 }>()
-
-const statusList = [
-  {
-    title: "On Hold",
-    type: "on-hold",
-  },
-  {
-    title: "Sold Out",
-    type: "sold-out",
-  },
-  {
-    title: "Selected",
-    type: "selected",
-  },
-]
 </script>
 
 <template>
@@ -30,7 +16,7 @@ const statusList = [
   >
     <div class="modal-body-wrapper modal-table modal-sm">
       <div class="close">
-        <AntiButton variant="" class-name="p-1" @click="emit('confirm')">
+        <AntiButton variant="" class-name="p-1" @click="emit('close')">
           <i class="ail ai-times" />
         </AntiButton>
       </div>
@@ -43,12 +29,20 @@ const statusList = [
         <p>Are you sure you want to choose this section?</p>
         <div class="row">
           <div class="col-6">
-            <AntiButton variant="outline-primary" class-name="btn-block">
+            <AntiButton
+              variant="outline-primary"
+              class-name="btn-block"
+              @click="emit('close')"
+            >
               Cancel
             </AntiButton>
           </div>
           <div class="col-6">
-            <AntiButton variant="primary" class-name="btn-block">
+            <AntiButton
+              variant="primary"
+              class-name="btn-block"
+              @click="emit('confirm')"
+            >
               Yes
             </AntiButton>
           </div>

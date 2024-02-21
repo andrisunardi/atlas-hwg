@@ -18,8 +18,8 @@ const emit = defineEmits<{
       <div class="container">
         <h2 class="h1 text-uppercase text-secondary">Warning!</h2>
         <p>
-          You still have an unfinished booking in cart. Do you wish to continue?
-          Your previous cart will be lost.
+          You have an unfinished booking in cart. Do you wish to continue? Your
+          previous cart will be lost.
         </p>
         <div class="row">
           <div class="col-6">
