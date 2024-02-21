@@ -37,7 +37,7 @@ export const useReservation = defineStore("reservation", {
   getters: {
     dateActive: (state) => (state?.selectedDate?.date ? "active" : ""),
     sectionActive: (state) =>
-      state?.selectedSection?.tableId ? "active table" : "",
+      state?.selectedSection?.id ? "active table" : "",
     packageActive: (state) => (state?.selectedPackage?.id ? "active" : ""),
     getLayout: (state) => {
       const outlet_id = useCookie<number>("outlet_id")
@@ -145,7 +145,6 @@ export const useReservation = defineStore("reservation", {
           },
         })
 
-        console.log("data", data)
         this.tables = data.tables
       } catch (error) {
         api.handleError(error)

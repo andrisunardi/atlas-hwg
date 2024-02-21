@@ -88,11 +88,11 @@ const menuList = computed(() => [
     active: store.dateActive,
   },
   {
-    title: store.selectedSection.tableId
-      ? store.selectedSection.table.category.name
+    title: store?.selectedSection?.id
+      ? store?.selectedSection?.name
       : "Section",
-    desc: store.selectedSection.tableId
-      ? store.selectedSection.layout.text.toUpperCase()
+    desc: store?.selectedSection?.id
+      ? store?.selectedSection?.sectionName
       : "Pick your spot to enjoy the view & party",
     func: () => openSection(),
     selected: store.selectedSection,

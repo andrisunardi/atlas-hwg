@@ -3,6 +3,7 @@ import dayjs from "dayjs"
 import { VueFinalModal, useModal } from "vue-final-modal"
 
 import ModalAge from "@/components/global/modal-reservation-age.vue"
+import ModalSectionPreview from "@/components/global/modal-reservation-section-preview.vue"
 
 import { MapLayout } from "@/models/MapLayout"
 
@@ -20,12 +21,41 @@ const openFilter = ref(false)
 const viewType = ref("card")
 const selectSection = ref<SectionList>({ value: null, text: null })
 
+const tempSection = ref({})
 const { open: openTable, close: closeTable } = useModal({
   component: ModalAge,
   attrs: computed(() => {
     return {
-      onConfirm() {
+      onClose() {
         closeTable()
+      },
+      onConfirm() {
+        store.clickSection(tempSection.value)
+        closeTable()
+        emit("confirm")
+      },
+    }
+  }),
+})
+
+const selectedPreview = ref({})
+const { open: openPreview, close: closePreview } = useModal({
+  component: ModalSectionPreview,
+  attrs: computed(() => {
+    return {
+      data: selectedPreview.value,
+      onClose() {
+        closePreview()
+      },
+      onConfirm(category: any, selectedPrice: any) {
+        const selectedData = {
+          ...category,
+          selectedPrice,
+          sectionName: selectSection.value.text,
+        }
+        store.clickSection(selectedData)
+        closePreview()
+        emit("confirm")
       },
     }
   }),
@@ -39,35 +69,42 @@ const getDate = store?.selectedDate?.date
   ? dayjs(store.selectedDate.date).format("YYYY-MM-DD")
   : dayjs().format("YYYY-MM-DD")
 
-const handleEmptyFunc = () => {}
+const handleSelectSection = (category: any, selectedPrice: any) => {
+  const selectedData = {
+    ...category,
+    selectedPrice,
+    sectionName: selectSection.value.text,
+  }
+  if (category.with_kids) {
+    emit("confirm")
+    store.clickSection(selectedData)
+  } else {
+    tempSection.value = selectedData
+    openTable()
+  }
+}
 
 const chooseTable = (table: any) => {
   if (table.action === 2) {
     selectSection.value = store.getLayout.listTab[table.tableId]
   } else if (table.status === 1) {
-    table.status = TABLE_MAP_STATUS.Choosen
-    emit("Select", table)
+    selectedPreview.value = table.data
+    openPreview()
+    // table.status = TABLE_MAP_STATUS.Choosen
+    // emit("Select", table)
   }
 }
 
 const handleMapping = () => {
   const layoutMapping = currentLayout.value.maps
   layoutMapping.forEach((item) => {
-    const dataMapping = store.tables.find((x) => x.id === item.tableId)
-    item.table = dataMapping
+    const dataMapping = store.tablesCard.find((x) => x.id === item.tableId)
     item.status =
       store?.selectedSection?.tableId === item.tableId
         ? TABLE_MAP_STATUS.Choosen
-        : dataMapping?.status
-    item.layout = selectSection.value
+        : TABLE_MAP_STATUS.Reservation
+    item.data = dataMapping
   })
-}
-
-const priceClass = (name: string) => {
-  if (name === "All Day") return "all-day"
-  else if (name === "First Seating") return "first-half"
-  else if (name === "Second Seating") return "second-half"
-  else return ""
 }
 
 onMounted(async () => {
@@ -88,12 +125,12 @@ watch(
   () => selectSection.value.value,
   async () => {
     isLoading.value = true
-    handleMapping()
     await store.getTableCardList(
       outlet_id.value,
       selectSection.value.value,
       getDate
     )
+    handleMapping()
     isLoading.value = false
   }
 )
@@ -162,7 +199,7 @@ watch(
               <h6 class="text-uppercase">Map View</h6>
             </div>
           </div>
-          <div class="filter-wrapper">
+          <!-- <div class="filter-wrapper">
             <div class="filter-button" @click="openFilter = !openFilter">
               <h6 class="mb-0">Filter <span class="filtered">(2)</span></h6>
             </div>
@@ -243,7 +280,7 @@ watch(
                 </div>
               </div>
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
 
@@ -270,48 +307,10 @@ watch(
             <div class="row row-0">
               <div
                 v-for="(item, i) in store.tablesCard"
-                class="col-6 col-lg-4"
+                class="col-6 col-lg-4 mb-3 mx-1"
                 :key="i"
               >
-                <AntiCard
-                  variant="basic"
-                  class-name="card-section mb-3 mx-1"
-                  :img="item.image_url"
-                  :title="item.name"
-                  title-class-name="h5"
-                  @click="handleEmptyFunc"
-                >
-                  <div class="people-info">
-                    <img
-                      src="/img/common/img_icon-people.svg"
-                      class="img-fluid"
-                      alt="people"
-                    />
-                    <p class="mb-0">Up to {{ item.maximum_capacity }} People</p>
-                  </div>
-                  <ul class="type-list">
-                    <li
-                      v-for="(item2, j) in item.prices"
-                      class="type-item"
-                      :class="priceClass(item2.group.name)"
-                      @click="openTable"
-                      :key="j"
-                    >
-                      <div class="type-col-left">
-                        <span class="label">{{ item2.group.name }}</span>
-                        <span class="time">
-                          ({{ convertTo12HourFormat(item2.group.start_time) }} -
-                          {{ convertTo12HourFormat(item2.group.start_time) }})
-                        </span>
-                      </div>
-                      <div class="type-col-right">
-                        <span class="price">
-                          {{ currencyConverter(item2.price, store.currency) }}
-                        </span>
-                      </div>
-                    </li>
-                  </ul>
-                </AntiCard>
+                <CardSection :data="item" @select="handleSelectSection" />
               </div>
             </div>
           </div>
