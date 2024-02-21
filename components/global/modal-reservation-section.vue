@@ -307,10 +307,12 @@ watch(
             <div class="row row-0">
               <div
                 v-for="(item, i) in store.tablesCard"
-                class="col-6 col-lg-4 mb-3 mx-1"
+                class="col-6 col-lg-4"
                 :key="i"
               >
-                <CardSection :data="item" @select="handleSelectSection" />
+                <div class="mb-3 mx-1">
+                  <CardSection :data="item" @select="handleSelectSection" />
+                </div>
               </div>
             </div>
           </div>
