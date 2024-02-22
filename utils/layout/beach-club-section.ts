@@ -95,6 +95,47 @@ export default <Layout[]>[
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
+        tableList: <Map[]>[
+          {
+            tableId: 22956, // LVIP-1
+            coordinates: [585, 214, 583, 272, 584, 304, 755, 297, 750, 209],
+            shape: "polygon",
+            status: TABLE_MAP_STATUS.Unknown,
+            table: null,
+          },
+          {
+            tableId: 22959, // LVIP-2
+            coordinates: [750, 208, 754, 297, 921, 290, 922, 258, 915, 202],
+            shape: "polygon",
+            status: TABLE_MAP_STATUS.Unknown,
+            table: null,
+          },
+          {
+            tableId: 22962, // LVIP-3
+            coordinates: [962, 199, 972, 285, 1134, 279, 1135, 249, 1119, 193],
+            shape: "polygon",
+            status: TABLE_MAP_STATUS.Unknown,
+            table: null,
+          },
+          {
+            tableId: 22965, // LVIP-4
+            coordinates: [
+              1165, 191, 1183, 277, 1346, 270, 1348, 241, 1326, 184,
+            ],
+            shape: "polygon",
+            status: TABLE_MAP_STATUS.Unknown,
+            table: null,
+          },
+          {
+            tableId: 22968, // LVIP-5
+            coordinates: [
+              1325, 183, 1348, 240, 1345, 269, 1508, 263, 1512, 233, 1486, 178,
+            ],
+            shape: "polygon",
+            status: TABLE_MAP_STATUS.Unknown,
+            table: null,
+          },
+        ],
         // area: "LVIP",
       },
       {

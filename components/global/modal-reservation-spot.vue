@@ -3,7 +3,9 @@ import dayjs from "dayjs"
 import { VueFinalModal } from "vue-final-modal"
 
 import { MapLayout } from "@/models/MapLayout"
-import { SectionList, TABLE_MAP_STATUS } from "@/utils/types/Reservation"
+import { TableMap } from "@/models/TableMap"
+
+import { SectionList } from "@/utils/types/Reservation"
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -12,13 +14,12 @@ const emit = defineEmits<{
 const outlet_id = useCookie<number>("outlet_id")
 const store = useReservation()
 
-console.log("store", store.selectedSection)
-
 const isLoading = ref(false)
 const selectSection = ref<SectionList>(store.selectedSection.sectionName)
 
-const currentLayout = computed(() =>
-  MapLayout.fromJson(store.getDetailLayout[selectSection.value.value])
+const currentLayoutCategory = ref<TableMap | null>(null)
+const currentLayout = computed<MapLayout>(() =>
+  MapLayout.fromJson(store.getLayout.layout[selectSection.value.value])
 )
 
 const getDate = store.selectedDate.date
@@ -26,6 +27,7 @@ const getDate = store.selectedDate.date
   : dayjs().format("YYYY-MM-DD")
 
 const chooseTable = (table: any) => {
+  console.log("select table", table)
   // if (table.action === 2) {
   //   selectSection.value = store.getDetailLayout[table.tableId]
   // } else if (table.status === 1) {
@@ -36,12 +38,18 @@ const chooseTable = (table: any) => {
 }
 
 const handleMapping = () => {
-  const layoutMapping = currentLayout.value.maps
-  layoutMapping.forEach((item) => {
+  const getLayout = currentLayout.value.maps.find(
+    (x) => x.tableId === store.selectedSection.id
+  )
+
+  const filterLayout = getLayout?.tableList?.map((x) => TableMap.fromJson(x))
+  filterLayout.forEach((item) => {
     const dataMapping = store.tables.find((x) => x.id === item.tableId)
     item.table = dataMapping
     item.status = dataMapping?.status
   })
+
+  currentLayoutCategory.value = filterLayout
 }
 
 onMounted(async () => {
@@ -81,7 +89,9 @@ watch(
           class="map-body position-relative overflow-hidden"
         >
           <ReservationMapSpot
-            :layout="currentLayout"
+            :layout="currentLayoutCategory"
+            :background="currentLayout.background"
+            :ratio="currentLayout.ratio"
             @choose-table="chooseTable"
           />
         </div>

@@ -63,7 +63,7 @@ export const useReservation = defineStore("reservation", {
     isNotEmpty: (state) => {
       const { selectedDate, selectedSection, selectedPackage } = state
 
-      if (selectedDate.date || selectedSection.tableId || selectedPackage.id)
+      if (selectedDate.date || selectedSection.id || selectedPackage.id)
         return true
       return false
     },
@@ -186,7 +186,6 @@ export const useReservation = defineStore("reservation", {
           },
         })
 
-        console.log("package data", data)
         this.packages = data
       } catch (error) {
         api.handleError(error)
@@ -237,7 +236,6 @@ export const useReservation = defineStore("reservation", {
       this.setOutletState()
     },
     clickSection(item: any) {
-      console.log("section", item)
       this.selectedSection = item
       this.setOutletState()
     },

@@ -6,13 +6,13 @@ export class TableMap {
   public STATUS
   constructor(
     public tableId: number,
-    public coordinates: string,
+    public coordinates: number[],
     public shape: string,
     public status: number = 1,
     public table: Table | null = null,
     public action: number = MapAction.POPUP,
     public area?: string | null,
-    public layout?: any | null
+    public tableList?: TableMap[]
   ) {
     this.STATUS = TABLE_MAP_STATUS
   }
@@ -54,7 +54,7 @@ export class TableMap {
       json.table ?? null,
       json.action ?? MapAction.POPUP,
       json.area,
-      json.layout
+      json.tableList
     )
   }
 }
