@@ -121,32 +121,37 @@ const handleSubmit = async () => {
                   </p>
                 </div>
               </div>
-              <div v-if="selectedSection.tableId" class="booking-list mb-3">
+              <div v-if="selectedSection.id" class="booking-list mb-3">
                 <div class="booking-item">
                   <div class="col-left w-100">
-                    <AntiImage
-                      src="/img/reservation/img_reservation-booking.jpg"
-                      class-name="img-fluid"
-                      alt="image"
-                    />
+                    <div class="w-100px">
+                      <AntiRatioImage
+                        :src="selectedSection.image_url"
+                        class-name="img-fluid"
+                        ratio="r-1-1"
+                        alt="image"
+                      />
+                    </div>
                     <div class="body-wrapper w-100">
                       <p class="font-size-14px text-uppercase mb-1">
-                        {{ selectedSection.layout.text }} (FOR
-                        {{ selectedSection.table.category.maximum_capacity }}
+                        {{ selectedSection.sectionName.text }} (FOR
+                        {{ selectedSection.maximum_capacity }}
                         PEOPLE)
                       </p>
                       <h5 class="mb-1">
-                        {{ selectedSection.table?.category?.name }}
+                        {{ selectedSection?.name }}
                         <span v-if="selectedSection.table?.name">
                           ({{ selectedSection.table?.name }})
                         </span>
                       </h5>
-                      <h5 class="mb-1">Silver Package (belum ada)</h5>
+                      <h5 v-if="selectedPackage?.name" class="mb-1">
+                        {{ selectedPackage.name }}
+                      </h5>
                       <div class="w-100 d-flex justify-content-between">
                         <p class="font-size-14px mb-0 d-md-none">
                           {{
                             currencyConverter(
-                              selectedSection.table?.down_payment,
+                              selectedSection.selectedPrice.price,
                               store.currency
                             )
                           }}
@@ -170,16 +175,16 @@ const handleSubmit = async () => {
                   </p>
                 </div> -->
               </div>
-              <div v-if="store.selectedSection.tableId">
+              <div v-if="store.selectedSection.id">
                 <div
-                  v-if="selectedSection.table?.down_payment"
+                  v-if="selectedSection.selectedPrice.price"
                   class="booking-total mb-3"
                 >
                   <h5 class="font-weight-normal mb-0">Subtotal**</h5>
                   <h4 class="mb-0 subtotal">
                     {{
                       currencyConverter(
-                        selectedSection.table?.down_payment,
+                        selectedSection.selectedPrice.price,
                         store.currency
                       )
                     }}
@@ -202,7 +207,7 @@ const handleSubmit = async () => {
                   <h4 class="mb-0">
                     {{
                       currencyConverter(
-                        selectedSection.table?.down_payment,
+                        selectedSection.selectedPrice.price,
                         store.currency
                       )
                     }}
@@ -223,7 +228,7 @@ const handleSubmit = async () => {
             <p class="mb-1 font-weight-bold">{{ store.formData.name }}</p>
             <p class="mb-0">{{ store.formData.mobileNumber }}</p>
             <p class="mb-0">{{ store.formData.email }}</p>
-            <p>{{ store.formData.nationality.label }}</p>
+            <p>{{ store?.formData?.nationality?.label }}</p>
             <p>Notes: {{ store.formData.message }}</p>
           </div>
           <!-- <div :class="['voucher-wrapper', anim(6)]">

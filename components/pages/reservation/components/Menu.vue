@@ -86,27 +86,32 @@ const menuList = computed(() => [
     func: () => openDate(),
     selected: store.selectedDate,
     active: store.dateActive,
+    buttonText: "DATE",
   },
   {
     title: store?.selectedSection?.id
       ? store?.selectedSection?.name
       : "Section",
     desc: store?.selectedSection?.id
-      ? store?.selectedSection?.sectionName
+      ? store?.selectedSection?.sectionName?.text
       : "Pick your spot to enjoy the view & party",
     func: () => openSection(),
     selected: store.selectedSection,
     active: store.sectionActive,
+    buttonText: "SECTION",
   },
   {
-    title: store.selectedPackage.id ? store.selectedPackage.name : "Package",
+    title: store.selectedPackage.id
+      ? store.selectedPackage.name
+      : "Package (Optional)",
     desc: store.selectedPackage.id
       ? "Pacakge"
       : "Pick the most suitable package for you",
     func: () => openPackage(),
     selected: store.selectedPackage.id,
-    isSectionSelected: !store.selectedSection.tableId,
+    isSectionSelected: !store.selectedSection.id,
     active: store.packageActive,
+    buttonText: "PACKAGE",
   },
 ])
 // ==================== DEFINE STATE ====================
@@ -117,7 +122,7 @@ const menuList = computed(() => [
     <li
       v-for="(item, i) in menuList"
       class="plan-item"
-      :class="[item.active, item.isSectionSelected ? 'disabled' : '']"
+      :class="[item.active]"
       :key="i"
     >
       <div class="menu-asset">
@@ -159,7 +164,7 @@ const menuList = computed(() => [
           class-name="btn-block mt-0"
           @click="item.func"
         >
-          {{ item.active ? `Edit` : `Choose ${item.title}` }}
+          {{ item.active ? `Edit` : `Choose ${item.buttonText}` }}
         </AntiButton>
       </div>
       <div class="info-section">

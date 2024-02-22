@@ -62,7 +62,7 @@ export default <Layout[]>[
         area: "Right Section",
       },
       {
-        tableId: 7, // sliding
+        tableId: 6, // sliding
         coordinates: [
           1365, 291, 1383, 387, 1413, 440, 1483, 466, 1580, 467, 1526, 289,
         ],
@@ -72,7 +72,7 @@ export default <Layout[]>[
         area: "Sliding Pool",
       },
       {
-        tableId: 8, // poolbar
+        tableId: 7, // poolbar
         coordinates: [1581, 586, 1608, 677, 1905, 678, 1864, 586],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
@@ -100,8 +100,8 @@ export default <Layout[]>[
       {
         tableId: 2727, // LS MIDDLE
         coordinates: [
-          342, 470, 330, 540, 329, 561, 317, 651, 430, 647, 438, 555, 443, 536,
-          480, 535, 1662, 489, 1633, 420,
+          342, 470, 317, 615, 430, 615, 438, 555, 443, 536, 480, 535, 1662, 489,
+          1633, 420,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -111,7 +111,7 @@ export default <Layout[]>[
       {
         tableId: 2751, // LS BOTTOM
         coordinates: [
-          316, 676, 304, 766, 267, 986, 390, 980, 405, 873, 417, 762, 420, 730,
+          316, 636, 304, 766, 267, 986, 390, 980, 405, 873, 417, 762, 420, 730,
           1846, 650, 1811, 573, 499, 627,
         ],
         shape: "polygon",

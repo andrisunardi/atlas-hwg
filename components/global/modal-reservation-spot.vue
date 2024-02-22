@@ -41,7 +41,6 @@ const handleMapping = () => {
       store.selectedSection.tableId === item.tableId
         ? TABLE_MAP_STATUS.Choosen
         : dataMapping?.status
-    item.layout = selectSection.value
   })
 }
 
@@ -76,7 +75,7 @@ watch(
       </div>
       <div class="container">
         <div class="map-body position-relative overflow-hidden">
-          <ReservationMapView
+          <ReservationMapSpot
             :layout="currentLayout"
             @choose-table="chooseTable"
           />

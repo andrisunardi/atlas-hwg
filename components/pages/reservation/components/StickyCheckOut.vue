@@ -27,7 +27,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
                 <h4>
                   {{
                     currencyConverter(
-                      selectedSection.table?.down_payment,
+                      selectedSection.selectedPrice.price,
                       currency
                     )
                   }}
@@ -36,7 +36,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
                   Subtotal
                   {{
                     currencyConverter(
-                      selectedSection.table?.down_payment,
+                      selectedSection.selectedPrice.price,
                       currency
                     )
                   }}

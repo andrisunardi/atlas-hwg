@@ -51,7 +51,7 @@ const { open: openPreview, close: closePreview } = useModal({
         const selectedData = {
           ...category,
           selectedPrice,
-          sectionName: selectSection.value.text,
+          sectionName: selectSection.value,
         }
         store.clickSection(selectedData)
         closePreview()
@@ -73,7 +73,7 @@ const handleSelectSection = (category: any, selectedPrice: any) => {
   const selectedData = {
     ...category,
     selectedPrice,
-    sectionName: selectSection.value.text,
+    sectionName: selectSection.value,
   }
   if (category.with_kids) {
     emit("confirm")

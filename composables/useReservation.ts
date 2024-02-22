@@ -8,8 +8,8 @@ import {
   TableCard,
 } from "~~/utils/types/Reservation"
 
-import BEACH_CLUB_LAYOUT from "@/utils/layout/beach-club"
-import SUPER_CLUB_LAYOUT from "@/utils/layout/super-club"
+import BEACH_CLUB_LAYOUT from "@/utils/layout/beach-club-section"
+import SUPER_CLUB_LAYOUT from "@/utils/layout/super-club-section"
 
 // import {
 //   BEACH_CLUB_SECTION_LIST,
