@@ -3,7 +3,7 @@ import dayjs from "dayjs"
 import { VueFinalModal } from "vue-final-modal"
 
 import { MapLayout } from "@/models/MapLayout"
-import { TABLE_MAP_STATUS } from "@/utils/types/Reservation"
+import { SectionList, TABLE_MAP_STATUS } from "@/utils/types/Reservation"
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -12,10 +12,13 @@ const emit = defineEmits<{
 const outlet_id = useCookie<number>("outlet_id")
 const store = useReservation()
 
-const selectSection = ref(store.getLayout.listTab[0])
+console.log("store", store.selectedSection)
+
+const isLoading = ref(false)
+const selectSection = ref<SectionList>(store.selectedSection.sectionName)
 
 const currentLayout = computed(() =>
-  MapLayout.fromJson(store.getLayout.layout[selectSection.value.value])
+  MapLayout.fromJson(store.getDetailLayout[selectSection.value.value])
 )
 
 const getDate = store.selectedDate.date
@@ -23,13 +26,13 @@ const getDate = store.selectedDate.date
   : dayjs().format("YYYY-MM-DD")
 
 const chooseTable = (table: any) => {
-  if (table.action === 2) {
-    selectSection.value = store.getLayout.listTab[table.tableId]
-  } else if (table.status === 1) {
-    table.status = TABLE_MAP_STATUS.Choosen
-    // store.clickSection(table)
-    emit("Select", table)
-  }
+  // if (table.action === 2) {
+  //   selectSection.value = store.getDetailLayout[table.tableId]
+  // } else if (table.status === 1) {
+  //   table.status = TABLE_MAP_STATUS.Choosen
+  //   // store.clickSection(table)
+  //   emit("Select", table)
+  // }
 }
 
 const handleMapping = () => {
@@ -37,17 +40,15 @@ const handleMapping = () => {
   layoutMapping.forEach((item) => {
     const dataMapping = store.tables.find((x) => x.id === item.tableId)
     item.table = dataMapping
-    item.status =
-      store.selectedSection.tableId === item.tableId
-        ? TABLE_MAP_STATUS.Choosen
-        : dataMapping?.status
-    item.layout = selectSection.value
+    item.status = dataMapping?.status
   })
 }
 
 onMounted(async () => {
+  isLoading.value = true
   await store.getTableMapList(outlet_id.value, getDate)
   handleMapping()
+  isLoading.value = false
 })
 
 watch(
@@ -74,12 +75,24 @@ watch(
       <div class="container border-bottom pb-3 mb-3">
         <h2 class="h1 modal-title">Choose Your Spot</h2>
       </div>
-      <div class="container">
-        <div class="map-body position-relative overflow-hidden">
-          <ReservationMapView
+      <div class="container h-100">
+        <div
+          v-if="!isLoading"
+          class="map-body position-relative overflow-hidden"
+        >
+          <ReservationMapSpot
             :layout="currentLayout"
             @choose-table="chooseTable"
           />
+        </div>
+        <div v-if="isLoading" class="container position-relative h-75">
+          <div class="atlas-loading">
+            <img
+              src="/img/navbar/img_navbar-primary.svg"
+              class="img-fluid img-loading"
+              alt="logo"
+            />
+          </div>
         </div>
       </div>
     </div>

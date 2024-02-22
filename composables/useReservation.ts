@@ -8,13 +8,11 @@ import {
   TableCard,
 } from "~~/utils/types/Reservation"
 
-import BEACH_CLUB_LAYOUT from "@/utils/layout/beach-club"
-import SUPER_CLUB_LAYOUT from "@/utils/layout/super-club"
+import BEACH_CLUB_LAYOUT from "@/utils/layout/beach-club-section"
+import SUPER_CLUB_LAYOUT from "@/utils/layout/super-club-section"
 
-// import {
-//   BEACH_CLUB_SECTION_LIST,
-//   SUPER_CLUB_SECTION_LIST,
-// } from "@/utils/Constants"
+import BEACH_CLUB_TABLE from "@/utils/layout/beach-club-table"
+import SUPER_CLUB_TABLE from "@/utils/layout/super-club-table"
 
 export const useReservation = defineStore("reservation", {
   state: () => ({
@@ -51,6 +49,16 @@ export const useReservation = defineStore("reservation", {
         layout,
         listTab: state.tableSection,
       }
+    },
+    getDetailLayout: () => {
+      const outlet_id = useCookie<number>("outlet_id")
+
+      const layout =
+        outlet_id.value === NIGHT_CLUB_OUTLET_ID
+          ? SUPER_CLUB_TABLE
+          : BEACH_CLUB_TABLE
+
+      return layout
     },
     isNotEmpty: (state) => {
       const { selectedDate, selectedSection, selectedPackage } = state
@@ -178,6 +186,7 @@ export const useReservation = defineStore("reservation", {
           },
         })
 
+        console.log("package data", data)
         this.packages = data
       } catch (error) {
         api.handleError(error)

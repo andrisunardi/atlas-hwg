@@ -51,7 +51,7 @@ const { open: openPreview, close: closePreview } = useModal({
         const selectedData = {
           ...category,
           selectedPrice,
-          sectionName: selectSection.value.text,
+          sectionName: selectSection.value,
         }
         store.clickSection(selectedData)
         closePreview()
@@ -73,7 +73,7 @@ const handleSelectSection = (category: any, selectedPrice: any) => {
   const selectedData = {
     ...category,
     selectedPrice,
-    sectionName: selectSection.value.text,
+    sectionName: selectSection.value,
   }
   if (category.with_kids) {
     emit("confirm")
@@ -109,7 +109,6 @@ const handleMapping = () => {
 
 onMounted(async () => {
   isLoading.value = true
-  await store.getTableMapList(outlet_id.value, getDate)
   await store.getTableSection(outlet_id.value)
   await store.getTableCardList(
     outlet_id.value,

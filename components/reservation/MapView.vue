@@ -56,8 +56,8 @@ function setX(area: TableMap) {
     3: coordinateX - 120,
     4: coordinateX - 80,
     5: coordinateX + 240,
+    6: coordinateX + 160,
     7: coordinateX + 160,
-    8: coordinateX + 160,
   }
 
   return mappedCoordinates?.[tableId] ?? coordinateX
@@ -73,19 +73,19 @@ function setY(area: TableMap) {
     3: coordinateY + 240,
     4: coordinateY + 270,
     5: coordinateY + 190,
-    7: coordinateY - 350,
-    8: coordinateY + 85,
+    6: coordinateY - 350,
+    7: coordinateY + 85,
   }
 
   return mappedCoordinates?.[tableId] ?? coordinateY
 }
 
 function rotateText(area: TableMap) {
-  if (area.tableId == 5 || area.tableId == 8) {
+  if (area.tableId == 5 || area.tableId == 7) {
     return ""
   }
 
-  if (area.tableId == 7) {
+  if (area.tableId == 6) {
     return "transform: rotate(17deg)"
   }
 

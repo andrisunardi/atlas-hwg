@@ -23,8 +23,6 @@ const handleButtonLabel = (data: any) => {
 onMounted(() => {
   store.getPackage(BEACH_CLUB_OUTLET_ID)
 })
-
-console.log("store.selectedSection", store.selectedPackage)
 </script>
 
 <template>
@@ -51,13 +49,18 @@ console.log("store.selectedSection", store.selectedPackage)
           <div class="pacakge-body">
             <div class="row">
               <div class="col-lg-7">
-                <h6 class="mb-0">{{ store.selectedSection.layout.text }}</h6>
+                <h6 class="mb-0">
+                  {{ store.selectedSection.sectionName?.text }}
+                </h6>
                 <div class="title-wrapper mb-3">
                   <h2 class="mb-0 text-uppercase">
-                    {{ store.selectedSection.table.category.name }}
+                    {{ store?.selectedSection?.name }}
                   </h2>
-                  <div class="table-number">
-                    {{ store.selectedSection.table.name }}
+                  <div
+                    v-if="store.selectedSection?.table?.name"
+                    class="table-number"
+                  >
+                    {{ store.selectedSection?.table?.name }}
                   </div>
                 </div>
                 <div class="package-detail">
@@ -74,7 +77,7 @@ console.log("store.selectedSection", store.selectedPackage)
                             Start from
                             {{
                               currencyConverter(
-                                store.selectedSection.table.down_payment,
+                                store.selectedSection.selectedPrice.price,
                                 store.currency
                               )
                             }}
@@ -94,10 +97,7 @@ console.log("store.selectedSection", store.selectedPackage)
                         />
                         <div>
                           <p class="mb-0">
-                            {{
-                              store.selectedSection.table.category
-                                .maximum_capacity
-                            }}
+                            {{ store.selectedSection.maximum_capacity }}
                             people
                           </p>
                           <!-- <p class="mb-0 font-size-12px">

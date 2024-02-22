@@ -44,22 +44,25 @@ const [target, anim] = useScrollAnim("fadeInUp")
           </p>
         </div>
       </div>
-      <div v-if="selectedSection.tableId" class="booking-list mb-3">
+      <div v-if="selectedSection.id" class="booking-list mb-3">
         <div class="booking-item">
           <div class="col-left w-100">
-            <AntiImage
-              src="/img/reservation/img_reservation-booking.jpg"
-              class-name="img-fluid"
-              alt="image"
-            />
+            <div class="w-100px">
+              <AntiRatioImage
+                :src="selectedSection.image_url"
+                class-name="img-fluid"
+                ratio="r-1-1"
+                alt="image"
+              />
+            </div>
             <div class="body-wrapper w-100">
               <p class="font-size-14px text-uppercase mb-1">
-                {{ selectedSection.layout.text }} (FOR
-                {{ selectedSection.table.category.maximum_capacity }}
+                {{ selectedSection.sectionName.text }} (FOR
+                {{ selectedSection.maximum_capacity }}
                 PEOPLE)
               </p>
               <h5 class="mb-1">
-                {{ selectedSection.table?.category?.name }}
+                {{ selectedSection.name }}
                 <span v-if="selectedSection.table?.name">
                   ({{ selectedSection.table?.name }})
                 </span>
@@ -72,7 +75,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
                 <p class="font-size-14px mb-0 d-md-none">
                   {{
                     currencyConverter(
-                      selectedSection.table?.down_payment,
+                      selectedSection.selectedPrice.price,
                       currency
                     )
                   }}
@@ -81,19 +84,8 @@ const [target, anim] = useScrollAnim("fadeInUp")
             </div>
           </div>
         </div>
-        <!-- <div
-          v-if="selectedSection.table?.down_payment"
-          class="d-flex w-100 justify-content-between"
-        >
-          <p class="font-size-14px mb-0">x1</p>
-          <p class="font-size-18px mb-0">
-            {{
-              currencyConverter(selectedSection.table?.down_payment, currency)
-            }}
-          </p>
-        </div> -->
       </div>
-      <div v-if="selectedSection.tableId" class="d-flex justify-content-end">
+      <div v-if="selectedSection.id" class="d-flex justify-content-end">
         <button
           class="btn d-flex p-0"
           v-tooltip="{
@@ -110,35 +102,24 @@ const [target, anim] = useScrollAnim("fadeInUp")
           />
         </button>
       </div>
-      <div v-if="selectedSection.tableId">
+      <div v-if="selectedSection.id">
         <div
-          v-if="selectedSection.table?.down_payment"
+          v-if="selectedSection.selectedPrice.price"
           class="booking-total mb-3"
         >
           <h5 class="font-weight-normal mb-0">Subtotal**</h5>
           <h4 class="mb-0 subtotal">
             {{
-              currencyConverter(selectedSection.table?.down_payment, currency)
+              currencyConverter(selectedSection.selectedPrice.price, currency)
             }}
           </h4>
         </div>
-        <!-- <div class="additional-info mb-3">
-                      <div class="info-wrapper">
-                        <i class="air ai-info-circle" />
-                        <div>
-                          <p class="mb-0 text-uppercase">
-                            YOU MAY GET 400 HWG POINTS FROM THIS BOOKING
-                          </p>
-                          <a href="/"> Learn MORE aBOUT HWG POINTS </a>
-                        </div>
-                      </div>
-                    </div> -->
         <hr class="my-4" />
         <div class="booking-total mb-1">
           <h5 class="font-weight-normal mb-0">Down Payment</h5>
           <h4 class="mb-0">
             {{
-              currencyConverter(selectedSection.table?.down_payment, currency)
+              currencyConverter(selectedSection.selectedPrice.price, currency)
             }}
           </h4>
         </div>
