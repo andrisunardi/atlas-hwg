@@ -18,6 +18,8 @@ const emit = defineEmits(["chooseTable"])
 const map = ref<HTMLDivElement | null>(null)
 const panzoom = ref<PanzoomObject | null>(null)
 
+const renderMap = ref(false)
+
 const tables = computed(() => {
   return props.layout.maps
 })
@@ -46,52 +48,6 @@ function setupPanzoom() {
   }
 }
 
-function setX(area: TableMap) {
-  const tableId = area.tableId
-  const coordinateX = parseInt(area.coordinates[0])
-
-  const mappedCoordinates: any = {
-    1: coordinateX,
-    2: coordinateX + 80,
-    3: coordinateX - 120,
-    4: coordinateX - 80,
-    5: coordinateX + 240,
-    6: coordinateX + 160,
-    7: coordinateX + 160,
-  }
-
-  return mappedCoordinates?.[tableId] ?? coordinateX
-}
-
-function setY(area: TableMap) {
-  const tableId = area.tableId
-  const coordinateY = parseInt(area.coordinates[1])
-
-  const mappedCoordinates: any = {
-    1: coordinateY + 170,
-    2: coordinateY + 275,
-    3: coordinateY + 240,
-    4: coordinateY + 270,
-    5: coordinateY + 190,
-    6: coordinateY - 350,
-    7: coordinateY + 85,
-  }
-
-  return mappedCoordinates?.[tableId] ?? coordinateY
-}
-
-function rotateText(area: TableMap) {
-  if (area.tableId == 5 || area.tableId == 7) {
-    return ""
-  }
-
-  if (area.tableId == 6) {
-    return "transform: rotate(17deg)"
-  }
-
-  return "transform: rotate(-16deg)"
-}
-
 function setStrokeWidth(area: TableMap): number {
   if (area.tableId == 24492 || area.tableId == 24495) {
     /* for backstage tables */
@@ -112,6 +68,11 @@ function changeStyle(event: any) {
 function removeStyle(event: any) {
   event.target.classList.remove("table-hover")
 }
+
+onMounted(async () => {
+  if (props.layout) renderMap.value = true
+  console.log("tables", tables.value)
+})
 </script>
 
 <template>
@@ -132,7 +93,7 @@ function removeStyle(event: any) {
   </div>
 
   <div ref="map" class="map-view">
-    <div class="position-relative">
+    <div v-if="renderMap" class="position-relative">
       <div class="map-layout">
         <svg :viewBox="props.layout.ratio" preserveAspectRatio="none">
           <template v-for="(table, index) in tables" :key="index">
@@ -163,21 +124,6 @@ function removeStyle(event: any) {
               @mouseenter="changeStyle"
               @mouseout="removeStyle"
             />
-
-            <text
-              v-if="table.area"
-              :x="setX(table)"
-              :y="setY(table)"
-              class="cursor-pointer font-courgette-r"
-              font-size="22"
-              fill="rgba(24, 24, 24, 0.6)"
-              text-anchor="middle"
-              :style="rotateText(table)"
-              style="stroke: #1d1d1d; stroke-width: 0.5px"
-              @click="emit('chooseTable', table)"
-            >
-              {{ table.area }}
-            </text>
           </template>
         </svg>
       </div>

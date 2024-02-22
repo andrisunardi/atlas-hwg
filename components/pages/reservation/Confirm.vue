@@ -1,5 +1,4 @@
 <script setup>
-import { VueToggles } from "vue-toggles"
 import { useModal } from "vue-final-modal"
 import dayjs from "dayjs"
 

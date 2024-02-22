@@ -105,7 +105,7 @@ const menuList = computed(() => [
       ? store.selectedPackage.name
       : "Package (Optional)",
     desc: store.selectedPackage.id
-      ? "Pacakge"
+      ? "PACKAGE"
       : "Pick the most suitable package for you",
     func: () => openPackage(),
     selected: store.selectedPackage.id,
