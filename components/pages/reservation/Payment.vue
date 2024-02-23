@@ -19,7 +19,9 @@ const verifyPayment = async () => {
 
   console.log("verifyInfo", verifyInfo)
   if (verifyInfo.payment.status === 2)
-    router.push("/beach-club/reservation/success")
+    router.push(
+      `/beach-club/reservation/success?reservation_id=${verifyInfo.payment.id}`
+    )
   else window.location.reload()
 }
 </script>

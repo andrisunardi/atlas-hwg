@@ -1,7 +1,28 @@
 <script setup>
 import { useScrollAnim } from "@/hooks/useScrollAnim"
+import dayjs from "dayjs"
 
 const [target, anim] = useScrollAnim()
+
+const store = useReservation()
+const route = useRoute()
+const orderData = ref(null)
+
+onMounted(async () => {
+  const api = useApi()
+  const reservation_id = route.query.reservation_id
+
+  try {
+    const { data } = await api.get({
+      url: `/api/v1/reservation/detail?reservation_id=${reservation_id}`,
+    })
+
+    orderData.value = data
+    console.log("data", data)
+  } catch (error) {
+    api.handleError(error)
+  }
+})
 </script>
 
 <template>
@@ -27,9 +48,9 @@ const [target, anim] = useScrollAnim()
             see you!
           </h1>
           <p :class="['text-white', anim(3)]">
-            We’ve sent your booking details to <b>jennifer@gmail.com</b>, but
-            you can also see your booking by logging in to your Fly HWG App. See
-            you soon!
+            We’ve sent your booking details to <b>{{ orderData?.email }}</b
+            >, but you can also see your booking by logging in to your Fly HWG
+            App. See you soon!
           </p>
           <AntiButton
             variant="primary"
@@ -40,7 +61,7 @@ const [target, anim] = useScrollAnim()
           </AntiButton>
         </div>
         <div class="offset-md-1 col-md-5">
-          <div :class="['booking-info', anim(5)]">
+          <div v-if="orderData" class="booking-info">
             <h6 class="booking-title mb-0">Your Booking</h6>
             <div class="booking-detail">
               <div class="booking-place-time py-3">
@@ -52,52 +73,83 @@ const [target, anim] = useScrollAnim()
                   />
                   <p class="mb-0">Atlas Beach Club</p>
                 </div>
-                <div class="place-time-item">
+                <div v-if="orderData.datetime" class="place-time-item">
                   <img
                     src="/img/reservation/img_reservation-calendar.svg"
                     alt="calendar"
                     class="img-fluid"
                   />
-                  <p class="mb-0">Sun, 14 December 2023</p>
+                  <p class="mb-0">
+                    {{ dayjs(orderData.datetime).format("ddd, DD MMMM YYYY") }}
+                  </p>
                 </div>
               </div>
-              <div class="booking-list">
-                <div class="booking-item mb-3">
+              <div v-if="orderData.detail.id" class="booking-list mb-3">
+                <div class="booking-item">
                   <div class="col-left w-100">
-                    <AntiImage
-                      src="/img/reservation/img_reservation-booking.jpg"
-                      class-name="img-fluid"
-                      alt="image"
-                    />
+                    <div class="w-100px">
+                      <AntiRatioImage
+                        src="/img/reservation/img_reservation-booking.jpg"
+                        class-name="img-fluid"
+                        ratio="r-1-1"
+                        alt="image"
+                      />
+                    </div>
                     <div class="body-wrapper w-100">
-                      <p class="font-size-14px mb-1">
-                        MID SECTION (FOR 4 PEOPLE)
+                      <p class="font-size-14px text-uppercase mb-1">
+                        Mid Section (belum ada) (FOR
+                        {{
+                          orderData?.detail?.table?.category?.maximum_capacity
+                        }}
+                        PEOPLE)
                       </p>
-                      <h5 class="mb-1">Regular B (MS-14)</h5>
+                      <h5 class="mb-1">
+                        {{ orderData?.detail?.table?.category?.name }}
+                        <span v-if="orderData?.detail?.table?.name">
+                          ({{ orderData.detail.table.name }})
+                        </span>
+                      </h5>
+
+                      <h5 class="mb-1">package (belum ada)</h5>
                       <div class="w-100 d-flex justify-content-between">
-                        <p class="font-size-14px mb-0">x1</p>
                         <p class="font-size-14px mb-0 d-md-none">
-                          IDR4.000.000
+                          {{
+                            currencyConverter(
+                              orderData.payment.amount,
+                              store.currency
+                            )
+                          }}
                         </p>
                       </div>
                     </div>
                   </div>
-                  <div class="col-right d-none d-md-block">
-                    <h5 class="font-weight-normal mb-0">IDR4.000.000</h5>
-                  </div>
                 </div>
               </div>
-              <div class="booking-total mb-3">
-                <h5 class="font-weight-normal mb-0">Subtotal**</h5>
-                <h4 class="text-secondary mb-0">IDR4.000.000</h4>
-              </div>
-              <hr class="my-4" />
-              <div class="booking-total mb-3">
-                <h5 class="font-weight-normal mb-0">Down Payment</h5>
-                <h4 class="mb-0">IDR2.000.000</h4>
-              </div>
-              <div class="info d-flex justify-content-end">
-                <p class="mb-0 text-success">Paid with BCA VA</p>
+
+              <div>
+                <div v-if="orderData.payment.amount" class="booking-total mb-3">
+                  <h5 class="font-weight-normal mb-0">Subtotal**</h5>
+                  <h4 class="mb-0 subtotal">
+                    {{
+                      currencyConverter(
+                        orderData.payment.amount,
+                        store.currency
+                      )
+                    }}
+                  </h4>
+                </div>
+                <hr class="my-4" />
+                <div class="booking-total mb-1">
+                  <h5 class="font-weight-normal mb-0">Down Payment</h5>
+                  <h4 class="mb-0">
+                    {{
+                      currencyConverter(
+                        orderData.payment.amount,
+                        store.currency
+                      )
+                    }}
+                  </h4>
+                </div>
               </div>
             </div>
           </div>
