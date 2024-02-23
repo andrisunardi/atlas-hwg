@@ -18,8 +18,8 @@ const isLoading = ref(false)
 const selectSection = ref<SectionList>(store.selectedSection.sectionName)
 
 const currentLayoutCategory = ref<TableMap | null>(null)
-const currentLayout = computed<MapLayout>(() =>
-  MapLayout.fromJson(store.getLayout.layout[selectSection.value.value])
+const currentLayout = MapLayout.fromJson(
+  store.getLayout.layout[selectSection.value.value]
 )
 
 const getDate = store.selectedDate.date
@@ -27,18 +27,12 @@ const getDate = store.selectedDate.date
   : dayjs().format("YYYY-MM-DD")
 
 const chooseTable = (table: any) => {
-  console.log("select table", table)
-  // if (table.action === 2) {
-  //   selectSection.value = store.getDetailLayout[table.tableId]
-  // } else if (table.status === 1) {
-  //   table.status = TABLE_MAP_STATUS.Choosen
-  //   // store.clickSection(table)
-  //   emit("Select", table)
-  // }
+  store.clickSpot(table.table)
+  emit("confirm")
 }
 
 const handleMapping = () => {
-  const getLayout = currentLayout.value.maps.find(
+  const getLayout = currentLayout.maps.find(
     (x) => x.tableId === store.selectedSection.id
   )
 
@@ -54,7 +48,11 @@ const handleMapping = () => {
 
 onMounted(async () => {
   isLoading.value = true
-  await store.getTableMapList(outlet_id.value, getDate)
+  await store.getTableMapList(
+    outlet_id.value,
+    getDate,
+    store.selectedSection.selectedPrice.group.id
+  )
   handleMapping()
   isLoading.value = false
 })
@@ -65,6 +63,8 @@ watch(
     handleMapping()
   }
 )
+
+console.log("store.selectedSection", store.selectedSection)
 </script>
 
 <template>
@@ -83,7 +83,7 @@ watch(
       <div class="container border-bottom pb-3 mb-3">
         <h2 class="h1 modal-title">Choose Your Spot</h2>
       </div>
-      <div class="container h-100">
+      <div class="container">
         <div
           v-if="!isLoading"
           class="map-body position-relative overflow-hidden"
@@ -95,7 +95,7 @@ watch(
             @choose-table="chooseTable"
           />
         </div>
-        <div v-if="isLoading" class="container position-relative h-75">
+        <div v-if="isLoading" class="container position-relative h-vh-75">
           <div class="atlas-loading">
             <img
               src="/img/navbar/img_navbar-primary.svg"

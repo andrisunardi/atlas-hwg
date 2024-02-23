@@ -57,7 +57,7 @@ export type NationalityDisplay = {
 }
 
 export type SectionGroup = {
-  id: string
+  id: number
   is_full_day: boolean
   name: string
   start_time: string
@@ -79,6 +79,12 @@ export type SectionDisplay = {
   prices: SectionPrice[]
   selectedPrice: SectionPrice
   sectionName: SectionList
+}
+
+export type SpotDisplay = {
+  id: number
+  down_payment: number
+  name: string
 }
 
 export type PacakageDisplay = {

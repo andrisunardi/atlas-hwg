@@ -4,15 +4,13 @@ import {
   PacakageDisplay,
   ScheduleDisplay,
   SectionDisplay,
+  SpotDisplay,
   SectionList,
   TableCard,
 } from "~~/utils/types/Reservation"
 
 import BEACH_CLUB_LAYOUT from "@/utils/layout/beach-club-section"
 import SUPER_CLUB_LAYOUT from "@/utils/layout/super-club-section"
-
-import BEACH_CLUB_TABLE from "@/utils/layout/beach-club-table"
-import SUPER_CLUB_TABLE from "@/utils/layout/super-club-table"
 
 export const useReservation = defineStore("reservation", {
   state: () => ({
@@ -24,6 +22,7 @@ export const useReservation = defineStore("reservation", {
     packages: <PacakageDisplay[]>[],
     selectedDate: <ScheduleDisplay>{},
     selectedSection: <SectionDisplay>{},
+    selectedSpot: <SpotDisplay>{},
     selectedPackage: <PacakageDisplay>{},
     formData: <FormDisplay>{},
     currency: <string>"IDR",
@@ -49,16 +48,6 @@ export const useReservation = defineStore("reservation", {
         layout,
         listTab: state.tableSection,
       }
-    },
-    getDetailLayout: () => {
-      const outlet_id = useCookie<number>("outlet_id")
-
-      const layout =
-        outlet_id.value === NIGHT_CLUB_OUTLET_ID
-          ? SUPER_CLUB_TABLE
-          : BEACH_CLUB_TABLE
-
-      return layout
     },
     isNotEmpty: (state) => {
       const { selectedDate, selectedSection, selectedPackage } = state
@@ -141,15 +130,16 @@ export const useReservation = defineStore("reservation", {
         api.handleError(error)
       }
     },
-    async getTableMapList(outlet_id: number, date: string) {
+    async getTableMapList(outlet_id: number, date: string, seating_id: number) {
       const api = useApi()
 
       try {
         const { data } = await api.get({
-          url: "/api/v1/relay/reservations/available-table",
+          url: "/api/v1/reservation/table",
           params: {
             outlet_id,
             date,
+            seating_id,
           },
         })
 
@@ -199,7 +189,7 @@ export const useReservation = defineStore("reservation", {
 
       try {
         const { data } = await api.post({
-          url: "api/v1/relay/v2/reservations/create-multiple-table-reservation",
+          url: "/api/v1/reservation/create",
           params: { ...postData },
         })
 
@@ -237,6 +227,10 @@ export const useReservation = defineStore("reservation", {
     },
     clickSection(item: any) {
       this.selectedSection = item
+      this.setOutletState()
+    },
+    clickSpot(item: any) {
+      this.selectedSpot = item
       this.setOutletState()
     },
     clickPackage(item: any) {
