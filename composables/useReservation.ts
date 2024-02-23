@@ -24,6 +24,7 @@ export const useReservation = defineStore("reservation", {
     selectedSection: <SectionDisplay>{},
     selectedSpot: <SpotDisplay>{},
     selectedPackage: <PacakageDisplay>{},
+    paymentInfo: {},
     formData: <FormDisplay>{},
     currency: <string>"IDR",
     nationality: <NationalityDisplay[]>[],
@@ -198,6 +199,19 @@ export const useReservation = defineStore("reservation", {
         api.handleError(error)
       }
     },
+    async handleVerifyPayment(id: number) {
+      const api = useApi()
+
+      try {
+        const { data } = await api.get({
+          url: `/api/v1/reservation/payment-status/${id}`,
+        })
+
+        return data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
     async clickDateFromEvent(outlet_id: number, date: string) {
       const api = useApi()
       try {
@@ -236,6 +250,9 @@ export const useReservation = defineStore("reservation", {
     clickPackage(item: any) {
       this.selectedPackage = item
       this.setOutletState()
+    },
+    savePaymentInfo(item: any) {
+      this.paymentInfo = item
     },
     setCurrency(item: string) {
       this.currency = item
