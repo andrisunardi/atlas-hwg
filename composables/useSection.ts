@@ -1,4 +1,4 @@
-type SectionDisplay = {
+type TableDisplay = {
   id: number
   title: string
   description: string
@@ -12,8 +12,8 @@ type SectionDisplay = {
 
 export const useSection = defineStore("section", {
   state: () => ({
-    section: <SectionDisplay[]>[],
-    selectedSection: <SectionDisplay>{},
+    section: <TableDisplay[]>[],
+    selectedSection: <TableDisplay>{},
   }),
   actions: {
     async getSection(outlet_id: number) {

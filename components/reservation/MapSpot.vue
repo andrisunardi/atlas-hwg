@@ -6,7 +6,9 @@ import { TableMap } from "~~/models/TableMap"
 import { isSuperClub, snakeCase } from "~/utils/Utils"
 
 const props = defineProps<{
-  layout: MapLayout
+  layout: TableMap[]
+  background: string
+  ratio: string
   liveMap: {
     type: boolean
     default: false
@@ -21,11 +23,11 @@ const panzoom = ref<PanzoomObject | null>(null)
 const renderMap = ref(false)
 
 const tables = computed(() => {
-  return props.layout.maps
+  return props.layout
 })
 
 const areaMap = computed(() => {
-  return props.layout.background
+  return props.background
 })
 
 onMounted(() => {
@@ -71,7 +73,6 @@ function removeStyle(event: any) {
 
 onMounted(async () => {
   if (props.layout) renderMap.value = true
-  console.log("tables", tables.value)
 })
 </script>
 
@@ -95,7 +96,7 @@ onMounted(async () => {
   <div ref="map" class="map-view">
     <div v-if="renderMap" class="position-relative">
       <div class="map-layout">
-        <svg :viewBox="props.layout.ratio" preserveAspectRatio="none">
+        <svg :viewBox="props.ratio" preserveAspectRatio="none">
           <template v-for="(table, index) in tables" :key="index">
             <polygon
               v-if="table.shape == 'polygon'"

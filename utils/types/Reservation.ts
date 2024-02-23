@@ -56,15 +56,35 @@ export type NationalityDisplay = {
   id: number
 }
 
+export type SectionGroup = {
+  id: number
+  is_full_day: boolean
+  name: string
+  start_time: string
+  end_time: string
+}
+
+export type SectionPrice = {
+  group: SectionGroup
+  id: number
+  price: number
+}
+
 export type SectionDisplay = {
-  tableId: number
-  coordinates: [number]
-  shape: string
-  status: number
-  table: any
-  action: number
-  area?: string | null
-  layout?: any | null
+  id: number
+  image_url: string
+  is_show: boolean
+  maximum_capacity: number
+  name: string
+  prices: SectionPrice[]
+  selectedPrice: SectionPrice
+  sectionName: SectionList
+}
+
+export type SpotDisplay = {
+  id: number
+  down_payment: number
+  name: string
 }
 
 export type PacakageDisplay = {

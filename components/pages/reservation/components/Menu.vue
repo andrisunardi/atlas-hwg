@@ -97,6 +97,7 @@ const menuList = computed(() => [
       : "Pick your spot to enjoy the view & party",
     func: () => openSection(),
     selected: store.selectedSection,
+    selectedSpot: store.selectedSpot,
     active: store.sectionActive,
     buttonText: "SECTION",
   },
@@ -141,8 +142,8 @@ const menuList = computed(() => [
             <h4 class="mb-0 text-uppercase">
               {{ item.title }}
             </h4>
-            <span v-if="item.selected?.table?.name" class="table-id">
-              {{ item.selected?.table?.name }}
+            <span v-if="item.selectedSpot" class="table-id">
+              {{ item.selectedSpot.name }}
             </span>
           </div>
           <div class="col-12">

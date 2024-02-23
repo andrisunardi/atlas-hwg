@@ -40,29 +40,30 @@ const { open: openPayment, close: closePayment } = useModal({
 
 // ==================== DEFINE FUNCTION ====================
 const handleSubmit = async () => {
+  const outlet_id = useCookie("outlet_id").value
   try {
     isSubmiting.value = true
-    const postData = {
-      name: store.formData.name,
-      phone_number: store.formData.mobileNumber,
-      email: store.formData.email,
+
+    const sendData = {
       date: dayjs(store.selectedDate.date).format("YYYY-MM-DD"),
-      time: "10:00", // belum ada
-      tables: [
-        {
-          table_id: store.selectedSection.tableId,
-          pax: 1,
-        },
-      ],
+      outlet_id,
+      seating_id: store.selectedSection.selectedPrice.group.id,
+      table_category_ids: [store.selectedSection.id],
+      table_ids: store.selectedSpot.id ? [store.selectedSpot.id] : null,
+      package_id: store.selectedPackage.id || null,
+      name: store.formData.name,
+      phone: store.formData.mobileNumber,
+      email: store.formData.email,
+      nationality_id: store.formData.nationality.id,
       notes: store.formData.message,
-      payment_type:
-        store.selectedSection.table.category.outlet.reservation_payment_type,
     }
 
-    const submitForm = await store.handleProceed(postData)
+    const submitForm = await store.handleProceed(sendData)
 
-    if (submitForm.payment.invoice_url)
+    if (submitForm.payment.invoice_url) {
+      store.$reset()
       window.open(submitForm.payment.invoice_url, "_blank")
+    }
   } catch (error) {
     console.log("error")
   } finally {
@@ -139,12 +140,12 @@ const handleSubmit = async () => {
                       </p>
                       <h5 class="mb-1">
                         {{ selectedSection?.name }}
-                        <span v-if="selectedSection.table?.name">
-                          ({{ selectedSection.table?.name }})
+                        <span v-if="store.selectedSpot">
+                          ({{ store.selectedSpot?.name }})
                         </span>
                       </h5>
-                      <h5 v-if="selectedPackage?.name" class="mb-1">
-                        {{ selectedPackage.name }}
+                      <h5 v-if="store.selectedPackage?.name" class="mb-1">
+                        {{ store.selectedPackage.name }}
                       </h5>
                       <div class="w-100 d-flex justify-content-between">
                         <p class="font-size-14px mb-0 d-md-none">

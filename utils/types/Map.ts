@@ -8,6 +8,7 @@ export type Map = {
   table: any
   action: number
   area: string | null
+  tableList: Map[]
 }
 
 export type Layout = {

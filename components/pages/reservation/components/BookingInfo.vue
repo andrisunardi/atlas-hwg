@@ -4,13 +4,19 @@ import dayjs from "dayjs"
 import { currencyConverter } from "~/utils/Utils"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
-const { selectedDate, selectedSection, selectedPackage, currency } =
-  defineProps<{
-    selectedDate?: any
-    selectedSection?: any
-    selectedPackage?: any
-    currency?: any
-  }>()
+const {
+  selectedDate,
+  selectedSection,
+  selectedSpot,
+  selectedPackage,
+  currency,
+} = defineProps<{
+  selectedDate?: any
+  selectedSection?: any
+  selectedSpot?: any
+  selectedPackage?: any
+  currency?: any
+}>()
 
 const [target, anim] = useScrollAnim("fadeInUp")
 </script>
@@ -63,9 +69,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
               </p>
               <h5 class="mb-1">
                 {{ selectedSection.name }}
-                <span v-if="selectedSection.table?.name">
-                  ({{ selectedSection.table?.name }})
-                </span>
+                <span v-if="selectedSpot"> ({{ selectedSpot?.name }}) </span>
               </h5>
 
               <h5 v-if="selectedPackage.name" class="mb-1">

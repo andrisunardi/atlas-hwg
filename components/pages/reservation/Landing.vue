@@ -89,6 +89,7 @@ onMounted(async () => {
               <PagesReservationComponentsBookingInfo
                 :selectedDate="store.selectedDate"
                 :selectedSection="store.selectedSection"
+                :selectedSpot="store.selectedSpot"
                 :selectedPackage="store.selectedPackage"
                 :currency="store.currency"
               />
