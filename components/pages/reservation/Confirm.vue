@@ -11,6 +11,7 @@ import { useScrollAnim } from "@/hooks/useScrollAnim"
 const [target, anim] = useScrollAnim()
 const isSubmiting = ref(false)
 
+const router = useRouter()
 const store = useReservation()
 const selectedSection = store.selectedSection
 
@@ -61,8 +62,10 @@ const handleSubmit = async () => {
     const submitForm = await store.handleProceed(sendData)
 
     if (submitForm.payment.invoice_url) {
-      store.$reset()
       window.open(submitForm.payment.invoice_url, "_blank")
+      store.savePaymentInfo(submitForm.payment)
+      router.push("/beach-club/reservation/payment")
+      // store.$reset()
     }
   } catch (error) {
     console.log("error")
@@ -140,7 +143,7 @@ const handleSubmit = async () => {
                       </p>
                       <h5 class="mb-1">
                         {{ selectedSection?.name }}
-                        <span v-if="store.selectedSpot">
+                        <span v-if="store.selectedSpot?.name">
                           ({{ store.selectedSpot?.name }})
                         </span>
                       </h5>

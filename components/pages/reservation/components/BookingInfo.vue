@@ -69,7 +69,9 @@ const [target, anim] = useScrollAnim("fadeInUp")
               </p>
               <h5 class="mb-1">
                 {{ selectedSection.name }}
-                <span v-if="selectedSpot"> ({{ selectedSpot?.name }}) </span>
+                <span v-if="selectedSpot?.name">
+                  ({{ selectedSpot?.name }})
+                </span>
               </h5>
 
               <h5 v-if="selectedPackage.name" class="mb-1">

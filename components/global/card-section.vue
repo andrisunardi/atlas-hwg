@@ -7,10 +7,10 @@ const { data } = defineProps<{
 
 const store = useReservation()
 
-const priceClass = (name: string) => {
-  if (name === "All Day") return "all-day"
-  else if (name === "First Seating") return "first-half"
-  else if (name === "Second Seating") return "second-half"
+const priceClass = (id: number) => {
+  if (id === 1) return "all-day"
+  else if (id === 2) return "first-half"
+  else if (id === 3) return "second-half"
   else return ""
 }
 </script>
@@ -35,7 +35,7 @@ const priceClass = (name: string) => {
       <li
         v-for="(item2, j) in data.prices"
         class="type-item"
-        :class="priceClass(item2.group.name)"
+        :class="priceClass(item2.group.id)"
         @click="() => emit('select', data, item2)"
         :key="j"
       >

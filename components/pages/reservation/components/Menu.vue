@@ -142,7 +142,7 @@ const menuList = computed(() => [
             <h4 class="mb-0 text-uppercase">
               {{ item.title }}
             </h4>
-            <span v-if="item.selectedSpot" class="table-id">
+            <span v-if="item.selectedSpot?.name" class="table-id">
               {{ item.selectedSpot.name }}
             </span>
           </div>
