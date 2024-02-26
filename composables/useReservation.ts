@@ -101,7 +101,10 @@ export const useReservation = defineStore("reservation", {
           text: item.name,
         }))
 
-        let sectionList = [{ value: 0, text: "All Section" }, ...getSectionList]
+        let sectionList = [...getSectionList]
+        if (outlet_id === BEACH_CLUB_OUTLET_ID) {
+          sectionList.unshift({ value: 0, text: "All Section" })
+        }
 
         this.tableSection = sectionList
         return sectionList

@@ -62,7 +62,9 @@ const { open: openPreview, close: closePreview } = useModal({
 })
 
 const currentLayout = computed(() =>
-  MapLayout.fromJson(store.getLayout.layout[selectSection.value.value])
+  MapLayout.fromJson(
+    store.getLayout.layout.find((x) => x.id === selectSection.value.value)
+  )
 )
 
 const getDate = store?.selectedDate?.date

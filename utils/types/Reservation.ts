@@ -68,6 +68,7 @@ export type SectionPrice = {
   group: SectionGroup
   id: number
   price: number
+  minimum_cost: number
 }
 
 export type SectionDisplay = {

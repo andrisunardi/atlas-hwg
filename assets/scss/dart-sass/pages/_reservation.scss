@@ -202,7 +202,7 @@
     .booking-detail {
       .booking-place-time {
         .place-time-item {
-          margin-bottom: 1rem;
+          margin-bottom: 0.75rem;
           display: flex;
           img {
             padding-right: 0.5rem;
@@ -413,6 +413,15 @@
           }
           &.gray {
             background-color: var(--gray-200);
+          }
+          &.danger {
+            background-color: var(--danger);
+          }
+          &.selected {
+            background-color: #ffd27eb4;
+          }
+          &.hold {
+            background-color: #d206e1b5;
           }
         }
       }
@@ -1213,6 +1222,23 @@
       margin-bottom: 0.5rem;
       .label {
         font-size: 14px;
+      }
+    }
+  }
+}
+
+.bd-dark {
+  .date-wrapper {
+    .date-number {
+      color: var(--dark);
+    }
+  }
+  .card-section {
+    .card-body {
+      .card-title,
+      .people-info,
+      p {
+        color: var(--dark) !important;
       }
     }
   }

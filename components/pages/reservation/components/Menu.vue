@@ -123,7 +123,7 @@ const menuList = computed(() => [
     <li
       v-for="(item, i) in menuList"
       class="plan-item"
-      :class="[item.active]"
+      :class="[item.active, item.isSectionSelected ? 'disabled' : '']"
       :key="i"
     >
       <div class="menu-asset">

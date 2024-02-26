@@ -43,7 +43,7 @@ const priceClass = (id: number) => {
           <span class="label">{{ item2.group.name }}</span>
           <span class="time">
             ({{ convertTo12HourFormat(item2.group.start_time) }} -
-            {{ convertTo12HourFormat(item2.group.start_time) }})
+            {{ convertTo12HourFormat(item2.group.end_time) }})
           </span>
         </div>
         <div class="type-col-right">

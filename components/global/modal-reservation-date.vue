@@ -215,7 +215,7 @@ watch(
       <div class="container border-bottom pb-4 mb-5">
         <div class="pb-4">
           <h2 class="h1 modal-title">Choose Date</h2>
-          <p>You can only book for 7 days from today</p>
+          <!-- <p>You can only book for 7 days from today</p> -->
         </div>
         <div class="color-list">
           <div v-for="(item, i) in colorList" class="color-item" :key="i">

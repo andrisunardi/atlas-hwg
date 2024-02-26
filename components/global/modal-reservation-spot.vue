@@ -5,11 +5,30 @@ import { VueFinalModal } from "vue-final-modal"
 import { MapLayout } from "@/models/MapLayout"
 import { TableMap } from "@/models/TableMap"
 
-import { SectionList } from "@/utils/types/Reservation"
+import { SectionList, TABLE_MAP_STATUS } from "@/utils/types/Reservation"
 
 const emit = defineEmits<{
   (e: "confirm"): void
 }>()
+
+const colorList = [
+  {
+    color: "hold",
+    text: "On Hold",
+  },
+  {
+    color: "danger",
+    text: "Sold Out",
+  },
+  {
+    color: "secondary",
+    text: "Walk-In Only",
+  },
+  {
+    color: "selected",
+    text: "Selected",
+  },
+]
 
 const outlet_id = useCookie<number>("outlet_id")
 const store = useReservation()
@@ -39,8 +58,15 @@ const handleMapping = () => {
   const filterLayout = getLayout?.tableList?.map((x) => TableMap.fromJson(x))
   filterLayout.forEach((item) => {
     const dataMapping = store.tables.find((x) => x.id === item.tableId)
+
+    const checkStatus =
+      store.selectedSpot?.id === item.tableId
+        ? TABLE_MAP_STATUS.Choosen
+        : dataMapping?.status
+
     item.table = dataMapping
-    item.status = dataMapping?.status
+    // item.status = dataMapping?.status
+    item.status = checkStatus
   })
 
   currentLayoutCategory.value = filterLayout
@@ -63,8 +89,6 @@ watch(
     handleMapping()
   }
 )
-
-console.log("store.selectedSection", store.selectedSection)
 </script>
 
 <template>
@@ -81,7 +105,13 @@ console.log("store.selectedSection", store.selectedSection)
         </AntiButton>
       </div>
       <div class="container border-bottom pb-3 mb-3">
-        <h2 class="h1 modal-title">Choose Your Spot</h2>
+        <h2 class="h1 modal-title mb-3">Choose Your Spot</h2>
+        <div class="color-list">
+          <div v-for="(item, i) in colorList" class="color-item" :key="i">
+            <div :class="['color-sample', item.color]" />
+            <p class="mb-0">{{ item.text }}</p>
+          </div>
+        </div>
       </div>
       <div class="container">
         <div

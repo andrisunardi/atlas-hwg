@@ -11,7 +11,7 @@ const store = useReservation()
 const paymentInfo = store.paymentInfo
 
 const payNow = () => {
-  window.open(paymentInfo.invoice_url, "_blank")
+  window.location.href = paymentInfo.invoice_url
 }
 
 const verifyPayment = async () => {
@@ -66,13 +66,6 @@ const verifyPayment = async () => {
               @click="payNow"
             >
               Pay Now
-            </AntiButton>
-            <AntiButton
-              variant="link"
-              class-name="btn-block"
-              @click="verifyPayment"
-            >
-              Verify Your Payment
             </AntiButton>
           </div>
         </div>
