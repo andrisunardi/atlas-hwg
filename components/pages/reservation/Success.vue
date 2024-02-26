@@ -12,13 +12,15 @@ onMounted(async () => {
   const api = useApi()
   const reservation_id = route.query.reservation_id
 
+  store.$reset()
   try {
     const { data } = await api.get({
       url: `/api/v1/reservation/detail?reservation_id=${reservation_id}`,
     })
 
-    orderData.value = data
     console.log("data", data)
+
+    orderData.value = data
   } catch (error) {
     api.handleError(error)
   }
@@ -71,7 +73,9 @@ onMounted(async () => {
                     alt="location"
                     class="img-fluid"
                   />
-                  <p class="mb-0">Atlas Beach Club</p>
+                  <p class="mb-0">
+                    {{ orderData.detail.table.category.outlet.name }}
+                  </p>
                 </div>
                 <div v-if="orderData.datetime" class="place-time-item">
                   <img
@@ -97,7 +101,10 @@ onMounted(async () => {
                     </div>
                     <div class="body-wrapper w-100">
                       <p class="font-size-14px text-uppercase mb-1">
-                        Mid Section (belum ada) (FOR
+                        {{
+                          orderData.details[0].table.category.table_section.name
+                        }}
+                        (FOR
                         {{
                           orderData?.detail?.table?.category?.maximum_capacity
                         }}
@@ -140,7 +147,9 @@ onMounted(async () => {
                 </div>
                 <hr class="my-4" />
                 <div class="booking-total mb-1">
-                  <h5 class="font-weight-normal mb-0">Down Payment</h5>
+                  <h5 class="font-weight-normal mb-0">
+                    {{ orderData.payment_type_text }}
+                  </h5>
                   <h4 class="mb-0">
                     {{
                       currencyConverter(
@@ -149,6 +158,14 @@ onMounted(async () => {
                       )
                     }}
                   </h4>
+                </div>
+                <div class="d-flex justify-content-end">
+                  <p class="mb-0 font-size-14px text-success">
+                    Paid Via
+                    <span class="text-uppercase">{{
+                      orderData.payment.type_text
+                    }}</span>
+                  </p>
                 </div>
               </div>
             </div>

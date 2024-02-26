@@ -197,7 +197,9 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
               <AntiButton
                 variant="outline-light"
                 class="btn-navbar"
-                link="https://reservation.atlasbeachfest.com/"
+                :link="`${
+                  isSuperClub ? '/super-club' : '/beach-club'
+                }/reservation`"
                 @click="
                   dataLayer({
                     event: 'click_reserve_header',

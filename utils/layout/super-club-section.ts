@@ -6,7 +6,7 @@ import { TABLE_MAP_STATUS } from "../types/Reservation"
 // prettier-ignore
 export default <Layout[]>[
   {
-    id: 0,
+    id: 8,
     ratio: "0 0 604 994",
     maps: <Map[]>[
       {tableId:27879,coordinates:[57, 789, 123, 789, 123, 858, 57, 859 ],shape:'polygon',status:TABLE_MAP_STATUS.Unknown,table:null},
@@ -47,7 +47,7 @@ export default <Layout[]>[
     isDefault: true,
   },
   {
-    id: 1,
+    id: 9,
     ratio: "0 0 625 1820",
     maps: <Map[]>[
       {tableId:27987,coordinates:[525, 49, 525, 114, 591, 114, 591, 50],shape:'polygon',status:TABLE_MAP_STATUS.Unknown,table:null},

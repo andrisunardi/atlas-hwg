@@ -25,9 +25,12 @@ const [target, anim] = useScrollAnim("fadeInUp")
   <div :class="['booking-info', anim(12)]" ref="target">
     <h6 class="booking-title mb-0">Your Booking</h6>
     <!-- ********** State when the booking isn't set yet ********** -->
-    <!-- <p class="font-size-14px text-muted mb-0">
+    <p
+      v-if="!selectedDate.date && !selectedSection.id"
+      class="font-size-14px text-muted mb-0"
+    >
       Your booking summary will show up here after you fill up your visit plan
-    </p> -->
+    </p>
     <!-- ********** State when the booking isn't set yet ********** -->
     <div class="booking-detail">
       <div class="booking-place-time py-3">
@@ -47,6 +50,26 @@ const [target, anim] = useScrollAnim("fadeInUp")
           />
           <p class="mb-0">
             {{ dayjs(selectedDate.date).format("ddd, DD MMMM YYYY") }}
+          </p>
+        </div>
+        <div v-if="selectedSection.selectedPrice" class="place-time-item">
+          <img
+            src="/img/reservation/img_reservation-time.svg"
+            alt="calendar"
+            class="img-fluid"
+          />
+          <p class="mb-0">
+            ({{
+              convertTo12HourFormat(
+                selectedSection.selectedPrice.group.start_time
+              )
+            }}
+            -
+            {{
+              convertTo12HourFormat(
+                selectedSection.selectedPrice.group.end_time
+              )
+            }})
           </p>
         </div>
       </div>

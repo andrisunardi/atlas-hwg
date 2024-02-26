@@ -11,6 +11,8 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
 
 const store = useSection()
 const { selectedSection } = store
+
+console.log("selectedSection", selectedSection)
 </script>
 
 <template>

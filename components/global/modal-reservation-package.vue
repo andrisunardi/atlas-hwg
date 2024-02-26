@@ -23,6 +23,8 @@ const handleButtonLabel = (data: any) => {
 onMounted(() => {
   store.getPackage(BEACH_CLUB_OUTLET_ID)
 })
+
+console.log("store", store.selectedSection)
 </script>
 
 <template>
@@ -42,7 +44,7 @@ onMounted(() => {
         <h2 class="h1 modal-title mb-3">Choose Package</h2>
         <div class="section-package mb-4">
           <AntiImage
-            src="/img/about/bg_about-experiences-view.jpg"
+            :src="store.selectedSection.image_url"
             class-name="img-fluid img-section"
             alt="section"
           />
@@ -77,7 +79,8 @@ onMounted(() => {
                             Start from
                             {{
                               currencyConverter(
-                                store.selectedSection.selectedPrice.price,
+                                store.selectedSection.selectedPrice
+                                  .minimum_cost,
                                 store.currency
                               )
                             }}

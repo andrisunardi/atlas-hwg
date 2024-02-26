@@ -23,7 +23,8 @@
       background-color: #c77c1b !important;
     }
 
-    &:hover {
+    &:hover,
+    &:focus {
       border-color: #c77c1b !important;
     }
   }
@@ -35,7 +36,10 @@
       background-color: #c77c1b !important;
     }
 
-    &:hover {
+    &:hover,
+    &:focus {
+      background-color: #c77c1b !important;
+
       border-color: #c77c1b !important;
     }
   }
