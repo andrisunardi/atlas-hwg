@@ -47,6 +47,7 @@ const getDate = store.selectedDate.date
 
 const chooseTable = (table: any) => {
   store.clickSpot(table.table)
+
   emit("confirm")
 }
 
@@ -114,10 +115,7 @@ watch(
         </div>
       </div>
       <div class="container">
-        <div
-          v-if="!isLoading"
-          class="map-body position-relative overflow-hidden"
-        >
+        <div v-if="!isLoading" class="position-relative">
           <ReservationMapSpot
             :layout="currentLayoutCategory"
             :background="currentLayout.background"

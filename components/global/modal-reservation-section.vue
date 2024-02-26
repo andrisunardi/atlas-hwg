@@ -317,10 +317,7 @@ watch(
               </div>
             </div>
           </div>
-          <div
-            v-if="viewType === 'map'"
-            class="map-body position-relative overflow-hidden"
-          >
+          <div v-if="viewType === 'map'" class="position-relative">
             <ReservationMapView
               :layout="currentLayout"
               @choose-table="chooseTable"

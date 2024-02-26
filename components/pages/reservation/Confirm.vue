@@ -7,6 +7,7 @@ import ModalVoucher from "@/components/global/modal-reservation-voucher.vue"
 import ModalPayment from "@/components/global/modal-reservation-payment.vue"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
+import { TableMap } from "@/models/TableMap"
 
 const [target, anim] = useScrollAnim()
 const isSubmiting = ref(false)
@@ -45,12 +46,49 @@ const handleSubmit = async () => {
   try {
     isSubmiting.value = true
 
+    let getRandomTable
+    if (!store.selectedSpot.id) {
+      await store.getTableMapList(
+        outlet_id,
+        store.selectedDate.date,
+        store.selectedSection.selectedPrice.group.id
+      )
+
+      const currentLayout =
+        store.getLayout.layout[store.selectedSection.table_section.id]
+
+      const getLayout = currentLayout.maps.find(
+        (x) => x.tableId === store.selectedSection.id
+      )
+
+      const filterLayout = getLayout?.tableList?.map((x) =>
+        TableMap.fromJson(x)
+      )
+      filterLayout.forEach((item) => {
+        const dataMapping = store.tables.find((x) => x.id === item.tableId)
+
+        item.table = dataMapping
+        item.status = dataMapping?.status
+      })
+
+      const getAvailableListTable = filterLayout.filter((x) => x.status === 1)
+
+      const randomIndex = Math.floor(
+        Math.random() * getAvailableListTable.length
+      )
+
+      getRandomTable = getAvailableListTable[randomIndex]
+    }
+
+    console.log("getRandomTable", getRandomTable)
     const sendData = {
       date: dayjs(store.selectedDate.date).format("YYYY-MM-DD"),
       outlet_id,
       seating_id: store.selectedSection.selectedPrice.group.id,
       table_category_ids: [store.selectedSection.id],
-      table_ids: store.selectedSpot.id ? [store.selectedSpot.id] : null,
+      table_ids: store.selectedSpot.id
+        ? [store.selectedSpot.id]
+        : [getRandomTable.tableId],
       package_id: store.selectedPackage.id || null,
       name: store.formData.name,
       phone: store.formData.mobileNumber,
@@ -59,6 +97,7 @@ const handleSubmit = async () => {
       notes: store.formData.message,
     }
 
+    console.log("sendData", sendData)
     const submitForm = await store.handleProceed(sendData)
 
     if (submitForm.payment.invoice_url) {
