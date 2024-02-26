@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { VueFinalModal } from "vue-final-modal"
+import { VueFinalModal, useModal } from "vue-final-modal"
+import ModalAge from "@/components/global/modal-reservation-age.vue"
 
 const emit = defineEmits(["confirm", "close"])
 
@@ -7,9 +8,36 @@ const { data } = defineProps<{
   data: any
 }>()
 
+const tempSection = ref({})
+const { open: openTable, close: closeTable } = useModal({
+  component: ModalAge,
+  attrs: computed(() => {
+    return {
+      onClose() {
+        closeTable()
+      },
+      onConfirm() {
+        closeTable()
+        emit(
+          "confirm",
+          tempSection.value.category,
+          tempSection.value.selectedPrice
+        )
+      },
+    }
+  }),
+})
+
 const selectTime = (category: any, selectedPrice: any) => {
-  emit("confirm", category, selectedPrice)
+  if (data.with_kids) {
+    emit("confirm", category, selectedPrice)
+  } else {
+    tempSection.value = { category, selectedPrice }
+    openTable()
+  }
 }
+
+console.log("data", data)
 </script>
 
 <template>
