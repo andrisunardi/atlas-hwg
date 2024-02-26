@@ -77,6 +77,7 @@ const handleSelectSection = (category: any, selectedPrice: any) => {
     selectedPrice,
     sectionName: selectSection.value,
   }
+
   if (category.with_kids) {
     emit("confirm")
     store.clickSection(selectedData)
