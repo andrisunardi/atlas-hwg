@@ -13,7 +13,7 @@ const currentSlide = ref(0)
 
 const data = [
   {
-    background: "/img/home/about/Atlas-Beach-Fest.jpg",
+    background: "/img/landing/img_landing-banner-beach-club.jpg",
     video: "/video/landing-page/video-landing-beach-club.mp4",
     logo: "/img/navbar/img_navbar-white-2.png",
     title: ["CALMING", "POOLSIDE", "BY DAY"],
@@ -77,7 +77,7 @@ const data = [
     ],
   },
   {
-    background: "/img/about/super-club/img_about-banner-super.jpg",
+    background: "public/img/landing/img_landing-banner-super-club.jpg",
     video: "/video/landing-page/video-landing-super-club.mp4",
     logo: "/img/navbar/img_navbar-super.png",
     title: ["ELECTRIC", "DANCEFLOOR", "BY NIGHT"],
