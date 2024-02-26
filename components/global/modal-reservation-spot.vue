@@ -5,7 +5,7 @@ import { VueFinalModal } from "vue-final-modal"
 import { MapLayout } from "@/models/MapLayout"
 import { TableMap } from "@/models/TableMap"
 
-import { SectionList, TABLE_MAP_STATUS } from "@/utils/types/Reservation"
+import { TableSection, TABLE_MAP_STATUS } from "@/utils/types/Reservation"
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -34,11 +34,11 @@ const outlet_id = useCookie<number>("outlet_id")
 const store = useReservation()
 
 const isLoading = ref(false)
-const selectSection = ref<SectionList>(store.selectedSection.sectionName)
+const selectSection = ref<TableSection>(store.selectedSection.table_section)
 
 const currentLayoutCategory = ref<TableMap | null>(null)
 const currentLayout = MapLayout.fromJson(
-  store.getLayout.layout[selectSection.value.value]
+  store.getLayout.layout[selectSection.value.id]
 )
 
 const getDate = store.selectedDate.date
@@ -47,6 +47,7 @@ const getDate = store.selectedDate.date
 
 const chooseTable = (table: any) => {
   store.clickSpot(table.table)
+
   emit("confirm")
 }
 
@@ -84,7 +85,7 @@ onMounted(async () => {
 })
 
 watch(
-  () => selectSection.value.value,
+  () => selectSection.value.id,
   async () => {
     handleMapping()
   }
@@ -114,10 +115,7 @@ watch(
         </div>
       </div>
       <div class="container">
-        <div
-          v-if="!isLoading"
-          class="map-body position-relative overflow-hidden"
-        >
+        <div v-if="!isLoading" class="position-relative">
           <ReservationMapSpot
             :layout="currentLayoutCategory"
             :background="currentLayout.background"

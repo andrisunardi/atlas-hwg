@@ -78,57 +78,56 @@ onMounted(async () => {
 
 <template>
   <div class="map-controller">
-    <div class="container">
-      <div class="map-ctrl">
-        <button type="button" class="btn-map-ctrl" @click="panzoom?.reset">
-          <i class="air ai-redo" />
-        </button>
-        <button type="button" class="btn-map-ctrl" @click="panzoom?.zoomIn">
-          <i class="air ai-plus" />
-        </button>
-        <button type="button" class="btn-map-ctrl" @click="panzoom?.zoomOut">
-          <i class="air ai-minus" />
-        </button>
-      </div>
+    <div class="map-ctrl">
+      <button type="button" class="btn-map-ctrl" @click="panzoom?.reset">
+        <i class="air ai-redo" />
+      </button>
+      <button type="button" class="btn-map-ctrl" @click="panzoom?.zoomIn">
+        <i class="air ai-plus" />
+      </button>
+      <button type="button" class="btn-map-ctrl" @click="panzoom?.zoomOut">
+        <i class="air ai-minus" />
+      </button>
     </div>
   </div>
-
-  <div ref="map" class="map-view">
-    <div v-if="renderMap" class="position-relative">
-      <div class="map-layout">
-        <svg :viewBox="props.ratio" preserveAspectRatio="none">
-          <template v-for="(table, index) in tables" :key="index">
-            <polygon
-              v-if="table.shape == 'polygon'"
-              stroke="#000"
-              :stroke-width="setStrokeWidth(table)"
-              :name="`table-${table.tableId}`"
-              :points="table.coordinates"
-              class="polygon"
-              :data-atlasid="setCypressId(table)"
-              :class="table.tableColor"
-              @click="emit('chooseTable', table)"
-              @mouseenter="changeStyle"
-              @mouseout="removeStyle"
-            />
-            <circle
-              v-else-if="table.shape == 'circle'"
-              stroke="#000"
-              :stroke-width="setStrokeWidth(table)"
-              :cx="table.coordinates[0]"
-              :cy="table.coordinates[1]"
-              :r="table.coordinates[2]"
-              class="polygon"
-              :data-atlasid="setCypressId(table)"
-              :class="table.tableColor"
-              @click="emit('chooseTable', table)"
-              @mouseenter="changeStyle"
-              @mouseout="removeStyle"
-            />
-          </template>
-        </svg>
+  <div class="map-body position-relative">
+    <div ref="map" class="map-view">
+      <div v-if="renderMap" class="position-relative">
+        <div class="map-layout">
+          <svg :viewBox="props.ratio" preserveAspectRatio="none">
+            <template v-for="(table, index) in tables" :key="index">
+              <polygon
+                v-if="table.shape == 'polygon'"
+                stroke="#000"
+                :stroke-width="setStrokeWidth(table)"
+                :name="`table-${table.tableId}`"
+                :points="table.coordinates"
+                class="polygon"
+                :data-atlasid="setCypressId(table)"
+                :class="table.tableColor"
+                @click="emit('chooseTable', table)"
+                @mouseenter="changeStyle"
+                @mouseout="removeStyle"
+              />
+              <circle
+                v-else-if="table.shape == 'circle'"
+                stroke="#000"
+                :stroke-width="setStrokeWidth(table)"
+                :cx="table.coordinates[0]"
+                :cy="table.coordinates[1]"
+                :r="table.coordinates[2]"
+                class="polygon"
+                :data-atlasid="setCypressId(table)"
+                :class="table.tableColor"
+                @click="emit('chooseTable', table)"
+                @mouseenter="changeStyle"
+                @mouseout="removeStyle"
+              />
+            </template>
+          </svg>
+        </div>
+        <img id="base" :src="areaMap" class="img-fluid" />
       </div>
-      <img id="base" :src="areaMap" class="img-fluid" />
     </div>
   </div>
 </template>

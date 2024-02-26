@@ -42,6 +42,12 @@ export type SectionList = {
   text: string
 }
 
+export type TableSection = {
+  id: number
+  name: string
+  position: number
+}
+
 export type FormDisplay = {
   name: string
   mobileNumber: string
@@ -80,6 +86,7 @@ export type SectionDisplay = {
   prices: SectionPrice[]
   selectedPrice: SectionPrice
   sectionName: SectionList
+  table_section: TableSection
 }
 
 export type SpotDisplay = {
