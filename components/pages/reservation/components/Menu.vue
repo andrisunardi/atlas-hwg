@@ -93,7 +93,7 @@ const menuList = computed(() => [
       ? store?.selectedSection?.name
       : "Section",
     desc: store?.selectedSection?.id
-      ? store?.selectedSection?.sectionName?.text
+      ? store?.selectedSection?.table_section?.name
       : "Pick your spot to enjoy the view & party",
     func: () => openSection(),
     selected: store.selectedSection,

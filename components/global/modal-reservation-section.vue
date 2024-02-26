@@ -51,7 +51,6 @@ const { open: openPreview, close: closePreview } = useModal({
         const selectedData = {
           ...category,
           selectedPrice,
-          sectionName: selectSection.value,
         }
         store.clickSection(selectedData)
         closePreview()
@@ -75,9 +74,9 @@ const handleSelectSection = (category: any, selectedPrice: any) => {
   const selectedData = {
     ...category,
     selectedPrice,
-    sectionName: selectSection.value,
   }
 
+  console.log("selectedData", selectedData)
   if (category.with_kids) {
     emit("confirm")
     store.clickSection(selectedData)
@@ -309,7 +308,7 @@ watch(
             <div class="row row-0">
               <div
                 v-for="(item, i) in store.tablesCard"
-                class="col-6 col-lg-4"
+                class="col-12 col-lg-4"
                 :key="i"
               >
                 <div class="mb-3 mx-1">

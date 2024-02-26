@@ -52,7 +52,7 @@ console.log("store", store.selectedSection)
             <div class="row">
               <div class="col-lg-7">
                 <h6 class="mb-0">
-                  {{ store.selectedSection.sectionName?.text }}
+                  {{ store.selectedSection.table_section?.name }}
                 </h6>
                 <div class="title-wrapper mb-3">
                   <h2 class="mb-0 text-uppercase">

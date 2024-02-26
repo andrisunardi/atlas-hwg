@@ -137,7 +137,7 @@ const handleSubmit = async () => {
                     </div>
                     <div class="body-wrapper w-100">
                       <p class="font-size-14px text-uppercase mb-1">
-                        {{ selectedSection.sectionName.text }} (FOR
+                        {{ selectedSection.table_section?.name }} (FOR
                         {{ selectedSection.maximum_capacity }}
                         PEOPLE)
                       </p>
