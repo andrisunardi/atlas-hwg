@@ -81,7 +81,6 @@ const handleSubmit = async () => {
       )
 
       getRandomTable = getAvailableListTable[randomIndex]
-      console.log("getRandomTable", getRandomTable)
     }
 
     const sendData = {
@@ -198,7 +197,7 @@ const handleSubmit = async () => {
                       <h5 v-if="store.selectedPackage?.name" class="mb-1">
                         {{ store.selectedPackage.name }}
                       </h5>
-                      <div class="w-100 d-flex justify-content-between">
+                      <!-- <div class="w-100 d-flex justify-content-between">
                         <p class="font-size-14px mb-0 d-md-none">
                           {{
                             currencyConverter(
@@ -207,7 +206,7 @@ const handleSubmit = async () => {
                             )
                           }}
                         </p>
-                      </div>
+                      </div> -->
                     </div>
                   </div>
                 </div>

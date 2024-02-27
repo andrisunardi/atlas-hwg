@@ -100,7 +100,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
               <h5 v-if="selectedPackage.name" class="mb-1">
                 {{ selectedPackage.name }}
               </h5>
-              <div class="w-100 d-flex justify-content-between">
+              <!-- <div class="w-100 d-flex justify-content-between">
                 <p class="font-size-14px mb-0 d-md-none">
                   {{
                     currencyConverter(
@@ -110,7 +110,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
                     )
                   }}
                 </p>
-              </div>
+              </div> -->
             </div>
           </div>
         </div>

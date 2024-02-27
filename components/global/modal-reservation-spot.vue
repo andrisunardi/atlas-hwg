@@ -56,6 +56,8 @@ const handleMapping = () => {
     (x) => x.tableId === store.selectedSection.id
   )
 
+  console.log("store.tables", store.tables)
+
   const filterLayout = getLayout?.tableList?.map((x) => TableMap.fromJson(x))
   filterLayout.forEach((item) => {
     const dataMapping = store.tables.find((x) => x.id === item.tableId)
