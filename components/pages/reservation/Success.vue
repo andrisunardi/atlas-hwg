@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 import dayjs from "dayjs"
 
@@ -6,7 +6,7 @@ const [target, anim] = useScrollAnim()
 
 const store = useReservation()
 const route = useRoute()
-const orderData = ref(null)
+const orderData: any = ref(null)
 
 onMounted(async () => {
   const api = useApi()
@@ -117,7 +117,7 @@ onMounted(async () => {
                         </span>
                       </h5>
 
-                      <h5 v-if="orderData.table_package.name" class="mb-1">
+                      <h5 v-if="orderData?.table_package?.name" class="mb-1">
                         {{ orderData.table_package.name }}
                       </h5>
                       <div class="w-100 d-flex justify-content-between">
