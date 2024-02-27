@@ -129,15 +129,20 @@ export const useReservation = defineStore("reservation", {
           },
         })
 
-        console.log("data", data)
         this.tablesCard = data
       } catch (error) {
         api.handleError(error)
       }
     },
-    async getTableMapList(outlet_id: number, date: string, seating_id: number) {
+    async getTableMapList(
+      outlet_id: number,
+      date: string,
+      seating_id: number,
+      table_category_id: number
+    ) {
       const api = useApi()
 
+      console.log("table_category_id", table_category_id)
       try {
         const { data } = await api.get({
           url: "/api/v1/reservation/table",
@@ -145,6 +150,7 @@ export const useReservation = defineStore("reservation", {
             outlet_id,
             date,
             seating_id,
+            table_category_id,
           },
         })
 
