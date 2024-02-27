@@ -78,7 +78,8 @@ onMounted(async () => {
   await store.getTableMapList(
     outlet_id.value,
     getDate,
-    store.selectedSection.selectedPrice.group.id
+    store.selectedSection.selectedPrice.group.id,
+    store.selectedSection.id
   )
   handleMapping()
   isLoading.value = false

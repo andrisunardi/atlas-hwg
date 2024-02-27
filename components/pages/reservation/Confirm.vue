@@ -38,6 +38,8 @@ const { open: openPayment, close: closePayment } = useModal({
     }
   }),
 })
+
+console.log("store", store)
 // ==================== DEFINE MODAL ====================
 
 // ==================== DEFINE FUNCTION ====================
@@ -51,7 +53,8 @@ const handleSubmit = async () => {
       await store.getTableMapList(
         outlet_id,
         store.selectedDate.date,
-        store.selectedSection.selectedPrice.group.id
+        store.selectedSection.selectedPrice.group.id,
+        store.selectedSection.id
       )
 
       const currentLayout =

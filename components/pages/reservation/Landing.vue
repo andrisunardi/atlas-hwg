@@ -107,6 +107,7 @@ onMounted(async () => {
           :selectedSection="store.selectedSection"
           :selectedPackage="store.selectedPackage"
           :currency="store.currency"
+          :formData="formData"
           :submitForm="submitForm"
         />
       </div>

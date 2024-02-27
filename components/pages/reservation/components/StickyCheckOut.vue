@@ -7,6 +7,7 @@ const {
   sectionActive,
   selectedSection,
   selectedPackage,
+  formData,
   currency,
   submitForm,
 } = defineProps<{
@@ -15,13 +16,30 @@ const {
   selectedSection?: any
   selectedPackage?: any
   currency?: any
+  formData?: any
   submitForm?: any
 }>()
 
 const [target, anim] = useScrollAnim("fadeInUp")
+
+const isFormExist = () => {
+  if (
+    formData.name &&
+    formData.mobileNumber &&
+    formData.email &&
+    formData.nationality
+  )
+    return true
+  else false
+}
 </script>
 <template>
-  <div v-if="dateActive && sectionActive" class="sticky-checkout" ref="target">
+  {{ formData }}
+  <div
+    v-if="dateActive && sectionActive && isFormExist()"
+    class="sticky-checkout"
+    ref="target"
+  >
     <div class="container-fluid">
       <div class="row">
         <div class="offset-lg-8 col-lg-4">
