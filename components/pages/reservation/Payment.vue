@@ -31,6 +31,7 @@ onMounted(() => {
   intervalId = setInterval(() => {
     verifyPayment()
   }, 5000)
+  return clearInterval(intervalId)
 })
 
 watchEffect(() => {
