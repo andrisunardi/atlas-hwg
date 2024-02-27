@@ -28,7 +28,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
           <div :class="['checkout-wrapper', anim(1)]">
             <div class="row">
               <div class="col-7">
-                <p class="mb-1">Down Payment</p>
+                <p class="mb-1">Subtotal</p>
                 <h4>
                   {{
                     currencyConverter(
@@ -38,7 +38,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
                     )
                   }}
                 </h4>
-                <p class="font-size-12px mb-0">
+                <!-- <p class="font-size-12px mb-0">
                   Subtotal
                   {{
                     currencyConverter(
@@ -47,7 +47,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
                       currency
                     )
                   }}
-                </p>
+                </p> -->
               </div>
               <div class="col-5 col-right">
                 <AntiButton

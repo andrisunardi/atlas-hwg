@@ -127,7 +127,13 @@ const handleSubmit = async () => {
           </p>
         </div>
         <div class="col-lg-6 position-relative">
-          <ReservationStep :active="1" :class="['d-md-flex d-none', anim(3)]" />
+          <ReservationStep
+            :active="1"
+            :class="[
+              'd-md-inline-flex justify-content-end float-right d-none',
+              anim(3),
+            ]"
+          />
         </div>
       </div>
       <div class="row">
@@ -222,11 +228,12 @@ const handleSubmit = async () => {
                   v-if="selectedSection.selectedPrice.price"
                   class="booking-total mb-3"
                 >
-                  <h5 class="font-weight-normal mb-0">Subtotal**</h5>
+                  <h5 class="font-weight-normal mb-0">Subtotal</h5>
                   <h4 class="mb-0 subtotal">
                     {{
                       currencyConverter(
-                        selectedSection.selectedPrice.price,
+                        selectedSection.selectedPrice.price +
+                          parseInt(store.selectedPackage.price || 0),
                         store.currency
                       )
                     }}
@@ -243,7 +250,7 @@ const handleSubmit = async () => {
                         </div>
                       </div>
                     </div> -->
-                <hr class="my-4" />
+                <!-- <hr class="my-4" />
                 <div class="booking-total mb-1">
                   <h5 class="font-weight-normal mb-0">Down Payment</h5>
                   <h4 class="mb-0">
@@ -258,7 +265,7 @@ const handleSubmit = async () => {
                 <div class="info">
                   <p class="mb-0">*Minimum charge/spending</p>
                   <p class="mb-0">**Before 10% service fee and 10% tax</p>
-                </div>
+                </div> -->
               </div>
             </div>
           </div>
@@ -271,7 +278,9 @@ const handleSubmit = async () => {
             <p class="mb-0">{{ store.formData.mobileNumber }}</p>
             <p class="mb-0">{{ store.formData.email }}</p>
             <p>{{ store?.formData?.nationality?.label }}</p>
-            <p>Notes: {{ store.formData.message }}</p>
+            <p v-if="store.formData.message">
+              Notes: {{ store.formData.message }}
+            </p>
           </div>
           <!-- <div :class="['voucher-wrapper', anim(6)]">
             <h5 class="text-uppercase mb-3">Voucher</h5>

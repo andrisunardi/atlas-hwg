@@ -196,6 +196,9 @@
     border: 1px solid var(--gray-100);
     background-color: var(--bd-wrapper);
     padding: 1rem;
+    @media (max-width: grid.$md) {
+      margin-bottom: 5rem;
+    }
     h6 {
       text-transform: uppercase;
     }
@@ -1087,14 +1090,13 @@
       }
       .booking-detail {
         .booking-place-time {
-          @media (min-width: grid.$md) {
-            display: flex;
-            gap: 2rem;
-          }
+          // @media (min-width: grid.$md) {
+          //   display: flex;
+          //   gap: 2rem;
+          // }
           .place-time-item {
-            @media (max-width: grid.$md) {
-              margin-bottom: 0.5rem;
-            }
+            margin-bottom: 0.5rem;
+
             display: flex;
             img {
               padding-right: 0.5rem;

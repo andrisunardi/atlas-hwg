@@ -41,7 +41,8 @@ console.log("store", store.selectedSection)
         </AntiButton>
       </div>
       <div class="container">
-        <h2 class="h1 modal-title mb-3">Choose Package</h2>
+        <h2 class="h1 modal-title">Choose Package</h2>
+        <p class="mb-3">Pick the most suitable package for you</p>
         <div class="section-package mb-4">
           <AntiImage
             :src="store.selectedSection.image_url"
