@@ -11,8 +11,6 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
 
 const store = useSection()
 const { selectedSection } = store
-
-console.log("selectedSection", selectedSection)
 </script>
 
 <template>
@@ -85,8 +83,9 @@ console.log("selectedSection", selectedSection)
                 variant="primary"
                 class="btn-block mb-3"
                 :link="
-                  selectedSection?.button?.link ||
-                  'https://reservation.atlasbeachfest.com/'
+                  selectedSection?.button?.link || isSuperClub === true
+                    ? '/super-club/reservation'
+                    : '/beach-club/reservation'
                 "
                 @click="
                   () =>

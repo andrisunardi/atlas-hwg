@@ -29,7 +29,7 @@ const data = [
       },
       {
         text: "Reserve",
-        link: "https://reservation.atlasbeachfest.com/",
+        link: "/beach-club/reservation",
         variant: "outline-light",
         datalayer: {
           event: "click_reserve_landing_page",
@@ -94,7 +94,7 @@ const data = [
       },
       {
         text: "Reserve",
-        link: "https://reservation.atlasbeachfest.com/",
+        link: "/super-club/reservation",
         variant: "outline-light",
         datalayer: {
           event: "click_reserve_landing_page",
