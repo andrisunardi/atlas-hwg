@@ -104,7 +104,8 @@ const [target, anim] = useScrollAnim("fadeInUp")
                 <p class="font-size-14px mb-0 d-md-none">
                   {{
                     currencyConverter(
-                      selectedSection.selectedPrice.price,
+                      selectedSection.selectedPrice.price +
+                        parseInt(selectedPackage.price || 0),
                       currency
                     )
                   }}
@@ -139,7 +140,11 @@ const [target, anim] = useScrollAnim("fadeInUp")
           <h5 class="font-weight-normal mb-0">Subtotal**</h5>
           <h4 class="mb-0 subtotal">
             {{
-              currencyConverter(selectedSection.selectedPrice.price, currency)
+              currencyConverter(
+                selectedSection.selectedPrice.price +
+                  parseInt(selectedPackage.price || 0),
+                currency
+              )
             }}
           </h4>
         </div>
@@ -148,7 +153,11 @@ const [target, anim] = useScrollAnim("fadeInUp")
           <h5 class="font-weight-normal mb-0">Down Payment</h5>
           <h4 class="mb-0">
             {{
-              currencyConverter(selectedSection.selectedPrice.price, currency)
+              currencyConverter(
+                selectedSection.selectedPrice.price +
+                  parseInt(selectedPackage.price || 0),
+                currency
+              )
             }}
           </h4>
         </div>

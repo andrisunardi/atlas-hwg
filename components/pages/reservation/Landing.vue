@@ -49,6 +49,7 @@ const submitForm = () => {
 onMounted(async () => {
   renderMenu.value = true
   store.getNationality()
+  console.log("store.package", store.selectedPackage.price)
 })
 // ==================== DEFINE LIFESYCLE ====================
 </script>
@@ -86,13 +87,15 @@ onMounted(async () => {
               />
             </div>
             <div class="col-lg-4 position-relative">
-              <PagesReservationComponentsBookingInfo
-                :selectedDate="store.selectedDate"
-                :selectedSection="store.selectedSection"
-                :selectedSpot="store.selectedSpot"
-                :selectedPackage="store.selectedPackage"
-                :currency="store.currency"
-              />
+              <div class="pb-md-down-5">
+                <PagesReservationComponentsBookingInfo
+                  :selectedDate="store.selectedDate"
+                  :selectedSection="store.selectedSection"
+                  :selectedSpot="store.selectedSpot"
+                  :selectedPackage="store.selectedPackage"
+                  :currency="store.currency"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -100,6 +103,7 @@ onMounted(async () => {
           :dateActive="store.dateActive"
           :sectionActive="store.sectionActive"
           :selectedSection="store.selectedSection"
+          :selectedPackage="store.selectedPackage"
           :currency="store.currency"
           :submitForm="submitForm"
         />

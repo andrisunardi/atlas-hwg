@@ -1,17 +1,22 @@
 <script setup lang="ts">
-import dayjs from "dayjs"
-
 import { currencyConverter } from "~/utils/Utils"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
-const { dateActive, sectionActive, selectedSection, currency, submitForm } =
-  defineProps<{
-    dateActive?: any
-    sectionActive?: any
-    selectedSection?: any
-    currency?: any
-    submitForm?: any
-  }>()
+const {
+  dateActive,
+  sectionActive,
+  selectedSection,
+  selectedPackage,
+  currency,
+  submitForm,
+} = defineProps<{
+  dateActive?: any
+  sectionActive?: any
+  selectedSection?: any
+  selectedPackage?: any
+  currency?: any
+  submitForm?: any
+}>()
 
 const [target, anim] = useScrollAnim("fadeInUp")
 </script>
@@ -27,7 +32,8 @@ const [target, anim] = useScrollAnim("fadeInUp")
                 <h4>
                   {{
                     currencyConverter(
-                      selectedSection.selectedPrice.price,
+                      selectedSection.selectedPrice.price +
+                        parseInt(selectedPackage.price || 0),
                       currency
                     )
                   }}
@@ -36,7 +42,8 @@ const [target, anim] = useScrollAnim("fadeInUp")
                   Subtotal
                   {{
                     currencyConverter(
-                      selectedSection.selectedPrice.price,
+                      selectedSection.selectedPrice.price +
+                        parseInt(selectedPackage.price || 0),
                       currency
                     )
                   }}

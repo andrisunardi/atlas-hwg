@@ -9,6 +9,8 @@ const [target, anim] = useScrollAnim()
 const router = useRouter()
 const store = useReservation()
 const paymentInfo = store.paymentInfo
+const alreadyPayed = ref(false)
+let intervalId
 
 const payNow = () => {
   window.location.href = paymentInfo.invoice_url
@@ -17,13 +19,25 @@ const payNow = () => {
 const verifyPayment = async () => {
   const verifyInfo = await store.handleVerifyPayment(paymentInfo.id)
 
-  console.log("verifyInfo", verifyInfo)
-  if (verifyInfo.payment.status === 2)
-    router.push(
-      `/beach-club/reservation/success?reservation_id=${verifyInfo.payment.id}`
-    )
-  else window.location.reload()
+  if (verifyInfo.payment.status === 2) {
+    alert("Payment Success!")
+    alreadyPayed.value = true
+    router.push("/beach-club/reservation")
+  }
 }
+
+onMounted(() => {
+  if (!paymentInfo.id) router.push("/beach-club/reservation")
+  intervalId = setInterval(() => {
+    verifyPayment()
+  }, 5000)
+})
+
+watchEffect(() => {
+  if (alreadyPayed.value) {
+    clearInterval(intervalId)
+  }
+})
 </script>
 
 <template>

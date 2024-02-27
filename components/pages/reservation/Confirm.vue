@@ -78,9 +78,9 @@ const handleSubmit = async () => {
       )
 
       getRandomTable = getAvailableListTable[randomIndex]
+      console.log("getRandomTable", getRandomTable)
     }
 
-    console.log("getRandomTable", getRandomTable)
     const sendData = {
       date: dayjs(store.selectedDate.date).format("YYYY-MM-DD"),
       outlet_id,

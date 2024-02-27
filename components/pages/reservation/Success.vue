@@ -117,7 +117,9 @@ onMounted(async () => {
                         </span>
                       </h5>
 
-                      <h5 class="mb-1">package (belum ada)</h5>
+                      <h5 v-if="orderData.table_package.name" class="mb-1">
+                        {{ orderData.table_package.name }}
+                      </h5>
                       <div class="w-100 d-flex justify-content-between">
                         <p class="font-size-14px mb-0 d-md-none">
                           {{
