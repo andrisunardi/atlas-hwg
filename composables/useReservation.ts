@@ -142,7 +142,6 @@ export const useReservation = defineStore("reservation", {
     ) {
       const api = useApi()
 
-      console.log("table_category_id", table_category_id)
       try {
         const { data } = await api.get({
           url: "/api/v1/reservation/table",
@@ -154,7 +153,9 @@ export const useReservation = defineStore("reservation", {
           },
         })
 
-        this.tables = data.tables
+        console.log("data", data)
+
+        this.tables = data
       } catch (error) {
         api.handleError(error)
       }
