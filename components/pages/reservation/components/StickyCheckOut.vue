@@ -34,7 +34,6 @@ const isFormExist = () => {
 }
 </script>
 <template>
-  {{ formData }}
   <div
     v-if="dateActive && sectionActive && isFormExist()"
     class="sticky-checkout"

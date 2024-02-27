@@ -12,15 +12,13 @@ onMounted(async () => {
   const api = useApi()
   const reservation_id = route.query.reservation_id
 
-  store.$reset()
   try {
     const { data } = await api.get({
       url: `/api/v1/reservation/detail?reservation_id=${reservation_id}`,
     })
 
-    console.log("data", data)
-
     orderData.value = data
+    store.$reset()
   } catch (error) {
     api.handleError(error)
   }
