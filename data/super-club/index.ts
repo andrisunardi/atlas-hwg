@@ -24,7 +24,7 @@ export const homeBannerData = () => {
             {
               text: "Reserve",
               link: {
-                url: "https://reservation.atlasbeachfest.com/",
+                url: "/super-club/reservation",
               },
               size: "lg",
               dataLayer: {

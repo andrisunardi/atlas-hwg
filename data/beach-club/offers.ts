@@ -22,7 +22,7 @@ export const offersBannerData = () => {
               text: "See Detail",
               variant: "link-alt",
               link: {
-                url: "https://reservation.atlasbeachfest.com/",
+                url: "/beach-club/reservation",
               },
               size: "lg",
             },

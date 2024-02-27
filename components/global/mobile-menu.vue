@@ -20,6 +20,8 @@ const animationData = ref(vector)
 const dropdownNav = ref(false)
 const dropdownRef = ref(null)
 
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
+
 function playAnimation() {
   if (animation) {
     setTimeout(() => {
@@ -136,7 +138,9 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
             'btn-outline-white menu-button',
             props.open ? `fadeInDown d${3}` : `fadeOutDown d${3}`,
           ]"
-          link="https://reservation.atlasbeachfest.com/"
+          :link="`${
+            isSuperClub === true ? '/super-club' : '/beach-club'
+          }/reservation`"
         >
           BOOK RESERVATION
         </AntiButton>

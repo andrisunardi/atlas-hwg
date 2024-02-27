@@ -198,7 +198,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
                 variant="outline-light"
                 class="btn-navbar"
                 :link="`${
-                  isSuperClub ? '/super-club' : '/beach-club'
+                  isSuperClub === true ? '/super-club' : '/beach-club'
                 }/reservation`"
                 @click="
                   dataLayer({
@@ -217,7 +217,13 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
     <div class="container navbar-container mobile">
       <div class="col-left">
         <nuxt-link
-          :to="isSuperClub ? '/super-club' : isBeachClub ? '/beach-club' : '/'"
+          :to="
+            isSuperClub === true
+              ? '/super-club'
+              : isBeachClub
+              ? '/beach-club'
+              : '/'
+          "
         >
           <img
             v-if="(navState.navbarScrolled || navbarAlt) && !isSuperClub"
