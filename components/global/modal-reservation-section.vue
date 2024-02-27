@@ -53,6 +53,7 @@ const { open: openPreview, close: closePreview } = useModal({
           selectedPrice,
         }
         store.clickSection(selectedData)
+        store.clickSpot({})
         closePreview()
         emit("confirm")
       },
@@ -76,10 +77,10 @@ const handleSelectSection = (category: any, selectedPrice: any) => {
     selectedPrice,
   }
 
-  console.log("selectedData", selectedData)
   if (category.with_kids) {
     emit("confirm")
     store.clickSection(selectedData)
+    store.clickSpot({})
   } else {
     tempSection.value = selectedData
     openTable()
@@ -92,8 +93,6 @@ const chooseTable = (table: any) => {
   } else if (table.status === 1) {
     selectedPreview.value = table.data
     openPreview()
-    // table.status = TABLE_MAP_STATUS.Choosen
-    // emit("Select", table)
   }
 }
 
