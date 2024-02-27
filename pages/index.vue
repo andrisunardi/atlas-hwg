@@ -77,7 +77,7 @@ const data = [
     ],
   },
   {
-    background: "public/img/landing/img_landing-banner-super-club.jpg",
+    background: "/img/landing/img_landing-banner-super-club.jpg",
     video: "/video/landing-page/video-landing-super-club.mp4",
     logo: "/img/navbar/img_navbar-super.png",
     title: ["ELECTRIC", "DANCEFLOOR", "BY NIGHT"],

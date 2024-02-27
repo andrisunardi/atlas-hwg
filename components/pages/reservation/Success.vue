@@ -93,7 +93,7 @@ onMounted(async () => {
                   <div class="col-left w-100">
                     <div class="w-100px">
                       <AntiRatioImage
-                        src="/img/reservation/img_reservation-booking.jpg"
+                        :src="orderData.detail.table.category.image_url"
                         class-name="img-fluid"
                         ratio="r-1-1"
                         alt="image"
@@ -136,7 +136,7 @@ onMounted(async () => {
               </div>
 
               <div>
-                <div v-if="orderData.payment.amount" class="booking-total mb-3">
+                <!-- <div v-if="orderData.payment.amount" class="booking-total mb-3">
                   <h5 class="font-weight-normal mb-0">Subtotal**</h5>
                   <h4 class="mb-0 subtotal">
                     {{
@@ -146,11 +146,12 @@ onMounted(async () => {
                       )
                     }}
                   </h4>
-                </div>
+                </div> -->
                 <hr class="my-4" />
                 <div class="booking-total mb-1">
                   <h5 class="font-weight-normal mb-0">
-                    {{ orderData.payment_type_text }}
+                    <!-- {{ orderData.payment_type_text }} -->
+                    Subtotal
                   </h5>
                   <h4 class="mb-0">
                     {{

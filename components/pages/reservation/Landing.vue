@@ -49,7 +49,6 @@ const submitForm = () => {
 onMounted(async () => {
   renderMenu.value = true
   store.getNationality()
-  console.log("store.package", store.selectedPackage.price)
 })
 // ==================== DEFINE LIFESYCLE ====================
 </script>
@@ -71,7 +70,10 @@ onMounted(async () => {
           <div class="col-lg-6 position-relative">
             <ReservationStep
               :active="0"
-              :class="['d-md-flex d-none', anim(3)]"
+              :class="[
+                'd-md-inline-flex justify-content-end float-right d-none',
+                anim(3),
+              ]"
             />
           </div>
         </div>

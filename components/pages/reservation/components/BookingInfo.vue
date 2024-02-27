@@ -137,7 +137,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
           v-if="selectedSection.selectedPrice.price"
           class="booking-total mb-3"
         >
-          <h5 class="font-weight-normal mb-0">Subtotal**</h5>
+          <h5 class="font-weight-normal mb-0">Subtotal</h5>
           <h4 class="mb-0 subtotal">
             {{
               currencyConverter(
@@ -148,7 +148,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
             }}
           </h4>
         </div>
-        <hr class="my-4" />
+        <!-- <hr class="my-4" />
         <div class="booking-total mb-1">
           <h5 class="font-weight-normal mb-0">Down Payment</h5>
           <h4 class="mb-0">
@@ -164,7 +164,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
         <div class="info">
           <p class="mb-0">*Minimum charge/spending</p>
           <p class="mb-0">**Before 10% service fee and 10% tax</p>
-        </div>
+        </div> -->
       </div>
     </div>
   </div>

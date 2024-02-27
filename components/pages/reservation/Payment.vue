@@ -50,7 +50,13 @@ watchEffect(() => {
           <h1 :class="['reservation-title', anim(2)]">PAYMENT</h1>
         </div>
         <div class="col-lg-6 position-relative">
-          <ReservationStep :active="2" :class="['d-none d-md-flex', anim(4)]" />
+          <ReservationStep
+            :active="2"
+            :class="[
+              'd-md-inline-flex justify-content-end float-right d-none',
+              anim(4),
+            ]"
+          />
         </div>
       </div>
       <div class="row">
