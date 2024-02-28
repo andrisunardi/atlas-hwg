@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import dayjs from "dayjs"
-import { VueFinalModal } from "vue-final-modal"
+import { VueFinalModal, useModal } from "vue-final-modal"
 
 import { MapLayout } from "@/models/MapLayout"
 import { TableMap } from "@/models/TableMap"
 
 import { TableSection, TABLE_MAP_STATUS } from "@/utils/types/Reservation"
+import ModalView from "./modal-experience.vue"
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -30,8 +31,26 @@ const colorList = [
   },
 ]
 
+const getTableData = ref({})
+const { open: openView, close } = useModal({
+  component: ModalView,
+  attrs: computed(() => {
+    return {
+      onConfirm() {
+        emit("confirm")
+        store.clickSpot(getTableData.value)
+        close()
+      },
+      onClose() {
+        close()
+      },
+    }
+  }),
+})
+
 const outlet_id = useCookie<number>("outlet_id")
 const store = useReservation()
+const _section = useSection()
 
 const isLoading = ref(false)
 const selectSection = ref<TableSection>(store.selectedSection.table_section)
@@ -45,18 +64,31 @@ const getDate = store.selectedDate.date
   ? dayjs(store.selectedDate.date).format("YYYY-MM-DD")
   : dayjs().format("YYYY-MM-DD")
 
-const chooseTable = (table: any) => {
-  store.clickSpot(table.table)
+const chooseTable = async (table: any) => {
+  const getDetail = await store.getTableView(table.table.id)
+  const tableViewDetail = getDetail.category.atlas_table
+  console.log("getDetail", getDetail)
+  _section.clickSection({
+    id: tableViewDetail.id,
+    title: tableViewDetail.name,
+    description: tableViewDetail.description,
+    price: tableViewDetail.price,
+    capacity: tableViewDetail.capacity,
+    numberPeople: tableViewDetail.max_capacity,
+    inclusions: tableViewDetail.inclusions,
+    img: tableViewDetail.image_url,
+  })
+  openView()
+  getTableData.value = table.table
+  // store.clickSpot(table.table)
 
-  emit("confirm")
+  // emit("confirm")
 }
 
 const handleMapping = () => {
   const getLayout = currentLayout.maps.find(
     (x) => x.tableId === store.selectedSection.id
   )
-
-  console.log("store.tables", store.tables)
 
   const filterLayout = getLayout?.tableList?.map((x) => TableMap.fromJson(x))
   filterLayout.forEach((item) => {

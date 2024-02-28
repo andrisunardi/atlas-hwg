@@ -153,8 +153,6 @@ export const useReservation = defineStore("reservation", {
           },
         })
 
-        console.log("data", data)
-
         this.tables = data
       } catch (error) {
         api.handleError(error)
@@ -173,6 +171,20 @@ export const useReservation = defineStore("reservation", {
           value: item.name,
           id: item.id,
         }))
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
+    async getTableView(id: number) {
+      // /api/v1/table/view/
+      const api = useApi()
+
+      try {
+        const { data } = await api.get({
+          url: `/api/v1/table/view/${id}`,
+        })
+
+        return data
       } catch (error) {
         api.handleError(error)
       }

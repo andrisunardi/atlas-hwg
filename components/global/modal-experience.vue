@@ -4,6 +4,7 @@ import { VueFinalModal } from "vue-final-modal"
 
 const emit = defineEmits<{
   (e: "confirm"): void
+  (e: "close"): void
 }>()
 
 const router = useRouter()
@@ -22,14 +23,14 @@ const { selectedSection } = store
     :esc-to-close="false"
   >
     <div class="close">
-      <AntiButton variant="" @click="emit('confirm')">
+      <AntiButton variant="" @click="emit('close')">
         <i class="ail ai-times" />
       </AntiButton>
     </div>
     <div class="modal-body-wrapper">
       <img
         :src="`/img/common/img_gfx-right-modal${
-          isSuperClub ? '-dark' : ''
+          isSuperClub === true ? '-dark' : ''
         }.png`"
         class="img-fluid img-gfx"
         alt="gfx"
@@ -82,21 +83,9 @@ const { selectedSection } = store
               <AntiButton
                 variant="primary"
                 class="btn-block mb-3"
-                :link="
-                  selectedSection?.button?.link || isSuperClub === true
-                    ? '/super-club/reservation'
-                    : '/beach-club/reservation'
-                "
-                @click="
-                  () =>
-                    dataLayer({
-                      event: 'click_book_now_experience',
-                      content_title: selectedSection.title,
-                      content_price: selectedSection.price,
-                    })
-                "
+                @click="emit('confirm')"
               >
-                Book Now
+                Reserve
               </AntiButton>
               <!-- <div class="navigation-wrapper mb-5">
                 <AntiButton variant="link-secondary prev">Prev</AntiButton>
