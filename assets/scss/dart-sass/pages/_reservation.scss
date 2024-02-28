@@ -1057,18 +1057,11 @@
   background-image: url("/img/home/about/Atlas-Beach-Fest.jpg");
   background-repeat: no-repeat;
   background-size: cover;
-  // width: 100vw;
-  // height: 100vh;
+
   position: relative;
-  // &::before {
-  //   content: "";
-  //   position: absolute;
-  //   left: 0;
-  //   top: 0;
-  //   width: 100%;
-  //   height: 100%;
-  //   background-color: rgba(black, 0.15);
-  // }
+  &.failed {
+    background-image: url("/img/reservation/img_reservation-failed.jpg");
+  }
   .success-wrapper {
     height: 100%;
     .col-left {

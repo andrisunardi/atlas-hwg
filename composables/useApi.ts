@@ -126,6 +126,10 @@ export const useApi = defineStore("api", () => {
 
         handled = true
       }
+    } else if (error.response?.status == 403) {
+      const code = error.response.data.data.message
+      useNuxtApp().$toast["error"](`<b>SOMETHING WENT WRONG.</b> \n${code}`)
+      // Handle other error
     } else {
       // Handle other error
     }

@@ -48,9 +48,9 @@ onMounted(async () => {
             see you!
           </h1>
           <p :class="['text-white', anim(3)]">
-            We’ve sent your booking details to <b>{{ orderData?.email }}</b
-            >, but you can also see your booking by logging in to your Fly HWG
-            App. See you soon!
+            We’ve sent your booking details to <b>{{ orderData?.email }} </b>,
+            but you can also see your booking by logging in to your Fly HWG App.
+            See you soon!
           </p>
           <AntiButton
             variant="primary"
