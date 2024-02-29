@@ -48,7 +48,7 @@ export default <Layout[]>[
   },
   {
     id: 9,
-    ratio: "0 0 625 1820",
+    ratio: "0 0 604 994",
     maps: <Map[]>[
       {tableId:27987,coordinates:[525, 49, 525, 114, 591, 114, 591, 50],shape:'polygon',status:TABLE_MAP_STATUS.Unknown,table:null},
       {tableId:27990,coordinates:[525, 124, 525, 189, 591, 189, 591, 125],shape:'polygon',status:TABLE_MAP_STATUS.Unknown,table:null},

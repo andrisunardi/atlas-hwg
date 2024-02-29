@@ -6,6 +6,7 @@ const {
   dateActive,
   sectionActive,
   selectedSection,
+  selectedTime,
   selectedPackage,
   formData,
   currency,
@@ -14,6 +15,7 @@ const {
   dateActive?: any
   sectionActive?: any
   selectedSection?: any
+  selectedTime?: any
   selectedPackage?: any
   currency?: any
   formData?: any
@@ -49,8 +51,7 @@ const isFormExist = () => {
                 <h4>
                   {{
                     currencyConverter(
-                      selectedSection.selectedPrice.price +
-                        parseInt(selectedPackage.price || 0),
+                      selectedTime.price + parseInt(selectedPackage.price || 0),
                       currency
                     )
                   }}

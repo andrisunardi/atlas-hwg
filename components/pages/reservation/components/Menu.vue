@@ -4,7 +4,6 @@ import dayjs from "dayjs"
 
 import ModalDate from "@/components/global/modal-reservation-date.vue"
 import ModalSection from "@/components/global/modal-reservation-section.vue"
-import ModalSpot from "@/components/global/modal-reservation-spot.vue"
 import ModalPackage from "@/components/global/modal-reservation-package.vue"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
@@ -43,21 +42,6 @@ const { open: openSection, close: closeSection } = useModal({
   }),
 })
 
-const { open: openSpot, close: closeSpot } = useModal({
-  component: ModalSpot,
-  attrs: computed(() => {
-    return {
-      onConfirm() {
-        closeSpot()
-      },
-      onSelect(val: any) {
-        // store.clickSpot(val)
-        closeSpot()
-      },
-    }
-  }),
-})
-
 const { open: openPackage, close: closePackage } = useModal({
   component: ModalPackage,
   attrs: computed(() => {
@@ -87,6 +71,7 @@ const menuList = computed(() => [
     selected: store.selectedDate,
     active: store.dateActive,
     buttonText: "DATE",
+    icon: "/img/reservation/icon/calendar.svg",
   },
   {
     title: store?.selectedSection?.id
@@ -100,6 +85,7 @@ const menuList = computed(() => [
     selectedSpot: store.selectedSpot,
     active: store.sectionActive,
     buttonText: "SECTION",
+    icon: "/img/reservation/icon/location.svg",
   },
   {
     title: store.selectedPackage.id
@@ -113,8 +99,11 @@ const menuList = computed(() => [
     isSectionSelected: !store.selectedSection.id,
     active: store.packageActive,
     buttonText: "PACKAGE",
+    icon: "/img/reservation/icon/bottle.svg",
   },
 ])
+
+console.log("store", store)
 // ==================== DEFINE STATE ====================
 </script>
 
@@ -137,6 +126,9 @@ const menuList = computed(() => [
         <div class="check-wrapper">
           <i class="air ai-check" />
         </div>
+        <div class="icon-wrapper">
+          <img :src="item.icon" class="img-fluid" alt="icon" />
+        </div>
         <div class="row">
           <div class="col-12 title-col">
             <h4 class="mb-0 text-uppercase">
@@ -153,15 +145,7 @@ const menuList = computed(() => [
       </div>
       <div class="col-right">
         <AntiButton
-          v-if="item.active === 'active table'"
-          variant="outline-primary"
-          class-name="btn-block"
-          @click="() => openSpot()"
-        >
-          Choose your Spot
-        </AntiButton>
-        <AntiButton
-          variant="outline-primary"
+          :variant="item.active ? 'outline-primary' : 'primary'"
           class-name="btn-block mt-0"
           @click="item.func"
         >

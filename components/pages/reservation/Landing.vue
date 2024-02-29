@@ -7,6 +7,13 @@ import ReservationStep from "@/components/global/reservation-step.vue"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
 // ==================== DEFINE STATE ====================
+const { outlet_id } = defineProps({
+  outlet_id: {
+    type: Number,
+    required: true,
+  },
+})
+
 const router = useRouter()
 const store = useReservation()
 const [target, anim] = useScrollAnim("fadeInUp")
@@ -41,7 +48,11 @@ const submitForm = () => {
   }
 
   store.submitForm(formData.value)
-  router.push("/beach-club/reservation/confirm")
+  router.push(
+    `/${
+      outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "night-club"
+    }/reservation/confirm`
+  )
 }
 // ==================== DEFINE FUNCTION ====================
 
@@ -64,7 +75,10 @@ onMounted(async () => {
               PLAN YOUR VISIT
             </h1>
             <p :class="anim(2)">
-              You are one step away from partying at Atlas Beach Club
+              You are one step away from partying at Atlas
+              {{
+                outlet_id === BEACH_CLUB_OUTLET_ID ? "Beach Club" : "Super Club"
+              }}
             </p>
           </div>
           <div class="col-lg-6 position-relative">
@@ -94,6 +108,7 @@ onMounted(async () => {
                   :selectedDate="store.selectedDate"
                   :selectedSection="store.selectedSection"
                   :selectedSpot="store.selectedSpot"
+                  :selectedTime="store.selectedTime"
                   :selectedPackage="store.selectedPackage"
                   :currency="store.currency"
                 />
@@ -105,6 +120,7 @@ onMounted(async () => {
           :dateActive="store.dateActive"
           :sectionActive="store.sectionActive"
           :selectedSection="store.selectedSection"
+          :selectedTime="store.selectedTime"
           :selectedPackage="store.selectedPackage"
           :currency="store.currency"
           :formData="formData"

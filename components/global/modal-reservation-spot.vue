@@ -5,12 +5,20 @@ import { VueFinalModal, useModal } from "vue-final-modal"
 import { MapLayout } from "@/models/MapLayout"
 import { TableMap } from "@/models/TableMap"
 
-import { TableSection, TABLE_MAP_STATUS } from "@/utils/types/Reservation"
-import ModalView from "./modal-experience.vue"
+import { TABLE_MAP_STATUS } from "@/utils/types/Reservation"
+import ModalTime from "./modal-reservation-table-time.vue"
 
 const emit = defineEmits<{
   (e: "confirm"): void
+  (e: "select"): void
 }>()
+
+const { data } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+})
 
 const colorList = [
   {
@@ -31,14 +39,16 @@ const colorList = [
   },
 ]
 
+const selectedTable = ref({})
 const getTableData = ref({})
-const { open: openView, close } = useModal({
-  component: ModalView,
+const { open: openTime, close } = useModal({
+  component: ModalTime,
   attrs: computed(() => {
     return {
+      data: getTableData.value,
       onConfirm() {
-        emit("confirm")
-        store.clickSpot(getTableData.value)
+        emit("select")
+        store.clickSpot(selectedTable.value)
         close()
       },
       onClose() {
@@ -50,14 +60,12 @@ const { open: openView, close } = useModal({
 
 const outlet_id = useCookie<number>("outlet_id")
 const store = useReservation()
-const _section = useSection()
 
 const isLoading = ref(false)
-const selectSection = ref<TableSection>(store.selectedSection.table_section)
 
 const currentLayoutCategory = ref<TableMap | null>(null)
 const currentLayout = MapLayout.fromJson(
-  store.getLayout.layout[selectSection.value.id]
+  store.getLayout.layout[data.table_section?.id]
 )
 
 const getDate = store.selectedDate.date
@@ -65,30 +73,23 @@ const getDate = store.selectedDate.date
   : dayjs().format("YYYY-MM-DD")
 
 const chooseTable = async (table: any) => {
-  const getDetail = await store.getTableView(table.table.id)
-  const tableViewDetail = getDetail.category.atlas_table
-  console.log("getDetail", getDetail)
-  _section.clickSection({
-    id: tableViewDetail.id,
-    title: tableViewDetail.name,
-    description: tableViewDetail.description,
-    price: tableViewDetail.price,
-    capacity: tableViewDetail.capacity,
-    numberPeople: tableViewDetail.max_capacity,
-    inclusions: tableViewDetail.inclusions,
-    img: tableViewDetail.image_url,
-  })
-  openView()
-  getTableData.value = table.table
+  const getDetail = await store.getTableView(table.table.id, getDate)
+  if (
+    table.status === TABLE_MAP_STATUS.Reservation ||
+    table.status === TABLE_MAP_STATUS.Choosen
+  ) {
+    selectedTable.value = table.table
+    getTableData.value = getDetail
+    openTime()
+  }
+  // const tableViewDetail = getDetail.category.atlas_table
   // store.clickSpot(table.table)
 
   // emit("confirm")
 }
 
 const handleMapping = () => {
-  const getLayout = currentLayout.maps.find(
-    (x) => x.tableId === store.selectedSection.id
-  )
+  const getLayout = currentLayout.maps.find((x) => x.tableId === data.id)
 
   const filterLayout = getLayout?.tableList?.map((x) => TableMap.fromJson(x))
   filterLayout.forEach((item) => {
@@ -109,18 +110,13 @@ const handleMapping = () => {
 
 onMounted(async () => {
   isLoading.value = true
-  await store.getTableMapList(
-    outlet_id.value,
-    getDate,
-    store.selectedSection.selectedPrice.group.id,
-    store.selectedSection.id
-  )
+  await store.getTableMapList(outlet_id.value, getDate, data.id)
   handleMapping()
   isLoading.value = false
 })
 
 watch(
-  () => selectSection.value.id,
+  () => data.id,
   async () => {
     handleMapping()
   }

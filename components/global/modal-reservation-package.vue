@@ -24,7 +24,7 @@ onMounted(() => {
   store.getPackage(BEACH_CLUB_OUTLET_ID)
 })
 
-console.log("store", store.selectedSection)
+console.log("store", store)
 </script>
 
 <template>
@@ -34,7 +34,7 @@ console.log("store", store.selectedSection)
     overlay-transition="vfm-fade"
     content-transition="vfm-fade"
   >
-    <div class="modal-body-wrapper">
+    <div class="modal-body-wrapper d-flex align-items-center">
       <div class="close">
         <AntiButton variant="" class-name="p-1" @click="emit('confirm')">
           <i class="ail ai-times" />
@@ -80,8 +80,7 @@ console.log("store", store.selectedSection)
                             Start from
                             {{
                               currencyConverter(
-                                store.selectedSection.selectedPrice
-                                  .minimum_cost,
+                                store.selectedTime.minimum_cost,
                                 store.currency
                               )
                             }}
