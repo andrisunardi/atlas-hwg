@@ -97,7 +97,7 @@ const menuList = computed(() => [
     selected: store.selectedPackage.id,
     isSectionSelected: true,
     active: store.packageActive,
-    buttonText: "COMMING SOON",
+    buttonText: "COMING SOON",
     icon: "/img/reservation/icon/bottle.svg",
   },
 ])
