@@ -68,9 +68,10 @@ const menuList = computed(() => [
       ? "DATE"
       : "Max 7-day booking window from today",
     func: () => openDate(),
+    specialPerformance: store.selectedDate.event?.title,
     selected: store.selectedDate,
     active: store.dateActive,
-    buttonText: "DATE",
+    buttonText: "CHOOSE DATE",
     icon: "/img/reservation/icon/calendar.svg",
   },
   {
@@ -84,26 +85,23 @@ const menuList = computed(() => [
     selected: store.selectedSection,
     selectedSpot: store.selectedSpot,
     active: store.sectionActive,
-    buttonText: "SECTION",
+    buttonText: "CHOOSE SECTION",
     icon: "/img/reservation/icon/location.svg",
   },
   {
-    title: store.selectedPackage.id
-      ? store.selectedPackage.name
-      : "Package (Optional)",
+    title: store.selectedPackage.id ? store.selectedPackage.name : "Package",
     desc: store.selectedPackage.id
       ? "PACKAGE"
       : "Pick the most suitable package for you",
     func: () => openPackage(),
     selected: store.selectedPackage.id,
-    isSectionSelected: !store.selectedSection.id,
+    isSectionSelected: true,
     active: store.packageActive,
-    buttonText: "PACKAGE",
+    buttonText: "COMMING SOON",
     icon: "/img/reservation/icon/bottle.svg",
   },
 ])
 
-console.log("store", store)
 // ==================== DEFINE STATE ====================
 </script>
 
@@ -141,20 +139,25 @@ console.log("store", store)
           <div class="col-12">
             <p class="mb-0">{{ item.desc }}</p>
           </div>
+          <div v-if="item.specialPerformance" class="col-12 special-col">
+            <p class="mb-0 text-uppercase">
+              Special Performance: {{ item.specialPerformance }}
+            </p>
+          </div>
         </div>
       </div>
-      <div class="col-right">
+      <div v-if="item.buttonText" class="col-right">
         <AntiButton
           :variant="item.active ? 'outline-primary' : 'primary'"
           class-name="btn-block mt-0"
           @click="item.func"
         >
-          {{ item.active ? `Edit` : `Choose ${item.buttonText}` }}
+          {{ item.active ? `Edit` : `${item.buttonText}` }}
         </AntiButton>
       </div>
-      <div class="info-section">
+      <!-- <div class="info-section">
         <span> <i class="air ai-info-circle" /> Choose Section First </span>
-      </div>
+      </div> -->
     </li>
   </ul>
 </template>

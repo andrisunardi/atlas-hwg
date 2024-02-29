@@ -55,9 +55,17 @@ const outlet_id = useCookie<number>("outlet_id").value
             alt="calendar"
             class="img-fluid"
           />
-          <p class="mb-0">
-            {{ dayjs(selectedDate.date).format("ddd, DD MMMM YYYY") }}
-          </p>
+          <div>
+            <p class="mb-0">
+              {{ dayjs(selectedDate.date).format("ddd, DD MMMM YYYY") }}
+            </p>
+            <p
+              v-if="selectedDate.event"
+              class="mb-0 text-muted text-uppercase font-size-14px"
+            >
+              Special Performance: {{ selectedDate.event.title }}
+            </p>
+          </div>
         </div>
         <div v-if="selectedTime.id" class="place-time-item">
           <img

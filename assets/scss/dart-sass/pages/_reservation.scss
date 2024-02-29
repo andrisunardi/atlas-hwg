@@ -144,7 +144,7 @@
             display: none;
           }
           .title-col {
-            order: 13;
+            order: 12;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -156,6 +156,9 @@
               padding: 0.25rem;
               border-radius: 4px;
             }
+          }
+          .special-col {
+            order: 13;
           }
         }
         .menu-asset {

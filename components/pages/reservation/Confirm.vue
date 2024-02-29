@@ -163,10 +163,33 @@ const handleSubmit = async () => {
                     alt="calendar"
                     class="img-fluid"
                   />
+                  <div>
+                    <p class="mb-0">
+                      {{
+                        dayjs(store.selectedDate.date).format(
+                          "ddd, DD MMMM YYYY"
+                        )
+                      }}
+                    </p>
+                    <p
+                      v-if="store.selectedDate.event"
+                      class="mb-0 text-muted text-uppercase font-size-14px"
+                    >
+                      Special Performance: {{ store.selectedDate.event.title }}
+                    </p>
+                  </div>
+                </div>
+                <div v-if="selectedTime.id" class="place-time-item">
+                  <img
+                    src="/img/reservation/img_reservation-time.svg"
+                    alt="calendar"
+                    class="img-fluid"
+                  />
                   <p class="mb-0">
-                    {{
-                      dayjs(store.selectedDate.date).format("ddd, DD MMMM YYYY")
-                    }}
+                    {{ selectedTime.group.name }}
+                    ({{ convertTo12HourFormat(selectedTime.group.start_time) }}
+                    -
+                    {{ convertTo12HourFormat(selectedTime.group.end_time) }})
                   </p>
                 </div>
               </div>

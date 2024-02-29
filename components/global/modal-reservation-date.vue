@@ -177,6 +177,7 @@ const scheduleStatus = (data: any) => {
 }
 
 const handleSelect = (data: any) => {
+  console.log("data", data)
   if (scheduleStatus(data) !== "unavailable") {
     if (data.event) {
       dataTemp.value = data
