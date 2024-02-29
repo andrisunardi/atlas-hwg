@@ -3,6 +3,7 @@ import dayjs from "dayjs"
 import { VueFinalModal, useModal } from "vue-final-modal"
 
 import ModalAge from "@/components/global/modal-reservation-age.vue"
+import ModalSpot from "@/components/global/modal-reservation-spot.vue"
 import ModalSectionPreview from "@/components/global/modal-reservation-section-preview.vue"
 
 import { MapLayout } from "@/models/MapLayout"
@@ -21,45 +22,61 @@ const openFilter = ref(false)
 const viewType = ref("card")
 const selectSection = ref<SectionList>({ value: null, text: null })
 
-const tempSection = ref({})
-const { open: openTable, close: closeTable } = useModal({
+const { open: openAge, close: closeAge } = useModal({
   component: ModalAge,
   attrs: computed(() => {
     return {
       onClose() {
-        closeTable()
+        closeAge()
       },
       onConfirm() {
-        store.clickSection(tempSection.value)
-        closeTable()
+        closeAge()
+        openSpot()
+      },
+    }
+  }),
+})
+
+const tempTable = ref({})
+const { open: openSpot, close: closeSpot } = useModal({
+  component: ModalSpot,
+  attrs: computed(() => {
+    return {
+      data: tempTable.value,
+      onConfirm() {
+        closeSpot()
+      },
+      onSelect() {
+        store.clickSection(tempTable.value)
+        closeSpot()
         emit("confirm")
       },
     }
   }),
 })
 
-const selectedPreview = ref({})
-const { open: openPreview, close: closePreview } = useModal({
-  component: ModalSectionPreview,
-  attrs: computed(() => {
-    return {
-      data: selectedPreview.value,
-      onClose() {
-        closePreview()
-      },
-      onConfirm(category: any, selectedPrice: any) {
-        const selectedData = {
-          ...category,
-          selectedPrice,
-        }
-        store.clickSection(selectedData)
-        store.clickSpot({})
-        closePreview()
-        emit("confirm")
-      },
-    }
-  }),
-})
+// const selectedPreview = ref({})
+// const { open: openPreview, close: closePreview } = useModal({
+//   component: ModalSectionPreview,
+//   attrs: computed(() => {
+//     return {
+//       data: selectedPreview.value,
+//       onClose() {
+//         closePreview()
+//       },
+//       onConfirm(category: any, selectedPrice: any) {
+//         const selectedData = {
+//           ...category,
+//           selectedPrice,
+//         }
+//         store.clickSection(selectedData)
+//         store.clickSpot({})
+//         closePreview()
+//         emit("confirm")
+//       },
+//     }
+//   }),
+// })
 
 const currentLayout = computed(() =>
   MapLayout.fromJson(
@@ -71,28 +88,20 @@ const getDate = store?.selectedDate?.date
   ? dayjs(store.selectedDate.date).format("YYYY-MM-DD")
   : dayjs().format("YYYY-MM-DD")
 
-const handleSelectSection = (category: any, selectedPrice: any) => {
-  const selectedData = {
-    ...category,
-    selectedPrice,
-  }
-
-  if (category.with_kids) {
-    emit("confirm")
-    store.clickSection(selectedData)
-    store.clickSpot({})
-  } else {
-    tempSection.value = selectedData
-    openTable()
-  }
+const handleSelectSection = (data: any) => {
+  console.log("data", data)
+  tempTable.value = data
+  if (data.with_kids) openSpot()
+  else openAge()
 }
 
 const chooseTable = (table: any) => {
   if (table.action === 2) {
     selectSection.value = store.getLayout.listTab[table.tableId]
   } else if (table.status === 1) {
-    selectedPreview.value = table.data
-    openPreview()
+    tempTable.value = table.data
+    if (table.data.with_kids) openSpot()
+    else openAge()
   }
 }
 
@@ -307,7 +316,7 @@ watch(
             <div class="row row-0">
               <div
                 v-for="(item, i) in store.tablesCard"
-                class="col-12 col-lg-4"
+                class="col-6 col-lg-3"
                 :key="i"
               >
                 <div class="mb-3 mx-1">

@@ -7,6 +7,7 @@ import {
   SpotDisplay,
   SectionList,
   TableCard,
+  SectionPrice,
 } from "~~/utils/types/Reservation"
 
 import BEACH_CLUB_LAYOUT from "@/utils/layout/beach-club-section"
@@ -23,6 +24,7 @@ export const useReservation = defineStore("reservation", {
     selectedDate: <ScheduleDisplay>{},
     selectedSection: <SectionDisplay>{},
     selectedSpot: <SpotDisplay>{},
+    selectedTime: <SectionPrice>{},
     selectedPackage: <PacakageDisplay>{},
     paymentInfo: {},
     formData: <FormDisplay>{},
@@ -137,7 +139,6 @@ export const useReservation = defineStore("reservation", {
     async getTableMapList(
       outlet_id: number,
       date: string,
-      seating_id: number,
       table_category_id: number
     ) {
       const api = useApi()
@@ -148,11 +149,11 @@ export const useReservation = defineStore("reservation", {
           params: {
             outlet_id,
             date,
-            seating_id,
             table_category_id,
           },
         })
 
+        console.log("data tables", data)
         this.tables = data
       } catch (error) {
         api.handleError(error)
@@ -175,13 +176,16 @@ export const useReservation = defineStore("reservation", {
         api.handleError(error)
       }
     },
-    async getTableView(id: number) {
+    async getTableView(id: number, date: string) {
       // /api/v1/table/view/
       const api = useApi()
 
       try {
         const { data } = await api.get({
           url: `/api/v1/table/view/${id}`,
+          params: {
+            date,
+          },
         })
 
         return data
@@ -268,6 +272,10 @@ export const useReservation = defineStore("reservation", {
     },
     clickSpot(item: any) {
       this.selectedSpot = item
+      this.setOutletState()
+    },
+    clickTime(item: any) {
+      this.selectedTime = item
       this.setOutletState()
     },
     clickPackage(item: any) {

@@ -140,6 +140,9 @@
           .check-wrapper {
             display: flex;
           }
+          .icon-wrapper {
+            display: none;
+          }
           .title-col {
             order: 13;
             display: flex;
@@ -1173,10 +1176,17 @@
           background-color: #00b252;
         }
         &.first-half {
-          background-color: var(--orange);
+          background-color: #12c9d3;
         }
         &.second-half {
-          background-color: var(--secondary);
+          background-color: var(--orange);
+        }
+        &.disabled {
+          background-color: #acaaaa;
+          cursor: default;
+          &:hover {
+            filter: unset;
+          }
         }
         .type-col-left {
           font-size: 12px;

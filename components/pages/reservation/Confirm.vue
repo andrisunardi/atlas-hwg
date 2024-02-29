@@ -14,7 +14,7 @@ const isSubmiting = ref(false)
 
 const router = useRouter()
 const store = useReservation()
-const selectedSection = store.selectedSection
+const { selectedSection, selectedTime, selectedSpot } = store
 
 // ==================== DEFINE MODAL ====================
 const { open: openVoucher, close: closeVoucher } = useModal({
@@ -39,7 +39,6 @@ const { open: openPayment, close: closePayment } = useModal({
   }),
 })
 
-console.log("store", store)
 // ==================== DEFINE MODAL ====================
 
 // ==================== DEFINE FUNCTION ====================
@@ -86,7 +85,7 @@ const handleSubmit = async () => {
     const sendData = {
       date: dayjs(store.selectedDate.date).format("YYYY-MM-DD"),
       outlet_id,
-      seating_id: store.selectedSection.selectedPrice.group.id,
+      seating_id: store.selectedTime.group.id,
       table_category_ids: [store.selectedSection.id],
       table_ids: store.selectedSpot.id
         ? [store.selectedSpot.id]
@@ -99,7 +98,6 @@ const handleSubmit = async () => {
       notes: store.formData.message,
     }
 
-    console.log("sendData", sendData)
     const submitForm = await store.handleProceed(sendData)
 
     if (submitForm.payment.invoice_url) {
@@ -114,6 +112,7 @@ const handleSubmit = async () => {
     isSubmiting.value = false
   }
 }
+
 // ==================== DEFINE FUNCTION ====================
 </script>
 
@@ -226,15 +225,12 @@ const handleSubmit = async () => {
                 </div> -->
               </div>
               <div v-if="store.selectedSection.id">
-                <div
-                  v-if="selectedSection.selectedPrice.price"
-                  class="booking-total mb-3"
-                >
+                <div v-if="selectedTime.price" class="booking-total mb-3">
                   <h5 class="font-weight-normal mb-0">Subtotal</h5>
                   <h4 class="mb-0 subtotal">
                     {{
                       currencyConverter(
-                        selectedSection.selectedPrice.price +
+                        selectedTime.price +
                           parseInt(store.selectedPackage.price || 0),
                         store.currency
                       )

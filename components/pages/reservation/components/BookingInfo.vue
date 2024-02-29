@@ -8,17 +8,19 @@ const {
   selectedDate,
   selectedSection,
   selectedSpot,
+  selectedTime,
   selectedPackage,
-  currency,
 } = defineProps<{
   selectedDate?: any
   selectedSection?: any
   selectedSpot?: any
+  selectedTime?: any
   selectedPackage?: any
   currency?: any
 }>()
 
 const [target, anim] = useScrollAnim("fadeInUp")
+const outlet_id = useCookie<number>("outlet_id").value
 </script>
 
 <template>
@@ -40,7 +42,12 @@ const [target, anim] = useScrollAnim("fadeInUp")
             alt="location"
             class="img-fluid"
           />
-          <p class="mb-0">Atlas Beach Club</p>
+          <p class="mb-0">
+            Atlas
+            {{
+              outlet_id === BEACH_CLUB_OUTLET_ID ? "Beach Club" : "Super Club"
+            }}
+          </p>
         </div>
         <div v-if="selectedDate.date" class="place-time-item">
           <img
@@ -52,24 +59,17 @@ const [target, anim] = useScrollAnim("fadeInUp")
             {{ dayjs(selectedDate.date).format("ddd, DD MMMM YYYY") }}
           </p>
         </div>
-        <div v-if="selectedSection.selectedPrice" class="place-time-item">
+        <div v-if="selectedTime.id" class="place-time-item">
           <img
             src="/img/reservation/img_reservation-time.svg"
             alt="calendar"
             class="img-fluid"
           />
           <p class="mb-0">
-            ({{
-              convertTo12HourFormat(
-                selectedSection.selectedPrice.group.start_time
-              )
-            }}
+            {{ selectedTime.group.name }}
+            ({{ convertTo12HourFormat(selectedTime.group.start_time) }}
             -
-            {{
-              convertTo12HourFormat(
-                selectedSection.selectedPrice.group.end_time
-              )
-            }})
+            {{ convertTo12HourFormat(selectedTime.group.end_time) }})
           </p>
         </div>
       </div>
@@ -132,17 +132,13 @@ const [target, anim] = useScrollAnim("fadeInUp")
           />
         </button>
       </div>
-      <div v-if="selectedSection.id">
-        <div
-          v-if="selectedSection.selectedPrice.price"
-          class="booking-total mb-3"
-        >
+      <div v-if="selectedTime.id">
+        <div v-if="selectedTime.price" class="booking-total mb-3">
           <h5 class="font-weight-normal mb-0">Subtotal</h5>
           <h4 class="mb-0 subtotal">
             {{
               currencyConverter(
-                selectedSection.selectedPrice.price +
-                  parseInt(selectedPackage.price || 0),
+                selectedTime.price + parseInt(selectedPackage.price || 0),
                 currency
               )
             }}

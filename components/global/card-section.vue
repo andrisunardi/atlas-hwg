@@ -6,13 +6,6 @@ const { data } = defineProps<{
 }>()
 
 const store = useReservation()
-
-const priceClass = (id: number) => {
-  if (id === 1) return "all-day"
-  else if (id === 2) return "first-half"
-  else if (id === 3) return "second-half"
-  else return ""
-}
 </script>
 
 <template>
@@ -31,7 +24,14 @@ const priceClass = (id: number) => {
       />
       <p class="mb-0">Up to {{ data.maximum_capacity }} People</p>
     </div>
-    <ul class="type-list">
+    <AntiButton
+      variant="primary"
+      class="btn-block"
+      @click="() => emit('select', data)"
+    >
+      Choose Section
+    </AntiButton>
+    <!-- <ul class="type-list">
       <li
         v-for="(item2, j) in data.prices"
         class="type-item"
@@ -52,6 +52,6 @@ const priceClass = (id: number) => {
           </span>
         </div>
       </li>
-    </ul>
+    </ul> -->
   </AntiCard>
 </template>

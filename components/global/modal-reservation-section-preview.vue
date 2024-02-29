@@ -36,8 +36,6 @@ const selectTime = (category: any, selectedPrice: any) => {
     openTable()
   }
 }
-
-console.log("data", data)
 </script>
 
 <template>
