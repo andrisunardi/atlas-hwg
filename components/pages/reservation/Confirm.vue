@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { useModal } from "vue-final-modal"
 import dayjs from "dayjs"
 
@@ -43,7 +43,7 @@ const { open: openPayment, close: closePayment } = useModal({
 
 // ==================== DEFINE FUNCTION ====================
 const handleSubmit = async () => {
-  const outlet_id = useCookie("outlet_id").value
+  const outlet_id = useCookie<number>("outlet_id").value
   try {
     isSubmiting.value = true
 
@@ -52,8 +52,7 @@ const handleSubmit = async () => {
       await store.getTableMapList(
         outlet_id,
         store.selectedDate.date,
-        store.selectedSection.selectedPrice.group.id,
-        store.selectedSection.id
+        store.selectedSection.selectedPrice.group.id
       )
 
       const currentLayout =
@@ -89,7 +88,7 @@ const handleSubmit = async () => {
       table_category_ids: [store.selectedSection.id],
       table_ids: store.selectedSpot.id
         ? [store.selectedSpot.id]
-        : [getRandomTable.tableId],
+        : [getRandomTable?.tableId],
       package_id: store.selectedPackage.id || null,
       name: store.formData.name,
       phone: store.formData.mobileNumber,
@@ -103,7 +102,11 @@ const handleSubmit = async () => {
     if (submitForm.payment.invoice_url) {
       window.open(submitForm.payment.invoice_url, "_blank")
       store.savePaymentInfo(submitForm.payment)
-      router.push("/beach-club/reservation/payment")
+      router.push(
+        `/${
+          outlet_id === NIGHT_CLUB_OUTLET_ID ? "super-club" : "beach-club"
+        }/reservation/payment`
+      )
       // store.$reset()
     }
   } catch (error) {

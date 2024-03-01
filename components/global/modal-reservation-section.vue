@@ -129,8 +129,6 @@ watch(
     }
   }
 )
-
-console.log("store.tablesCard", store.tablesCard)
 </script>
 
 <template>

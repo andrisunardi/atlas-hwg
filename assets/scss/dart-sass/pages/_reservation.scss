@@ -1236,6 +1236,9 @@
 }
 
 .bd-dark {
+  .text-secondary {
+    color: var(--secondary) !important;
+  }
   .date-wrapper {
     .date-number {
       color: var(--dark);
@@ -1247,6 +1250,74 @@
       .people-info,
       p {
         color: var(--dark) !important;
+      }
+    }
+  }
+  .modal-reservation {
+    .color-list {
+      .color-item {
+        .color-sample {
+          &.primary {
+            background-color: #12c9d3;
+          }
+          &.orange {
+            background-color: var(--orange);
+          }
+          &.secondary {
+            background-color: #374299;
+          }
+          &.gray {
+            background-color: #6a6a6a;
+          }
+        }
+      }
+    }
+    .reservation-calendar {
+      .calendar-body {
+        table {
+          tbody {
+            td {
+              .date-wrapper {
+                background-color: var(--white);
+                border-color: var(--gray-100);
+                &:hover {
+                  border-color: var(--primary);
+                }
+                &.unavailable {
+                  background-color: #6a6a6a;
+                  border-color: #6a6a6a;
+                  .date-number {
+                    color: var(--white);
+                  }
+                  &:hover {
+                    border-color: #6a6a6a;
+                  }
+                }
+                &.available {
+                  background-color: #12c9d3;
+                  border-color: #12c9d3;
+                  color: var(--white);
+                  .date-number {
+                    color: var(--white);
+                  }
+                }
+                &.walk-in {
+                  background-color: #374299;
+                  border-color: #374299;
+                  color: var(--white);
+                  .date-number {
+                    color: var(--white);
+                  }
+                }
+                &.running-low {
+                  background-color: var(--orange);
+                  // border-color: var(--orange);
+                  color: var(--white);
+                }
+              }
+            }
+          }
+        }
       }
     }
   }
