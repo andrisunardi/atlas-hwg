@@ -34,11 +34,14 @@ const outlet_id = useCookie<number>("outlet_id").value
       Your booking summary will show up here after you fill up your visit plan
     </p>
     <!-- ********** State when the booking isn't set yet ********** -->
+
     <div class="booking-detail">
       <div class="booking-place-time py-3">
         <div class="place-time-item">
           <img
-            src="/img/reservation/img_reservation-location.svg"
+            :src="`/img/reservation/icon/location${
+              outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+            }.svg`"
             alt="location"
             class="img-fluid"
           />

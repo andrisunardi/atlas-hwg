@@ -14,6 +14,8 @@ const route = useRoute()
 const router = useRouter()
 const store = useReservation()
 
+const outlet_id = useCookie<number>("outlet_id")
+
 // ==================== DEFINE MODAL ====================
 const { open: openDate, close: closeDate } = useModal({
   component: ModalDate,
@@ -36,12 +38,24 @@ const { open: openSection, close: closeSection } = useModal({
     return {
       onConfirm() {
         closeSection()
-        router.push("/beach-club/reservation")
+        router.push(
+          `/${
+            outlet_id.value === NIGHT_CLUB_OUTLET_ID
+              ? "super-club"
+              : "beach-club"
+          }/reservation`
+        )
       },
       onSelect(val: any) {
         store.clickSection(val)
         closeSection()
-        router.push("/beach-club/reservation")
+        router.push(
+          `/${
+            outlet_id.value === NIGHT_CLUB_OUTLET_ID
+              ? "super-club"
+              : "beach-club"
+          }/reservation`
+        )
       },
     }
   }),
@@ -77,7 +91,9 @@ const menuList = computed(() => [
     selected: store.selectedDate,
     active: store.dateActive,
     buttonText: "CHOOSE DATE",
-    icon: "/img/reservation/icon/calendar.svg",
+    icon: `/img/reservation/icon/calendar${
+      outlet_id.value === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
+    }.svg`,
   },
   {
     title: store?.selectedSection?.id
@@ -91,7 +107,9 @@ const menuList = computed(() => [
     selectedSpot: store.selectedSpot,
     active: store.sectionActive,
     buttonText: "CHOOSE SECTION",
-    icon: "/img/reservation/icon/location.svg",
+    icon: `/img/reservation/icon/location${
+      outlet_id.value === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
+    }.svg`,
   },
   {
     title: store.selectedPackage.id ? store.selectedPackage.name : "Package",
@@ -103,7 +121,9 @@ const menuList = computed(() => [
     isSectionSelected: true,
     active: store.packageActive,
     buttonText: "COMING SOON",
-    icon: "/img/reservation/icon/bottle.svg",
+    icon: `/img/reservation/icon/bottle${
+      outlet_id.value === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
+    }.svg`,
   },
 ])
 

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import dayjs from "dayjs"
+
 import { TABLE_MAP_STATUS } from "@/utils/types/Reservation"
 import { VueFinalModal } from "vue-final-modal"
 
@@ -28,7 +30,28 @@ const handleSelect = (selectedTime: any) => {
   emit("confirm")
 }
 
-console.log("data", data)
+console.log("store", store)
+
+// const checkTime = (time: string) => {
+//   const selectedDate = store.selectedDate.date
+//   const dateNow = dayjs().format("YYYY-MM-DD")
+
+//   if (selectedDate === dateNow) {
+//     const timeNow = dayjs().format("hh:mm")
+
+//     console.log("timeNow", timeNow)
+//     console.log("isbefore", timeNow.isAfter(time))
+//   }
+
+//   console.log("selectedDate", selectedDate)
+//   console.log("dateNow", dateNow)
+// }
+
+// console.log("data", data)
+
+// onMounted(() => {
+//   checkTime()
+// })
 </script>
 
 <template>
