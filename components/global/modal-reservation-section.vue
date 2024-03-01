@@ -151,21 +151,6 @@ watch(
             Pick your spot and entry time for when you’ll enjoy the view and
             party.
           </p>
-          <button
-            class="btn d-flex p-0 mb-3"
-            v-tooltip="{
-              triggers: ['hover', 'click'],
-              content:
-                'There’s 1 hour grace period after finished time, for half day booking.',
-            }"
-          >
-            <h6 class="mb-0 text-secondary">About Entry Time</h6>
-            <img
-              src="/img/common/img_icon-info-round.svg"
-              class="img-fluid ml-2"
-              alt="info"
-            />
-          </button>
         </div>
         <div class="d-md-flex justify-content-between align-items-center">
           <div v-if="fromOuterPage !== 'selected'" class="view-section">
