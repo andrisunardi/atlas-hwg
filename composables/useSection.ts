@@ -8,6 +8,7 @@ type TableDisplay = {
   img: string
   inclusions: any
   button: any
+  table_categories: any
 }
 
 export const useSection = defineStore("section", {
@@ -36,6 +37,7 @@ export const useSection = defineStore("section", {
             numberPeople: item.max_capacity,
             inclusions: item.inclusions,
             img: item.image_url,
+            table_categories: item.table_categories,
           }
         })
       } catch (error) {

@@ -4,7 +4,6 @@ import { VueFinalModal, useModal } from "vue-final-modal"
 
 import ModalAge from "@/components/global/modal-reservation-age.vue"
 import ModalSpot from "@/components/global/modal-reservation-spot.vue"
-import ModalSectionPreview from "@/components/global/modal-reservation-section-preview.vue"
 
 import { MapLayout } from "@/models/MapLayout"
 
@@ -13,6 +12,9 @@ import { SectionList, TABLE_MAP_STATUS } from "@/utils/types/Reservation"
 const emit = defineEmits<{
   (e: "confirm"): void
 }>()
+
+const route = useRoute()
+const fromOuterPage = route.query.section
 
 const outlet_id = useCookie<number>("outlet_id")
 const store = useReservation()
@@ -55,29 +57,6 @@ const { open: openSpot, close: closeSpot } = useModal({
   }),
 })
 
-// const selectedPreview = ref({})
-// const { open: openPreview, close: closePreview } = useModal({
-//   component: ModalSectionPreview,
-//   attrs: computed(() => {
-//     return {
-//       data: selectedPreview.value,
-//       onClose() {
-//         closePreview()
-//       },
-//       onConfirm(category: any, selectedPrice: any) {
-//         const selectedData = {
-//           ...category,
-//           selectedPrice,
-//         }
-//         store.clickSection(selectedData)
-//         store.clickSpot({})
-//         closePreview()
-//         emit("confirm")
-//       },
-//     }
-//   }),
-// })
-
 const currentLayout = computed(() =>
   MapLayout.fromJson(
     store.getLayout.layout.find((x) => x.id === selectSection.value.value)
@@ -107,6 +86,7 @@ const chooseTable = (table: any) => {
 
 const handleMapping = () => {
   const layoutMapping = currentLayout.value.maps
+
   layoutMapping.forEach((item) => {
     const dataMapping = store.tablesCard.find((x) => x.id === item.tableId)
     item.status =
@@ -118,31 +98,39 @@ const handleMapping = () => {
 }
 
 onMounted(async () => {
-  isLoading.value = true
   await store.getTableSection(outlet_id.value)
-  await store.getTableCardList(
-    outlet_id.value,
-    store.tableSection[0].value,
-    getDate
-  )
+  if (fromOuterPage !== "selected") {
+    isLoading.value = true
+    await store.getTableCardList(
+      outlet_id.value,
+      store.tableSection[0].value,
+      getDate
+    )
 
-  selectSection.value = store.tableSection[0]
-  handleMapping()
+    selectSection.value = store.tableSection[0]
+    handleMapping()
+  }
 })
 
 watch(
   () => selectSection.value.value,
   async () => {
-    isLoading.value = true
-    await store.getTableCardList(
-      outlet_id.value,
-      selectSection.value.value,
-      getDate
-    )
-    handleMapping()
-    isLoading.value = false
+    if (fromOuterPage !== "selected") {
+      console.log("masuk?")
+
+      isLoading.value = true
+      await store.getTableCardList(
+        outlet_id.value,
+        selectSection.value.value,
+        getDate
+      )
+      handleMapping()
+      isLoading.value = false
+    }
   }
 )
+
+console.log("store.tablesCard", store.tablesCard)
 </script>
 
 <template>
@@ -182,7 +170,7 @@ watch(
           </button>
         </div>
         <div class="d-md-flex justify-content-between align-items-center">
-          <div class="view-section">
+          <div v-if="fromOuterPage !== 'selected'" class="view-section">
             <div
               class="view-item"
               :class="viewType === 'card' ? 'active' : ''"
@@ -294,7 +282,7 @@ watch(
       </div>
 
       <div class="container">
-        <ul class="section-list">
+        <ul v-if="fromOuterPage !== 'selected'" class="section-list">
           <li
             v-for="(item, i) in store.getLayout.listTab"
             :class="[

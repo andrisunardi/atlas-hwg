@@ -30,6 +30,9 @@ const { open, close } = useModal({
       onConfirm() {
         close()
       },
+      onClose() {
+        close()
+      },
     }
   }),
 })

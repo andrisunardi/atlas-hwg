@@ -11,7 +11,19 @@ const router = useRouter()
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
 
 const store = useSection()
+const reserve_store = useReservation()
 const { selectedSection } = store
+
+const handleReserve = () => {
+  reserve_store.$reset()
+  emit("confirm")
+  reserve_store.tablesCardFromLanding(selectedSection.table_categories)
+  router.push(
+    `/${
+      isSuperClub === true ? "super-club" : "beach-club"
+    }/reservation?section=selected`
+  )
+}
 </script>
 
 <template>
@@ -23,7 +35,7 @@ const { selectedSection } = store
     :esc-to-close="false"
   >
     <div class="close">
-      <AntiButton variant="" @click="emit('close')">
+      <AntiButton variant="" @click="emit('confirm')">
         <i class="ail ai-times" />
       </AntiButton>
     </div>
@@ -83,7 +95,7 @@ const { selectedSection } = store
               <AntiButton
                 variant="primary"
                 class="btn-block mb-3"
-                @click="emit('confirm')"
+                @click="handleReserve"
               >
                 Reserve
               </AntiButton>
