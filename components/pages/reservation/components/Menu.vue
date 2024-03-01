@@ -9,6 +9,9 @@ import ModalPackage from "@/components/global/modal-reservation-package.vue"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
 const [target, anim] = useScrollAnim("fadeInUp")
+
+const route = useRoute()
+const router = useRouter()
 const store = useReservation()
 
 // ==================== DEFINE MODAL ====================
@@ -33,10 +36,12 @@ const { open: openSection, close: closeSection } = useModal({
     return {
       onConfirm() {
         closeSection()
+        router.push("/beach-club/reservation")
       },
       onSelect(val: any) {
         store.clickSection(val)
         closeSection()
+        router.push("/beach-club/reservation")
       },
     }
   }),
@@ -102,6 +107,9 @@ const menuList = computed(() => [
   },
 ])
 
+onMounted(() => {
+  if (route.query.section === "selected") openSection()
+})
 // ==================== DEFINE STATE ====================
 </script>
 

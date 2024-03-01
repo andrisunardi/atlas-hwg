@@ -282,6 +282,10 @@ export const useReservation = defineStore("reservation", {
       this.selectedPackage = item
       this.setOutletState()
     },
+    tablesCardFromLanding(item: any) {
+      this.tablesCard = item
+      this.setOutletState()
+    },
     savePaymentInfo(item: any) {
       this.paymentInfo = item
     },

@@ -13,6 +13,9 @@ const emit = defineEmits<{
   (e: "confirm"): void
 }>()
 
+const route = useRoute()
+const fromOuterPage = route.query.section
+
 const outlet_id = useCookie<number>("outlet_id")
 const store = useReservation()
 
@@ -83,7 +86,6 @@ const chooseTable = (table: any) => {
 
 const handleMapping = () => {
   const layoutMapping = currentLayout.value.maps
-  console.log("layoutMapping", layoutMapping)
 
   layoutMapping.forEach((item) => {
     const dataMapping = store.tablesCard.find((x) => x.id === item.tableId)
@@ -96,31 +98,39 @@ const handleMapping = () => {
 }
 
 onMounted(async () => {
-  isLoading.value = true
   await store.getTableSection(outlet_id.value)
-  await store.getTableCardList(
-    outlet_id.value,
-    store.tableSection[0].value,
-    getDate
-  )
+  if (fromOuterPage !== "selected") {
+    isLoading.value = true
+    await store.getTableCardList(
+      outlet_id.value,
+      store.tableSection[0].value,
+      getDate
+    )
 
-  selectSection.value = store.tableSection[0]
-  handleMapping()
+    selectSection.value = store.tableSection[0]
+    handleMapping()
+  }
 })
 
 watch(
   () => selectSection.value.value,
   async () => {
-    isLoading.value = true
-    await store.getTableCardList(
-      outlet_id.value,
-      selectSection.value.value,
-      getDate
-    )
-    handleMapping()
-    isLoading.value = false
+    if (fromOuterPage !== "selected") {
+      console.log("masuk?")
+
+      isLoading.value = true
+      await store.getTableCardList(
+        outlet_id.value,
+        selectSection.value.value,
+        getDate
+      )
+      handleMapping()
+      isLoading.value = false
+    }
   }
 )
+
+console.log("store.tablesCard", store.tablesCard)
 </script>
 
 <template>
@@ -160,7 +170,7 @@ watch(
           </button>
         </div>
         <div class="d-md-flex justify-content-between align-items-center">
-          <div class="view-section">
+          <div v-if="fromOuterPage !== 'selected'" class="view-section">
             <div
               class="view-item"
               :class="viewType === 'card' ? 'active' : ''"
@@ -272,7 +282,7 @@ watch(
       </div>
 
       <div class="container">
-        <ul class="section-list">
+        <ul v-if="fromOuterPage !== 'selected'" class="section-list">
           <li
             v-for="(item, i) in store.getLayout.listTab"
             :class="[
