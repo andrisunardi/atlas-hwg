@@ -4,7 +4,6 @@ import { VueFinalModal, useModal } from "vue-final-modal"
 
 import ModalAge from "@/components/global/modal-reservation-age.vue"
 import ModalSpot from "@/components/global/modal-reservation-spot.vue"
-import ModalSectionPreview from "@/components/global/modal-reservation-section-preview.vue"
 
 import { MapLayout } from "@/models/MapLayout"
 
@@ -55,29 +54,6 @@ const { open: openSpot, close: closeSpot } = useModal({
   }),
 })
 
-// const selectedPreview = ref({})
-// const { open: openPreview, close: closePreview } = useModal({
-//   component: ModalSectionPreview,
-//   attrs: computed(() => {
-//     return {
-//       data: selectedPreview.value,
-//       onClose() {
-//         closePreview()
-//       },
-//       onConfirm(category: any, selectedPrice: any) {
-//         const selectedData = {
-//           ...category,
-//           selectedPrice,
-//         }
-//         store.clickSection(selectedData)
-//         store.clickSpot({})
-//         closePreview()
-//         emit("confirm")
-//       },
-//     }
-//   }),
-// })
-
 const currentLayout = computed(() =>
   MapLayout.fromJson(
     store.getLayout.layout.find((x) => x.id === selectSection.value.value)
@@ -107,6 +83,8 @@ const chooseTable = (table: any) => {
 
 const handleMapping = () => {
   const layoutMapping = currentLayout.value.maps
+  console.log("layoutMapping", layoutMapping)
+
   layoutMapping.forEach((item) => {
     const dataMapping = store.tablesCard.find((x) => x.id === item.tableId)
     item.status =

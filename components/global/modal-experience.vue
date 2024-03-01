@@ -23,7 +23,7 @@ const { selectedSection } = store
     :esc-to-close="false"
   >
     <div class="close">
-      <AntiButton variant="" @click="emit('close')">
+      <AntiButton variant="" @click="emit('confirm')">
         <i class="ail ai-times" />
       </AntiButton>
     </div>
