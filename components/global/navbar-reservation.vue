@@ -15,6 +15,9 @@ const { navList, path } = defineProps({
 
 const _controller = useReservation()
 
+const router = useRouter()
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
+
 const currentCurrency = computed(() =>
   CURRENCY_LIST.find((x) => x.currency === _controller.currency)
 )
@@ -44,7 +47,11 @@ onClickOutside(dropdownRef, () => (dropdownCurrency.value = false))
       <div class="col-left">
         <nuxt-link :to="path">
           <img
-            src="/img/navbar/img_navbar-primary.png"
+            :src="
+              isSuperClub
+                ? '/img/navbar/img_navbar-super.png'
+                : '/img/navbar/img_navbar-primary.png'
+            "
             class="img-fluid navbar-img"
             alt="Navbar"
           />
