@@ -55,7 +55,7 @@ onMounted(() => {
   document.documentElement.style.setProperty("--secondary", "#EE9522")
   document.documentElement.style.setProperty("--modal-bg", "#000000")
   document.documentElement.style.setProperty("--cyan-light", "#1e1e1e")
-  document.documentElement.style.setProperty("--bd-wrapper", "#1e1e1e")
+  document.documentElement.style.setProperty("--bd-wrapper", "#121212")
 
   const getCookie = useCookie("outlet_id")
   getCookie.value = NIGHT_CLUB_OUTLET_ID

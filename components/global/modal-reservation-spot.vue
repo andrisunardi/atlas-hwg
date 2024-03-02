@@ -63,9 +63,11 @@ const store = useReservation()
 
 const isLoading = ref(false)
 
+console.log("store.getLayout.layout[]")
+
 const currentLayoutCategory = ref<TableMap | null>(null)
 const currentLayout = MapLayout.fromJson(
-  store.getLayout.layout[data.table_section?.id]
+  store.getLayout.layout.find((x) => x.id === data.table_section?.id)
 )
 
 const getDate = store.selectedDate.date
@@ -91,7 +93,8 @@ const chooseTable = async (table: any) => {
 const handleMapping = () => {
   const getLayout = currentLayout.maps.find((x) => x.tableId === data.id)
 
-  console.log("getLayout", getLayout)
+  console.log("store.tables", store.tables)
+
   const filterLayout = getLayout?.tableList?.map((x) => TableMap.fromJson(x))
   filterLayout.forEach((item) => {
     const dataMapping = store.tables.find((x) => x.id === item.tableId)

@@ -215,6 +215,7 @@
           display: flex;
           img {
             padding-right: 0.5rem;
+            max-width: 28px;
           }
         }
       }
@@ -503,6 +504,7 @@
                 .date-text {
                   text-transform: uppercase;
                   font-weight: 700;
+                  line-height: 18px;
                 }
                 &.unavailable {
                   background-color: var(--gray-100);
@@ -1245,11 +1247,13 @@
     }
   }
   .card-section {
+    background-color: #231f20;
+    border: 0px;
     .card-body {
       .card-title,
       .people-info,
       p {
-        color: var(--dark) !important;
+        color: var(--white) !important;
       }
     }
   }
@@ -1273,7 +1277,14 @@
       }
     }
     .reservation-calendar {
+      .calendar-header {
+        h5 {
+          color: var(--dark);
+        }
+      }
       .calendar-body {
+        border: 0px;
+        background-color: #231f20;
         table {
           tbody {
             td {
@@ -1318,6 +1329,12 @@
             }
           }
         }
+      }
+    }
+    .view-section {
+      background-color: #231f20;
+      .view-item {
+        background-color: #231f20;
       }
     }
   }

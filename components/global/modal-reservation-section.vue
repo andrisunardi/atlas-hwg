@@ -16,7 +16,7 @@ const emit = defineEmits<{
 const route = useRoute()
 const fromOuterPage = route.query.section
 
-const outlet_id = useCookie<number>("outlet_id")
+const outlet_id = useCookie<number>("outlet_id").value
 const store = useReservation()
 
 const isLoading = ref(false)
@@ -68,7 +68,6 @@ const getDate = store?.selectedDate?.date
   : dayjs().format("YYYY-MM-DD")
 
 const handleSelectSection = (data: any) => {
-  console.log("data", data)
   tempTable.value = data
   if (data.with_kids) openSpot()
   else openAge()
@@ -98,11 +97,11 @@ const handleMapping = () => {
 }
 
 onMounted(async () => {
-  await store.getTableSection(outlet_id.value)
+  await store.getTableSection(outlet_id)
   if (fromOuterPage !== "selected") {
     isLoading.value = true
     await store.getTableCardList(
-      outlet_id.value,
+      outlet_id,
       store.tableSection[0].value,
       getDate
     )
@@ -116,11 +115,9 @@ watch(
   () => selectSection.value.value,
   async () => {
     if (fromOuterPage !== "selected") {
-      console.log("masuk?")
-
       isLoading.value = true
       await store.getTableCardList(
-        outlet_id.value,
+        outlet_id,
         selectSection.value.value,
         getDate
       )
@@ -160,7 +157,9 @@ watch(
               @click="viewType = 'card'"
             >
               <img
-                src="/img/reservation/icon/card-view.svg"
+                :src="`/img/reservation/icon/card-view${
+                  outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+                }.svg`"
                 class="img-fluid mr-2"
                 alt="info"
               />
@@ -172,7 +171,9 @@ watch(
               @click="viewType = 'map'"
             >
               <img
-                src="/img/reservation/icon/map-view.svg"
+                :src="`/img/reservation/icon/map-view${
+                  outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+                }.svg`"
                 class="img-fluid mr-2"
                 alt="info"
               />
