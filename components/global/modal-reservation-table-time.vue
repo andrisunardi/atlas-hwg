@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import dayjs from "dayjs"
-
 import { TABLE_MAP_STATUS } from "@/utils/types/Reservation"
 import { VueFinalModal } from "vue-final-modal"
 
@@ -29,8 +27,6 @@ const handleSelect = (selectedTime: any) => {
   store.clickTime(selectedTime)
   emit("confirm")
 }
-
-console.log("store", store)
 
 // const checkTime = (time: string) => {
 //   const selectedDate = store.selectedDate.date
@@ -94,12 +90,11 @@ console.log("store", store)
               class="type-item"
               :class="[
                 priceClass(item.group.id),
-                item.status === TABLE_MAP_STATUS.Booked ? 'disabled' : '',
+                item.group.is_full_day ? 'disabled' : '',
               ]"
               @click="
                 () => {
-                  if (item.status !== TABLE_MAP_STATUS.Booked)
-                    handleSelect(item)
+                  if (!item.group.is_full_day) handleSelect(item)
                 }
               "
               :key="i"

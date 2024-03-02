@@ -24,7 +24,7 @@ const emit = defineEmits<{
         <h2 class="h1 text-uppercase text-secondary">
           This section is <br />
           intended for age <br />
-          18 AND above
+          14 AND above
         </h2>
         <p>Are you sure you want to choose this section?</p>
         <div class="row">

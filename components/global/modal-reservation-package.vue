@@ -23,8 +23,6 @@ const handleButtonLabel = (data: any) => {
 onMounted(() => {
   store.getPackage(BEACH_CLUB_OUTLET_ID)
 })
-
-console.log("store", store)
 </script>
 
 <template>

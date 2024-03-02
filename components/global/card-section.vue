@@ -5,7 +5,7 @@ const { data } = defineProps<{
   data: any
 }>()
 
-const store = useReservation()
+const outlet_id = useCookie<number>("outlet_id").value
 </script>
 
 <template>
@@ -18,7 +18,9 @@ const store = useReservation()
   >
     <div class="people-info">
       <img
-        src="/img/common/img_icon-people.svg"
+        :src="`/img/common/img_icon-people${
+          outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+        }.svg`"
         class="img-fluid"
         alt="people"
       />
