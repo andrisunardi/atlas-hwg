@@ -2,6 +2,8 @@
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
 const [target, anim] = useScrollAnim()
+
+const outlet_id = useCookie<number>("outlet_id").value
 </script>
 
 <template>
@@ -33,7 +35,9 @@ const [target, anim] = useScrollAnim()
           <AntiButton
             variant="primary"
             :class-name="['px-5', anim(4)]"
-            link="/beach-club/reservation"
+            :link="`/${
+              outlet_id === NIGHT_CLUB_OUTLET_ID ? 'super' : 'beach'
+            }-club/reservation`"
           >
             Retry Payment
           </AntiButton>

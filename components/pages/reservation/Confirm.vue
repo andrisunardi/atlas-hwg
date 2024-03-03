@@ -16,6 +16,7 @@ const isSubmiting = ref(false)
 const router = useRouter()
 const store = useReservation()
 const { selectedSection, selectedTime, selectedSpot } = store
+const outlet_id = useCookie<number>("outlet_id").value
 
 // ==================== DEFINE MODAL ====================
 const { open: openVoucher, close: closeVoucher } = useModal({
@@ -194,7 +195,9 @@ const handleSubmit = async () => {
               <div class="booking-place-time py-3">
                 <div class="place-time-item">
                   <img
-                    src="/img/reservation/img_reservation-location.svg"
+                    :src="`/img/reservation/icon/location${
+                      outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+                    }.svg`"
                     alt="location"
                     class="img-fluid"
                   />
@@ -202,7 +205,9 @@ const handleSubmit = async () => {
                 </div>
                 <div v-if="store.selectedDate.date" class="place-time-item">
                   <img
-                    src="/img/reservation/img_reservation-calendar.svg"
+                    :src="`/img/reservation/icon/calendar${
+                      outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+                    }.svg`"
                     alt="calendar"
                     class="img-fluid"
                   />
@@ -224,7 +229,9 @@ const handleSubmit = async () => {
                 </div>
                 <div v-if="selectedTime.id" class="place-time-item">
                   <img
-                    src="/img/reservation/img_reservation-time.svg"
+                    :src="`/img/reservation/img_reservation-time${
+                      outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+                    }.svg`"
                     alt="calendar"
                     class="img-fluid"
                   />
