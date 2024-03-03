@@ -3,6 +3,7 @@ import vSelect from "vue-select"
 import { VueTelInput } from "vue-tel-input"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
+import { dataLayer } from "@/utils/Utils"
 
 const { validate, formData, submitForm } = defineProps<{
   validate?: any
@@ -10,6 +11,16 @@ const { validate, formData, submitForm } = defineProps<{
   submitForm?: any
   nationalityList?: any
 }>()
+
+const handleFieldDataLayer = (name: string, type: string) => {
+  dataLayer({
+    event: "field_personal_data_click",
+    field_location: "Reservation",
+    field_name: name, // Phone Number, E-mail, Nationality
+    field_type: type, // Text Box, Text Box, Drop Down List
+    field_section: "Reservation",
+  })
+}
 
 const [target, anim] = useScrollAnim("fadeInUp")
 </script>
@@ -28,7 +39,10 @@ const [target, anim] = useScrollAnim("fadeInUp")
     <form :class="['form', anim(11)]" @submit.prevent="submitForm">
       <div class="form-row">
         <div class="col-12">
-          <div class="input-wrapper">
+          <div
+            class="input-wrapper"
+            @click="handleFieldDataLayer('name', 'Text Box')"
+          >
             <input
               v-model="formData.name"
               type="text"
@@ -48,7 +62,10 @@ const [target, anim] = useScrollAnim("fadeInUp")
           </div>
         </div>
         <div class="col-md-12">
-          <div class="input-wrapper">
+          <div
+            class="input-wrapper"
+            @click="handleFieldDataLayer('mobileNumber', 'Text Box')"
+          >
             <VueTelInput
               v-model="formData.mobileNumber"
               :inputOptions="{
@@ -69,7 +86,10 @@ const [target, anim] = useScrollAnim("fadeInUp")
           </div>
         </div>
         <div class="col-md-12">
-          <div class="input-wrapper">
+          <div
+            class="input-wrapper"
+            @click="handleFieldDataLayer('email', 'Text Box')"
+          >
             <input
               v-model="formData.email"
               type="email"
@@ -94,7 +114,10 @@ const [target, anim] = useScrollAnim("fadeInUp")
           </div>
         </div>
         <div class="col-md-12">
-          <div class="input-wrapper">
+          <div
+            class="input-wrapper"
+            @click="handleFieldDataLayer('nationality', 'Dropdown List')"
+          >
             <vSelect
               v-model="formData.nationality"
               :options="nationalityList"
@@ -117,7 +140,10 @@ const [target, anim] = useScrollAnim("fadeInUp")
           </div>
         </div>
         <div class="col-md-12">
-          <div class="input-wrapper">
+          <div
+            class="input-wrapper"
+            @click="handleFieldDataLayer('message', 'Text Box')"
+          >
             <textarea
               v-model="formData.message"
               type="textarea"

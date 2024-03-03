@@ -7,6 +7,7 @@ const [target, anim] = useScrollAnim()
 const store = useReservation()
 const route = useRoute()
 const orderData: any = ref(null)
+const outlet_id = useCookie<number>("outlet_id").value
 
 onMounted(async () => {
   const api = useApi()
@@ -17,10 +18,47 @@ onMounted(async () => {
       url: `/api/v1/reservation/detail?reservation_id=${reservation_id}`,
     })
 
+    console.log("data", data)
     orderData.value = data
     store.$reset()
   } catch (error) {
     api.handleError(error)
+  } finally {
+    const getOrder = orderData.value
+    ecomDataLayer({
+      event: "purchase",
+      date_visit: dayjs(getOrder.datetime).format("YYYY-MM-DD"),
+      spot_visit: `${getOrder.detail.table.category.name} (${getOrder.detail.table.name})`,
+      addon_package: getOrder.table_package?.name || undefined,
+      ecommerce: {
+        currency: "IDR",
+        value: getOrder.payment.amount,
+        coupon: "None",
+        items: [
+          {
+            item_id: "// need discuss",
+            item_name: `${getOrder.detail.table.category.name} (${getOrder.detail.table.name})`,
+            affiliation:
+              outlet_id === BEACH_CLUB_OUTLET_ID
+                ? "Atlas Beach Club"
+                : "Atlas Super Club",
+            coupon: "None",
+            currency: "IDR",
+            discount: "None", //'without quotation mark',
+            index: 1, //'increase for each item in list',
+            item_brand:
+              outlet_id === BEACH_CLUB_OUTLET_ID
+                ? "Atlas Beach Club"
+                : "Atlas Super Club",
+            item_list_id: "booking_from_reserve", // booking_from_header_reserve, etc
+            item_list_name: "Booking From Reserve", // Booking From Header Reserve, etc
+            item_variant: "// belum ada",
+            price: getOrder.payment.amount, //'without quotation mark & plain number without 1000 separator',
+            quantity: 1, //'without quotation mark'
+          },
+        ],
+      },
+    })
   }
 })
 </script>

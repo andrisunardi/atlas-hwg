@@ -23,6 +23,10 @@ const _reservation = useReservation()
 const { selectedEvent } = store
 
 const onSubmit = () => {
+  dataLayer({
+    event: "choose_date_event",
+    content_title: selectedEvent.title,
+  })
   emit("submit")
 }
 
@@ -116,6 +120,14 @@ const handleReserve = async (title: any, date: string, momentDate: Moment) => {
                   v-if="selectedEvent?.youtube"
                   :href="selectedEvent?.youtube"
                   target="_blank"
+                  @click="
+                    () =>
+                      dataLayer({
+                        event: 'click_social',
+                        button_click: 'Youtube',
+                        content_title: selectedEvent.title,
+                      })
+                  "
                 >
                   <img
                     src="/img/common/img-icon-youtube.svg"
@@ -127,6 +139,14 @@ const handleReserve = async (title: any, date: string, momentDate: Moment) => {
                   v-if="selectedEvent?.spotify"
                   :href="selectedEvent?.spotify"
                   target="_blank"
+                  @click="
+                    () =>
+                      dataLayer({
+                        event: 'click_social',
+                        button_click: 'Spotify',
+                        content_title: selectedEvent.title,
+                      })
+                  "
                 >
                   <img
                     src="/img/common/img-icon-spotify.svg"
@@ -138,6 +158,14 @@ const handleReserve = async (title: any, date: string, momentDate: Moment) => {
                   v-if="selectedEvent?.apple_music"
                   :href="selectedEvent?.apple_music"
                   target="_blank"
+                  @click="
+                    () =>
+                      dataLayer({
+                        event: 'click_social',
+                        button_click: 'Apple Music',
+                        content_title: selectedEvent.title,
+                      })
+                  "
                 >
                   <img
                     src="/img/common/img-icon-music.svg"

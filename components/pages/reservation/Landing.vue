@@ -1,10 +1,11 @@
-<script setup>
+<script setup lang="ts">
 import { useVuelidate } from "@vuelidate/core"
 import { required, email } from "@vuelidate/validators"
 
 import ReservationStep from "@/components/global/reservation-step.vue"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
+import { ecomDataLayer } from "@/utils/Utils"
 
 // ==================== DEFINE STATE ====================
 const { outlet_id } = defineProps({
@@ -38,6 +39,7 @@ const rules = {
 const v$ = useVuelidate(rules, formData)
 // ==================== DEFINE STATE ====================
 
+console.log("store", store)
 // ==================== DEFINE FUNCTION ====================
 const submitForm = () => {
   v$.value.$touch() // Trigger validation
@@ -46,6 +48,44 @@ const submitForm = () => {
     // If there are pending validations or errors, don't submit the form
     return
   }
+
+  ecomDataLayer({
+    event: "add_to_cart",
+    date_visit: store.selectedDate.date,
+    spot_visit: `${store.selectedSection.name} (${store.selectedSpot.name})`,
+    addon_package: store.selectedPackage.name || undefined,
+    ecommerce: {
+      currency: "IDR",
+      value:
+        store.selectedTime.price + parseInt(store.selectedPackage.price || 0),
+      coupon: "None",
+      items: [
+        {
+          item_id: store.selectedTime.id,
+          item_name: `${store.selectedSection.name} (${store.selectedSpot.name})`,
+          affiliation:
+            outlet_id === BEACH_CLUB_OUTLET_ID
+              ? "Atlas Beach Club"
+              : "Atlas Super Club",
+          coupon: "None",
+          currency: "IDR",
+          discount: "None", //'without quotation mark',
+          index: 1, //'increase for each item in list',
+          item_brand:
+            outlet_id === BEACH_CLUB_OUTLET_ID
+              ? "Atlas Beach Club"
+              : "Atlas Super Club",
+          item_list_id: "booking_from_reserve", // booking_from_header_reserve, etc
+          item_list_name: "Booking From Reserve", // Booking From Header Reserve, etc
+          item_variant: store.selectedTime.group.name,
+          price:
+            store.selectedTime.price +
+            parseInt(store.selectedPackage.price || 0), //'without quotation mark & plain number without 1000 separator',
+          quantity: 1, //'without quotation mark'
+        },
+      ],
+    },
+  })
 
   store.submitForm(formData.value)
   router.push(

@@ -35,6 +35,13 @@ export function dataLayer(data: object) {
   if (window.dataLayer) window.dataLayer.push(data)
 }
 
+export function ecomDataLayer(data: object) {
+  if (window.dataLayer) {
+    window.dataLayer.push({ ecommerce: null })
+    window.dataLayer.push(data)
+  }
+}
+
 export function snakeCase(inputString: string) {
   if (typeof inputString !== "string") {
     throw new Error("Input should be a string")

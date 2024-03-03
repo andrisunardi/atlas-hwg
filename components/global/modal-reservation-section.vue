@@ -8,6 +8,7 @@ import ModalSpot from "@/components/global/modal-reservation-spot.vue"
 import { MapLayout } from "@/models/MapLayout"
 
 import { SectionList, TABLE_MAP_STATUS } from "@/utils/types/Reservation"
+import { dataLayer } from "@/utils/Utils"
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -69,6 +70,11 @@ const getDate = store?.selectedDate?.date
 
 const handleSelectSection = (data: any) => {
   tempTable.value = data
+  dataLayer({
+    event: "choose_section",
+    spot_visit: data.name,
+    spot_list_term: "Card View",
+  })
   if (data.with_kids) openSpot()
   else openAge()
 }
@@ -77,6 +83,11 @@ const chooseTable = (table: any) => {
   if (table.action === 2) {
     selectSection.value = store.getLayout.listTab[table.tableId]
   } else if (table.status === 1) {
+    dataLayer({
+      event: "choose_section",
+      spot_visit: table.data.name,
+      spot_list_term: "Map View",
+    })
     tempTable.value = table.data
     if (table.data.with_kids) openSpot()
     else openAge()
