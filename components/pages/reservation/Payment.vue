@@ -1,8 +1,10 @@
 <script setup>
+import dayjs from "dayjs"
+
 import ReservationStep from "@/components/global/reservation-step.vue"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
-import dayjs from "dayjs"
+import { dataLayer } from "@/utils/Utils"
 
 const [target, anim] = useScrollAnim()
 
@@ -13,6 +15,10 @@ const alreadyPayed = ref(false)
 let intervalId
 
 const payNow = () => {
+  dataLayer({
+    event: "click_payment",
+    total_to_pay: currencyConverter(paymentInfo.amount, store.currency),
+  })
   window.location.href = paymentInfo.invoice_url
 }
 

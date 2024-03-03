@@ -6,6 +6,7 @@ import ModalDate from "@/components/global/modal-reservation-date.vue"
 import ModalSection from "@/components/global/modal-reservation-section.vue"
 import ModalPackage from "@/components/global/modal-reservation-package.vue"
 
+import { dataLayer } from "@/utils/Utils"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
 const [target, anim] = useScrollAnim("fadeInUp")
@@ -86,7 +87,13 @@ const menuList = computed(() => [
     desc: store.selectedDate.date
       ? "DATE"
       : "Max 7-day booking window from today",
-    func: () => openDate(),
+    func: () => {
+      openDate()
+      dataLayer({
+        event: "click_date",
+        button_click: "Choose Date",
+      })
+    },
     specialPerformance: store.selectedDate.event?.title,
     selected: store.selectedDate,
     active: store.dateActive,
@@ -102,7 +109,13 @@ const menuList = computed(() => [
     desc: store?.selectedSection?.id
       ? store?.selectedSection?.table_section?.name
       : "Pick your spot to enjoy the view & party",
-    func: () => openSection(),
+    func: () => {
+      openSection()
+      dataLayer({
+        event: "click_date",
+        button_click: "Choose Section",
+      })
+    },
     selected: store.selectedSection,
     selectedSpot: store.selectedSpot,
     active: store.sectionActive,

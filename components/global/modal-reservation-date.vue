@@ -5,6 +5,7 @@ import weekOfYear from "dayjs/plugin/weekOfYear"
 import { useModal, VueFinalModal } from "vue-final-modal"
 
 import ModalEvents from "@/components/global/modal-events.vue"
+import { dataLayer } from "@/utils/Utils"
 
 dayjs.extend(weekday)
 dayjs.extend(weekOfYear)
@@ -178,11 +179,17 @@ const scheduleStatus = (data: any) => {
 
 const handleSelect = (data: any) => {
   if (scheduleStatus(data) !== "unavailable") {
+    dataLayer({
+      event: "choose_date",
+      button_click: data.date,
+    })
     if (data.event) {
       dataTemp.value = data
       _event.clickEvent(data.event)
       open()
-    } else emit("select", data)
+    } else {
+      emit("select", data)
+    }
   }
 }
 
