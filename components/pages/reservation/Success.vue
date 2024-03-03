@@ -65,15 +65,20 @@ onMounted(async () => {
 
 <template>
   <AntiCover
-    img="/img/home/about/Atlas-Beach-Fest.jpg"
+    :img="
+      outlet_id === NIGHT_CLUB_OUTLET_ID
+        ? '/img/home/about/Atlas-Night-Club.jpg'
+        : '/img/home/about/Atlas-Beach-Fest.jpg'
+    "
     img-height="h-vh-100"
     content-max-width="w-vw-100"
     title=""
     label=""
     text=""
     class-name="sc-reservation-success"
+    :class="outlet_id === NIGHT_CLUB_OUTLET_ID ? 'super-club' : ''"
     img-overlay="20"
-    theme="light"
+    theme="test"
   >
     <div class="success-wrapper" ref="target">
       <div class="row h-100 align-items-center mt-5 mt-md-0">

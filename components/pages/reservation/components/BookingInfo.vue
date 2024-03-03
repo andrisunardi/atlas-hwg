@@ -74,7 +74,9 @@ const outlet_id = useCookie<number>("outlet_id").value
         </div>
         <div v-if="selectedTime.id" class="place-time-item">
           <img
-            src="/img/reservation/img_reservation-time.svg"
+            :src="`/img/reservation/img_reservation-time${
+              outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+            }.svg`"
             alt="calendar"
             class="img-fluid"
           />

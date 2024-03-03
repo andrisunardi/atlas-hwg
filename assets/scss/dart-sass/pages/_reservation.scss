@@ -1070,6 +1070,9 @@
   &.failed {
     background-image: url("/img/reservation/img_reservation-failed.jpg");
   }
+  &.super-club {
+    background-image: url("/img/home/about/Atlas-Night-Club.jpg");
+  }
   .success-wrapper {
     height: 100%;
     .col-left {
@@ -1083,7 +1086,7 @@
       }
     }
     .booking-info {
-      border: 1px solid var(--gray-100);
+      // border: 1px solid var(--gray-100);
       background-color: var(--bd-wrapper);
       padding: 1rem;
       h6 {
