@@ -2,6 +2,8 @@
 import { TABLE_MAP_STATUS } from "@/utils/types/Reservation"
 import { VueFinalModal } from "vue-final-modal"
 
+import { dataLayer } from "@/utils/Utils"
+
 const emit = defineEmits<{
   (e: "close"): void
   (e: "confirm"): void
@@ -24,6 +26,10 @@ const priceClass = (id: number) => {
 }
 
 const handleSelect = (selectedTime: any) => {
+  dataLayer({
+    event: "choose_time",
+    button_click: selectedTime.group.name,
+  })
   store.clickTime(selectedTime)
   emit("confirm")
 }

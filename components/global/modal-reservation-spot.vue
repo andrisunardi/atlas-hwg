@@ -7,6 +7,7 @@ import { TableMap } from "@/models/TableMap"
 
 import { TABLE_MAP_STATUS } from "@/utils/types/Reservation"
 import ModalTime from "./modal-reservation-table-time.vue"
+import { dataLayer } from "@/utils/Utils"
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -63,8 +64,6 @@ const store = useReservation()
 
 const isLoading = ref(false)
 
-console.log("store.getLayout.layout[]")
-
 const currentLayoutCategory = ref<TableMap | null>(null)
 const currentLayout = MapLayout.fromJson(
   store.getLayout.layout.find((x) => x.id === data.table_section?.id)
@@ -76,10 +75,15 @@ const getDate = store.selectedDate.date
 
 const chooseTable = async (table: any) => {
   const getDetail = await store.getTableView(table.table.id, getDate)
+  console.log("getDetail", getDetail)
   if (
     table.status === TABLE_MAP_STATUS.Reservation ||
     table.status === TABLE_MAP_STATUS.Choosen
   ) {
+    dataLayer({
+      event: "choose_spot",
+      button_click: getDetail.name,
+    })
     selectedTable.value = table.table
     getTableData.value = getDetail
     openTime()
@@ -92,8 +96,6 @@ const chooseTable = async (table: any) => {
 
 const handleMapping = () => {
   const getLayout = currentLayout.maps.find((x) => x.tableId === data.id)
-
-  console.log("store.tables", store.tables)
 
   const filterLayout = getLayout?.tableList?.map((x) => TableMap.fromJson(x))
   filterLayout.forEach((item) => {
