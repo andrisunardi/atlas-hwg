@@ -17,11 +17,6 @@ const [trigger, anim] = useScrollAnim()
 
 <template>
   <section class="sc-about-description py-main" ref="trigger">
-    <div class="container mw-xl">
-      <h2 class="text-center" :class="anim(1, 'fadeIn')">
-        {{ data.text }}
-      </h2>
-    </div>
     <img
       :src="`/img/about/img_about-desc${
         outlet_id === BEACH_CLUB_OUTLET_ID ? '' : '-super'
@@ -36,5 +31,10 @@ const [trigger, anim] = useScrollAnim()
       class="img-fluid img-gfx gfx-2"
       alt="gfx"
     />
+    <div class="container mw-xl">
+      <h2 class="text-center position-relative" :class="anim(1, 'fadeIn')">
+        {{ data.text }}
+      </h2>
+    </div>
   </section>
 </template>
