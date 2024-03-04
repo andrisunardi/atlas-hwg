@@ -100,11 +100,12 @@ const handleSelect = (selectedTime: any) => {
               class="type-item"
               :class="[
                 priceClass(item.group.id),
-                item.group.is_full_day ? 'disabled' : '',
+                item.status !== TABLE_MAP_STATUS.Reservation ? 'disabled' : '',
               ]"
               @click="
                 () => {
-                  if (!item.group.is_full_day) handleSelect(item)
+                  if (item.status === TABLE_MAP_STATUS.Reservation)
+                    handleSelect(item)
                 }
               "
               :key="i"

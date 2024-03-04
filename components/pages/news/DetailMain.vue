@@ -8,6 +8,21 @@ const { data } = defineProps({
   },
 })
 
+const listTab = [
+  {
+    name: "All",
+    target: 0,
+  },
+  {
+    name: "Press Release",
+    target: 125,
+  },
+  {
+    name: "Article",
+    target: 132,
+  },
+]
+
 const router = useRoute()
 const [target, anim] = useScrollAnim()
 </script>
@@ -26,7 +41,7 @@ const [target, anim] = useScrollAnim()
         {{ data?.title }}
       </h1>
       <p :class="['news-detail-main__label']">
-        {{ router.params.category.replace("-", " ") }} •
+        {{ listTab.find((x) => x.target === data?.categories)?.name }} •
         <span v-if="data?.date">{{ data?.date }}</span>
       </p>
       <div

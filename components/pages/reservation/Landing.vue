@@ -89,7 +89,7 @@ const submitForm = () => {
   store.submitForm(formData.value)
   router.push(
     `/${
-      outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "night-club"
+      outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
     }/reservation/confirm`
   )
 }
