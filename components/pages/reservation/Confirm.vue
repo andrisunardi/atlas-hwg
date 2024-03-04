@@ -49,7 +49,6 @@ const handleSubmit = async () => {
   try {
     isSubmiting.value = true
 
-    let getRandomTable
     if (!store.selectedSpot.id) {
       await store.getTableMapList(
         outlet_id,
@@ -73,24 +72,22 @@ const handleSubmit = async () => {
         item.table = dataMapping
         item.status = dataMapping?.status
       })
-
-      const getAvailableListTable = filterLayout.filter((x) => x.status === 1)
-
-      const randomIndex = Math.floor(
-        Math.random() * getAvailableListTable.length
-      )
-
-      getRandomTable = getAvailableListTable[randomIndex]
     }
 
     const sendData = {
       date: dayjs(store.selectedDate.date).format("YYYY-MM-DD"),
       outlet_id,
-      seating_id: store.selectedTime.group.id,
-      table_category_ids: [store.selectedSection.id],
-      table_ids: store.selectedSpot.id
-        ? [store.selectedSpot.id]
-        : [getRandomTable?.tableId],
+      tables: [
+        {
+          seating_id: store.selectedTime.group.id,
+          table_id: store.selectedSpot.id,
+        },
+      ],
+      // table_category_ids: [store.selectedSection.id],
+      // seating_id: store.selectedTime.group.id,
+      // table_ids: store.selectedSpot.id
+      //   ? [store.selectedSpot.id]
+      //   : [getRandomTable?.tableId],
       package_id: store.selectedPackage.id || null,
       name: store.formData.name,
       phone: store.formData.mobileNumber,
