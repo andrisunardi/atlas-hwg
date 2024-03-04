@@ -26,6 +26,24 @@ const outlet_id = useCookie<number>("outlet_id").value
       />
       <p class="mb-0">Up to {{ data.maximum_capacity }} People</p>
     </div>
+    <ul class="inclusion-list">
+      <li
+        v-for="(item, i) in data.atlas_table.inclusions.slice(0, 3)"
+        class="inclusion-item"
+        :key="i"
+      >
+        <img
+          :src="`/img/common/img_icon-check${
+            outlet_id === NIGHT_CLUB_OUTLET_ID ? '-2' : ''
+          }.svg`"
+          class="img-fluid"
+          alt="check"
+        />
+        <span>
+          {{ item }}
+        </span>
+      </li>
+    </ul>
     <AntiButton
       variant="primary"
       class="btn-block"
@@ -33,6 +51,7 @@ const outlet_id = useCookie<number>("outlet_id").value
     >
       Choose Section
     </AntiButton>
+
     <!-- <ul class="type-list">
       <li
         v-for="(item2, j) in data.prices"
