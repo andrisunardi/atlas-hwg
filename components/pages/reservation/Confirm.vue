@@ -405,8 +405,12 @@ const handleSubmit = async () => {
           </AntiButton>
           <p :class="['text-center mb-5', anim(9)]">
             By proceeding to payment, I agree to
-            <AntiButton variant="link" to="/" class="tnc-button">
-              HWG Booking Terms and Conditions
+            <AntiButton
+              variant="link"
+              link="https://atlasbeachfest.s3.ap-southeast-3.amazonaws.com/web-assets/ABF-Booking-T%26C.pdf?_gl=1*bgynhh*_ga*MTgyMDc0NDM4OC4xNzA3MjAzMzAw*_ga_1HE4F95LJY*MTcwOTU0ODczMi40MS4xLjE3MDk1NDg3NTkuMzMuMC4w"
+              class="tnc-button"
+            >
+              Atlas Beach Fest's Booking Terms and Conditions
             </AntiButton>
           </p>
         </div>

@@ -33,6 +33,8 @@ const clickCard = (data: any) => {
     content_date: data.label,
   })
 }
+
+console.log("data", data)
 </script>
 
 <template>
