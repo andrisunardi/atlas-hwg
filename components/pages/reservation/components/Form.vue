@@ -153,6 +153,15 @@ const [target, anim] = useScrollAnim("fadeInUp")
               rows="5"
               class="mb-1"
             />
+            <div
+              class="input-errors"
+              v-for="error of validate.message.$errors"
+              :key="error.$uid"
+            >
+              <span class="font-size-12px text-danger">
+                {{ error.$message }}
+              </span>
+            </div>
             <p class="text-muted font-size-12px">
               Special request is subject to the host’ discretion
             </p>

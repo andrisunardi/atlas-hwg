@@ -8,13 +8,18 @@ const outlet_id = useCookie<number>("outlet_id").value
 
 <template>
   <AntiCover
-    img="/img/reservation/img_reservation-failed.jpg"
+    :img="
+      outlet_id === NIGHT_CLUB_OUTLET_ID
+        ? '/img/home/about/Atlas-Night-Club.jpg'
+        : '/img/reservation/img_reservation-failed.jpg'
+    "
     img-height="h-vh-100"
     content-max-width="w-vw-100"
     title=""
     label=""
     text=""
     class-name="sc-reservation-success failed"
+    :class="outlet_id === NIGHT_CLUB_OUTLET_ID ? 'super-club' : ''"
     img-overlay="20"
     theme="light"
   >
