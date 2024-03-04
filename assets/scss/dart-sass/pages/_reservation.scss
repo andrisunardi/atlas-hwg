@@ -1356,4 +1356,12 @@
       }
     }
   }
+  .reservation-plan {
+    .plan-item {
+      .table-id {
+        color: var(--dark) !important;
+        border-color: var(--dark) !important;
+      }
+    }
+  }
 }
