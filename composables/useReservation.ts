@@ -131,7 +131,6 @@ export const useReservation = defineStore("reservation", {
           },
         })
 
-        console.log("data", data)
         this.tablesCard = data
       } catch (error) {
         api.handleError(error)
@@ -264,8 +263,6 @@ export const useReservation = defineStore("reservation", {
         const { data } = await api.get({
           url: `/api/v1/event/${id}`,
         })
-
-        console.log("tracker", data)
       } catch (error) {
         api.handleError(error)
       }

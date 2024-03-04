@@ -66,7 +66,6 @@ export const useNews = defineStore("news", {
       )
       const json = await response.json()
 
-      console.log("json", json)
       this.selectedNews = json.map((item: any) => {
         return {
           categories: item.categories[0],
