@@ -258,6 +258,18 @@ export const useReservation = defineStore("reservation", {
         api.handleError(error)
       }
     },
+    async clickEventTracker(id: number) {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: `/api/v1/event/${id}`,
+        })
+
+        console.log("tracker", data)
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
     setOutletState() {
       const outlet_id = useCookie<number>("outlet_id")
       this.reservation_id = outlet_id.value

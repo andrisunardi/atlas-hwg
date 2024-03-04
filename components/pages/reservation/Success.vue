@@ -18,7 +18,6 @@ onMounted(async () => {
       url: `/api/v1/reservation/detail?reservation_id=${reservation_id}`,
     })
 
-    console.log("data", data)
     orderData.value = data
     store.$reset()
   } catch (error) {
@@ -61,6 +60,7 @@ onMounted(async () => {
     })
   }
 })
+console.log("orderData", orderData)
 </script>
 
 <template>
@@ -110,7 +110,9 @@ onMounted(async () => {
               <div class="booking-place-time py-3">
                 <div class="place-time-item">
                   <img
-                    src="/img/reservation/img_reservation-location.svg"
+                    :src="`/img/reservation/icon/location${
+                      outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+                    }.svg`"
                     alt="location"
                     class="img-fluid"
                   />
@@ -120,12 +122,40 @@ onMounted(async () => {
                 </div>
                 <div v-if="orderData.datetime" class="place-time-item">
                   <img
-                    src="/img/reservation/img_reservation-calendar.svg"
+                    :src="`/img/reservation/icon/calendar${
+                      outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+                    }.svg`"
                     alt="calendar"
                     class="img-fluid"
                   />
                   <p class="mb-0">
                     {{ dayjs(orderData.datetime).format("ddd, DD MMMM YYYY") }}
+                  </p>
+                </div>
+                <div
+                  v-if="orderData.details[0].table_price"
+                  class="place-time-item"
+                >
+                  <img
+                    :src="`/img/reservation/img_reservation-time${
+                      outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+                    }.svg`"
+                    alt="calendar"
+                    class="img-fluid"
+                  />
+                  <p class="mb-0">
+                    {{ orderData.details[0].table_price.group.name }}
+                    ({{
+                      convertTo12HourFormat(
+                        orderData.details[0].table_price.group.start_time
+                      )
+                    }}
+                    -
+                    {{
+                      convertTo12HourFormat(
+                        orderData.details[0].table_price.group.end_time
+                      )
+                    }})
                   </p>
                 </div>
               </div>

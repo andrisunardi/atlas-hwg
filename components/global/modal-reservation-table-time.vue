@@ -16,7 +16,7 @@ const { data } = defineProps({
   },
 })
 
-console.log("data", data)
+const outlet_id = useCookie<number>("outlet_id").value
 
 const store = useReservation()
 
@@ -88,7 +88,9 @@ const handleSelect = (selectedTime: any) => {
             }"
           >
             <img
-              src="/img/common/img_icon-info-round.svg"
+              :src="`/img/common/img_icon-info-round${
+                outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+              }.svg`"
               class="img-fluid mr-2"
               alt="info"
             />

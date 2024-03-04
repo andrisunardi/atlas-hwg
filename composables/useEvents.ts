@@ -17,12 +17,15 @@ export const useEvents = defineStore("events", {
           url: "/api/v1/event/hot",
           params: { outlet_id },
         })
+
+        console.log("data", data)
         const events: Event[] = data.map((item: any) => Event.fromJson(item))
         const limitedEvents = events.slice(0, 4)
 
         this.events = limitedEvents.map((item) => {
           // const slug = getEventSlug(item.name, item.event_date)
           return {
+            id: item.id,
             img: item.imageUrl,
             title: item.name,
             date: item.event_date,

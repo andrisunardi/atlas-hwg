@@ -30,13 +30,20 @@ const onSubmit = () => {
   emit("submit")
 }
 
-const handleReserve = async (title: any, date: string, momentDate: Moment) => {
+const handleReserve = async (
+  title: any,
+  date: string,
+  momentDate: Moment,
+  id: number
+) => {
   isSubmiting.value = true
   dataLayer({
     event: "click_reserve_event",
     content_title: title,
     content_date: date,
   })
+
+  await _reservation.clickEventTracker(id)
 
   const eventReservation = await _reservation.clickDateFromEvent(
     outlet_id.value,
@@ -70,7 +77,7 @@ const handleReserve = async (title: any, date: string, momentDate: Moment) => {
     <div class="modal-body-wrapper">
       <img
         :src="`/img/common/img_gfx-right-modal${
-          isSuperClub ? '-dark' : ''
+          isSuperClub === true ? '-dark' : ''
         }.png`"
         class="img-fluid img-gfx"
         alt="gfx"
@@ -186,7 +193,8 @@ const handleReserve = async (title: any, date: string, momentDate: Moment) => {
                         handleReserve(
                           selectedEvent.title,
                           selectedEvent.label,
-                          selectedEvent.date
+                          selectedEvent.date,
+                          selectedEvent.id
                         )
                       }
                     }
