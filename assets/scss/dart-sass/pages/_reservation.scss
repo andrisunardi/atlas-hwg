@@ -1161,7 +1161,7 @@
       display: flex;
       gap: 0.5rem;
       font-size: 14px;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
     }
     .type-list {
       padding-left: 0;
@@ -1227,6 +1227,21 @@
     //     margin-bottom: 0;
     //   }
     // }
+    .inclusion-list {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+      margin-bottom: 0.5rem;
+      .inclusion-item {
+        margin-bottom: 0.25rem;
+        color: var(--dark);
+        display: flex;
+        gap: 0.75rem;
+        // &::before {
+        //   content: url("/img/common/img_icon-check.svg") !important;
+        // }
+      }
+    }
     .per-time {
       border: 1px solid var(--gray-100);
       color: var(--dark);

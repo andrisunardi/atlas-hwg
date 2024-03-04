@@ -170,6 +170,30 @@ export default <Layout[]>[
           {tableId:27864,coordinates:[464, 690, 530, 690, 530, 759, 464, 760 ],shape:'polygon',status:TABLE_MAP_STATUS.Unknown,table:null},
         ],
       },
+      {
+        tableId: 3744, // VIP 2, 5
+        coordinates: [168, 623, 234, 623, 234, 692, 168, 693],
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Unknown,
+        table: null,
+        // prettier-ignore
+        tableList: <Map[]>[
+          {tableId:27852,coordinates:[168, 623, 234, 623, 234, 692, 168, 693 ],shape:'polygon',status:TABLE_MAP_STATUS.Unknown,table:null},
+          {tableId:27843,coordinates:[368, 622, 434, 622, 434, 691, 368, 692 ],shape:'polygon',status:TABLE_MAP_STATUS.Unknown,table:null},
+        ],
+      },
+      {
+        tableId: 3744, // VIP 2, 5
+        coordinates: [368, 622, 434, 622, 434, 691, 368, 692],
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Unknown,
+        table: null,
+        // prettier-ignore
+        tableList: <Map[]>[
+          {tableId:27852,coordinates:[168, 623, 234, 623, 234, 692, 168, 693 ],shape:'polygon',status:TABLE_MAP_STATUS.Unknown,table:null},
+          {tableId:27843,coordinates:[368, 622, 434, 622, 434, 691, 368, 692 ],shape:'polygon',status:TABLE_MAP_STATUS.Unknown,table:null},
+        ],
+      },
     ],
     background: backgroundDefault,
     isDefault: true,
