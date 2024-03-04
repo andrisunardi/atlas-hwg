@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useVuelidate } from "@vuelidate/core"
-import { required, email, minLength } from "@vuelidate/validators"
+import { required, email, minLength, maxLength } from "@vuelidate/validators"
 
 import ReservationStep from "@/components/global/reservation-step.vue"
 
@@ -34,6 +34,7 @@ const rules = {
   mobileNumber: { required, minLength: minLength(10) },
   email: { required, email },
   nationality: { required },
+  message: { maxLength: maxLength(300) },
 }
 
 const v$ = useVuelidate(rules, formData)
