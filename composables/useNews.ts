@@ -1,5 +1,5 @@
 import { BEACH_CLUB_OUTLET_ID, NEWS_PRESS_RELEASE_ID } from "~/utils/Constants"
-import moment from "moment"
+import moment from "moment-timezone"
 
 interface DisplayNews {
   id: number

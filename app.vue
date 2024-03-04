@@ -6,7 +6,10 @@ import "vue-tel-input/vue-tel-input.css"
 import "splitting/dist/splitting.css"
 import "splitting/dist/splitting-cells.css"
 
+import moment from "moment-timezone"
+
 const nuxtApp = useNuxtApp()
+moment.tz.setDefault("Asia/Makassar")
 
 nuxtApp.hook("page:finish", () => {
   window.scrollTo(0, 0)

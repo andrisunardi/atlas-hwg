@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { VueFinalModal } from "vue-final-modal"
 import { dataLayer } from "@/utils/Utils"
-import moment, { Moment } from "moment"
+import moment, { Moment } from "moment-timezone"
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -60,6 +60,8 @@ const handleReserve = async (
     isSubmiting.value = false
   }
 }
+
+console.log("selectedEvent", selectedEvent)
 </script>
 
 <template>

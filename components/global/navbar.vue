@@ -83,7 +83,7 @@ function filteredNavbarTitle() {
 
 function handleTimeInterval() {
   setInterval(() => {
-    time.value = moment.tz("Asia/Makassar").format("HH:mm A")
+    time.value = moment().format("HH:mm A")
   }, 1000)
 }
 
