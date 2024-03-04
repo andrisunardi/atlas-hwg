@@ -179,10 +179,14 @@ const scheduleStatus = (data: any) => {
 
 const handleSelect = (data: any) => {
   if (scheduleStatus(data) !== "unavailable") {
-    dataLayer({
-      event: "choose_date",
-      button_click: data.date,
-    })
+    const dateTracker = useCookie<boolean>("dateTracker")
+    if (!dateTracker.value) {
+      dateTracker.value = true
+      dataLayer({
+        event: "choose_date",
+        button_click: data.date,
+      })
+    }
     if (data.event) {
       dataTemp.value = data
       _event.clickEvent(data.event)

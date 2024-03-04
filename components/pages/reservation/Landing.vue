@@ -39,7 +39,6 @@ const rules = {
 const v$ = useVuelidate(rules, formData)
 // ==================== DEFINE STATE ====================
 
-console.log("store", store)
 // ==================== DEFINE FUNCTION ====================
 const submitForm = () => {
   v$.value.$touch() // Trigger validation
@@ -100,6 +99,9 @@ const submitForm = () => {
 onMounted(async () => {
   renderMenu.value = true
   store.getNationality()
+
+  const dateTracker = useCookie<boolean>("dateTracker")
+  dateTracker.value = false
 })
 // ==================== DEFINE LIFESYCLE ====================
 </script>
