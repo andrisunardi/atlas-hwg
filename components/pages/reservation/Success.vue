@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useScrollAnim } from "@/hooks/useScrollAnim"
-import dayjs from "dayjs"
+import moment from "moment-timezone"
 
 const [target, anim] = useScrollAnim()
 
@@ -26,7 +26,7 @@ onMounted(async () => {
     const getOrder = orderData.value
     ecomDataLayer({
       event: "purchase",
-      date_visit: dayjs(getOrder.datetime).format("YYYY-MM-DD"),
+      date_visit: moment(getOrder.datetime).format("YYYY-MM-DD"),
       spot_visit: `${getOrder.detail.table.category.name} (${getOrder.detail.table.name})`,
       addon_package: getOrder.table_package?.name || undefined,
       ecommerce: {
@@ -129,7 +129,7 @@ console.log("orderData", orderData)
                     class="img-fluid"
                   />
                   <p class="mb-0">
-                    {{ dayjs(orderData.datetime).format("ddd, DD MMMM YYYY") }}
+                    {{ moment(orderData.datetime).format("ddd, DD MMMM YYYY") }}
                   </p>
                 </div>
                 <div

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import dayjs from "dayjs"
+import moment from "moment-timezone"
 
 import { currencyConverter } from "~/utils/Utils"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
@@ -62,7 +62,7 @@ const outlet_id = useCookie<number>("outlet_id").value
           />
           <div>
             <p class="mb-0">
-              {{ dayjs(selectedDate.date).format("ddd, DD MMMM YYYY") }}
+              {{ moment(selectedDate.date).format("ddd, DD MMMM YYYY") }}
             </p>
             <p
               v-if="selectedDate.event"

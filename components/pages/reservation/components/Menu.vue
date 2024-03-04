@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useModal } from "vue-final-modal"
-import dayjs from "dayjs"
+import moment from "moment-timezone"
 
 import ModalDate from "@/components/global/modal-reservation-date.vue"
 import ModalSection from "@/components/global/modal-reservation-section.vue"
@@ -82,7 +82,7 @@ const { open: openPackage, close: closePackage } = useModal({
 const menuList = computed(() => [
   {
     title: store.selectedDate.date
-      ? dayjs(store.selectedDate.date).format("ddd, DD MMM YYYY")
+      ? moment(store.selectedDate.date).format("ddd, DD MMM YYYY")
       : "DATE",
     desc: store.selectedDate.date
       ? "DATE"

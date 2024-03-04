@@ -1,4 +1,4 @@
-import moment, { Moment } from "moment"
+import moment, { Moment } from "moment-timezone"
 import { BEACH_CLUB_OUTLET_ID } from "~/utils/Constants"
 import { formatTitle } from "~/utils/Utils"
 

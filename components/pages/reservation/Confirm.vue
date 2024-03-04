@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useModal } from "vue-final-modal"
-import dayjs from "dayjs"
+import moment from "moment-timezone"
 
 import ReservationStep from "@/components/global/reservation-step.vue"
 import ModalVoucher from "@/components/global/modal-reservation-voucher.vue"
@@ -75,7 +75,7 @@ const handleSubmit = async () => {
     }
 
     const sendData = {
-      date: dayjs(store.selectedDate.date).format("YYYY-MM-DD"),
+      date: moment(store.selectedDate.date).format("YYYY-MM-DD"),
       outlet_id,
       tables: [
         {
@@ -211,7 +211,7 @@ const handleSubmit = async () => {
                   <div>
                     <p class="mb-0">
                       {{
-                        dayjs(store.selectedDate.date).format(
+                        moment(store.selectedDate.date).format(
                           "ddd, DD MMMM YYYY"
                         )
                       }}

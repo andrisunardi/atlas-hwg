@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import dayjs from "dayjs"
+import moment from "moment-timezone"
 import { VueFinalModal, useModal } from "vue-final-modal"
 
 import ModalAge from "@/components/global/modal-reservation-age.vue"
@@ -65,8 +65,8 @@ const currentLayout = computed(() =>
 )
 
 const getDate = store?.selectedDate?.date
-  ? dayjs(store.selectedDate.date).format("YYYY-MM-DD")
-  : dayjs().format("YYYY-MM-DD")
+  ? moment(store.selectedDate.date).format("YYYY-MM-DD")
+  : moment().format("YYYY-MM-DD")
 
 const handleSelectSection = (data: any) => {
   tempTable.value = data

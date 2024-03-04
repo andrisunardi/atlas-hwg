@@ -1,4 +1,4 @@
-import { Moment } from "moment"
+import { Moment } from "moment-timezone"
 import { Event } from "models/Event"
 
 export type EventDisplay = {

@@ -1,7 +1,7 @@
 // import { getEventSlug } from "~/utils/Utils"
 import { Event } from "~/models/Event"
 import { BEACH_CLUB_OUTLET_ID } from "~/utils/Constants"
-import moment, { Moment } from "moment"
+import moment from "moment-timezone"
 import { EventDisplay } from "~/utils/types/Reservation"
 
 export const useEvents = defineStore("events", {
