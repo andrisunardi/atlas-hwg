@@ -91,13 +91,13 @@ const menuList = computed(() => [
       openDate()
       dataLayer({
         event: "click_date",
-        button_click: "Choose Date",
+        button_click: store.dateActive ? "EDIT" : "CHOOSE DATE",
       })
     },
     specialPerformance: store.selectedDate.event?.title,
     selected: store.selectedDate,
     active: store.dateActive,
-    buttonText: "CHOOSE DATE",
+    buttonText: store.dateActive ? "EDIT" : "CHOOSE DATE",
     icon: `/img/reservation/icon/calendar${
       outlet_id.value === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
     }.svg`,
@@ -112,14 +112,14 @@ const menuList = computed(() => [
     func: () => {
       openSection()
       dataLayer({
-        event: "click_date",
-        button_click: "Choose Section",
+        event: "click_section",
+        button_click: store.sectionActive ? "EDIT" : "CHOOSE SECTION",
       })
     },
     selected: store.selectedSection,
     selectedSpot: store.selectedSpot,
     active: store.sectionActive,
-    buttonText: "CHOOSE SECTION",
+    buttonText: store.sectionActive ? "EDIT" : "CHOOSE SECTION",
     icon: `/img/reservation/icon/location${
       outlet_id.value === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
     }.svg`,
@@ -193,7 +193,8 @@ onMounted(() => {
           class-name="btn-block mt-0"
           @click="item.func"
         >
-          {{ item.active ? `Edit` : `${item.buttonText}` }}
+          {{ item.buttonText }}
+          <!-- {{ item.active ? `Edit` : `${item.buttonText}` }} -->
         </AntiButton>
       </div>
       <!-- <div class="info-section">

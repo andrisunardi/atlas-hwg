@@ -16,6 +16,8 @@ const { data } = defineProps({
   },
 })
 
+console.log("data", data)
+
 const store = useReservation()
 
 const priceClass = (id: number) => {
@@ -27,7 +29,9 @@ const priceClass = (id: number) => {
 
 const handleSelect = (selectedTime: any) => {
   dataLayer({
-    event: "choose_time",
+    event: "choose_spot_time",
+    spot_visit: data.category.name,
+    spot_place: data.category.atlas_table.name,
     button_click: selectedTime.group.name,
   })
   store.clickTime(selectedTime)
