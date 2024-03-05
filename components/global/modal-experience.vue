@@ -18,6 +18,15 @@ const handleReserve = () => {
   reserve_store.$reset()
   emit("confirm")
   reserve_store.tablesCardFromLanding(selectedSection.table_categories)
+  dataLayer({
+    event: "click_reserve_experience",
+    content_title: selectedSection.title,
+    content_price: selectedSection.price,
+  })
+
+  localStorage.setItem("item_reserve", "click_reserve_experience")
+  localStorage.setItem("item_name", "Click Reserve Experience")
+
   router.push(
     `/${
       isSuperClub === true ? "super-club" : "beach-club"

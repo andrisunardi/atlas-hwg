@@ -35,6 +35,7 @@ const data = [
           event: "click_reserve_landing_page",
           content_title: "Atlas Beach Club",
         },
+        setItem: true,
       },
     ],
     social: [
@@ -100,6 +101,7 @@ const data = [
           event: "click_reserve_landing_page",
           content_title: "Atlas Super Club",
         },
+        setItem: true,
       },
     ],
     social: [
@@ -179,6 +181,11 @@ function checkDirection() {
   if (touchendY > touchstartY) swiperRef.value.slideTo(0)
 }
 
+const setItemId = () => {
+  localStorage.setItem("item_reserve", "click_reserve_landing_page")
+  localStorage.setItem("item_name", "Click Reserve Landing Page")
+}
+
 onMounted(() => {
   document.addEventListener("touchstart", (e) => {
     touchstartY = e.changedTouches[0].screenY
@@ -249,7 +256,14 @@ onMounted(() => {
               :variant="item2.variant"
               :class="item2.class"
               :link="item2.link"
-              @click="() => dataLayer(item2.datalayer)"
+              @click="
+                () => {
+                  if (item2.setItem) {
+                    setItemId()
+                  }
+                  dataLayer(item2.datalayer)
+                }
+              "
               :key="j"
             >
               {{ item2.text }}
@@ -339,7 +353,14 @@ onMounted(() => {
                 v-for="(item2, j) in item.buttons"
                 :variant="item2.variant"
                 :link="item2.link"
-                @click="() => dataLayer(item2.datalayer)"
+                @click="
+                  () => {
+                    if (item2.setItem) {
+                      setItemId()
+                    }
+                    dataLayer(item2.datalayer)
+                  }
+                "
                 :key="j"
               >
                 {{ item2.text }}

@@ -163,7 +163,12 @@ const dataLayer = (data: object) => {
                   :link="button.link.url"
                   :class="[button.className, anim(10, 'slideInUp')] || ''"
                   :size="button.size"
-                  @click="button.dataLayer && dataLayer(button.dataLayer)"
+                  @click="
+                    () => {
+                      button.click && button.click()
+                      button.dataLayer && dataLayer(button.dataLayer)
+                    }
+                  "
                 >
                   {{ button.text }}
                 </AntiButton>

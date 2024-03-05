@@ -24,6 +24,8 @@ onMounted(async () => {
     api.handleError(error)
   } finally {
     const getOrder = orderData.value
+
+    console.log("order", getOrder)
     ecomDataLayer({
       event: "purchase",
       date_visit: moment(getOrder.datetime).format("YYYY-MM-DD"),
@@ -35,7 +37,7 @@ onMounted(async () => {
         coupon: "None",
         items: [
           {
-            item_id: "// need discuss",
+            item_id: getOrder.detail.table_price.id,
             item_name: `${getOrder.detail.table.category.name} (${getOrder.detail.table.name})`,
             affiliation:
               outlet_id === BEACH_CLUB_OUTLET_ID
@@ -49,15 +51,17 @@ onMounted(async () => {
               outlet_id === BEACH_CLUB_OUTLET_ID
                 ? "Atlas Beach Club"
                 : "Atlas Super Club",
-            item_list_id: "booking_from_reserve", // booking_from_header_reserve, etc
-            item_list_name: "Booking From Reserve", // Booking From Header Reserve, etc
-            item_variant: "// belum ada",
+            item_list_id: localStorage.getItem("item_reserve"), // booking_from_header_reserve, etc
+            item_list_name: localStorage.getItem("item_name"), // Booking From Header Reserve, etc
+            item_variant: getOrder.details[0].table_price.group.name,
             price: getOrder.payment.amount, //'without quotation mark & plain number without 1000 separator',
             quantity: 1, //'without quotation mark'
           },
         ],
       },
     })
+
+    localStorage.clear()
   }
 })
 </script>
