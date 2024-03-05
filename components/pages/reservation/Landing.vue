@@ -75,8 +75,8 @@ const submitForm = () => {
             outlet_id === BEACH_CLUB_OUTLET_ID
               ? "Atlas Beach Club"
               : "Atlas Super Club",
-          item_list_id: "booking_from_reserve", // booking_from_header_reserve, etc
-          item_list_name: "Booking From Reserve", // Booking From Header Reserve, etc
+          item_list_id: localStorage.getItem("item_reserve"), // booking_from_header_reserve, etc
+          item_list_name: localStorage.getItem("item_name"), // Booking From Header Reserve, etc
           item_variant: store.selectedTime.group.name,
           price:
             store.selectedTime.price +

@@ -92,6 +92,11 @@ const isActive = (routePath: string) => {
   return newActive.value
 }
 
+const setItemId = () => {
+  localStorage.setItem("item_reserve", "click_reserve_header")
+  localStorage.setItem("item_name", "Click Reserve Header")
+}
+
 onClickOutside(dropdownRef, () => (dropdownNav.value = false))
 </script>
 
@@ -201,10 +206,13 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
                   isSuperClub === true ? '/super-club' : '/beach-club'
                 }/reservation`"
                 @click="
-                  dataLayer({
-                    event: 'click_reserve_header',
-                    content_title: 'reserve',
-                  })
+                  () => {
+                    setItemId()
+                    dataLayer({
+                      event: 'click_reserve_header',
+                      content_title: 'reserve',
+                    })
+                  }
                 "
               >
                 Reserve
