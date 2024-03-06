@@ -4,6 +4,12 @@ import { useScrollAnim } from "@/hooks/useScrollAnim"
 const [target, anim] = useScrollAnim()
 
 const outlet_id = useCookie<number>("outlet_id").value
+
+onMounted(() => {
+  dataLayer({
+    event: "failed_payment",
+  })
+})
 </script>
 
 <template>
@@ -43,6 +49,13 @@ const outlet_id = useCookie<number>("outlet_id").value
             :link="`/${
               outlet_id === NIGHT_CLUB_OUTLET_ID ? 'super' : 'beach'
             }-club/reservation`"
+            @click="
+              () =>
+                dataLayer({
+                  event: 'click_retry_payment',
+                  button_click: 'Retry Payment',
+                })
+            "
           >
             Retry Payment
           </AntiButton>
