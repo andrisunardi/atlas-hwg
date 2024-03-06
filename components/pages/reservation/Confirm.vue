@@ -15,7 +15,7 @@ const isSubmiting = ref(false)
 
 const router = useRouter()
 const store = useReservation()
-const { selectedSection, selectedTime, selectedSpot } = store
+const { selectedSection, selectedTime, selectedDate } = store
 const outlet_id = useCookie<number>("outlet_id").value
 
 // ==================== DEFINE MODAL ====================
@@ -161,6 +161,17 @@ const handleSubmit = async () => {
   <section class="sc-reservation-landing sc-reservation-confirm" ref="target">
     <ReservationStep :active="1" :class="['d-md-none', anim(1)]" />
     <div class="container-fluid">
+      <div :class="anim(1)">
+        <AntiButton
+          variant="link"
+          :link="`/${
+            outlet_id === NIGHT_CLUB_OUTLET_ID ? 'super-club' : 'beach-club'
+          }/reservation`"
+        >
+          <i class="air ai-chevron-left" />
+          <span class="text-dark ml-2">Back</span>
+        </AntiButton>
+      </div>
       <div class="row">
         <div class="col-lg-6">
           <h1 :class="['reservation-title', anim(1)]">CONFIRM YOUR BOOKING</h1>
@@ -232,7 +243,15 @@ const handleSubmit = async () => {
                     alt="calendar"
                     class="img-fluid"
                   />
-                  <p class="mb-0">
+                  <p v-if="selectedDate.event" class="mb-0">
+                    {{ selectedTime.group.name }}
+                    ({{
+                      moment(selectedTime.group.start_time).format("hh:mm A")
+                    }}
+                    -
+                    {{ moment(selectedTime.group.end_time).format("hh:mm A") }})
+                  </p>
+                  <p v-else class="mb-0">
                     {{ selectedTime.group.name }}
                     ({{ convertTo12HourFormat(selectedTime.group.start_time) }}
                     -
