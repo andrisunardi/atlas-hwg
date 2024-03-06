@@ -58,6 +58,8 @@ const handleSelect = (selectedTime: any) => {
 // onMounted(() => {
 //   checkTime()
 // })
+
+console.log("data", data)
 </script>
 
 <template>

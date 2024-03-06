@@ -17,6 +17,7 @@ export type EventDisplay = {
   youtube: string
   watch_teaser: string
   className: string
+  general_admission_url: string
 }
 
 export type BandDisplay = {

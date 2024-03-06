@@ -63,6 +63,8 @@ const handleReserve = async (
     isSubmiting.value = false
   }
 }
+
+console.log("selectedEvent", selectedEvent)
 </script>
 
 <template>
@@ -207,6 +209,15 @@ const handleReserve = async (
                   <div v-if="isSubmiting" class="ai-spin-anim">
                     <i class="ail ai-spinner-third" />
                   </div>
+                </AntiButton>
+                <AntiButton
+                  v-if="selectedEvent.general_admission_url"
+                  variant="primary"
+                  class="btn-ga btn-block mt-2"
+                  :link="selectedEvent.general_admission_url"
+                  target="_blank"
+                >
+                  <span>General Admission</span>
                 </AntiButton>
               </div>
               <!-- <div

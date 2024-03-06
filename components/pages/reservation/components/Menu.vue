@@ -143,6 +143,8 @@ const menuList = computed(() => [
 onMounted(() => {
   if (route.query.section === "selected") openSection()
 })
+
+console.log("store", store)
 // ==================== DEFINE STATE ====================
 </script>
 
