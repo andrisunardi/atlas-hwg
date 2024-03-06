@@ -8,6 +8,15 @@
   &.btn-danger {
     background: var(--red) !important;
   }
+  &.btn-ga {
+    border-color: #ee9522 !important;
+    background-color: #ee9522 !important;
+    color: var(--white) !important;
+    .el-block {
+      background: #ee9522 !important;
+      filter: brightness(95%);
+    }
+  }
 }
 
 .btn:focus,
@@ -26,3 +35,17 @@
 //     }
 //   }
 // }
+
+.bd-dark {
+  .btn {
+    &.btn-ga {
+      border-color: #374299 !important;
+      background-color: #374299 !important;
+      color: var(--white) !important;
+      .el-block {
+        background: #374299 !important;
+        filter: brightness(95%);
+      }
+    }
+  }
+}
