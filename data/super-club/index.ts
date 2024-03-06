@@ -31,6 +31,10 @@ export const homeBannerData = () => {
                 event: "reserve",
                 content_title: "reserve",
               },
+              click: () => {
+                localStorage.setItem("item_reserve", "reserve")
+                localStorage.setItem("item_name", "Reserve")
+              },
             },
           ], // editable
         },
