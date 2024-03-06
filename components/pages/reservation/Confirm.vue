@@ -169,7 +169,7 @@ const handleSubmit = async () => {
           }/reservation`"
         >
           <i class="air ai-chevron-left" />
-          <span class="text-dark ml-2">Back</span>
+          <span class="ml-2">Back</span>
         </AntiButton>
       </div>
       <div class="row">
@@ -314,6 +314,24 @@ const handleSubmit = async () => {
                 </div> -->
               </div>
               <div v-if="store.selectedSection.id">
+                <div class="d-flex justify-content-end">
+                  <button
+                    v-if="store.currency !== 'IDR'"
+                    class="btn d-flex p-0"
+                    v-tooltip="{
+                      triggers: ['hover', 'click'],
+                      content:
+                        'The currency conversion is an approximation; the exact charge depends on the current exchange rate.',
+                    }"
+                  >
+                    <h6 class="mb-0 text-secondary">ESTIMATED PRICE</h6>
+                    <img
+                      src="/img/common/img_icon-info-round.svg"
+                      class="img-fluid ml-2"
+                      alt="info"
+                    />
+                  </button>
+                </div>
                 <div v-if="selectedTime.price" class="booking-total mb-3">
                   <h5 class="font-weight-normal mb-0">Subtotal</h5>
                   <h4 class="mb-0 subtotal">
