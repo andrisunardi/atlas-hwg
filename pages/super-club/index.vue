@@ -30,7 +30,7 @@ onMounted(() => {
     <PagesHomeBanner id-scroll="event" :data="homeBannerData()" />
     <PagesHomeUpcomingEvents :data="homeEventsData(_controller)" />
     <PagesHomeRsvp :data="homeRsvpData(_section)" theme="dark" />
-    <PagesAboutMap :data="homeMapData()" />
+    <!-- <PagesAboutMap :data="homeMapData()" /> -->
     <PagesHomeMenu :data="homeMenuData()" />
     <PagesHomeAccess :data="homeAccessData()" />
     <!-- <PagesHomeGallery :data="homeGalleryData()" /> -->

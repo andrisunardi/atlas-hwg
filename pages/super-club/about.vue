@@ -24,7 +24,7 @@ definePageMeta({
     <PagesAboutEntertainmentDestination :data="aboutEntertainmentData()" />
     <PagesAboutGallery :data="aboutGalleryData()" />
     <!-- <PagesAboutExperienceView :data="aboutExperienceData()" /> -->
-    <PagesAboutMap :data="about360MapData()" />
+    <!-- <PagesAboutMap :data="about360MapData()" /> -->
     <PagesAboutCollaborate :data="aboutCollaborateData()" />
     <PagesAboutPartOf />
   </div>
