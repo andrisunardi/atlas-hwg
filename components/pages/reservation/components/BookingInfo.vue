@@ -137,6 +137,7 @@ const outlet_id = useCookie<number>("outlet_id").value
       </div>
       <div v-if="selectedSection.id" class="d-flex justify-content-end">
         <button
+          v-if="currency !== 'IDR'"
           class="btn d-flex p-0"
           v-tooltip="{
             triggers: ['hover', 'click'],

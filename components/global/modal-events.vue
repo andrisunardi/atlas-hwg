@@ -203,7 +203,7 @@ const handleReserve = async (
                     }
                   "
                 >
-                  <span v-if="!isSubmiting">Reserve</span>
+                  <span v-if="!isSubmiting">Book a Sofa</span>
                   <div v-if="isSubmiting" class="ai-spin-anim">
                     <i class="ail ai-spinner-third" />
                   </div>
