@@ -25,12 +25,12 @@ onMounted(async () => {
   } finally {
     const getOrder = orderData.value
 
-    console.log("order", getOrder)
     ecomDataLayer({
       event: "purchase",
       date_visit: moment(getOrder.datetime).format("YYYY-MM-DD"),
       spot_visit: `${getOrder.detail.table.category.name} (${getOrder.detail.table.name})`,
       addon_package: getOrder.table_package?.name || undefined,
+      payment_method: getOrder.payment.type_text,
       ecommerce: {
         currency: "IDR",
         value: getOrder.payment.amount,
@@ -60,8 +60,6 @@ onMounted(async () => {
         ],
       },
     })
-
-    localStorage.clear()
   }
 })
 </script>
