@@ -20,7 +20,7 @@ import ModalWarning from "@/components/global/modal-reservation-warning.vue"
 
 const navList = [
   { title: "Main", link: "/super-club/" },
-  { title: "FAQ", link: "/super-club/faq" },
+  // { title: "FAQ", link: "/super-club/faq" },
   { title: "Contact Us", link: "/super-club/contact-us" },
 ]
 
