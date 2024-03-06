@@ -281,13 +281,13 @@ export const homeMenuData = () => {
   return {
     list: [
       {
-        img: "/img/home/menu/menu-1.jpg",
+        img: "/img/menu/beach-club-food.jpg",
         title: "Food",
         text: "Amazing Cuisine Selection",
         url: "https://atlasbeachfest.s3.ap-southeast-3.amazonaws.com/menu/8001/FOOD.pdf",
       },
       {
-        img: "https://menu.atlasbeachfest.com/images/thumbnail/beach-club/thumbnail-beverage.webp",
+        img: "/img/menu/beach-club-beverages.jpg",
         title: "Beverage",
         text: "Amazing Cuisine Selection",
         url: "https://atlasbeachfest.s3.ap-southeast-3.amazonaws.com/menu/8001/BEVERAGE.pdf",
