@@ -15,7 +15,7 @@ export const newsBannerData = () => {
           imgOverlay: "radial",
           variant: "basic",
           title: "UNVEILING SUN, SAND, AND STORIES",
-          text: "EXPLORE ATlAS beach fest through our updates",
+          text: "Explore Atlas Beach Fest through our updates",
           textClassName: "mb-4",
         },
       ],

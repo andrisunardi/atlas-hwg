@@ -10,12 +10,12 @@ export const newsBannerData = () => {
       data: [
         {
           breadcrumb: "/news",
-          img: "/img/dummy/bg_news.jpg",
+          img: "/img/news/super-club.jpg",
           label: "",
           imgOverlay: "radial",
           variant: "basic",
           title: "UNVEILING SUN, SAND, AND STORIES",
-          text: "EXPLORE ATlAS beach fest through our updates",
+          text: "Explore Atlas Beach Fest through our updates",
           textClassName: "mb-4",
         },
       ],
