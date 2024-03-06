@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import moment from "moment-timezone"
 import { TABLE_MAP_STATUS } from "@/utils/types/Reservation"
 import { VueFinalModal } from "vue-final-modal"
 
@@ -37,29 +38,6 @@ const handleSelect = (selectedTime: any) => {
   store.clickTime(selectedTime)
   emit("confirm")
 }
-
-// const checkTime = (time: string) => {
-//   const selectedDate = store.selectedDate.date
-//   const dateNow = dayjs().format("YYYY-MM-DD")
-
-//   if (selectedDate === dateNow) {
-//     const timeNow = dayjs().format("hh:mm")
-
-//     console.log("timeNow", timeNow)
-//     console.log("isbefore", timeNow.isAfter(time))
-//   }
-
-//   console.log("selectedDate", selectedDate)
-//   console.log("dateNow", dateNow)
-// }
-
-// console.log("data", data)
-
-// onMounted(() => {
-//   checkTime()
-// })
-
-console.log("data", data)
 </script>
 
 <template>
@@ -116,7 +94,12 @@ console.log("data", data)
             >
               <div class="type-col-left">
                 <span class="label">{{ item.group.name }}</span>
-                <span class="time">
+                <span v-if="item.group.created_at" class="time">
+                  ({{ moment(item.group.start_time).format("hh:mm A") }}
+                  -
+                  {{ moment(item.group.end_time).format("hh:mm A") }})
+                </span>
+                <span v-else class="time">
                   ({{ convertTo12HourFormat(item.group.start_time) }} -
                   {{ convertTo12HourFormat(item.group.end_time) }})
                 </span>
