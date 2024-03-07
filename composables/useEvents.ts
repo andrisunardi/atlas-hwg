@@ -35,6 +35,7 @@ export const useEvents = defineStore("events", {
             description: item.description,
             terms_and_condition: item.terms_and_condition,
             apple_music: item.apple_music,
+            general_admission_url: item.generalAdmissionUrl,
             spotify: item.spotify,
             youtube: item.youtube,
             className: "hover-anim cursor-pointer",
@@ -67,6 +68,7 @@ export const useEvents = defineStore("events", {
             terms_and_condition: item.terms_and_condition,
             apple_music: item.apple_music,
             spotify: item.spotify,
+            general_admission_url: item.generalAdmissionUrl,
             youtube: item.youtube,
             className: "hover-anim cursor-pointer",
           }
