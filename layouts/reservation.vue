@@ -22,10 +22,10 @@ const navList = [
     title: "Main",
     link: "/beach-club/",
   },
-  // {
-  //   title: "FAQ",
-  //   link: "/beach-club/faq",
-  // },
+  {
+    title: "FAQ",
+    link: "/beach-club/faq",
+  },
   {
     title: "Contact Us",
     link: "/beach-club/contact-us",

@@ -23,7 +23,7 @@ export const beachClubMenu = [
     link: "/beach-club/vip-private-bookings",
   },
   { title: "Menu", link: "/beach-club/menu" },
-  // { title: "FAQ", link: "/beach-club/faq" },
+  { title: "FAQ", link: "/beach-club/faq" },
 ]
 
 export const superClubMenu = [
@@ -38,7 +38,7 @@ export const superClubMenu = [
     link: "/super-club/vip-private-bookings",
   },
   { title: "Menu", link: "/super-club/menu" },
-  // { title: "FAQ", link: "/super-club/faq" },
+  { title: "FAQ", link: "/super-club/faq" },
 ]
 
 export const defaultFooter = [
