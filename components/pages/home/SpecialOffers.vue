@@ -54,7 +54,7 @@ const clickCard = (data: any) => {
   })
 
   if (data.link) {
-    router.push(data.link)
+    window.location.href = data.link
   } else {
     const dataModal = {
       img: data.img,

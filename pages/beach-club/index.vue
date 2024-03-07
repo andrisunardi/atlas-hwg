@@ -14,10 +14,12 @@ import {
 
 const _event = useEvents()
 const _section = useSection()
+const _offer = useOffers()
 
-onMounted(async () => {
-  await _section.getSection(BEACH_CLUB_OUTLET_ID)
-  await _event.getFeatured(BEACH_CLUB_OUTLET_ID)
+onMounted(() => {
+  _section.getSection(BEACH_CLUB_OUTLET_ID)
+  _event.getFeatured(BEACH_CLUB_OUTLET_ID)
+  _offer.getFeatured(BEACH_CLUB_OUTLET_ID)
 })
 </script>
 <template>
@@ -25,7 +27,7 @@ onMounted(async () => {
     <AntiSeo />
     <PagesHomeBanner id-scroll="event" :data="homeBannerData()" />
     <PagesHomeUpcomingEvents :data="homeEventsData(_event)" />
-    <PagesHomeSpecialOffers :data="homeOffersData()" />
+    <PagesHomeSpecialOffers :data="homeOffersData(_offer)" />
     <PagesHomeRsvp :data="homeRsvpData(_section)" />
     <!-- <PagesAboutMap :data="homeMapData()" /> -->
     <PagesHomeMenu :data="homeMenuData()" />
