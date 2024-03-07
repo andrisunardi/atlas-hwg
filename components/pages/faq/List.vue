@@ -42,9 +42,7 @@ const { data } = defineProps(["data"])
                 <CAccordionItem v-for="(item2, j) in item.faqs" :key="j">
                   <CAccordionHeader> {{ item2.title }} </CAccordionHeader>
                   <CAccordionBody>
-                    <p>
-                      {{ item2.description }}
-                    </p>
+                    <div v-html="item2.description"></div>
                   </CAccordionBody>
                 </CAccordionItem>
               </CAccordion>
