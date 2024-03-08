@@ -79,9 +79,9 @@ const handleDatalayer = (title: any, price: any) => {
                   <p class="mb-0">{{ numberPeople }}</p>
                 </div>
               </div>
-              <p v-if="description">{{ description }}</p>
-              <h6 class="text-muted text-uppercase">Terms & Conditions</h6>
+              <div v-if="description" v-html="description" class="mb-4" />
               <div v-if="tnc">
+                <h6 class="text-muted text-uppercase">Terms & Conditions</h6>
                 <ul class="list-benefit">
                   <li v-for="(item, i) in tnc" class="benefit-item" :key="i">
                     {{ item }}

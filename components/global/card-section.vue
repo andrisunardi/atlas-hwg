@@ -26,9 +26,9 @@ const outlet_id = useCookie<number>("outlet_id").value
       />
       <p class="mb-0">Up to {{ data.maximum_capacity }} People</p>
     </div>
-    <ul v-if="data?.atlas_table?.inclusions" class="inclusion-list">
+    <ul v-if="data?.benefits" class="inclusion-list">
       <li
-        v-for="(item, i) in data?.atlas_table?.inclusions.slice(0, 3)"
+        v-for="(item, i) in data?.benefits.slice(0, 3)"
         class="inclusion-item"
         :key="i"
       >
