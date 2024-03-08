@@ -214,6 +214,14 @@ const handleReserve = async (
                   class="btn-ga btn-block mt-2"
                   :link="selectedEvent.general_admission_url"
                   target="_blank"
+                  @click="
+                    () =>
+                      dataLayer({
+                        event: 'click_reserve_event_general',
+                        content_title: selectedEvent.title,
+                        button_click: 'General Admission',
+                      })
+                  "
                 >
                   <span>General Admission</span>
                 </AntiButton>
