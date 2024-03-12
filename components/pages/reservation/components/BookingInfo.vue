@@ -80,12 +80,8 @@ const outlet_id = useCookie<number>("outlet_id").value
             alt="calendar"
             class="img-fluid"
           />
-          <p v-if="selectedDate.event" class="mb-0">
-            {{ selectedTime.group.name }}
-            ({{ moment(selectedTime.group.start_time).format("hh:mm A") }} -
-            {{ moment(selectedTime.group.end_time).format("hh:mm A") }})
-          </p>
-          <p v-else class="mb-0">
+
+          <p class="mb-0">
             {{ selectedTime.group.name }}
             ({{ convertTo12HourFormat(selectedTime.group.start_time) }}
             -
