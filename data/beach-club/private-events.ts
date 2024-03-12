@@ -125,7 +125,7 @@ export const privateEventsWeddingData = () => {
   }
 }
 
-export const privateEventsStoriesData = () => {
+export const privateEventsStoriesData = (data: any) => {
   return {
     section_component: "SectionGeneral",
     type: "four-column-default",
@@ -136,28 +136,29 @@ export const privateEventsStoriesData = () => {
       text: "",
       cardVariant: "overlay",
       imgRatio: "r-3-4",
-      data: [
-        {
-          img: "/img/dummy/img_patricia.jpg",
-          title: "Patricia, 26",
-          text: "Private Party",
-        },
-        {
-          img: "/img/dummy/img_jesslyn.jpg",
-          title: "Jesslyn, 27",
-          text: "Bachelor Party",
-        },
-        {
-          img: "/img/dummy/img_kevin.jpg",
-          title: "Kevin, 24",
-          text: "Wedding",
-        },
-        {
-          img: "/img/dummy/img_michael.jpg",
-          title: "Michael, 34",
-          text: "Corporate Events",
-        },
-      ],
+      data,
+      // data: [
+      //   {
+      //     img: "/img/dummy/img_patricia.jpg",
+      //     title: "Patricia, 26",
+      //     text: "Private Party",
+      //   },
+      //   {
+      //     img: "/img/dummy/img_jesslyn.jpg",
+      //     title: "Jesslyn, 27",
+      //     text: "Bachelor Party",
+      //   },
+      //   {
+      //     img: "/img/dummy/img_kevin.jpg",
+      //     title: "Kevin, 24",
+      //     text: "Wedding",
+      //   },
+      //   {
+      //     img: "/img/dummy/img_michael.jpg",
+      //     title: "Michael, 34",
+      //     text: "Corporate Events",
+      //   },
+      // ],
     },
     section_name: "stories",
   }
