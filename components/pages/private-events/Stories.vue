@@ -8,8 +8,6 @@ const { data } = defineProps({
 })
 
 const [trigger, anim] = useScrollAnim()
-
-const listData = data.args.data
 </script>
 <template>
   <section class="sc-privateevents-stories py-main" ref="trigger">
@@ -19,13 +17,13 @@ const listData = data.args.data
         Stories
       </h2>
       <div class="row row-2">
-        <div v-for="(item, i) in listData" class="col-6 col-lg-3">
+        <div v-for="(item, i) in data.args.data" class="col-6 col-lg-3">
           <AntiCard
             v-bind="item"
             :id="`stories__grid-image-column__item-${i}`"
             imgRatio="r-9-16 r-lg-2-3"
-            :title="item.title"
-            :text="item.text"
+            :title="`${item.title}, ${item.age}`"
+            :text="item.category"
             variant="overlay"
             :class="`grid-image-column__item mb-3 ${
               item?.className || ''

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { usePrivateBookings } from "@/composables/usePrivateBookings"
+
 import {
   privateEventsBannerData,
   privateEventsEventsData,
@@ -6,6 +8,12 @@ import {
   privateEventsStoriesData,
   privateEventsContactData,
 } from "@/data/beach-club/private-events"
+
+const store = usePrivateBookings()
+
+onMounted(async () => {
+  await store.getStories(BEACH_CLUB_OUTLET_ID)
+})
 </script>
 
 <template>
@@ -14,7 +22,10 @@ import {
     <!-- <PagesPrivateEventsBanner :data="privateEventsBannerData()" /> -->
     <PagesPrivateEventsEvent :data="privateEventsEventsData()" />
     <PagesPrivateEventsWedding :data="privateEventsWeddingData()" />
-    <PagesPrivateEventsStories :data="privateEventsStoriesData()" />
+    {{ store.stories }}
+    <PagesPrivateEventsStories
+      :data="privateEventsStoriesData(store.stories)"
+    />
     <PagesPrivateEventsContact :data="privateEventsContactData()" />
   </div>
 </template>

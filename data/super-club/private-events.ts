@@ -146,7 +146,7 @@ export const privateEventsWeddingData = () => {
   }
 }
 
-export const privateEventsStoriesData = () => {
+export const privateEventsStoriesData = (data: any) => {
   return {
     section_component: "SectionGeneral",
     type: "four-column-default",
@@ -157,44 +157,45 @@ export const privateEventsStoriesData = () => {
       text: "",
       cardVariant: "overlay",
       imgRatio: "r-3-4",
-      data: [
-        {
-          img: "/img/dummy/img_patricia.jpg",
-          title: "Patricia, 26",
-          text: "Private Party",
-          button: {
-            text: "Contact Us",
-            link: "/super-club/contact-us",
-          },
-        },
-        {
-          img: "/img/dummy/img_jesslyn.jpg",
-          title: "Jesslyn, 27",
-          text: "Bachelor Party",
-          button: {
-            text: "Contact Us",
-            link: "/super-club/contact-us",
-          },
-        },
-        {
-          img: "/img/dummy/img_kevin.jpg",
-          title: "Kevin, 24",
-          text: "Wedding",
-          button: {
-            text: "Contact Us",
-            link: "/super-club/contact-us",
-          },
-        },
-        {
-          img: "/img/dummy/img_michael.jpg",
-          title: "Michael, 34",
-          text: "Corporate Events",
-          button: {
-            text: "Contact Us",
-            link: "/super-club/contact-us",
-          },
-        },
-      ],
+      data,
+      // data: [
+      //   {
+      //     img: "/img/dummy/img_patricia.jpg",
+      //     title: "Patricia, 26",
+      //     text: "Private Party",
+      //     button: {
+      //       text: "Contact Us",
+      //       link: "/super-club/contact-us",
+      //     },
+      //   },
+      //   {
+      //     img: "/img/dummy/img_jesslyn.jpg",
+      //     title: "Jesslyn, 27",
+      //     text: "Bachelor Party",
+      //     button: {
+      //       text: "Contact Us",
+      //       link: "/super-club/contact-us",
+      //     },
+      //   },
+      //   {
+      //     img: "/img/dummy/img_kevin.jpg",
+      //     title: "Kevin, 24",
+      //     text: "Wedding",
+      //     button: {
+      //       text: "Contact Us",
+      //       link: "/super-club/contact-us",
+      //     },
+      //   },
+      //   {
+      //     img: "/img/dummy/img_michael.jpg",
+      //     title: "Michael, 34",
+      //     text: "Corporate Events",
+      //     button: {
+      //       text: "Contact Us",
+      //       link: "/super-club/contact-us",
+      //     },
+      //   },
+      // ],
     },
     section_name: "stories",
   }
