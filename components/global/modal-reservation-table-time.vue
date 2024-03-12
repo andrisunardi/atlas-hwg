@@ -94,12 +94,7 @@ const handleSelect = (selectedTime: any) => {
             >
               <div class="type-col-left">
                 <span class="label">{{ item.group.name }}</span>
-                <span v-if="item.group.created_at" class="time">
-                  ({{ moment(item.group.start_time).format("hh:mm A") }}
-                  -
-                  {{ moment(item.group.end_time).format("hh:mm A") }})
-                </span>
-                <span v-else class="time">
+                <span class="time">
                   ({{ convertTo12HourFormat(item.group.start_time) }} -
                   {{ convertTo12HourFormat(item.group.end_time) }})
                 </span>
