@@ -22,7 +22,6 @@ onMounted(async () => {
     <!-- <PagesPrivateEventsBanner :data="privateEventsBannerData()" /> -->
     <PagesPrivateEventsEvent :data="privateEventsEventsData()" />
     <PagesPrivateEventsWedding :data="privateEventsWeddingData()" />
-    {{ store.stories }}
     <PagesPrivateEventsStories
       :data="privateEventsStoriesData(store.stories)"
     />
