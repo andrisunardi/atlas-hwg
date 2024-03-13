@@ -66,6 +66,9 @@ onMounted(() => {
     isWarning.value = true
     openWarning()
   }
+
+  // update price
+  store.updatePrice()
 })
 </script>
 

@@ -1,3 +1,5 @@
+import moment from "moment-timezone"
+
 import {
   FormDisplay,
   NationalityDisplay,
@@ -300,6 +302,31 @@ export const useReservation = defineStore("reservation", {
     },
     setCurrency(item: string) {
       this.currency = item
+    },
+    async updatePrice() {
+      if (this.selectedSpot.id) {
+        const getSelectedTime = this.selectedTime
+
+        const getDate = this.selectedDate.date
+          ? moment(this.selectedDate.date).format("YYYY-MM-DD")
+          : moment().format("YYYY-MM-DD")
+
+        const getUpdatePrice = await this.getTableView(
+          this.selectedSpot.id,
+          getDate
+        )
+
+        const getSpecificPrice = getUpdatePrice.prices.find(
+          (x: any) => x.id === getSelectedTime.id
+        )
+
+        if (getSelectedTime.price !== getSpecificPrice.price) {
+          this.clickTime(getSpecificPrice)
+          useNuxtApp().$toast["warning"](
+            `<b>The price in your cart has been updated due to recent changes.</b>`
+          )
+        }
+      }
     },
   },
 })
