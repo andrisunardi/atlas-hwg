@@ -108,8 +108,6 @@ onMounted(async () => {
   dateTracker.value = false
 })
 // ==================== DEFINE LIFESYCLE ====================
-
-console.log("store", store)
 </script>
 
 <template>
