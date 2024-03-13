@@ -13,7 +13,7 @@ const [target, anim] = useScrollAnim()
 </script>
 
 <template>
-  <section class="sc-menu-list py-5" ref="target">
+  <section v-if="data?.list.length > 0" class="sc-menu-list py-5" ref="target">
     <div class="container">
       <small class="text-muted">MENU</small>
       <h2 :class="['section-title mb-5', anim(1)]">
@@ -41,8 +41,7 @@ const [target, anim] = useScrollAnim()
         >
           <UtilsTrackVisibility
             :callback="
-              () =>
-                dataLayer({ event: 'view_menus', content_title: item.title })
+              () => dataLayer({ event: 'view_menus', content_title: item.name })
             "
           >
             <AntiCard
@@ -51,15 +50,15 @@ const [target, anim] = useScrollAnim()
                 'menu-card text-uppercase mb-md-4',
                 anim(2 + i, 'revealBlockInUp'),
               ]"
-              :img="item.img"
+              :img="item.image_url"
               :img-ratio="data?.list?.length >= 3 ? 'r-4-3' : 'r-16-9'"
               img-overlay="10"
-              :title="item.title"
-              :text="item.text"
-              :link="item.url"
+              :title="item.name"
+              :text="item.description"
+              :link="item.link"
               @click="
                 () =>
-                  dataLayer({ event: 'click_menus', content_title: item.title })
+                  dataLayer({ event: 'click_menus', content_title: item.name })
               "
               target="_blank"
             />

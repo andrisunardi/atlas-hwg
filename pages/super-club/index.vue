@@ -17,10 +17,12 @@ definePageMeta({
 
 const _controller = useEvents()
 const _section = useSection()
+const _menu = useMenu()
 
 onMounted(() => {
   _section.getSection(NIGHT_CLUB_OUTLET_ID)
   _controller.getFeatured(NIGHT_CLUB_OUTLET_ID)
+  _menu.getMenuFeatured(NIGHT_CLUB_OUTLET_ID)
 })
 </script>
 
@@ -31,7 +33,7 @@ onMounted(() => {
     <PagesHomeUpcomingEvents :data="homeEventsData(_controller)" />
     <PagesHomeRsvp :data="homeRsvpData(_section)" theme="dark" />
     <!-- <PagesAboutMap :data="homeMapData()" /> -->
-    <PagesHomeMenu :data="homeMenuData()" />
+    <PagesHomeMenu :data="homeMenuData(_menu)" />
     <PagesHomeAccess :data="homeAccessData()" />
     <!-- <PagesHomeGallery :data="homeGalleryData()" /> -->
   </div>
