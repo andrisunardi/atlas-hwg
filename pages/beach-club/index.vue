@@ -6,7 +6,7 @@ import {
   homeEventsData,
   homeOffersData,
   homeRsvpData,
-  homeMapData,
+  // homeMapData,
   // homeGalleryData,
   homeAccessData,
   homeMenuData,
