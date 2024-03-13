@@ -1,0 +1,62 @@
+type MenuDisplay = {
+  id: number
+  name: string
+  description: string
+  image_url: string
+  link: string
+}
+
+export const useMenu = defineStore("menu", {
+  state: () => ({
+    menu: <MenuDisplay[]>[],
+    menuFeatured: <MenuDisplay[]>[],
+  }),
+  actions: {
+    async getMenuFeatured(outlet_id: number) {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/menu/promoted",
+          params: {
+            outlet_id,
+          },
+        })
+
+        this.menuFeatured = await data.map((item: MenuDisplay) => {
+          return {
+            id: item.id,
+            name: item.name,
+            description: item.description,
+            image_url: item.image_url,
+            link: item.link,
+          }
+        })
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
+    async getMenu(outlet_id: number) {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/menu",
+          params: {
+            outlet_id,
+          },
+        })
+
+        this.menu = await data.map((item: MenuDisplay) => {
+          return {
+            id: item.id,
+            name: item.name,
+            description: item.description,
+            image_url: item.image_url,
+            link: item.link,
+          }
+        })
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
+  },
+})

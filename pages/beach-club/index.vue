@@ -15,11 +15,13 @@ import {
 const _event = useEvents()
 const _section = useSection()
 const _offer = useOffers()
+const _menu = useMenu()
 
 onMounted(() => {
   _section.getSection(BEACH_CLUB_OUTLET_ID)
   _event.getFeatured(BEACH_CLUB_OUTLET_ID)
   _offer.getFeatured(BEACH_CLUB_OUTLET_ID)
+  _menu.getMenuFeatured(BEACH_CLUB_OUTLET_ID)
 })
 </script>
 <template>
@@ -30,7 +32,7 @@ onMounted(() => {
     <PagesHomeSpecialOffers :data="homeOffersData(_offer)" />
     <PagesHomeRsvp :data="homeRsvpData(_section)" />
     <!-- <PagesAboutMap :data="homeMapData()" /> -->
-    <PagesHomeMenu :data="homeMenuData()" />
+    <PagesHomeMenu :data="homeMenuData(_menu)" />
     <PagesHomeAccess :data="homeAccessData()" />
     <!-- <PagesHomeGallery :data="homeGalleryData()" /> -->
   </div>

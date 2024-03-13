@@ -14,14 +14,14 @@ const [target, anim] = useScrollAnim()
 const handledatalayer = (data: any) => {
   dataLayer({
     event: "view_menu",
-    content_title: data.title,
+    content_title: data.name,
   })
 }
 
 const clickCard = (data: any) => {
   dataLayer({
     event: "click_menu",
-    content_title: data.title,
+    content_title: data.name,
   })
 }
 </script>
@@ -59,12 +59,12 @@ const clickCard = (data: any) => {
                 'menu-card text-uppercase',
                 anim(2 + i, 'revealBlockInUp'),
               ]"
-              :img="item.img"
+              :img="item.image_url"
               :img-ratio="data?.list?.length >= 3 ? 'r-4-3' : 'r-16-9'"
               img-overlay="10"
-              :title="item.title"
-              :text="item.text"
-              :link="item.url"
+              :title="item.name"
+              :text="item.description"
+              :link="item.link"
               target="_blank"
               @click="() => clickCard(item)"
             />
