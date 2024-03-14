@@ -15,11 +15,13 @@ definePageMeta({
   layout: "dark",
 })
 
+const _home = useHome()
 const _controller = useEvents()
 const _section = useSection()
 const _menu = useMenu()
 
 onMounted(() => {
+  _home.getDayPass(NIGHT_CLUB_OUTLET_ID)
   _section.getSection(NIGHT_CLUB_OUTLET_ID)
   _controller.getFeatured(NIGHT_CLUB_OUTLET_ID)
   _menu.getMenuFeatured(NIGHT_CLUB_OUTLET_ID)
@@ -34,7 +36,7 @@ onMounted(() => {
     <PagesHomeRsvp :data="homeRsvpData(_section)" theme="dark" />
     <!-- <PagesAboutMap :data="homeMapData()" /> -->
     <PagesHomeMenu :data="homeMenuData(_menu)" />
-    <PagesHomeAccess :data="homeAccessData()" />
+    <PagesHomeAccess :data="homeAccessData(_home.dayPass)" />
     <!-- <PagesHomeGallery :data="homeGalleryData()" /> -->
   </div>
 </template>

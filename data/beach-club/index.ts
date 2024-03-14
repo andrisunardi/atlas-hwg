@@ -304,22 +304,23 @@ export const homeMenuData = (data: any) => {
   }
 }
 
-export const homeAccessData = () => {
+export const homeAccessData = (data: any) => {
   return {
-    background: "/img/home/access/img_home-access-banner.jpg",
-    label: "UNLIMITED ACCESS, NEVER ENDING FUN",
-    title1: "VISIT ANY TIME",
-    title2: "WITHOUT BOOKING",
+    background: data.banner_url, // "/img/home/access/img_home-access-banner.jpg",
+    label: data.sub_title, //"UNLIMITED ACCESS, NEVER ENDING FUN",
+    title1: data.title, // "VISIT ANY TIME",
+    title2: "", // "WITHOUT BOOKING",
     accessPrice: [
       {
-        label: "ONE DAY PASS",
-        text: "IDR150.000",
+        label: data.name_weekday, // "ONE DAY PASS",
+        text: data.price_weekday, // "IDR150.000",
+      },
+      {
+        label: data.name_weekend, // "ONE DAY PASS",
+        text: data.price_weekend, // "IDR150.000",
       },
     ],
-    notes: [
-      "Free entry for children under 120cm. Children are not allowed on the beach club area after 9 PM.",
-      "IDR 150.000 during low season (Jan-Mar 2024). Include selected welcome drink at Atlas Beach Club.",
-    ],
+    notes: data.description,
   }
 }
 

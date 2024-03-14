@@ -16,7 +16,7 @@ const { data } = defineProps({
       imgOverlay="10"
       :titleLine1="data.title1"
       :titleLine2="data.title2"
-      titleClassName="text-uppercase"
+      titleClassName="text-uppercase w-md-650px"
       text=""
       :label="data.label"
       labelClassName="cover-label"
@@ -30,13 +30,15 @@ const { data } = defineProps({
           class="col-content"
           :key="i"
         >
-          <h6 class="label">{{ item.label }}</h6>
-          <p class="price">{{ item.text }}</p>
+          <div v-if="item.label">
+            <h6 class="label">{{ item.label }}</h6>
+            <p class="price">IDR {{ formatPrice(item.text) }}</p>
+          </div>
         </div>
       </div>
 
-      <p v-for="(item, i) in data?.notes" class="notes" :key="i">
-        {{ item }}
+      <p v-if="data.notes" class="notes">
+        {{ data.notes }}
       </p>
     </AntiCover>
   </section>

@@ -141,8 +141,7 @@ export default <Layout[]>[
       {
         tableId: 2727, // LS MIDDLE
         coordinates: [
-          342, 470, 317, 615, 430, 615, 438, 555, 443, 536, 480, 535, 1662, 489,
-          1633, 420,
+          338, 465, 235, 1055, 404, 1036, 432, 715, 1840, 647, 1724, 407,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -225,19 +224,6 @@ export default <Layout[]>[
             status: TABLE_MAP_STATUS.Unknown,
             table: null,
           },
-        ],
-        // area: "LS MIDDLE",
-      },
-      {
-        tableId: 2751, // LS BOTTOM
-        coordinates: [
-          316, 636, 304, 766, 267, 986, 390, 980, 405, 873, 417, 762, 420, 730,
-          1846, 650, 1811, 573, 499, 627,
-        ],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-        tableList: <Map[]>[
           {
             tableId: 22998, // LS-10
             coordinates: [499, 627, 486, 710, 603, 705, 605, 623],
@@ -323,7 +309,7 @@ export default <Layout[]>[
             table: null,
           },
         ],
-        // area: "LS BOTTOM",
+        // area: "LS MIDDLE",
       },
     ],
     background: leftSection,
@@ -333,9 +319,9 @@ export default <Layout[]>[
     ratio: "0 0 1920 1080",
     maps: <Map[]>[
       {
-        tableId: 3022, // MVIP RIGHT
+        tableId: 3022, // MVIP
         coordinates: [
-          215, 350, 204, 403, 210, 430, 931, 379, 932, 355, 922, 304,
+          215, 350, 204, 403, 210, 430, 1612, 336, 1615, 309, 1588, 262,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -372,18 +358,6 @@ export default <Layout[]>[
             status: TABLE_MAP_STATUS.Unknown,
             table: null,
           },
-        ],
-      },
-      {
-        tableId: 2730, // MVIP LEFT
-        coordinates: [
-          923, 304, 933, 355, 932, 380, 1612, 336, 1615, 309, 1588, 262,
-        ],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-        // area: "MVIP LEFT",
-        tableList: <Map[]>[
           {
             tableId: 23046, // MVIP-5
             coordinates: [
@@ -424,10 +398,8 @@ export default <Layout[]>[
       },
       // MID DAYBED
       {
-        tableId: 2736, // MS FLOOR 3
-        coordinates: [
-          96, 578, 84, 720, 999, 659, 990, 598, 1036, 579, 1027, 521,
-        ],
+        tableId: 2736, // MS FLOOR
+        coordinates: [110, 588, 46, 935, 1927, 765, 1774, 467],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -543,19 +515,6 @@ export default <Layout[]>[
             status: TABLE_MAP_STATUS.Unknown,
             table: null,
           },
-        ],
-      },
-      {
-        tableId: 2799, // MS FLOOR 2
-        coordinates: [
-          1021, 597, 1018, 613, 1032, 657, 1664, 610, 1665, 586, 1647, 552,
-          1624, 534, 1625, 511, 1608, 478, 1097, 514, 1095, 537, 1108, 571,
-        ],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-        // area: "MS FLOOR 2",
-        tableList: <Map[]>[
           {
             tableId: 23637, // MS-7
             coordinates: [
@@ -646,20 +605,6 @@ export default <Layout[]>[
             status: TABLE_MAP_STATUS.Unknown,
             table: null,
           },
-        ],
-      },
-      {
-        tableId: 3019, // MS FLOOR 1
-        coordinates: [
-          1675, 548, 1671, 566, 1696, 606, 1772, 602, 1803, 597, 1877, 592,
-          1880, 569, 1858, 535, 1765, 524, 1769, 502, 1749, 469, 1673, 473,
-          1671, 491, 1695, 529,
-        ],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-        // area: "MS FLOOR 1",
-        tableList: [
           {
             tableId: 23430, // MS-11
             coordinates: [
@@ -687,18 +632,6 @@ export default <Layout[]>[
             status: TABLE_MAP_STATUS.Unknown,
             table: null,
           },
-        ],
-      },
-      {
-        tableId: 2739, // MS POOL
-        coordinates: [
-          128, 773, 100, 916, 1717, 777, 1686, 716, 1611, 707, 1586, 651,
-        ],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-        // area: "MS POOL",
-        tableList: <Map[]>[
           {
             tableId: 23151, // MS-29
             coordinates: [128, 773, 113, 836, 226, 829, 238, 767],
@@ -867,19 +800,6 @@ export default <Layout[]>[
             status: TABLE_MAP_STATUS.Unknown,
             table: null,
           },
-        ],
-      },
-      {
-        tableId: 2802, // MS POOL STAGE
-        coordinates: [
-          1599, 649, 1625, 698, 1703, 715, 1733, 775, 1840, 767, 1806, 707,
-          1846, 688, 1815, 633,
-        ],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-        // area: "MS POOL STAGE",
-        tableList: <Map[]>[
           {
             tableId: 23445, // MS-41
             coordinates: [1599, 649, 1625, 704, 1726, 698, 1699, 642],
@@ -996,14 +916,14 @@ export default <Layout[]>[
     ratio: "0 0 1920 1080",
     maps: <Map[]>[
       {
-        tableId: 2742, //RVIP 1
+        tableId: 2742, //RVIP A
         coordinates: [
-          327, 104, 278, 141, 279, 166, 649, 241, 691, 202, 691, 176,
+          327, 104, 278, 141, 279, 166, 1094, 336, 1129, 285, 1130, 263,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
-        // area: "RVIP 1",
+        // area: "RVIP A",
         tableList: [
           {
             tableId: 23232, // RVIP-1
@@ -1032,18 +952,6 @@ export default <Layout[]>[
             status: TABLE_MAP_STATUS.Unknown,
             table: null,
           },
-        ],
-      },
-      {
-        tableId: 3028, // RVIP 2
-        coordinates: [
-          725, 183, 685, 224, 685, 249, 1094, 336, 1129, 285, 1130, 263,
-        ],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-        // area: "RVIP 2",
-        tableList: [
           {
             tableId: 23241, // RVIP-4
             coordinates: [
@@ -1074,7 +982,7 @@ export default <Layout[]>[
         ],
       },
       {
-        tableId: 2907, // RVIP 3
+        tableId: 2907, // RVIP B
         coordinates: [1362, 308, 1336, 355, 1335, 382, 1794, 477, 1814, 396],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -1111,7 +1019,7 @@ export default <Layout[]>[
       // RIGHT DAYBEDS
       {
         tableId: 3025, // RS LAGOON 1
-        coordinates: [171, 308, 126, 343, 480, 427, 521, 386],
+        coordinates: [168, 306, -115, 556, 1663, 1020, 1748, 664],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -1145,16 +1053,6 @@ export default <Layout[]>[
             status: TABLE_MAP_STATUS.Unknown,
             table: null,
           },
-        ],
-      },
-      {
-        tableId: 2745, // RS LAGOON 2
-        coordinates: [597, 404, 556, 447, 957, 538, 990, 492],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-        // area: "RS LAGOON 2",
-        tableList: [
           {
             tableId: 23271, // RS-5
             coordinates: [597, 404, 556, 447, 639, 469, 679, 424],
@@ -1183,15 +1081,6 @@ export default <Layout[]>[
             status: TABLE_MAP_STATUS.Unknown,
             table: null,
           },
-        ],
-      },
-      {
-        tableId: 2904, // RS LAGOON 3
-        coordinates: [1269, 556, 1243, 605, 1714, 715, 1731, 659],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-        tableList: [
           {
             tableId: 23283, // RS-9
             coordinates: [1269, 556, 1243, 605, 1342, 630, 1368, 580],
@@ -1220,20 +1109,6 @@ export default <Layout[]>[
             status: TABLE_MAP_STATUS.Unknown,
             table: null,
           },
-        ],
-        // area: "RS LAGOON 3",
-      },
-      {
-        tableId: 2805, // RS POOL STAGE
-        coordinates: [
-          103, 539, 50, 586, 133, 612, 339, 666, 389, 613, 366, 591, 409, 544,
-          230, 496, 179, 542,
-        ],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-        // area: "RS POOL STAGE",
-        tableList: [
           {
             tableId: 24228, // RS-13
             coordinates: [230, 496, 179, 542, 260, 566, 311, 521],
@@ -1269,19 +1144,6 @@ export default <Layout[]>[
             status: TABLE_MAP_STATUS.Unknown,
             table: null,
           },
-        ],
-      },
-      {
-        tableId: 2754, // RS POOL
-        coordinates: [
-          426, 544, 379, 592, 404, 615, 357, 667, 1560, 980, 1582, 913, 1673,
-          917, 1691, 851,
-        ],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-        // area: "RS POOL",
-        tableList: [
           {
             tableId: 24222, // RS-15
             coordinates: [426, 544, 379, 592, 468, 618, 511, 566],

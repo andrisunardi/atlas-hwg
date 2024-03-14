@@ -48,7 +48,7 @@ export const useSection = defineStore("section", {
       const api = useApi()
       try {
         const { data } = await api.get({
-          url: "/api/v1/atlas-table/private-room?outlet_id=102",
+          url: "/api/v1/table/private-room?outlet_id=102",
         })
 
         return await data
