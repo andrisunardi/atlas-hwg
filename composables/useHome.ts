@@ -9,32 +9,22 @@ type HomeTableDisplay = {
 
 export const useHome = defineStore("home", {
   state: () => ({
-    section: <HomeTableDisplay[]>[],
+    dayPass: {},
   }),
   actions: {
-    async getSection() {
+    async getDayPass(outlet_id: number) {
       const api = useApi()
       try {
         const { data } = await api.get({
-          url: "/api/v1/table-category",
+          url: "/api/v1/table/general-admission",
           params: {
-            outlet_id: 76,
-            date: "2024-01-17",
+            outlet_id,
           },
         })
 
-        const limitedSection = data.slice(0, 4)
+        console.log("data", data)
 
-        this.section = await limitedSection.map((item: any) => {
-          return {
-            id: item.id,
-            title: item.name,
-            price: item.price,
-            capacity: item.capacity,
-            numberPeople: item.max_capacity,
-            img: item.image || "/img/home/rsvp/beach-club/vvip_vip-sofa.jpg",
-          }
-        })
+        this.dayPass = data
       } catch (error) {
         api.handleError(error)
       }

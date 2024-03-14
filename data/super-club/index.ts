@@ -154,26 +154,23 @@ export const homeMenuData = (data: any) => {
   }
 }
 
-export const homeAccessData = () => {
+export const homeAccessData = (data: any) => {
   return {
-    background: "/img/home/access/img_home-access-banner-super.jpg",
-    label: "JOIN THE EXCITEMENT",
-    title1: "BEAT ALONG WITH",
-    title2: "THE HEART OF THE NIGHT",
+    background: data.banner_url, // "/img/home/access/img_home-access-banner.jpg",
+    label: data.sub_title, //"UNLIMITED ACCESS, NEVER ENDING FUN",
+    title1: data.title, // "VISIT ANY TIME",
+    title2: "", // "WITHOUT BOOKING",
     accessPrice: [
       {
-        label: "SUNDAY TO THURSDAY",
-        text: "IDR200.000",
+        label: data.name_weekday, // "ONE DAY PASS",
+        text: data.price_weekday, // "IDR150.000",
       },
       {
-        label: "FRIDAY TO SATURDAY",
-        text: "IDR150.000",
+        label: data.name_weekend, // "ONE DAY PASS",
+        text: data.price_weekend, // "IDR150.000",
       },
     ],
-    notes: [
-      "General admission fee applies for men, which includes a redeemable voucher",
-      "for a selected drink at Atlas Super Club. Free entry for women.",
-    ],
+    notes: data.description,
   }
 }
 

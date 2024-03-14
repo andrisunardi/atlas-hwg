@@ -506,6 +506,7 @@
   .notes {
     margin-bottom: 0;
     font-size: 12px;
+    white-space: pre-wrap;
     @media (min-width: grid.$md) {
       font-size: 14px;
     }
