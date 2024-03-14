@@ -19,9 +19,8 @@ const { data, outlet_id } = defineProps({
 
 const _contact = useContact()
 
-// Submit handler
-
 const submitting = ref(false)
+const route = useRoute()
 
 const formData = reactive({
   name: "",
@@ -83,6 +82,29 @@ const submitForm = async () => {
     submitting.value = false
   }
 }
+
+onMounted(async () => {
+  await _contact.getSubject(outlet_id)
+})
+
+const listSubject = computed(() => [
+  ..._contact.subjectList.map((item: any) => ({
+    label: item.name,
+    code: item.id,
+  })),
+])
+
+watch(
+  () => listSubject.value,
+  (val) => {
+    const subject_contact_id = route.query.subject_contact_id
+    const get_subject = val.find(
+      (x: any) => x.code === parseInt(subject_contact_id)
+    )
+
+    if (get_subject) formData.subject = get_subject
+  }
+)
 </script>
 <template>
   <section class="sc-contactus-header pb-main">
@@ -184,7 +206,7 @@ const submitForm = async () => {
                 <div class="input-wrapper">
                   <vSelect
                     v-model="formData.subject"
-                    :options="data.subjectList"
+                    :options="listSubject"
                     id="subject"
                     name="subject"
                     placeholder="Subject"
