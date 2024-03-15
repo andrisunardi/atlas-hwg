@@ -32,7 +32,12 @@ const { data } = defineProps({
         >
           <div v-if="item.label">
             <h6 class="label">{{ item.label }}</h6>
-            <p class="price">IDR {{ formatPrice(item.text) }}</p>
+
+            <p class="price">
+              {{
+                item.text > 0 ? `IDR ${formatPrice(item.text)}` : "FREE ENTRY"
+              }}
+            </p>
           </div>
         </div>
       </div>
