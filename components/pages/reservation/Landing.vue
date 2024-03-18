@@ -26,6 +26,7 @@ const currentForm = store.formData
 const formData = ref({
   name: currentForm.name || "",
   mobileNumber: currentForm.mobileNumber || "",
+  date: currentForm.date || "",
   email: currentForm.email || "",
   nationality: currentForm.nationality || "",
   message: currentForm.message || "",
@@ -34,6 +35,7 @@ const formData = ref({
 const rules = {
   name: { required, minLength: minLength(6) },
   mobileNumber: { required, minLength: minLength(10) },
+  date: { required },
   email: { required, email },
   nationality: { required },
   message: { maxLength: maxLength(300) },

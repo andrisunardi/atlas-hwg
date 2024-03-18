@@ -26,15 +26,15 @@ const formData = reactive({
   name: "",
   mobileNumber: "",
   email: "",
-  subject: "",
+  hotel: "",
   message: "",
 })
 
 const rules = {
   name: { required },
   mobileNumber: { required },
-  email: { required, email },
-  subject: { required },
+  email: { required },
+  hotel: { required },
   message: { required, maxLength: maxLength(1000) },
 }
 
@@ -73,7 +73,7 @@ const submitForm = async () => {
       formData.name = ""
       formData.mobileNumber = ""
       formData.email = ""
-      formData.subject = ""
+      formData.hoel = ""
       formData.message = ""
 
       v$.value.$reset()
@@ -82,29 +82,6 @@ const submitForm = async () => {
     submitting.value = false
   }
 }
-
-onMounted(async () => {
-  await _contact.getSubject(outlet_id)
-})
-
-const listSubject = computed(() => [
-  ..._contact.subjectList.map((item: any) => ({
-    label: item.name,
-    code: item.id,
-  })),
-])
-
-watch(
-  () => listSubject.value,
-  (val) => {
-    const subject_contact_id = route.query.subject_contact_id
-    const get_subject = val.find(
-      (x: any) => x.code === parseInt(subject_contact_id)
-    )
-
-    if (get_subject) formData.subject = get_subject
-  }
-)
 </script>
 <template>
   <section class="sc-contactus-header pb-main">
@@ -204,19 +181,23 @@ watch(
               </div>
               <div class="col-lg-12">
                 <div class="input-wrapper">
-                  <vSelect
-                    v-model="formData.subject"
-                    :options="listSubject"
-                    id="subject"
-                    name="subject"
-                    placeholder="Subject"
-                    :searchable="false"
-                    :clearable="false"
-                    :class="{ error: v$.subject.$errors.length }"
+                  <img
+                    src="/img/offers/icon/hotel.svg"
+                    class="img-fluid input-icon"
+                    alt="hotel"
+                  />
+                  <input
+                    v-model="formData.hotel"
+                    type="text"
+                    id="hotel"
+                    name="hotel"
+                    placeholder="Hotel"
+                    class="input-padding"
+                    :class="{ error: v$.hotel.$errors.length }"
                   />
                   <div
                     class="input-errors"
-                    v-for="error of v$.subject.$errors"
+                    v-for="error of v$.hotel.$errors"
                     :key="error.$uid"
                   >
                     <span class="font-size-12px text-danger">
