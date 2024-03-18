@@ -160,7 +160,10 @@ export default <Layout[]>[
       },
       {
         tableId: 3744, // VIP 2, 5
-        coordinates: [168, 623, 234, 623, 234, 692, 168, 693],
+        coordinates: [
+          163, 625, 204, 728, 287, 766, 314, 767, 396, 728, 436, 624, 379, 624,
+          355, 685, 300, 708, 246, 685, 226, 625,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
