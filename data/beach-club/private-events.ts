@@ -126,7 +126,6 @@ export const privateEventsWeddingData = () => {
 }
 
 export const privateEventsStoriesData = (data: any) => {
-  console.log("data", data)
   return {
     section_component: "SectionGeneral",
     type: "four-column-default",

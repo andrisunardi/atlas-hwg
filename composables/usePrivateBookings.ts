@@ -1,6 +1,7 @@
 type StoriesDisplay = {
   id: number
   title: string
+  username: string
   text: string
   img: string
   age: number
@@ -20,12 +21,15 @@ export const usePrivateBookings = defineStore("privateBookings", {
           params: { outlet_id },
         })
 
+        console.log("data stories", data)
         this.stories = await data.map((item: any) => {
           return {
             id: item.id,
             title: item.name,
+            username: item.username,
             img: item.image_url,
             text: item.description,
+            link: item.link,
             age: item.age,
             category: item.category.name,
           }
