@@ -1,0 +1,250 @@
+<script setup lang="ts">
+import vSelect from "vue-select"
+import { VueTelInput } from "vue-tel-input"
+
+import { useVuelidate } from "@vuelidate/core"
+import { required, email, maxLength } from "@vuelidate/validators"
+import { countWords, dataLayer } from "@/utils/Utils"
+
+const { data, outlet_id } = defineProps({
+  data: {
+    type: Object,
+    required: true,
+  },
+  outlet_id: {
+    type: Number,
+    required: true,
+  },
+})
+
+const _contact = useContact()
+
+const submitting = ref(false)
+const route = useRoute()
+
+const formData = reactive({
+  name: "",
+  mobileNumber: "",
+  email: "",
+  hotel: "",
+  message: "",
+})
+
+const rules = {
+  name: { required },
+  mobileNumber: { required },
+  email: { required },
+  hotel: { required },
+  message: { required, maxLength: maxLength(1000) },
+}
+
+const v$ = useVuelidate(rules, formData)
+
+const submitForm = async () => {
+  try {
+    submitting.value = true
+    v$.value.$touch() // Trigger validation
+
+    if (v$.value.$pending || v$.value.$error) {
+      // If there are pending validations or errors, don't submit the form
+      return
+    }
+
+    const postData = {
+      outlet_id: outlet_id,
+      name: formData.name,
+      phone: formData.mobileNumber,
+      email: formData.email,
+      contact_subject_id: formData?.subject?.code,
+      message: formData.message,
+    }
+
+    const submitForm = await _contact.handleSubmit(postData)
+    // Your form submission logic here
+
+    if (submitForm.status === 200) {
+      useNuxtApp().$toast["success"](
+        `<b>MESSAGE SENT!</b>\n${submitForm.message}`
+      )
+      dataLayer({
+        event: "contact_us_submit",
+      })
+
+      formData.name = ""
+      formData.mobileNumber = ""
+      formData.email = ""
+      formData.hoel = ""
+      formData.message = ""
+
+      v$.value.$reset()
+    }
+  } finally {
+    submitting.value = false
+  }
+}
+</script>
+<template>
+  <section class="sc-contactus-header pb-main">
+    <div class="container">
+      <AntiBreadcrumb class="pb-3" path="/contact-us" />
+      <div class="row">
+        <div class="col-lg-5">
+          <h1 class="contact-title">{{ data.title }}</h1>
+          <p class="mb-0">
+            {{ data.text }}
+          </p>
+          <div class="row row-contact">
+            <div
+              v-for="(item, i) in data.contactList"
+              class="col-lg-6"
+              :key="i"
+            >
+              <label>{{ item.label }}</label>
+              <div>
+                <a
+                  :href="item.url"
+                  target="_blank"
+                  class="btn-link contact-link"
+                >
+                  {{ item.text }}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="offset-lg-1 col-lg-6">
+          <form :class="['form']" @submit.prevent="submitForm">
+            <div class="form-row">
+              <div class="col-12">
+                <div class="input-wrapper">
+                  <input
+                    v-model="formData.name"
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Name"
+                    :class="{ error: v$.name.$errors.length }"
+                  />
+                  <div
+                    class="input-errors"
+                    v-for="error of v$.name.$errors"
+                    :key="error.$uid"
+                  >
+                    <span class="font-size-12px text-danger">
+                      {{ error.$message }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="input-wrapper">
+                  <VueTelInput
+                    v-model="formData.mobileNumber"
+                    :inputOptions="{
+                      placeholder: 'Mobile Number',
+                      showDialCode: true,
+                    }"
+                    :class="{ error: v$.mobileNumber.$errors.length }"
+                    mode="international"
+                  />
+                  <div
+                    class="input-errors"
+                    v-for="error of v$.mobileNumber.$errors"
+                    :key="error.$uid"
+                  >
+                    <span class="font-size-12px text-danger">
+                      {{ error.$message }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="input-wrapper">
+                  <input
+                    v-model="formData.email"
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Email"
+                    :class="{ error: v$.email.$errors.length }"
+                  />
+                  <div
+                    class="input-errors"
+                    v-for="error of v$.email.$errors"
+                    :key="error.$uid"
+                  >
+                    <span class="font-size-12px text-danger">
+                      {{ error.$message }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-12">
+                <div class="input-wrapper">
+                  <img
+                    src="/img/offers/icon/hotel.svg"
+                    class="img-fluid input-icon"
+                    alt="hotel"
+                  />
+                  <input
+                    v-model="formData.hotel"
+                    type="text"
+                    id="hotel"
+                    name="hotel"
+                    placeholder="Hotel"
+                    class="input-padding"
+                    :class="{ error: v$.hotel.$errors.length }"
+                  />
+                  <div
+                    class="input-errors"
+                    v-for="error of v$.hotel.$errors"
+                    :key="error.$uid"
+                  >
+                    <span class="font-size-12px text-danger">
+                      {{ error.$message }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-12">
+                <div class="input-wrapper">
+                  <textarea
+                    v-model="formData.message"
+                    type="textarea"
+                    id="message"
+                    name="message"
+                    placeholder="Message (e.g. I want to know the rate for private event)"
+                    rows="5"
+                    :class="{ error: v$.message.$errors.length }"
+                  />
+                  <div
+                    class="input-errors"
+                    v-for="error of v$.message.$errors"
+                    :key="error.$uid"
+                  >
+                    <span class="font-size-12px text-danger">
+                      {{ error.$message }}
+                    </span>
+                  </div>
+                  <span class="font-size-12px">
+                    Total characters: {{ formData.message.length }}
+                  </span>
+                </div>
+              </div>
+              <div class="col-lg-12">
+                <AntiButton
+                  variant="primary"
+                  className="float-right"
+                  type="submit"
+                  :disabled="submitting"
+                >
+                  Send Message
+                </AntiButton>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>

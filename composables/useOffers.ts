@@ -11,7 +11,7 @@ type OfferDisplay = {
   id: number
   title: string
   img: string
-  link: string
+  url: string
   content: OfferContent
 }
 
@@ -54,7 +54,7 @@ export const useOffers = defineStore("offers", {
           id: item.id,
           title: item.title,
           img: item.image_url,
-          link: item.link,
+          url: item.link,
           content: {
             description: item.description,
             tnc: item.terms_and_conditions,

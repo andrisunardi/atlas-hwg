@@ -50,3 +50,22 @@ export const hotelListData = (data: any) => {
     // ],
   }
 }
+
+export const hotelcontactUsData = () => {
+  return {
+    title: "LUXURY BOOKING",
+    text: "Provide your booking details &  expect to hear from us soon to make your experience extraordinary.",
+    contactList: [
+      {
+        label: "Hotline",
+        text: "+62 361 3007 222",
+        url: "tel:+623613007222",
+      },
+      {
+        label: "Email",
+        text: "cs@atlasbeachfest.com",
+        url: "mailto:cs@atlasbeachfest.com",
+      },
+    ],
+  }
+}

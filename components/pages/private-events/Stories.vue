@@ -36,9 +36,7 @@ const [trigger, anim] = useScrollAnim()
                 alt="quation"
               />
               <p>
-                The most hype party I ever had! Atlas helped me so much to
-                create the best party for my family private party. The food and
-                service are all so satisfying!
+                {{ item.text }}
               </p>
             </div>
           </AntiCard>

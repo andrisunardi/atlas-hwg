@@ -38,7 +38,7 @@ const { open, close } = useModal({
       tnc: selectedData?.value?.tnc,
       button: {
         label: "Book Now",
-        link: "/beach-club/contact-us",
+        link: selectedData?.value?.link || "/beach-club/contact-us",
       },
       onConfirm() {
         close()
@@ -53,22 +53,19 @@ const clickCard = (data: any) => {
     content_title: data.title,
   })
 
-  if (data.link) {
-    window.location.href = data.link
-  } else {
-    const dataModal = {
-      img: data.img,
-      title: data.title,
-      date: data.content.date,
-      place: data.content.place,
-      price: data.content.price,
-      numberPeople: data.content.numberPeople,
-      description: data.content.description,
-      tnc: data.content.tnc,
-    }
-    selectedData.value = dataModal
-    open()
+  const dataModal = {
+    img: data.img,
+    title: data.title,
+    date: data.content.date,
+    place: data.content.place,
+    price: data.content.price,
+    numberPeople: data.content.numberPeople,
+    description: data.content.description,
+    tnc: data.content.tnc,
+    link: data.link,
   }
+  selectedData.value = dataModal
+  open()
 }
 
 const handleDatalayer = (data: any) => {

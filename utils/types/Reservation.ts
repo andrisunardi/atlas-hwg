@@ -53,6 +53,7 @@ export type TableSection = {
 export type FormDisplay = {
   name: string
   mobileNumber: string
+  date: string
   email: string
   nationality: any
   message: string

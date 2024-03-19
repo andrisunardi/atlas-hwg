@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import "@vuepic/vue-datepicker/dist/main.css"
+
 import vSelect from "vue-select"
 import { VueTelInput } from "vue-tel-input"
+import Datepicker from "@vuepic/vue-datepicker"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { dataLayer } from "@/utils/Utils"
@@ -77,6 +80,28 @@ const [target, anim] = useScrollAnim("fadeInUp")
             <div
               class="input-errors"
               v-for="error of validate.mobileNumber.$errors"
+              :key="error.$uid"
+            >
+              <span class="font-size-12px text-danger">
+                {{ error.$message }}
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <div
+            class="input-wrapper"
+            @click="handleFieldDataLayer('dateOfBirth', 'Date Picker')"
+          >
+            <Datepicker
+              v-model="formData.date"
+              placeholder="Date of Birth (dd-mm-yyyy)"
+              format="dd-mm-yyyy"
+              :max-date="new Date()"
+            />
+            <div
+              class="input-errors"
+              v-for="error of validate.date.$errors"
               :key="error.$uid"
             >
               <span class="font-size-12px text-danger">

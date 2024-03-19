@@ -88,6 +88,7 @@ const handleSubmit = async () => {
       // table_ids: store.selectedSpot.id
       //   ? [store.selectedSpot.id]
       //   : [getRandomTable?.tableId],
+      date_of_birth: moment(store.formData.date).format("YYYY-MM-DD"),
       package_id: store.selectedPackage.id || null,
       name: store.formData.name,
       phone: store.formData.mobileNumber,
@@ -373,6 +374,9 @@ const handleSubmit = async () => {
 
             <p class="mb-1 font-weight-bold">{{ store.formData.name }}</p>
             <p class="mb-0">{{ store.formData.mobileNumber }}</p>
+            <p class="mb-0">
+              {{ moment(store.formData.date).format("DD MMMM YYYY") }}
+            </p>
             <p class="mb-0">{{ store.formData.email }}</p>
             <p>{{ store?.formData?.nationality?.label }}</p>
             <p v-if="store.formData.message">
