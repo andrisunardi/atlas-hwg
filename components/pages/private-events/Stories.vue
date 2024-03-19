@@ -22,8 +22,8 @@ const [trigger, anim] = useScrollAnim()
             v-bind="item"
             :id="`stories__grid-image-column__item-${i}`"
             imgRatio="r-9-16 r-lg-2-3"
-            :title="`${item.title}, ${item.age}`"
-            :text="item.category"
+            :title="item.title"
+            text=""
             variant="overlay"
             :class="`grid-image-column__item mb-3 ${
               item?.className || ''
@@ -39,6 +39,14 @@ const [trigger, anim] = useScrollAnim()
                 {{ item.text }}
               </p>
             </div>
+            <AntiButton
+              variant="link"
+              className="position-relative"
+              :link="item.link"
+              target="_blank"
+            >
+              <p class="card-text mb-0">{{ item.username }}</p>
+            </AntiButton>
           </AntiCard>
         </div>
       </div>
