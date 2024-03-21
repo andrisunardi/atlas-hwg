@@ -4,8 +4,7 @@ type StoriesDisplay = {
   username: string
   text: string
   img: string
-  age: number
-  category: string
+  url: string
 }
 
 export const usePrivateBookings = defineStore("privateBookings", {
@@ -29,9 +28,7 @@ export const usePrivateBookings = defineStore("privateBookings", {
             username: item.username,
             img: item.image_url,
             text: item.description,
-            link: item.link,
-            age: item.age,
-            category: item.category.name,
+            url: item.link,
           }
         })
       } catch (error) {

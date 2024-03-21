@@ -42,7 +42,7 @@ const [trigger, anim] = useScrollAnim()
             <AntiButton
               variant="link"
               className="position-relative"
-              :link="item.link"
+              :link="item.url"
               target="_blank"
             >
               <p class="card-text mb-0">{{ item.username }}</p>
