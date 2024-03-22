@@ -20,7 +20,38 @@ const changeHeight = () => {
   document.documentElement.style.setProperty("--vh", `${vh}px`)
 }
 
+const qiscusScript = () => {
+  const s = document.createElement("script")
+  s.type = "text/javascript"
+  s.src =
+    "https://s3-ap-southeast-1.amazonaws.com/qiscus-sdk/public/qismo/qismo-v4.js"
+  s.async = true
+  s.onload = s.onreadystatechange = () => {
+    // Initialize Qismo inside the onload event
+    new Qismo("inipp-07ehbiiz8ocampv", {
+      options: {
+        channel_id: 128790,
+        extra_fields: [],
+      },
+    })
+  }
+
+  const t = document.getElementsByTagName("script")[0]
+  t.parentNode.insertBefore(s, t)
+}
+
+const megatixScript = () => {
+  let tagscript = document.createElement("script")
+  tagscript.setAttribute("src", "https://megatix.co.id/js/widgets/megatix.js")
+  tagscript.setAttribute("defer", true)
+  tagscript.setAttribute("async", true)
+  document.head.appendChild(tagscript)
+}
+
 onMounted(() => {
+  megatixScript()
+  qiscusScript()
+
   changeHeight()
   window.addEventListener("resize", changeHeight)
 })
