@@ -506,13 +506,20 @@ p,
 .btn-whatsapp {
   z-index: 10;
   position: fixed !important;
-  right: 0;
   bottom: -7.5rem;
   // padding: 1.25rem;
+  right: 4rem;
   transition: all 0.5s ease-in-out;
-  &.show {
-    bottom: 0;
+  @media (min-width: grid.$sm) {
+    right: 10rem;
   }
+  &.show {
+    bottom: 0.5rem;
+  }
+}
+
+.qcw-trigger-btn.svelte-1xkyjie.svelte-1xkyjie {
+  right: 15px !important;
 }
 
 .landing-page {
