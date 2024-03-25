@@ -8,7 +8,7 @@ definePageMeta({
 <template>
   <div>
     <AntiSeo title="Contact Us | Atlas Beach Fest" />
-    <PagesContactusHeader
+    <PagesHotelpartnersHotelForm
       :data="hotelcontactUsData()"
       :outlet_id="BEACH_CLUB_OUTLET_ID"
     />

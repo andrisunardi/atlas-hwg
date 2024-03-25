@@ -7,13 +7,38 @@ type HotelDisplay = {
   inclusions: any
   benefits: any
   max_capacity: number
+  type_text: string
+  type: number
+}
+
+type HotelForm = {
+  name: string
+  hotel_id: number
+  type: number
+  package: string
+}
+
+interface SubmitData {
+  hotel_id: number
+  type: number
+  name: string
+  phone: string
+  email: string
+  package: string
+  arrival_date: string
+  pax: number
+  notes: string
 }
 
 export const useHotel = defineStore("hotel", {
   state: () => ({
     hotels: <HotelDisplay[]>[],
     selectedHotel: <HotelDisplay>{},
+    formHotel: <HotelForm>{},
   }),
+  persist: {
+    storage: persistedState.localStorage,
+  },
   actions: {
     async getHotel() {
       const api = useApi()
@@ -32,14 +57,49 @@ export const useHotel = defineStore("hotel", {
             inclusions: item.inclusions,
             benefits: item.benefits,
             max_capacity: item.max_capacity,
+            type_text: item.type_text,
+            type: item.type,
           }
         })
       } catch (error) {
         api.handleError(error)
       }
     },
+    async handleSubmit(postData: SubmitData) {
+      const api = useApi()
+      try {
+        const { data } = await api.post({
+          url: "/api/v1/hotel/inquiry",
+          params: postData,
+        })
+
+        return data
+      } catch (error: any) {
+        const { name, phone, email, arrival_date } = error.response.data
+
+        const listError = [
+          ...(name || []),
+          ...(phone || []),
+          ...(email || []),
+          ...(arrival_date || []),
+        ]
+
+        useNuxtApp().$toast["error"](
+          `<b>OOPS! SOMETHING WENT WRONG.</b>\n${listError[0]}`
+        )
+        api.handleError(error)
+      }
+    },
     clickHotel(item: any) {
       this.selectedHotel = item
+    },
+    clickForm() {
+      this.formHotel = {
+        name: this.selectedHotel.title,
+        type: this.selectedHotel.type,
+        package: this.selectedHotel.type_text,
+        hotel_id: this.selectedHotel.id,
+      }
     },
   },
 })
