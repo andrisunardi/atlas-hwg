@@ -1,6 +1,10 @@
 <script setup lang="ts">
+import "@vuepic/vue-datepicker/dist/main.css"
+
 import vSelect from "vue-select"
 import { VueTelInput } from "vue-tel-input"
+import Datepicker from "@vuepic/vue-datepicker"
+import moment from "moment-timezone"
 
 import { useVuelidate } from "@vuelidate/core"
 import { required, email, maxLength } from "@vuelidate/validators"
@@ -18,23 +22,28 @@ const { data, outlet_id } = defineProps({
 })
 
 const _contact = useContact()
+const _hotel = useHotel()
 
 const submitting = ref(false)
-const route = useRoute()
+const renderMenu = ref(false)
 
-const formData = reactive({
+const formData = ref({
   name: "",
   mobileNumber: "",
+  date: "",
   email: "",
-  hotel: "",
+  hotel: _hotel.formHotel.name || "",
+  guest: "",
   message: "",
 })
 
 const rules = {
   name: { required },
   mobileNumber: { required },
+  date: { required },
   email: { required },
   hotel: { required },
+  guest: { required },
   message: { required, maxLength: maxLength(1000) },
 }
 
@@ -50,16 +59,21 @@ const submitForm = async () => {
       return
     }
 
+    console.log("formData.value.date", formData.value.date)
+
     const postData = {
-      outlet_id: outlet_id,
-      name: formData.name,
-      phone: formData.mobileNumber,
-      email: formData.email,
-      contact_subject_id: formData?.subject?.code,
-      message: formData.message,
+      hotel_id: _hotel.formHotel.hotel_id,
+      type: _hotel.formHotel.type,
+      name: formData.value.name,
+      phone: formData.value.mobileNumber,
+      email: formData.value.email,
+      package: _hotel.formHotel.package,
+      arrival_date: moment(formData.value.date).format("YYYY-MM-DD"),
+      pax: parseInt(formData.value.guest),
+      notes: formData.value.message,
     }
 
-    const submitForm = await _contact.handleSubmit(postData)
+    const submitForm = await _hotel.handleSubmit(postData)
     // Your form submission logic here
 
     if (submitForm.status === 200) {
@@ -70,11 +84,12 @@ const submitForm = async () => {
         event: "contact_us_submit",
       })
 
-      formData.name = ""
-      formData.mobileNumber = ""
-      formData.email = ""
-      formData.hoel = ""
-      formData.message = ""
+      formData.value.name = ""
+      formData.value.mobileNumber = ""
+      formData.value.email = ""
+      formData.value.message = ""
+      formData.value.guest = ""
+      formData.value.date = ""
 
       v$.value.$reset()
     }
@@ -82,9 +97,13 @@ const submitForm = async () => {
     submitting.value = false
   }
 }
+
+onMounted(async () => {
+  renderMenu.value = true
+})
 </script>
 <template>
-  <section class="sc-contactus-header pb-main">
+  <section v-if="renderMenu" class="sc-contactus-header pb-main">
     <div class="container">
       <AntiBreadcrumb class="pb-3" path="/contact-us" />
       <div class="row">
@@ -193,11 +212,64 @@ const submitForm = async () => {
                     name="hotel"
                     placeholder="Hotel"
                     class="input-padding"
+                    :disabled="true"
                     :class="{ error: v$.hotel.$errors.length }"
                   />
                   <div
                     class="input-errors"
                     v-for="error of v$.hotel.$errors"
+                    :key="error.$uid"
+                  >
+                    <span class="font-size-12px text-danger">
+                      {{ error.$message }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="input-wrapper">
+                  <Datepicker
+                    v-model="formData.date"
+                    placeholder="Arrival Date"
+                    input-class-name="input-padding"
+                    format="dd-MM-yyyy"
+                    :min-date="new Date()"
+                  />
+                  <div
+                    class="input-errors"
+                    v-for="error of v$.date.$errors"
+                    :key="error.$uid"
+                  >
+                    <span class="font-size-12px text-danger">
+                      {{ error.$message }}
+                    </span>
+                  </div>
+                  <img
+                    src="/img/offers/icon/calendar.svg"
+                    class="img-fluid input-icon"
+                    alt="calendar"
+                  />
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="input-wrapper">
+                  <img
+                    src="/img/offers/icon/people.svg"
+                    class="img-fluid input-icon"
+                    alt="people"
+                  />
+                  <input
+                    v-model="formData.guest"
+                    type="number"
+                    id="guest"
+                    name="guest"
+                    placeholder="Total Guest"
+                    class="input-padding"
+                    :class="{ error: v$.guest.$errors.length }"
+                  />
+                  <div
+                    class="input-errors"
+                    v-for="error of v$.guest.$errors"
                     :key="error.$uid"
                   >
                     <span class="font-size-12px text-danger">
