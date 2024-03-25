@@ -78,7 +78,7 @@ p,
 .bd-landing {
   #qismo-widget,
   #qcw-welcome-iframe {
-    display: none;
+    display: none !important;
   }
 }
 
@@ -721,7 +721,7 @@ p,
   &.reservation {
     #qismo-widget,
     #qcw-welcome-iframe {
-      display: none;
+      display: none !important;
     }
   }
 }

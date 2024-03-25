@@ -326,7 +326,7 @@
   background-color: var(--gray-20);
   #qismo-widget,
   #qcw-welcome-iframe {
-    display: none;
+    display: none !important;
   }
 }
 
