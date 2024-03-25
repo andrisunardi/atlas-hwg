@@ -47,7 +47,7 @@ const { open: openWarning, close: closeWarning } = useModal({
 
 useHead({
   bodyAttrs: {
-    class: `bd-dark`,
+    class: `bd-dark reservation`,
   },
 })
 onMounted(() => {

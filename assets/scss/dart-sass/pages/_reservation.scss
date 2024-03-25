@@ -324,6 +324,9 @@
 
 .bd-reservation {
   background-color: var(--gray-20);
+  #qismo-widget {
+    display: none;
+  }
 }
 
 .reservation-step {

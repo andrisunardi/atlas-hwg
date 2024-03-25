@@ -7,7 +7,7 @@ const emit = defineEmits<{
   (e: "confirm"): void
 }>()
 
-const { selectedHotel } = useHotel()
+const { selectedHotel, clickForm } = useHotel()
 
 const switchTab = ref({ type: "inclusions", list: selectedHotel.inclusions })
 
@@ -29,6 +29,7 @@ const dataLayer = () => {
 const handleRouter = (url: string) => {
   emit("confirm")
   dataLayer()
+  clickForm()
   router.push(url)
 }
 </script>
@@ -124,7 +125,9 @@ const handleRouter = (url: string) => {
               <AntiButton
                 variant="primary"
                 class="btn-block mb-3"
-                @click="handleRouter('/beach-club/contact-us')"
+                @click="
+                  handleRouter('/beach-club/offers/hotel-partners/contact-us')
+                "
               >
                 Book Now
               </AntiButton>
