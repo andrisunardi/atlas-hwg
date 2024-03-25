@@ -75,6 +75,12 @@ p,
   min-height: calc(100vh - 126px);
 }
 
+.bd-landing {
+  #qismo-widget {
+    display: none;
+  }
+}
+
 .hwg-social {
   list-style: none;
   padding-left: 0;
@@ -709,6 +715,11 @@ p,
           color: var(--white);
         }
       }
+    }
+  }
+  &.reservation {
+    #qismo-widget {
+      display: none;
     }
   }
 }
