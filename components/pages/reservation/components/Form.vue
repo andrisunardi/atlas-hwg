@@ -29,7 +29,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
 </script>
 
 <template>
-  <div v-if="formData" class="form-body mb-4" ref="target">
+  <div v-if="formData" class="form-body" ref="target">
     <div class="mb-4">
       <h2 :class="['title-secondary mb-0', anim(7)]">FILL IN YOUR DETAILS</h2>
       <p :class="['title-secondary', anim(8)]">
@@ -96,7 +96,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
             <Datepicker
               v-model="formData.date"
               placeholder="Date of Birth (dd-mm-yyyy)"
-              format="dd-mm-yyyy"
+              format="dd-MM-yyyy"
               :max-date="new Date()"
             />
             <div
