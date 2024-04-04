@@ -4,7 +4,6 @@ import { Event } from "models/Event"
 export type EventDisplay = {
   id: number
   img: string
-  image_url: string
   title: string
   date: Moment
   label: string

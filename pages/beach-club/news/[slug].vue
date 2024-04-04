@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NewsOthersData } from "@/data/beach-club/news-detail"
+// import { NewsOthersData } from "@/data/beach-club/news-detail"
 
 definePageMeta({
   layout: "default-alt",
