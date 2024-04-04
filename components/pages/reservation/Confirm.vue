@@ -342,6 +342,11 @@ onMounted(() => {
                     }}
                   </h4>
                 </div>
+                <div v-if="selectedDate?.event" class="credit-info">
+                  <i class="air ai-info-circle mr-1" />
+                  {{ selectedDate?.event?.credit || 100 }}% of your payment will
+                  be included as credits for your purchases during the event
+                </div>
                 <!-- <div class="additional-info mb-3">
                       <div class="info-wrapper">
                         <i class="air ai-info-circle" />

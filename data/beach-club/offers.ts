@@ -9,13 +9,13 @@ export const offersBannerData = () => {
       data: [
         {
           breadcrumb: "/offers",
-          img: "/img/offers/img_offers-cover.jpg",
+          img: "/img/offers/img_offers-cover-super-club.png",
           label: "",
           variant: "basic",
           title: "TASTEBUDS, TIME TO FEAST",
-          titleLine1: "TASTEBUDS,",
-          titleLine2: "TIME TO FEAST",
-          text: "HAPPY HOURS EVERYDAY AT 10AM - 5PM",
+          titleLine1: "INDULGE IN…",
+          titleLine2: "",
+          text: "Happy Hours Everyday at 8-11 PM",
           imgOverlay: 20,
           buttons: [
             {

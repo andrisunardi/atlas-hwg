@@ -39,6 +39,7 @@ export const useEvents = defineStore("events", {
             general_admission_url: item.generalAdmissionUrl,
             spotify: item.spotify,
             youtube: item.youtube,
+            credit: item.credit,
             className: "hover-anim cursor-pointer",
           }
         })
@@ -53,6 +54,7 @@ export const useEvents = defineStore("events", {
           url: "/api/v1/event",
           params: { outlet_id },
         })
+
         const events: Event[] = data.map((item: any) => Event.fromJson(item))
 
         this.events = events.map((item: any) => {
@@ -72,6 +74,7 @@ export const useEvents = defineStore("events", {
             spotify: item.spotify,
             general_admission_url: item.generalAdmissionUrl,
             youtube: item.youtube,
+            credit: item.credit,
             className: "hover-anim cursor-pointer",
           }
         })
@@ -103,6 +106,7 @@ export const useEvents = defineStore("events", {
           spotify: event.spotify,
           general_admission_url: event.generalAdmissionUrl,
           youtube: event.youtube,
+          credit: event.credit,
           className: "hover-anim cursor-pointer",
         }
       } catch (error) {

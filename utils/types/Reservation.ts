@@ -17,6 +17,7 @@ export type EventDisplay = {
   watch_teaser: string
   className: string
   general_admission_url: string
+  credit: number
 }
 
 export type BandDisplay = {

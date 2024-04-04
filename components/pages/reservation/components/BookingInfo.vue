@@ -19,6 +19,8 @@ const {
   currency?: any
 }>()
 
+console.log("selectedDate", selectedDate)
+
 const [target, anim] = useScrollAnim("fadeInUp")
 const outlet_id = useCookie<number>("outlet_id").value
 </script>
@@ -178,6 +180,11 @@ const outlet_id = useCookie<number>("outlet_id").value
           <p class="mb-0">*Minimum charge/spending</p>
           <p class="mb-0">**Before 10% service fee and 10% tax</p>
         </div> -->
+      </div>
+      <div v-if="selectedDate?.event" class="credit-info">
+        <i class="air ai-info-circle mr-1" />
+        {{ selectedDate?.event?.credit || 100 }}% of your payment will be
+        included as credits for your purchases during the event
       </div>
     </div>
   </div>
