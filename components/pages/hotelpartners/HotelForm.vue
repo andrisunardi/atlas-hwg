@@ -21,18 +21,21 @@ const { data, outlet_id } = defineProps({
   },
 })
 
+const route = useRoute()
 const _contact = useContact()
 const _hotel = useHotel()
 
 const submitting = ref(false)
 const renderMenu = ref(false)
 
+const isNoHotel = route?.query?.no_hotel
+
 const formData = ref({
   name: "",
   mobileNumber: "",
   date: "",
   email: "",
-  hotel: _hotel.formHotel.name || "",
+  hotel: isNoHotel ? "" : _hotel.formHotel.name || "",
   guest: "",
   message: "",
 })
@@ -42,7 +45,6 @@ const rules = {
   mobileNumber: { required },
   date: { required },
   email: { required },
-  hotel: { required },
   guest: { required },
   message: { required, maxLength: maxLength(1000) },
 }
@@ -59,15 +61,13 @@ const submitForm = async () => {
       return
     }
 
-    console.log("formData.value.date", formData.value.date)
-
     const postData = {
-      hotel_id: _hotel.formHotel.hotel_id,
-      type: _hotel.formHotel.type,
+      hotel_id: isNoHotel ? null : _hotel.formHotel.hotel_id,
+      type: isNoHotel ? 1 : _hotel.formHotel.type,
       name: formData.value.name,
       phone: formData.value.mobileNumber,
       email: formData.value.email,
-      package: _hotel.formHotel.package,
+      package: isNoHotel ? "No Hotel" : _hotel.formHotel.package,
       arrival_date: moment(formData.value.date).format("YYYY-MM-DD"),
       pax: parseInt(formData.value.guest),
       notes: formData.value.message,
@@ -198,7 +198,7 @@ onMounted(async () => {
                   </div>
                 </div>
               </div>
-              <div class="col-lg-12">
+              <div v-if="!isNoHotel" class="col-lg-12">
                 <div class="input-wrapper">
                   <img
                     src="/img/offers/icon/hotel.svg"
@@ -213,17 +213,7 @@ onMounted(async () => {
                     placeholder="Hotel"
                     class="input-padding"
                     :disabled="true"
-                    :class="{ error: v$.hotel.$errors.length }"
                   />
-                  <div
-                    class="input-errors"
-                    v-for="error of v$.hotel.$errors"
-                    :key="error.$uid"
-                  >
-                    <span class="font-size-12px text-danger">
-                      {{ error.$message }}
-                    </span>
-                  </div>
                 </div>
               </div>
               <div class="col-md-6">

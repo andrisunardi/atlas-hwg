@@ -120,6 +120,16 @@ p,
   @media (min-width: grid.$md) {
     align-items: center;
   }
+
+  .modal-md {
+    @media (min-width: grid.$md) {
+      max-width: 650px;
+    }
+  }
+  .modal-wrapper {
+    background-color: var(--white);
+    // padding: 1.5rem;
+  }
   .close {
     z-index: 1000;
     position: absolute;
@@ -133,6 +143,14 @@ p,
       font-size: 1.5rem;
       @media (min-width: grid.$md) {
         font-size: 2.5rem;
+      }
+    }
+    &.small {
+      top: 0;
+      right: 0;
+      i {
+        color: var(--white);
+        font-size: 1.5rem;
       }
     }
   }

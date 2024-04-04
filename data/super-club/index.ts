@@ -57,6 +57,17 @@ export const homeEventsData = (data: any) => {
   }
 }
 
+export const homeOffersData = (data: any) => {
+  return {
+    title: "Special Offers",
+    button: {
+      text: "View All",
+      link: "/super-club/offers",
+    },
+    list: data.offers,
+  }
+}
+
 export const homeRsvpData = (data: any) => {
   return {
     title: "BOOK YOUR TABLE AND MORE",
