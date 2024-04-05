@@ -19,7 +19,7 @@ type HotelForm = {
 }
 
 interface SubmitData {
-  hotel_id: number
+  hotel_id: number | null
   type: number
   name: string
   phone: string

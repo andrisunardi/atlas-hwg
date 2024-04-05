@@ -15,6 +15,7 @@ const isSubmiting = ref(false)
 
 const router = useRouter()
 const store = useReservation()
+const _home = useHome()
 const { selectedSection, selectedTime, selectedDate } = store
 const outlet_id = useCookie<number>("outlet_id").value
 
@@ -154,6 +155,10 @@ const handleSubmit = async () => {
     isSubmiting.value = false
   }
 }
+
+onMounted(() => {
+  _home.getOutlet(outlet_id)
+})
 
 // ==================== DEFINE FUNCTION ====================
 </script>
@@ -337,6 +342,11 @@ const handleSubmit = async () => {
                     }}
                   </h4>
                 </div>
+                <div v-if="selectedDate?.event" class="credit-info">
+                  <i class="air ai-info-circle mr-1" />
+                  {{ selectedDate?.event?.credit || 100 }}% of your payment will
+                  be included as credits for your purchases during the event
+                </div>
                 <!-- <div class="additional-info mb-3">
                       <div class="info-wrapper">
                         <i class="air ai-info-circle" />
@@ -438,11 +448,12 @@ const handleSubmit = async () => {
           </AntiButton>
           <p :class="['text-center mb-5', anim(9)]">
             By proceeding to payment, I agree to
+            <!-- link="https://atlasbeachfest.s3.ap-southeast-3.amazonaws.com/web-assets/ABF-Booking-T%26C.pdf?_gl=1*bgynhh*_ga*MTgyMDc0NDM4OC4xNzA3MjAzMzAw*_ga_1HE4F95LJY*MTcwOTU0ODczMi40MS4xLjE3MDk1NDg3NTkuMzMuMC4w" -->
             <AntiButton
               variant="link"
-              link="https://atlasbeachfest.s3.ap-southeast-3.amazonaws.com/web-assets/ABF-Booking-T%26C.pdf?_gl=1*bgynhh*_ga*MTgyMDc0NDM4OC4xNzA3MjAzMzAw*_ga_1HE4F95LJY*MTcwOTU0ODczMi40MS4xLjE3MDk1NDg3NTkuMzMuMC4w"
               target="_blank"
               class="tnc-button"
+              :link="_home?.outlet?.terms_and_conditions"
             >
               Atlas Beach Fest's Booking Terms and Conditions
             </AntiButton>

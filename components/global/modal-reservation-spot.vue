@@ -94,6 +94,8 @@ const chooseTable = async (table: any) => {
 }
 
 const handleMapping = () => {
+  console.log("store.tables", store.tables)
+
   const getLayout = currentLayout.maps.find((x) => x.tableId === data.id)
 
   const filterLayout = getLayout?.tableList?.map((x) => TableMap.fromJson(x))

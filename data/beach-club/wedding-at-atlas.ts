@@ -20,7 +20,7 @@ export const weddingAtAtlasBannerData = () => {
               text: "BOOK NOW",
               variant: "primary",
               link: {
-                url: "/beach-club/contact-us",
+                url: "/beach-club/offers/hotel-partners/contact-us?no_hotel=1",
               },
               dataLayer: {
                 event: "book_now_wedding",

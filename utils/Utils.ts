@@ -104,3 +104,9 @@ export function convertTo12HourFormat(time24: string) {
 
   return time12
 }
+
+export const eventLink = (slug: string, id: number) =>
+  "/events/" +
+  slug.toLowerCase().replace("/", "").split(" ").join("-") +
+  "-" +
+  id

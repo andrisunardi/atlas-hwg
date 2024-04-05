@@ -18,9 +18,9 @@ const { data } = defineProps({
   },
 })
 
-const router = useRouter()
 const selectedData = ref(null)
 const animationData = ref(vector)
+const outlet_id = useCookie<number>("outlet_id").value
 
 const [target, anim, targetIsVisble] = useScrollAnim()
 
@@ -37,8 +37,12 @@ const { open, close } = useModal({
       description: selectedData?.value?.description,
       tnc: selectedData?.value?.tnc,
       button: {
-        label: "Book Now",
-        link: selectedData?.value?.link || "/beach-club/contact-us",
+        label: selectedData?.value?.button?.label || "Book Now",
+        link:
+          selectedData?.value?.button?.link ||
+          `/${
+            outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "night-club"
+          }/contact-us`,
       },
       onConfirm() {
         close()
@@ -62,7 +66,10 @@ const clickCard = (data: any) => {
     numberPeople: data.content.numberPeople,
     description: data.content.description,
     tnc: data.content.tnc,
-    link: data.link,
+    button: {
+      label: data.button.label,
+      link: data.button.link,
+    },
   }
   selectedData.value = dataModal
   open()

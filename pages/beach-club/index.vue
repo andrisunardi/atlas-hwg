@@ -1,5 +1,9 @@
 <script setup lang="ts">
+import { useModal } from "vue-final-modal"
+
 import { BEACH_CLUB_OUTLET_ID } from "~/utils/Constants"
+
+import ModalMaintenance from "@/components/global/modal-maintenance.vue"
 
 import {
   homeBannerData,
@@ -20,11 +24,38 @@ const _menu = useMenu()
 
 onMounted(() => {
   _home.getDayPass(BEACH_CLUB_OUTLET_ID)
+  _home.getAnnoncement(BEACH_CLUB_OUTLET_ID)
   _section.getSection(BEACH_CLUB_OUTLET_ID)
   _event.getFeatured(BEACH_CLUB_OUTLET_ID)
   _offer.getFeatured(BEACH_CLUB_OUTLET_ID)
   _menu.getMenuFeatured(BEACH_CLUB_OUTLET_ID)
 })
+
+// ==================== DEFINE MODAL ====================
+const { open: openMaintenance, close: closeMaintenance } = useModal({
+  component: ModalMaintenance,
+  attrs: computed(() => {
+    return {
+      onConfirm() {
+        _home.resetAnnouncment()
+        closeMaintenance()
+      },
+    }
+  }),
+})
+
+// onMounted(() => {
+//   openMaintenance()
+// })
+
+watchEffect(() => {
+  if (_home.announcement.is_active) {
+    setTimeout(() => {
+      openMaintenance()
+    }, 2000)
+  }
+})
+// ==================== DEFINE MODAL ====================
 </script>
 <template>
   <div>
