@@ -7,10 +7,20 @@
 //   image: string
 // }
 
+type Announcement = {
+  title: string
+  description: string
+  image_url: string
+  is_active: boolean
+  button_name: string
+  link: string
+}
+
 export const useHome = defineStore("home", {
   state: () => ({
     dayPass: {},
     outlet: {},
+    announcement: <Announcement>{},
   }),
   actions: {
     async getDayPass(outlet_id: number) {
@@ -35,12 +45,29 @@ export const useHome = defineStore("home", {
           url: `/api/v1/outlet/${outlet_id}`,
         })
 
-        console.log("data", data)
-
         this.outlet = data
       } catch (error) {
         api.handleError(error)
       }
+    },
+    async getAnnoncement(outlet_id: number) {
+      // https://dev-panelcustomer-atlas.holywings.id/api/v1/announcement?outlet_id=76
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: `/api/v1/announcement`,
+          params: {
+            outlet_id,
+          },
+        })
+
+        this.announcement = data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
+    async resetAnnouncment() {
+      this.announcement = { ...this.announcement, is_active: false }
     },
   },
 })

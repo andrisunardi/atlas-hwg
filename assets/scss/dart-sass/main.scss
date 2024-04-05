@@ -156,6 +156,14 @@ p,
   }
 }
 
+.bd-dark {
+  .modal {
+    .modal-wrapper {
+      background-color: var(--dark);
+    }
+  }
+}
+
 .modal-atlas {
   z-index: 1000 !important;
   .modal-atlas-wrapper {

@@ -4,6 +4,8 @@ import { VueFinalModal } from "vue-final-modal"
 const emit = defineEmits<{
   (e: "confirm"): void
 }>()
+
+const _home = useHome()
 </script>
 
 <template>
@@ -18,23 +20,19 @@ const emit = defineEmits<{
         <i class="ail ai-times" />
       </AntiButton>
     </div>
-    <img
-      src="/img/home/img_home-maintenance.jpg"
-      class="img-fluid"
-      alt="banner"
-    />
+    <img :src="_home.announcement.image_url" class="img-fluid" alt="banner" />
     <div class="container">
-      <h2>sliding pool AREA is under maintenance</h2>
+      <h2>{{ _home.announcement.title }}</h2>
       <p>
-        We apologize for the inconvenience and any disruption it may have
-        caused.
+        {{ _home.announcement.description }}
       </p>
       <AntiButton
         variant="primary"
         class-name="btn-block"
         @click="emit('confirm')"
+        :link="_home.announcement.link"
       >
-        OK
+        {{ _home.announcement.button_name || "OK" }}
       </AntiButton>
     </div>
   </VueFinalModal>
