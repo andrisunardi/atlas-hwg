@@ -13,8 +13,8 @@ export const offersBannerData = () => {
           label: "",
           variant: "basic",
           title: "TASTEBUDS, TIME TO FEAST",
-          titleLine1: "INDULGE IN…",
-          titleLine2: "",
+          titleLine1: "INDULGE IN AFFORDABLE DRINKS AND",
+          titleLine2: "SET THE NIGHT AGLOW!",
           text: "Happy Hours Everyday at 8-11 PM",
           imgOverlay: 20,
           buttons: [

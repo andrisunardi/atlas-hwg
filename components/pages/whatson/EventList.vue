@@ -30,7 +30,7 @@ const clickCard = (data: any) => {
   _controller.clickEvent(data)
   router.push(
     `/${
-      outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "night-club"
+      outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
     }${eventLink(data.title, data.id)}`
   )
   dataLayer({

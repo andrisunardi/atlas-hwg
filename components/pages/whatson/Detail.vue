@@ -50,7 +50,11 @@ const handleReserve = async (
 <template>
   <section class="sc-whatson-detail">
     <div class="container">
-      <AntiButton
+      <AntiBreadcrumb
+        v-if="_event.eventDetail.title"
+        :path="`/events/detail/${_event.eventDetail.title}`"
+      />
+      <!-- <AntiButton
         variant="link"
         :link="`/${
           outlet_id === NIGHT_CLUB_OUTLET_ID ? 'super-club' : 'beach-club'
@@ -58,7 +62,7 @@ const handleReserve = async (
       >
         <i class="air ai-chevron-left" />
         <span class="ml-2">Back</span>
-      </AntiButton>
+      </AntiButton> -->
       <div class="modal-body-wrapper">
         <img
           :src="`/img/common/img_gfx-right-modal${
@@ -69,7 +73,7 @@ const handleReserve = async (
         />
         <div class="container modal-container h-100">
           <div class="row row-5">
-            <div class="col-md-5 col-left">
+            <div class="col-md-5 col-xl-6 col-left">
               <AntiRatioImage
                 v-if="_event.eventDetail.img"
                 :src="_event.eventDetail.img"
@@ -78,7 +82,7 @@ const handleReserve = async (
                 class="img-fluid my-3 my-md-0"
               />
             </div>
-            <div class="col-md-6 col-right">
+            <div class="col-md-7 col-xl-6 col-right">
               <h2 v-if="_event.eventDetail.title" class="events-title mb-0">
                 {{ _event.eventDetail.title }}
               </h2>
