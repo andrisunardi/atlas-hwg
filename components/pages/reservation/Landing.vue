@@ -6,8 +6,6 @@ import ReservationStep from "@/components/global/reservation-step.vue"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { ecomDataLayer } from "@/utils/Utils"
-import moment from "moment"
-import { SectionPrice } from "utils/types/Reservation"
 
 // ==================== DEFINE STATE ====================
 const { outlet_id } = defineProps({

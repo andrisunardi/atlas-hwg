@@ -14,6 +14,8 @@ import {
 
 import BEACH_CLUB_LAYOUT from "@/utils/layout/beach-club-section"
 import SUPER_CLUB_LAYOUT from "@/utils/layout/super-club-section"
+import BEACH_CLUB_TABLE from "@/utils/layout/beach-club-table"
+import SUPER_CLUB_TABLE from "@/utils/layout/super-club-table"
 
 export const useReservation = defineStore("reservation", {
   state: () => ({
@@ -48,6 +50,19 @@ export const useReservation = defineStore("reservation", {
         outlet_id.value === NIGHT_CLUB_OUTLET_ID
           ? SUPER_CLUB_LAYOUT
           : BEACH_CLUB_LAYOUT
+
+      return {
+        layout,
+        listTab: state.tableSection,
+      }
+    },
+    getTableLayout: (state) => {
+      const outlet_id = useCookie<number>("outlet_id")
+
+      const layout =
+        outlet_id.value === NIGHT_CLUB_OUTLET_ID
+          ? SUPER_CLUB_TABLE
+          : BEACH_CLUB_TABLE
 
       return {
         layout,
