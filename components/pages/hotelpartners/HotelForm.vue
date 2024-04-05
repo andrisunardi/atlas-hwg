@@ -29,7 +29,6 @@ const submitting = ref(false)
 const renderMenu = ref(false)
 
 const isNoHotel = route?.query?.no_hotel
-
 const formData = ref({
   name: "",
   mobileNumber: "",
