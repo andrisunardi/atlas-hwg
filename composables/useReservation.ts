@@ -51,21 +51,14 @@ export const useReservation = defineStore("reservation", {
           ? SUPER_CLUB_LAYOUT
           : BEACH_CLUB_LAYOUT
 
-      return {
-        layout,
-        listTab: state.tableSection,
-      }
-    },
-    getTableLayout: (state) => {
-      const outlet_id = useCookie<number>("outlet_id")
-
-      const layout =
+      const tableLayout =
         outlet_id.value === NIGHT_CLUB_OUTLET_ID
           ? SUPER_CLUB_TABLE
           : BEACH_CLUB_TABLE
 
       return {
         layout,
+        tableLayout,
         listTab: state.tableSection,
       }
     },
@@ -156,7 +149,8 @@ export const useReservation = defineStore("reservation", {
     async getTableMapList(
       outlet_id: number,
       date: string,
-      table_category_id: number
+      table_category_id: number | undefined,
+      table_section_id: number | undefined
     ) {
       const api = useApi()
 
@@ -167,6 +161,7 @@ export const useReservation = defineStore("reservation", {
             outlet_id,
             date,
             table_category_id,
+            table_section_id,
           },
         })
 

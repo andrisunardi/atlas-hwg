@@ -4,7 +4,16 @@ import { VueFinalModal } from "vue-final-modal"
 const emit = defineEmits<{
   (e: "close"): void
   (e: "confirm"): void
+  (e: "opentime"): void
 }>()
+
+const { data } = defineProps(["data"])
+
+const handleConfirm = () => {
+  if (data.id) {
+    emit("opentime")
+  } else emit("confirm")
+}
 </script>
 
 <template>
@@ -41,7 +50,7 @@ const emit = defineEmits<{
             <AntiButton
               variant="primary"
               class-name="btn-block"
-              @click="emit('confirm')"
+              @click="handleConfirm"
             >
               Yes
             </AntiButton>

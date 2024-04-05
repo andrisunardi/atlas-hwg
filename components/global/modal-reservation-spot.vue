@@ -117,7 +117,7 @@ const handleMapping = () => {
 
 onMounted(async () => {
   isLoading.value = true
-  await store.getTableMapList(outlet_id.value, getDate, data.id)
+  await store.getTableMapList(outlet_id.value, getDate, data.id, undefined)
   handleMapping()
   isLoading.value = false
 })
