@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { offersBannerData, offersPromoData } from "@/data/beach-club/offers"
+import { offersBannerData, offersPromoData } from "@/data/super-club/offers"
 
 definePageMeta({
   layout: "dark",
