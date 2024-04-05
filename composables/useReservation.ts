@@ -14,6 +14,8 @@ import {
 
 import BEACH_CLUB_LAYOUT from "@/utils/layout/beach-club-section"
 import SUPER_CLUB_LAYOUT from "@/utils/layout/super-club-section"
+import BEACH_CLUB_TABLE from "@/utils/layout/beach-club-table"
+import SUPER_CLUB_TABLE from "@/utils/layout/super-club-table"
 
 export const useReservation = defineStore("reservation", {
   state: () => ({
@@ -49,8 +51,14 @@ export const useReservation = defineStore("reservation", {
           ? SUPER_CLUB_LAYOUT
           : BEACH_CLUB_LAYOUT
 
+      const tableLayout =
+        outlet_id.value === NIGHT_CLUB_OUTLET_ID
+          ? SUPER_CLUB_TABLE
+          : BEACH_CLUB_TABLE
+
       return {
         layout,
+        tableLayout,
         listTab: state.tableSection,
       }
     },
@@ -141,7 +149,8 @@ export const useReservation = defineStore("reservation", {
     async getTableMapList(
       outlet_id: number,
       date: string,
-      table_category_id: number
+      table_category_id: number | undefined,
+      table_section_id: number | undefined
     ) {
       const api = useApi()
 
@@ -152,6 +161,7 @@ export const useReservation = defineStore("reservation", {
             outlet_id,
             date,
             table_category_id,
+            table_section_id,
           },
         })
 

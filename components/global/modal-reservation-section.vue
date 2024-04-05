@@ -4,6 +4,7 @@ import { VueFinalModal, useModal } from "vue-final-modal"
 
 import ModalAge from "@/components/global/modal-reservation-age.vue"
 import ModalSpot from "@/components/global/modal-reservation-spot.vue"
+import ModalTime from "./modal-reservation-table-time.vue"
 
 import { MapLayout } from "@/models/MapLayout"
 
@@ -25,22 +26,30 @@ const openFilter = ref(false)
 const viewType = ref("card")
 const selectSection = ref<SectionList>({ value: null, text: null })
 
+const getTableData = ref({})
+const tempTable = ref({})
+
 const { open: openAge, close: closeAge } = useModal({
   component: ModalAge,
   attrs: computed(() => {
     return {
+      data: getTableData.value,
       onClose() {
+        getTableData.value = {}
         closeAge()
       },
       onConfirm() {
         closeAge()
         openSpot()
       },
+      onOpentime() {
+        closeAge()
+        openTime()
+      },
     }
   }),
 })
 
-const tempTable = ref({})
 const { open: openSpot, close: closeSpot } = useModal({
   component: ModalSpot,
   attrs: computed(() => {
@@ -58,9 +67,26 @@ const { open: openSpot, close: closeSpot } = useModal({
   }),
 })
 
+const { open: openTime, close } = useModal({
+  component: ModalTime,
+  attrs: computed(() => {
+    return {
+      data: getTableData.value,
+      onConfirm() {
+        emit("confirm")
+        store.clickSpot(tempTable.value)
+        close()
+      },
+      onClose() {
+        close()
+      },
+    }
+  }),
+})
+
 const currentLayout = computed(() =>
   MapLayout.fromJson(
-    store.getLayout.layout.find((x) => x.id === selectSection.value.value)
+    store.getLayout.tableLayout.find((x) => x.id === selectSection.value.value)
   )
 )
 
@@ -79,17 +105,21 @@ const handleSelectSection = (data: any) => {
   else openAge()
 }
 
-const chooseTable = (table: any) => {
+const chooseTable = async (table: any) => {
+  console.log("choose table", table)
   if (table.action === 2) {
     selectSection.value = store.getLayout.listTab[table.tableId]
   } else if (table.status === 1) {
+    const getDetail = await store.getTableView(table.tableId, getDate)
+
     dataLayer({
       event: "choose_section",
-      spot_visit: table.data.name,
+      spot_visit: table.table.name,
       spot_list_term: "Map View",
     })
-    tempTable.value = table.data
-    if (table.data.with_kids) openSpot()
+    tempTable.value = table.table
+    getTableData.value = getDetail
+    if (table.table.category.with_kids) openTime()
     else openAge()
   }
 }
@@ -98,12 +128,12 @@ const handleMapping = () => {
   const layoutMapping = currentLayout.value.maps
 
   layoutMapping.forEach((item) => {
-    const dataMapping = store.tablesCard.find((x) => x.id === item.tableId)
+    const dataMapping = store.tables.find((x) => x.id === item.tableId)
     item.status =
-      store?.selectedSection?.tableId === item.tableId
+      store?.selectedSpot?.id === item.tableId
         ? TABLE_MAP_STATUS.Choosen
-        : TABLE_MAP_STATUS.Reservation
-    item.data = dataMapping
+        : dataMapping?.status
+    item.table = dataMapping
   })
 }
 
@@ -132,6 +162,13 @@ watch(
         selectSection.value.value,
         getDate
       )
+      await store.getTableMapList(
+        outlet_id,
+        getDate,
+        undefined,
+        selectSection.value.value
+      )
+
       handleMapping()
       isLoading.value = false
     }
