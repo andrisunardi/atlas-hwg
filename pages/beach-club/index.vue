@@ -16,6 +16,7 @@ import {
   homeMenuData,
 } from "@/data/beach-club"
 
+const _page = usePage()
 const _home = useHome()
 const _event = useEvents()
 const _section = useSection()
@@ -23,6 +24,7 @@ const _offer = useOffers()
 const _menu = useMenu()
 
 onMounted(() => {
+  _page.getPage(BEACH_CLUB_OUTLET_ID, "home")
   _home.getDayPass(BEACH_CLUB_OUTLET_ID)
   _home.getAnnoncement(BEACH_CLUB_OUTLET_ID)
   _section.getSection(BEACH_CLUB_OUTLET_ID)
@@ -60,7 +62,7 @@ watchEffect(() => {
 <template>
   <div>
     <AntiSeo />
-    <PagesHomeBanner id-scroll="event" :data="homeBannerData()" />
+    <PagesHomeBanner id-scroll="event" :data="homeBannerData(_page.page)" />
     <PagesHomeUpcomingEvents :data="homeEventsData(_event)" />
     <PagesHomeSpecialOffers :data="homeOffersData(_offer)" />
     <PagesHomeRsvp :data="homeRsvpData(_section)" />

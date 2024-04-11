@@ -1,5 +1,5 @@
-export const homeBannerData = () => {
-  const data = {
+export const homeBannerData = (data: any) => {
+  return {
     section_component: "SectionCover",
     type: "fullscreen",
     args: {
@@ -8,18 +8,18 @@ export const homeBannerData = () => {
       showArrow: false,
       data: [
         {
-          video: "/video/home/beach-club.mp4", // editable
-          img: "/img/home/img_home-video.jpg",
-          label: "Welcome to",
+          video: data.video_url, // editable
+          img: data.image_url || "/img/home/img_home-video.jpg",
+          label: data.title,
           variant: "basic",
           imgHeight: "h-vh-100",
           imgOverlay: 30,
           contentMaxWidth: "w-100",
           // revealEffect: true,
-          titleLine1: "THE BIGGEST", // editable
-          titleLine2: "BEACH CLUB", // editable
-          titleLine3: "IN THE WORLD", // editable
-          text: "", // editable
+          titleLine1: "THE BIGGEST",
+          titleLine2: "BEACH CLUB",
+          titleLine3: "IN THE WORLD",
+          text: "",
           buttons: [
             {
               text: "Reserve",
@@ -42,8 +42,6 @@ export const homeBannerData = () => {
     },
     section_name: "banner",
   }
-
-  return data
 }
 
 export const homeEventsData = (data: any) => {
