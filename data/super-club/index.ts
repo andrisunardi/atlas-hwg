@@ -1,5 +1,5 @@
-export const homeBannerData = () => {
-  const data = {
+export const homeBannerData = (data: any) => {
+  return {
     section_component: "SectionCover",
     type: "fullscreen",
     args: {
@@ -8,9 +8,10 @@ export const homeBannerData = () => {
       showArrow: false,
       data: [
         {
-          video: "/video/home/night-club.mp4", // editable
-          img: "/img/landing/img_landing-banner-super-club.jpg",
-          label: "Welcome To",
+          video: data.video_url, // editable
+          img:
+            data.image_url || "/img/landing/img_landing-banner-super-club.jpg",
+          label: data.title,
           variant: "basic",
           imgHeight: "h-vh-100",
           imgOverlay: 30,
@@ -42,8 +43,6 @@ export const homeBannerData = () => {
     },
     section_name: "banner",
   }
-
-  return data
 }
 
 export const homeEventsData = (data: any) => {
