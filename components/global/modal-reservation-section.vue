@@ -75,7 +75,7 @@ const { open: openTime, close } = useModal({
       data: getTableData.value,
       onConfirm() {
         emit("confirm")
-        store.clickSection(tempSpot.value?.category)
+        store.clickSection(getTableData.value?.category)
         store.clickSpot(tempSpot.value)
         close()
       },
@@ -120,7 +120,7 @@ const chooseTable = async (table: any) => {
       spot_list_term: "Map View",
     })
 
-    console.log("map view data", table)
+    console.log("detail", getDetail)
 
     tempSpot.value = table.table
     getTableData.value = getDetail
