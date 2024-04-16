@@ -27,8 +27,14 @@ const _section = useSection()
 const _menu = useMenu()
 const _offer = useOffers()
 
-onMounted(() => {
-  _page.getPage(NIGHT_CLUB_OUTLET_ID, "home")
+const pagedata = ref(null)
+
+onBeforeMount(async () => {
+  const getPage = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "home")
+  pagedata.value = getPage
+})
+
+onMounted(async () => {
   _home.getDayPass(NIGHT_CLUB_OUTLET_ID)
   _home.getAnnoncement(NIGHT_CLUB_OUTLET_ID)
   _section.getSection(NIGHT_CLUB_OUTLET_ID)
@@ -66,7 +72,11 @@ watchEffect(() => {
 <template>
   <div>
     <AntiSeo />
-    <PagesHomeBanner id-scroll="event" :data="homeBannerData(_page.page)" />
+    <PagesHomeBanner
+      v-if="pagedata"
+      id-scroll="event"
+      :data="homeBannerData(pagedata)"
+    />
     <PagesHomeUpcomingEvents :data="homeEventsData(_controller)" />
     <PagesHomeSpecialOffers :data="homeOffersData(_offer)" />
     <PagesHomeRsvp :data="homeRsvpData(_section)" theme="dark" />

@@ -25,7 +25,14 @@ export const partnershipBannerData = () => {
   }
 }
 
-export const partnershipCollaborateData = () => {
+export const partnershipCollaborateData = (data: any) => {
+  const handledata = data?.map((item: any) => {
+    return {
+      img: item.image_url,
+      title: item.name,
+      link: item.link,
+    }
+  })
   return {
     section_component: "SectionGeneral",
     type: "three-column-grid-image",
@@ -38,20 +45,7 @@ export const partnershipCollaborateData = () => {
       fullWidth: false,
       imgRatio: "r-1-1",
       cardVariant: "overlay",
-      data: [
-        {
-          img: "/img/partnership/img_partnership-super-1.jpg",
-          title: "BRAND PLACEMENT",
-        },
-        {
-          img: "/img/partnership/img_partnership-super-2.jpg",
-          title: "EVENT",
-        },
-        {
-          img: "/img/partnership/img_partnership-super-3.jpg",
-          title: "MEDIA PARTNERSHIPS",
-        },
-      ],
+      data: handledata,
     },
     section_name: "collaborate",
   }

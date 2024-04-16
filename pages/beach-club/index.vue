@@ -23,8 +23,14 @@ const _section = useSection()
 const _offer = useOffers()
 const _menu = useMenu()
 
-onMounted(() => {
-  _page.getPage(BEACH_CLUB_OUTLET_ID, "home")
+const pagedata = ref(null)
+
+onBeforeMount(async () => {
+  const getPage = await _page.getPage(BEACH_CLUB_OUTLET_ID, "home")
+  pagedata.value = getPage
+})
+
+onMounted(async () => {
   _home.getDayPass(BEACH_CLUB_OUTLET_ID)
   _home.getAnnoncement(BEACH_CLUB_OUTLET_ID)
   _section.getSection(BEACH_CLUB_OUTLET_ID)
@@ -61,7 +67,11 @@ watchEffect(() => {
 <template>
   <div>
     <AntiSeo />
-    <PagesHomeBanner id-scroll="event" :data="homeBannerData(_page.page)" />
+    <PagesHomeBanner
+      v-if="pagedata"
+      id-scroll="event"
+      :data="homeBannerData(pagedata)"
+    />
     <PagesHomeUpcomingEvents :data="homeEventsData(_event)" />
     <PagesHomeSpecialOffers :data="homeOffersData(_offer)" />
     <PagesHomeRsvp :data="homeRsvpData(_section)" />
