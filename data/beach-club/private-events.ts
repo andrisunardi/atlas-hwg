@@ -53,7 +53,7 @@ export const privateEventsEventsData = () => {
         price: "IDR10.000.000",
         button: {
           text: "Contact Us",
-          link: "/beach-club/contact-us",
+          link: "/beach-club/offers/hotel-partners/contact-us?no_hotel=1",
           dataLayer: {
             event: "contact_us_private_event",
             title: "VIP",
