@@ -61,4 +61,20 @@ onMounted(() => {
     store.loader = false
   }, 1500)
 })
+
+const _page = usePage()
+const _home = useHome()
+const _event = useEvents()
+const _section = useSection()
+const _offer = useOffers()
+const _menu = useMenu()
+
+onBeforeMount(() => {
+  _page.$reset()
+  _home.$reset()
+  _event.$reset()
+  _section.$reset()
+  _offer.$reset()
+  _menu.$reset()
+})
 </script>

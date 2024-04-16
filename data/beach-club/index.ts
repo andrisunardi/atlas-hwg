@@ -16,9 +16,9 @@ export const homeBannerData = (data: any) => {
           imgOverlay: 30,
           contentMaxWidth: "w-100",
           // revealEffect: true,
-          titleLine1: "THE BIGGEST",
-          titleLine2: "BEACH CLUB",
-          titleLine3: "IN THE WORLD",
+          titleLine1: data.headlines ? data.headlines[0] : "",
+          titleLine2: data.headlines ? data.headlines[1] : "",
+          titleLine3: data.headlines ? data.headlines[2] : "",
           text: "",
           buttons: [
             {

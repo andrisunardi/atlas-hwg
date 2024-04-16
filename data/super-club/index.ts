@@ -17,9 +17,9 @@ export const homeBannerData = (data: any) => {
           imgOverlay: 30,
           contentMaxWidth: "w-100",
           // revealEffect: true,
-          titleLine1: "THE BIGGEST", // editable
-          titleLine2: "NIGHT CLUB", // editable
-          titleLine3: "IN BALI",
+          titleLine1: data.headlines ? data.headlines[0] : "",
+          titleLine2: data.headlines ? data.headlines[1] : "",
+          titleLine3: data.headlines ? data.headlines[2] : "",
           text: "", // editable
           buttons: [
             {

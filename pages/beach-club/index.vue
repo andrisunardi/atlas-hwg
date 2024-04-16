@@ -39,7 +39,6 @@ const { open: openMaintenance, close: closeMaintenance } = useModal({
   attrs: computed(() => {
     return {
       onConfirm() {
-        _home.resetAnnouncment()
         closeMaintenance()
       },
     }
