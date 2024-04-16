@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import VueSocialSharing from "vue-social-sharing"
+
 import { dataLayer } from "@/utils/Utils"
 import moment, { Moment } from "moment-timezone"
 
@@ -11,6 +13,25 @@ const _reservation = useReservation()
 const outlet_id = useCookie<number>("outlet_id")
 // const pageData = ref(_event.eventDetail)
 const isSubmiting = ref(false)
+
+const shareUrl = ref("")
+const socialShare = [
+  {
+    name: "facebook",
+    icon: "/img/social/img_social-facebook-primary.svg",
+    iconAlt: "/img/social/img_social-facebook-white.svg",
+  },
+  {
+    name: "whatsapp",
+    icon: "/img/social/img_social-whatsapp-primary.svg",
+    iconAlt: "/img/social/img_social-whatsapp-white.svg",
+  },
+  {
+    name: "twitter",
+    icon: "/img/social/img_social-x-primary.svg",
+    iconAlt: "/img/social/img_social-x-white.svg",
+  },
+]
 
 const handleReserve = async (
   title: any,
@@ -45,6 +66,10 @@ const handleReserve = async (
     isSubmiting.value = false
   }
 }
+
+onMounted(() => {
+  shareUrl.value = window.location.href
+})
 </script>
 
 <template>
@@ -175,7 +200,7 @@ const handleReserve = async (
                     />
                   </a>
                 </div>
-                <div class="mb-5">
+                <div class="mb-3">
                   <AntiButton
                     variant="primary"
                     class="btn-block mt-4"
@@ -213,6 +238,30 @@ const handleReserve = async (
                     <span>General Admission</span>
                   </AntiButton>
                 </div>
+              </div>
+              <div class="share-wrapper">
+                <p class="text-muted text-uppercase font-size-14px mb-2">
+                  Share this Event
+                </p>
+                <ul class="share-list">
+                  <li v-for="(item, i) in socialShare" :key="i">
+                    <ShareNetwork
+                      :network="item.name"
+                      :url="shareUrl"
+                      :title="`${_event.eventDetail.title} - Atlas Beach Fest`"
+                    >
+                      <img
+                        class="img-fluid"
+                        :src="
+                          outlet_id === BEACH_CLUB_OUTLET_ID
+                            ? item.icon
+                            : item.iconAlt
+                        "
+                        :alt="item.name"
+                      />
+                    </ShareNetwork>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
