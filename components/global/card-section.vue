@@ -27,11 +27,7 @@ const outlet_id = useCookie<number>("outlet_id").value
       <p class="mb-0">Up to {{ data.maximum_capacity }} People</p>
     </div>
     <ul v-if="data?.benefits" class="inclusion-list">
-      <li
-        v-for="(item, i) in data?.benefits.slice(0, 3)"
-        class="inclusion-item"
-        :key="i"
-      >
+      <li v-for="(item, i) in data?.benefits" class="inclusion-item" :key="i">
         <img
           :src="`/img/common/img_icon-check${
             outlet_id === NIGHT_CLUB_OUTLET_ID ? '-2' : ''

@@ -165,8 +165,6 @@ export const useReservation = defineStore("reservation", {
           },
         })
 
-        console.log("table mapping", data)
-
         this.tables = data
       } catch (error) {
         api.handleError(error)

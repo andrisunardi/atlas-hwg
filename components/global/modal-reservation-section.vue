@@ -26,8 +26,9 @@ const openFilter = ref(false)
 const viewType = ref("card")
 const selectSection = ref<SectionList>({ value: null, text: null })
 
-const getTableData = ref({})
+const getTableData: any = ref({})
 const tempTable = ref({})
+const tempSpot = ref({})
 
 const { open: openAge, close: closeAge } = useModal({
   component: ModalAge,
@@ -59,7 +60,6 @@ const { open: openSpot, close: closeSpot } = useModal({
         closeSpot()
       },
       onSelect() {
-        console.log("tempTable.value", tempTable.value)
         store.clickSection(tempTable.value)
         closeSpot()
         emit("confirm")
@@ -75,7 +75,8 @@ const { open: openTime, close } = useModal({
       data: getTableData.value,
       onConfirm() {
         emit("confirm")
-        store.clickSpot(tempTable.value)
+        store.clickSection(getTableData.value?.category)
+        store.clickSpot(tempSpot.value)
         close()
       },
       onClose() {
@@ -96,6 +97,7 @@ const getDate = store?.selectedDate?.date
   : moment().format("YYYY-MM-DD")
 
 const handleSelectSection = (data: any) => {
+  console.log("card view data", data)
   tempTable.value = data
   dataLayer({
     event: "choose_section",
@@ -107,7 +109,6 @@ const handleSelectSection = (data: any) => {
 }
 
 const chooseTable = async (table: any) => {
-  console.log("choose table", table)
   if (table.action === 2) {
     selectSection.value = store.getLayout.listTab[table.tableId]
   } else if (table.status === 1) {
@@ -118,7 +119,10 @@ const chooseTable = async (table: any) => {
       spot_visit: table.table.name,
       spot_list_term: "Map View",
     })
-    tempTable.value = table.table
+
+    console.log("detail", getDetail)
+
+    tempSpot.value = table.table
     getTableData.value = getDetail
     if (table.table.category.with_kids) openTime()
     else openAge()
@@ -165,12 +169,15 @@ watch(
         selectSection.value.value,
         getDate
       )
-      await store.getTableMapList(
-        outlet_id,
-        getDate,
-        undefined,
-        selectSection.value.value
-      )
+
+      if (selectSection.value.value !== 0) {
+        await store.getTableMapList(
+          outlet_id,
+          getDate,
+          undefined,
+          selectSection.value.value
+        )
+      }
 
       handleMapping()
       isLoading.value = false
