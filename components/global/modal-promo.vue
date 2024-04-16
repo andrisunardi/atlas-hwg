@@ -45,7 +45,7 @@ const handleDatalayer = (title: any, price: any) => {
     <div class="modal-body-wrapper">
       <img
         :src="`/img/common/img_gfx-right-modal${
-          isSuperClub ? '-dark' : ''
+          isSuperClub === true ? '-dark' : ''
         }.png`"
         class="img-fluid img-gfx"
         alt="gfx"

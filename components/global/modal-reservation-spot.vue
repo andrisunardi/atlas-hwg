@@ -94,6 +94,8 @@ const chooseTable = async (table: any) => {
 }
 
 const handleMapping = () => {
+  console.log("store.tables", store.tables)
+
   const getLayout = currentLayout.maps.find((x) => x.tableId === data.id)
 
   const filterLayout = getLayout?.tableList?.map((x) => TableMap.fromJson(x))
@@ -115,7 +117,7 @@ const handleMapping = () => {
 
 onMounted(async () => {
   isLoading.value = true
-  await store.getTableMapList(outlet_id.value, getDate, data.id)
+  await store.getTableMapList(outlet_id.value, getDate, data.id, undefined)
   handleMapping()
   isLoading.value = false
 })

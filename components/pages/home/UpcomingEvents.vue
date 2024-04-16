@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 import { Swiper, SwiperSlide } from "swiper/vue"
 import "swiper/css"
-import { useModal } from "vue-final-modal"
+// import { useModal } from "vue-final-modal"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
-import ModalEvents from "@/components/global/modal-events.vue"
-import { dataLayer } from "@/utils/Utils"
+// import ModalEvents from "@/components/global/modal-events.vue"
+import { dataLayer, eventLink } from "@/utils/Utils"
 
 const { data } = defineProps({
   data: {
@@ -17,23 +17,29 @@ const { data } = defineProps({
 const [target, anim] = useScrollAnim()
 
 // Composable
+const router = useRouter()
 const _controller = useEvents()
 
-const { open, close } = useModal({
-  component: ModalEvents,
-  attrs: computed(() => {
-    return {
-      onConfirm() {
-        close()
-      },
-    }
-  }),
-})
+// const { open, close } = useModal({
+//   component: ModalEvents,
+//   attrs: computed(() => {
+//     return {
+//       onConfirm() {
+//         close()
+//       },
+//     }
+//   }),
+// })
 
 const cardClick = (data: any) => {
   _controller.clickEvent(data)
-  open()
-
+  router.push(
+    `/${
+      useCookie<number>("outlet_id").value === BEACH_CLUB_OUTLET_ID
+        ? "beach-club"
+        : "super-club"
+    }${eventLink(data.title, data.id)}`
+  )
   dataLayer({
     event: "click_upcoming_event",
     content_title: data.title,

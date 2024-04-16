@@ -56,9 +56,9 @@ const clickCard = (data: any) => {
             <AntiCard
               :className="['card-hotel mb-3 fadeInUp', `d${i + 4}`]"
               variant="overlay"
-              :img="item.img"
+              :img="item.image_url"
               imgRatio="r-3-4"
-              :title="item.title"
+              :title="item.name"
               title-class-name="h1 text-uppercase"
             >
               <div class="row row-0 body-wrapper">
@@ -68,7 +68,7 @@ const clickCard = (data: any) => {
                 </div>
                 <div class="col-6">
                   <span>Capacity</span>
-                  <p class="mb-0">{{ item.numberPeople }} PERSONS</p>
+                  <p class="mb-0">{{ item.maximum_capacity }} PERSONS</p>
                 </div>
               </div>
               <AntiButton

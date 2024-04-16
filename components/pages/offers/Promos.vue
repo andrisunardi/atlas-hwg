@@ -14,6 +14,7 @@ const { data } = defineProps({
 })
 
 const selectedData = ref(null)
+const outlet_id = useCookie<number>("outlet_id").value
 
 const { open, close } = useModal({
   component: ModalPromo,
@@ -28,8 +29,12 @@ const { open, close } = useModal({
       description: selectedData?.value?.description,
       tnc: selectedData?.value?.tnc,
       button: {
-        label: "Book Now",
-        link: data.url || "/beach-club/contact-us",
+        label: selectedData?.value?.button?.label || "Book Now",
+        link:
+          selectedData?.value?.button?.link ||
+          `/${
+            outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "night-club"
+          }/contact-us`,
       },
       onConfirm() {
         close()
@@ -37,11 +42,14 @@ const { open, close } = useModal({
     }
   }),
 })
+
 const clickCard = (data: any) => {
   dataLayer({
     event: "click_offer",
     content_title: data.title,
   })
+
+  console.log("data", data)
 
   const dataModal = {
     img: data.img,
@@ -52,7 +60,10 @@ const clickCard = (data: any) => {
     numberPeople: data.content.numberPeople,
     description: data.content.description,
     tnc: data.content.tnc,
-    url: data.url,
+    button: {
+      label: data.button.label,
+      link: data.button.link,
+    },
   }
   selectedData.value = dataModal
   open()

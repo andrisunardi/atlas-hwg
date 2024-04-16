@@ -63,6 +63,8 @@ const handleReserve = async (
     isSubmiting.value = false
   }
 }
+
+console.log("selectedEvent", selectedEvent)
 </script>
 
 <template>
@@ -183,6 +185,12 @@ const handleReserve = async (
                     alt="Apple Music"
                   />
                 </a>
+              </div>
+
+              <div class="credit-info">
+                <i class="air ai-info-circle mr-1" />
+                {{ selectedEvent.credit || 100 }}% of your payment will be
+                included as credits for your purchases during the event
               </div>
               <div class="mb-5">
                 <AntiButton

@@ -7,6 +7,7 @@ import { EventDisplay } from "~/utils/types/Reservation"
 export const useEvents = defineStore("events", {
   state: () => ({
     events: <EventDisplay[]>[],
+    eventDetail: <EventDisplay>{},
     selectedEvent: <EventDisplay>{},
   }),
   actions: {
@@ -21,7 +22,7 @@ export const useEvents = defineStore("events", {
         const events: Event[] = data.map((item: any) => Event.fromJson(item))
         const limitedEvents = events.slice(0, 4)
 
-        this.events = limitedEvents.map((item) => {
+        this.events = limitedEvents.map((item: any) => {
           // const slug = getEventSlug(item.name, item.event_date)
           return {
             id: item.id,
@@ -38,6 +39,7 @@ export const useEvents = defineStore("events", {
             general_admission_url: item.generalAdmissionUrl,
             spotify: item.spotify,
             youtube: item.youtube,
+            credit: item.credit,
             className: "hover-anim cursor-pointer",
           }
         })
@@ -52,11 +54,13 @@ export const useEvents = defineStore("events", {
           url: "/api/v1/event",
           params: { outlet_id },
         })
+
         const events: Event[] = data.map((item: any) => Event.fromJson(item))
 
-        this.events = events.map((item) => {
+        this.events = events.map((item: any) => {
           // const slug = getEventSlug(item.name, item.event_date)
           return {
+            id: item.id,
             img: item.imageUrl,
             title: item.name,
             date: item.event_date,
@@ -70,9 +74,41 @@ export const useEvents = defineStore("events", {
             spotify: item.spotify,
             general_admission_url: item.generalAdmissionUrl,
             youtube: item.youtube,
+            credit: item.credit,
             className: "hover-anim cursor-pointer",
           }
         })
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
+    async getEventDetail(id: number) {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: `/api/v1/event/${id}`,
+        })
+
+        const event: Event = Event.fromJson(data)
+
+        this.eventDetail = {
+          id: event.id,
+          img: event.imageUrl,
+          title: event.name,
+          date: event.event_date,
+          label: moment(event.event_date).format("ddd DD MMMM YYYY"),
+          outlet: event.outlet_name,
+          theme: event.outlet == BEACH_CLUB_OUTLET_ID ? "dark" : "light",
+          watch_teaser: event.url,
+          description: event.description,
+          terms_and_condition: event.terms_and_condition,
+          apple_music: event.apple_music,
+          spotify: event.spotify,
+          general_admission_url: event.generalAdmissionUrl,
+          youtube: event.youtube,
+          credit: event.credit,
+          className: "hover-anim cursor-pointer",
+        }
       } catch (error) {
         api.handleError(error)
       }

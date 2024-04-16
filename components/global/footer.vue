@@ -131,6 +131,9 @@ const clickLink = (data: any) => {
               </AntiButton>
             </div>
           </Form>
+          <div class="d-lg-block d-none">
+            <Social />
+          </div>
         </div>
         <div class="offset-lg-1 col-lg-4 col-middle pt-md-down-3">
           <label class="footer-label">Other Links</label>
@@ -162,9 +165,9 @@ const clickLink = (data: any) => {
             >.
           </p>
         </div>
-        <div class="d-lg-block d-none">
+        <!-- <div class="d-lg-block d-none">
           <Social />
-        </div>
+        </div> -->
       </div>
     </div>
     <div class="footer-line">

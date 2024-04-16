@@ -1269,6 +1269,18 @@
 }
 
 .bd-dark {
+  .dp__outer_menu_wrap {
+    .dp__month_year_row {
+      .dp__btn,
+      .dp__inner_nav {
+        color: var(--dark) !important;
+      }
+    }
+    .dp__action_cancel {
+      color: var(--dark) !important;
+    }
+  }
+
   .text-secondary {
     color: var(--secondary) !important;
   }
@@ -1376,5 +1388,25 @@
         border-color: var(--dark) !important;
       }
     }
+  }
+}
+
+.credit-info {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  background-color: rgba(#e59e1d, 0.1);
+  // text-align: center;
+  color: #e59e1d;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+
+// datepicker style
+
+.dp__outer_menu_wrap {
+  .dp--tp-wrap {
+    display: none !important;
   }
 }

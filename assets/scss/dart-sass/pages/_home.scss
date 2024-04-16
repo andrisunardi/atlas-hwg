@@ -512,3 +512,15 @@
     }
   }
 }
+
+.modal-maintenance {
+  align-items: center !important;
+  h2 {
+    text-transform: uppercase;
+    color: var(--secondary);
+  }
+
+  .container {
+    padding: 1.5rem 2rem;
+  }
+}

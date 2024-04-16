@@ -17,10 +17,11 @@ const { selectedSection } = store
 const handleReserve = () => {
   reserve_store.$reset()
   emit("confirm")
-  reserve_store.tablesCardFromLanding(selectedSection.table_categories)
+  // reserve_store.clickSection(selectedSection)
+  reserve_store.tablesCardFromLanding([selectedSection])
   dataLayer({
     event: "click_reserve_experience",
-    content_title: selectedSection.title,
+    content_title: selectedSection.name,
     content_price: selectedSection.price,
   })
 
@@ -60,25 +61,27 @@ const handleReserve = () => {
         <div class="row row-5">
           <div class="col-md-5 col-left">
             <AntiRatioImage
-              v-if="selectedSection.img"
-              :src="selectedSection.img"
+              v-if="selectedSection.image_url"
+              :src="selectedSection.image_url"
               alt="Image"
               ratio="r-1-1 r-md-4-5"
               class="img-fluid mb-4 mb-md-0"
             />
           </div>
           <div class="col-md-7 col-right">
-            <h2 v-if="selectedSection.title" class="events-title mb-0">
-              {{ selectedSection.title }}
+            <h2 v-if="selectedSection.name" class="events-title mb-0">
+              {{ selectedSection.name }}
             </h2>
             <div class="row row-0 header-content">
               <div v-if="selectedSection.price" class="col-6">
                 <span>Start From</span>
                 <p class="mb-0">IDR{{ formatPrice(selectedSection.price) }}</p>
               </div>
-              <div v-if="selectedSection.numberPeople" class="col-6">
+              <div v-if="selectedSection.maximum_capacity" class="col-6">
                 <span>Capacity</span>
-                <p class="mb-0">{{ selectedSection.numberPeople }} Persons</p>
+                <p class="mb-0">
+                  {{ selectedSection.maximum_capacity }} Persons
+                </p>
               </div>
             </div>
             <div class="body-wrapper">
@@ -86,14 +89,14 @@ const handleReserve = () => {
                 {{ selectedSection.description }}
               </p>
               <h6
-                v-if="selectedSection.inclusions"
+                v-if="selectedSection.benefits"
                 class="text-uppercase text-muted"
               >
                 Inclusions
               </h6>
-              <ul v-if="selectedSection.inclusions" class="list-benefit">
+              <ul v-if="selectedSection.benefits" class="list-benefit">
                 <li
-                  v-for="(item, i) in selectedSection.inclusions"
+                  v-for="(item, i) in selectedSection.benefits"
                   class="benefit-item"
                   :key="i"
                 >

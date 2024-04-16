@@ -37,7 +37,7 @@ export class Event {
     public credit: number,
     public sponsor: number,
     public whatsapp: string,
-    public generalAdmissionUrl: string | null = null,
+    public generalAdmissionUrl: string,
     public inclusionList: string | null = null,
     public isUsingTicket: boolean = false,
     public terms_and_condition: string,

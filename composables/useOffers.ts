@@ -7,11 +7,17 @@ type OfferContent = {
   tnc: string[]
 }
 
+type Button = {
+  label: string
+  link: string
+}
+
 type OfferDisplay = {
   id: number
   title: string
   img: string
   url: string
+  button: Button
   content: OfferContent
 }
 
@@ -32,7 +38,10 @@ export const useOffers = defineStore("offers", {
           id: item.id,
           title: item.title,
           img: item.image_url,
-          link: item.link,
+          button: {
+            label: item.button_name,
+            link: item.link,
+          },
           content: {
             description: item.description,
             tnc: item.terms_and_conditions,
@@ -54,7 +63,10 @@ export const useOffers = defineStore("offers", {
           id: item.id,
           title: item.title,
           img: item.image_url,
-          url: item.link,
+          button: {
+            label: item.button_name,
+            link: item.link,
+          },
           content: {
             description: item.description,
             tnc: item.terms_and_conditions,

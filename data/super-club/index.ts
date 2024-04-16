@@ -1,5 +1,5 @@
-export const homeBannerData = () => {
-  const data = {
+export const homeBannerData = (data: any) => {
+  return {
     section_component: "SectionCover",
     type: "fullscreen",
     args: {
@@ -8,17 +8,18 @@ export const homeBannerData = () => {
       showArrow: false,
       data: [
         {
-          video: "/video/home/night-club.mp4", // editable
-          img: "/img/landing/img_landing-banner-super-club.jpg",
-          label: "Welcome To",
+          video: data.video_url, // editable
+          img:
+            data.image_url || "/img/landing/img_landing-banner-super-club.jpg",
+          label: data.title,
           variant: "basic",
           imgHeight: "h-vh-100",
           imgOverlay: 30,
           contentMaxWidth: "w-100",
           // revealEffect: true,
-          titleLine1: "THE BIGGEST", // editable
-          titleLine2: "NIGHT CLUB", // editable
-          titleLine3: "IN BALI",
+          titleLine1: data.headlines ? data.headlines[0] : "",
+          titleLine2: data.headlines ? data.headlines[1] : "",
+          titleLine3: data.headlines ? data.headlines[2] : "",
           text: "", // editable
           buttons: [
             {
@@ -42,8 +43,6 @@ export const homeBannerData = () => {
     },
     section_name: "banner",
   }
-
-  return data
 }
 
 export const homeEventsData = (data: any) => {
@@ -54,6 +53,17 @@ export const homeEventsData = (data: any) => {
       link: "/super-club/events",
     },
     events: data.events,
+  }
+}
+
+export const homeOffersData = (data: any) => {
+  return {
+    title: "Special Offers",
+    button: {
+      text: "View All",
+      link: "/super-club/offers",
+    },
+    list: data.offers,
   }
 }
 

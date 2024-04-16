@@ -86,7 +86,7 @@ const menuList = computed(() => [
       : "DATE",
     desc: store.selectedDate.date
       ? "DATE"
-      : "Max 7-day booking window from today",
+      : "Max 180-day booking window from today",
     func: () => {
       openDate()
       dataLayer({
