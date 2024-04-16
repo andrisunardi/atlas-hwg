@@ -109,9 +109,9 @@ const handledatalayer = (data: any) => {
             <AntiCard
               :className="['card-rsvp hover-anim cursor-pointer']"
               variant="boxless"
-              :img="item.img"
+              :img="item.image_url"
               imgRatio="r-4-3"
-              :title="item.title"
+              :title="item.name"
               @click="clickCard(item)"
             >
               <div class="row row-0 body-wrapper">
@@ -121,7 +121,7 @@ const handledatalayer = (data: any) => {
                 </div>
                 <div class="col-6">
                   <span>Capacity</span>
-                  <p class="mb-0">UP TO {{ item.numberPeople }} PERSONS</p>
+                  <p class="mb-0">UP TO {{ item.maximum_capacity }} PERSONS</p>
                 </div>
               </div>
             </AntiCard>

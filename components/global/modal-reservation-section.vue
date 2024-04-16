@@ -59,6 +59,7 @@ const { open: openSpot, close: closeSpot } = useModal({
         closeSpot()
       },
       onSelect() {
+        console.log("tempTable.value", tempTable.value)
         store.clickSection(tempTable.value)
         closeSpot()
         emit("confirm")
@@ -149,6 +150,8 @@ onMounted(async () => {
 
     selectSection.value = store.tableSection[0]
     handleMapping()
+  } else {
+    handleSelectSection(store.tablesCard[0])
   }
 })
 

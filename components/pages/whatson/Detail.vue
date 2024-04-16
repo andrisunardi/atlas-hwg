@@ -7,7 +7,7 @@ const router = useRouter()
 const _event = useEvents()
 const _reservation = useReservation()
 
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
+// const isSuperClub = router.currentRoute.value.path.includes("super-club")
 const outlet_id = useCookie<number>("outlet_id")
 // const pageData = ref(_event.eventDetail)
 const isSubmiting = ref(false)
@@ -52,7 +52,9 @@ const handleReserve = async (
     <div class="container">
       <AntiBreadcrumb
         v-if="_event.eventDetail.title"
-        :path="`/events/detail/${_event.eventDetail.title}`"
+        :path="`/${
+          outlet_id === BEACH_CLUB_OUTLET_ID ? 'beach-club' : 'super-club'
+        }/events/${_event.eventDetail.title}`"
       />
       <!-- <AntiButton
         variant="link"
@@ -64,13 +66,13 @@ const handleReserve = async (
         <span class="ml-2">Back</span>
       </AntiButton> -->
       <div class="modal-body-wrapper">
-        <img
+        <!-- <img
           :src="`/img/common/img_gfx-right-modal${
             isSuperClub === true ? '-dark' : ''
           }.png`"
           class="img-fluid img-gfx"
           alt="gfx"
-        />
+        /> -->
         <div class="container modal-container h-100">
           <div class="row row-5">
             <div class="col-md-5 col-xl-6 col-left">
