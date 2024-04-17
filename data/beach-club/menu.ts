@@ -1,6 +1,7 @@
-export const menuListData = (data: any) => {
+export const menuListData = (pagedata: any, data: any) => {
   return {
-    title: "Beach Bliss Bites: Discover the Club's Menu",
+    subtitle: pagedata.title,
+    title: pagedata.description,
     list: data.menu,
   }
 }

@@ -9,8 +9,13 @@ definePageMeta({
 })
 
 const _section = useSection()
+const _page = usePage()
+const pagedata = ref(null)
 
-onMounted(async () => {
+onBeforeMount(async () => {
+  const getPage = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "experience")
+  pagedata.value = getPage
+
   _section.getSection(NIGHT_CLUB_OUTLET_ID)
 })
 </script>
@@ -19,7 +24,10 @@ onMounted(async () => {
   <div>
     <AntiSeo />
     <div class="py-5" />
-    <PagesExperienceBanner :data="experienceBannerData()" />
+    <PagesExperienceBanner
+      v-if="pagedata"
+      :data="experienceBannerData(pagedata)"
+    />
     <PagesExperienceListExperience :data="experienceListData(_section)" />
   </div>
 </template>

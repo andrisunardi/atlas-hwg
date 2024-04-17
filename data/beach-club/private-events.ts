@@ -24,15 +24,13 @@ export const privateEventsBannerData = () => {
   }
 }
 
-export const privateEventsEventsData = () => {
+export const privateEventsEventsData = (data: any) => {
   return {
     breadcrumb: "/vip-private-bookings",
-    imgBg: "/img/private-events/bg_events-2.jpg",
-    imgBgMobile: "/img/private-events/bg_events-2-mobile.jpg",
-    title1: "MOMENTS",
-    title2: "YOU’LL NEVER",
-    title3: "FORGET",
-    text: "Celebrate your special moment at Bali’s most undeniably stylish and deeply rooted in local culture. Atlas Beach Fest is unlike anything else on the island.",
+    imgBg: data.image_url,
+    imgBgMobile: data.image_url,
+    title: data.title,
+    text: data.description,
     eventList: [
       {
         title: "WEDDING",

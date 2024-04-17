@@ -1,4 +1,4 @@
-export const whatsonBannerData = () => {
+export const whatsonBannerData = (data: any) => {
   return {
     section_component: "SectionCover",
     type: "fullscreen",
@@ -9,13 +9,13 @@ export const whatsonBannerData = () => {
       data: [
         {
           breadcrumb: "/events",
-          img: "/img/whats-on/img_whats-on-banner-2.jpg",
+          img: data.image_url,
           label: "",
           imgHeight: "h-500px",
           variant: "basic",
           imgOverlay: "0",
-          title: "MEMORIES THAT LAST A LIFETIME",
-          text: "Capture every smile, every dance move, and every unforgettable memories",
+          title: data.title,
+          text: data.description,
         },
       ],
     },
