@@ -58,7 +58,9 @@ export const useSection = defineStore("section", {
           url: "/api/v1/table/private-room?outlet_id=102",
         })
 
-        return await data
+        console.log("data lvl 3", data)
+
+        return data
       } catch (error) {
         api.handleError(error)
       }

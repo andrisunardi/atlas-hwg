@@ -70,7 +70,6 @@ const handleReserve = async (
 onMounted(() => {
   shareUrl.value = window.location.href
 })
-
 </script>
 
 <template>
