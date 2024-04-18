@@ -12,9 +12,17 @@ definePageMeta({
 })
 
 const store = usePrivateBookings()
+const _page = usePage()
+const pagedata = ref(null)
 
-onMounted(async () => {
-  await store.getStories(BEACH_CLUB_OUTLET_ID)
+onBeforeMount(async () => {
+  const getPage = await _page.getPage(
+    NIGHT_CLUB_OUTLET_ID,
+    "vip-private-bookings"
+  )
+  pagedata.value = getPage
+
+  store.getStories(NIGHT_CLUB_OUTLET_ID)
 })
 </script>
 
@@ -23,7 +31,10 @@ onMounted(async () => {
     <AntiSeo title="VIP & Private Bookings | Atlas Beach Fest" />
     <!-- <PagesPrivateEventsBanner :data="privateEventsBannerData()" /> -->
     <!-- <PagesPrivateEventsEvent :data="privateEventsEventsData()" /> -->
-    <PagesPrivateEventsWedding :data="privateEventsWeddingData()" />
+    <PagesPrivateEventsWedding
+      v-if="pagedata"
+      :data="privateEventsWeddingData(pagedata)"
+    />
     <PagesPrivateEventsStories
       :data="privateEventsStoriesData(store.stories)"
     />

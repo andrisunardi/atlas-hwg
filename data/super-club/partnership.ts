@@ -1,4 +1,4 @@
-export const partnershipBannerData = () => {
+export const partnershipBannerData = (data: any) => {
   return {
     section_component: "SectionCover",
     type: "fullscreen",
@@ -9,15 +9,16 @@ export const partnershipBannerData = () => {
       data: [
         {
           breadcrumb: "/partnership",
-          img: "/img/partnership/img_partnership-banner-super.jpg",
+          img: data.image_url,
           imgOverlay: "10",
           label: "",
           imgHeight: "h-500px",
           variant: "basic",
-          titleLine1: "BECOME",
-          titleLine2: "OUR PARTNER",
+          title: data.title,
+          // titleLine1: "BECOME",
+          // titleLine2: "OUR PARTNER",
           contentMaxWidth: "mw-md-100",
-          text: "live up your special moments THROUGH EXCEPTIONAL EXPERIENCE",
+          text: data.description,
         },
       ],
     },
@@ -25,7 +26,14 @@ export const partnershipBannerData = () => {
   }
 }
 
-export const partnershipCollaborateData = () => {
+export const partnershipCollaborateData = (data: any) => {
+  const handledata = data?.map((item: any) => {
+    return {
+      img: item.image_url,
+      title: item.name,
+      link: item.link,
+    }
+  })
   return {
     section_component: "SectionGeneral",
     type: "three-column-grid-image",
@@ -38,20 +46,7 @@ export const partnershipCollaborateData = () => {
       fullWidth: false,
       imgRatio: "r-1-1",
       cardVariant: "overlay",
-      data: [
-        {
-          img: "/img/partnership/img_partnership-super-1.jpg",
-          title: "BRAND PLACEMENT",
-        },
-        {
-          img: "/img/partnership/img_partnership-super-2.jpg",
-          title: "EVENT",
-        },
-        {
-          img: "/img/partnership/img_partnership-super-3.jpg",
-          title: "MEDIA PARTNERSHIPS",
-        },
-      ],
+      data: handledata,
     },
     section_name: "collaborate",
   }

@@ -1,4 +1,4 @@
-export const offersBannerData = () => {
+export const offersBannerData = (data: any) => {
   return {
     section_component: "SectionCover",
     type: "fullscreen",
@@ -9,14 +9,11 @@ export const offersBannerData = () => {
       data: [
         {
           breadcrumb: "/offers",
-          img: "/img/offers/img_offers-cover-super-club.png",
+          img: data.image_url,
           label: "",
           variant: "basic",
-          title: "TASTEBUDS, TIME TO FEAST",
-          titleLine1: "INDULGE IN AFFORDABLE DRINKS",
-          titleLine2: "AND SET THE NIGHT AGLOW!",
-          contentMaxWidth: "w-100",
-          text: "Happy Hours Everyday at 8-11 PM",
+          title: data.title,
+          text: data.description,
           imgOverlay: 20,
           buttons: [
             {

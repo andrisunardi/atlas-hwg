@@ -15,10 +15,9 @@ const [target, anim] = useScrollAnim()
 <template>
   <section v-if="data?.list.length > 0" class="sc-menu-list py-5" ref="target">
     <div class="container">
-      <small class="text-muted">MENU</small>
+      <small class="text-muted text-uppercase">{{ data.subtitle }}</small>
       <h2 :class="['section-title mb-5', anim(1)]">
-        Beach Bliss Bites: <br />
-        Discover the Club's Menu
+        <span v-html="data.title" />
       </h2>
       <div v-if="data.button" class="d-flex justify-content-center mb-4">
         <AntiButton

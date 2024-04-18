@@ -5,16 +5,25 @@ import {
 } from "@/data/beach-club/hotel-partners"
 
 const _controller = useHotel()
+const _page = usePage()
 
-onMounted(async () => {
-  await _controller.getHotel()
+const pagedata = ref(null)
+
+onBeforeMount(async () => {
+  const getPage = await _page.getPage(BEACH_CLUB_OUTLET_ID, "hotel-partners")
+  pagedata.value = getPage
+
+  _controller.getHotel()
 })
 </script>
 
 <template>
   <div>
     <AntiSeo />
-    <PagesHotelpartnersBanner :data="hotelPartnersBannerData()" />
+    <PagesHotelpartnersBanner
+      v-if="pagedata"
+      :data="hotelPartnersBannerData(pagedata)"
+    />
     <PagesHotelpartnersListHotel :data="hotelListData(_controller)" />
   </div>
 </template>

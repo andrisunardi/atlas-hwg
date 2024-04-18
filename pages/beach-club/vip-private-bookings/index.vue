@@ -10,9 +10,17 @@ import {
 } from "@/data/beach-club/private-events"
 
 const store = usePrivateBookings()
+const _page = usePage()
+const pagedata = ref(null)
 
-onMounted(async () => {
-  await store.getStories(BEACH_CLUB_OUTLET_ID)
+onBeforeMount(async () => {
+  const getPage = await _page.getPage(
+    BEACH_CLUB_OUTLET_ID,
+    "vip-private-bookings"
+  )
+  pagedata.value = getPage
+
+  store.getStories(BEACH_CLUB_OUTLET_ID)
 })
 </script>
 
@@ -20,7 +28,10 @@ onMounted(async () => {
   <div>
     <AntiSeo title="VIP & Private Bookings | Atlas Beach Fest" />
     <!-- <PagesPrivateEventsBanner :data="privateEventsBannerData()" /> -->
-    <PagesPrivateEventsEvent :data="privateEventsEventsData()" />
+    <PagesPrivateEventsEvent
+      v-if="pagedata"
+      :data="privateEventsEventsData(pagedata)"
+    />
     <PagesPrivateEventsWedding :data="privateEventsWeddingData()" />
     <PagesPrivateEventsStories
       :data="privateEventsStoriesData(store.stories)"

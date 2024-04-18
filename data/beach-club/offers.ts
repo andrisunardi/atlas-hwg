@@ -1,4 +1,4 @@
-export const offersBannerData = () => {
+export const offersBannerData = (data: any) => {
   return {
     section_component: "SectionCover",
     type: "fullscreen",
@@ -9,13 +9,11 @@ export const offersBannerData = () => {
       data: [
         {
           breadcrumb: "/offers",
-          img: "/img/offers/img_offers-cover.jpg",
+          img: data.image_url,
           label: "",
           variant: "basic",
-          title: "TASTEBUDS, TIME TO FEAST",
-          titleLine1: "TASTEBUDS,",
-          titleLine2: "TIME TO FEAST",
-          text: "HAPPY HOURS EVERYDAY AT 10AM - 5PM",
+          title: data.title,
+          text: data.description,
           imgOverlay: 20,
           buttons: [
             {
