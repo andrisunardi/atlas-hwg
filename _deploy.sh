@@ -21,5 +21,6 @@ npm run build
 # python3 /home/reservation-hwgroup/sitemap-generator.py
 
 echo "restarting service"
-sudo systemctl restart new-atlas.service
+# sudo systemctl restart new-atlas.service
+pm2 restart all
 echo "restarted service"
