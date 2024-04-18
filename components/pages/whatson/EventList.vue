@@ -28,6 +28,7 @@ const outlet_id = useCookie<number>("outlet_id").value
 
 const clickCard = (data: any) => {
   _controller.clickEvent(data)
+
   router.push(
     `/${
       outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"

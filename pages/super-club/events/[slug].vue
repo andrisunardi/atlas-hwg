@@ -16,7 +16,12 @@ onMounted(() => {
 
 <template>
   <div>
-    <AntiSeo title="Events | Atlas Beach Fest" />
+    <AntiSeo
+      :title="`${_controller.eventDetail.title || ''} ${
+        _controller.eventDetail.title ? '-' : ''
+      } Events | Atlas
+    Beach Fest`"
+    />
     <PagesWhatsonDetail />
   </div>
 </template>
