@@ -10,24 +10,20 @@ definePageMeta({
   layout: "dark-alt",
 })
 
-const _contact = useContact()
+const _page = usePage()
+const pagedata = ref(null)
 
-onMounted(async () => {
-  await _contact.getSubject(NIGHT_CLUB_OUTLET_ID)
+onBeforeMount(async () => {
+  const getPage = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "contact-us")
+  pagedata.value = getPage
 })
-
-const listSubject = computed(() => [
-  ..._contact.subjectList.map((item: any) => ({
-    label: item.name,
-    code: item.id,
-  })),
-])
 </script>
 <template>
   <div>
     <AntiSeo title="Contact Us | Atlas Beach Fest" />
     <PagesContactusHeader
-      :data="contactUsHeaderData(listSubject)"
+      v-if="pagedata"
+      :data="contactUsHeaderData(pagedata)"
       :outlet_id="NIGHT_CLUB_OUTLET_ID"
     />
     <PagesContactusLocation :data="contactUsLocationData()" />

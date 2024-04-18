@@ -1,5 +1,5 @@
-export const aboutBannerData = () => {
-  const data = {
+export const aboutBannerData = (data: any) => {
+  return {
     section_component: "SectionCover",
     type: "fullscreen",
     args: {
@@ -9,14 +9,14 @@ export const aboutBannerData = () => {
       data: [
         {
           breadcrumb: "/about",
-          img: "/img/about/beach-club/img_about-cover.jpg",
+          img: data.image_url,
           imgHeight: "h-vh-100",
           contentMaxWidth: "w-100",
           imgOverlay: 20,
           variant: "basic",
-          titleLine1: "ONE DESTINATION",
-          titleLine2: "FOR EVERYONE",
-          label: "EXPERIENCE ATLAS BEACH CLUB",
+          titleLine1: data.headlines[0],
+          titleLine2: data.headlines[1],
+          label: data.title,
           text: "",
           textClassName: "text-white",
         },
@@ -24,8 +24,6 @@ export const aboutBannerData = () => {
     },
     section_name: "banner",
   }
-
-  return data
 }
 
 export const aboutDescriptionData = () => {

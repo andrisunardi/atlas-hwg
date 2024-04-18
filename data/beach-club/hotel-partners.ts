@@ -1,4 +1,4 @@
-export const hotelPartnersBannerData = () => {
+export const hotelPartnersBannerData = (data: any) => {
   return {
     section_component: "SectionCover",
     type: "fullscreen",
@@ -8,13 +8,13 @@ export const hotelPartnersBannerData = () => {
       data: [
         {
           breadcrumb: "/offers/hotel-partners",
-          img: "/img/dummy/bg_hotel-partners.jpg",
+          img: data.image_url,
           imgOverlay: 30,
           label: "",
           imgHeight: "h-500px",
           variant: "basic",
-          title: "SLAYCATION",
-          text: "We Curate the Best Hotel for You.",
+          title: data.title,
+          text: data.description,
         },
       ],
     },
@@ -51,10 +51,10 @@ export const hotelListData = (data: any) => {
   }
 }
 
-export const hotelcontactUsData = () => {
+export const hotelcontactUsData = (data: any) => {
   return {
-    title: "LUXURY BOOKING",
-    text: "Provide your booking details &  expect to hear from us soon to make your experience extraordinary.",
+    title: data.title,
+    text: data.description,
     contactList: [
       {
         label: "Hotline",

@@ -1,10 +1,11 @@
-export const experienceBannerData = () => {
+export const experienceBannerData = (data: any) => {
   return {
     breadcrumb: "/experience",
-    // label: "SOFAS & DAYBEDS",
-    titleLine1: "A Playground Where",
-    titleLine2: "The Sun Never Sets",
-    text: "A LONG DAY CALLS FOR A LONGER, BETTER NIGHT",
+    label: data.sub_title,
+    title: data.title,
+    // titleLine1: "A new Way To",
+    // titleLine2: "Experience Paradise",
+    text: data.description,
     // args: {
     //   sectionName: "sc-hotelpartners-banner",
     //   variant: "bottom-left",

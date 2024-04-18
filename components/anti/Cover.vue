@@ -123,7 +123,7 @@ const dataLayer = (data: object) => {
             v-if="props.title && !titleLine1 && !titleLine2"
             :class="[props.titleClassName, 'overflow-hidden', 'cover-title']"
           >
-            <span :class="['d-block', anim(5, 'slideInUp')]">{{ title }}</span>
+            <span :class="['d-block', anim(5, 'slideInUp')]" v-html="title" />
           </h1>
           <h1
             v-if="titleLine1"

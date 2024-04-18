@@ -36,9 +36,7 @@ onMounted(() => {
           <div class="col-lg-5">
             <div class="overflow-hidden">
               <h2 :class="['h1 events-title', anim(1)]">
-                {{ data.title1 }} <br class="d-lg-none" />
-                {{ data.title2 }} <br class="d-lg-none" />
-                {{ data.title3 }}
+                <div v-html="data.title" />
               </h2>
             </div>
             <div class="overflow-hidden">

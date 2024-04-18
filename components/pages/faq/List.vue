@@ -6,7 +6,7 @@ import {
   CAccordionHeader,
 } from "@coreui/vue"
 
-const { data } = defineProps(["data"])
+const { data, title } = defineProps(["data", "title"])
 
 // Submit handler
 // function onSubmit(values: object) {
@@ -20,7 +20,7 @@ const { data } = defineProps(["data"])
       <AntiBreadcrumb path="/faq" class="mb-5 px-0" />
       <div class="row row-5">
         <div class="col-lg-4">
-          <h1 class="faq-title">FAQ</h1>
+          <h1 class="faq-title">{{ title || "FAQ" }}</h1>
           <!-- <Form class="form-newsletter mb-5" @submit="onSubmit">
             <AntiVeeFormInput
               name="text"

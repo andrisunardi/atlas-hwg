@@ -106,7 +106,7 @@ export const privateEventsEventsData = () => {
   }
 }
 
-export const privateEventsWeddingData = () => {
+export const privateEventsWeddingData = (data: any) => {
   return {
     section_component: "SectionCover",
     type: "fullscreen",
@@ -117,15 +117,16 @@ export const privateEventsWeddingData = () => {
       data: [
         {
           breadcrumb: "/super-club/vip-private-bookings",
-          img: "/img/private-events/super-club/img_private-events-contact.jpg",
+          img: data.image_url,
           imgOverlay: 30,
           imgHeight: "h-vh-100",
-          label: "LVL 3 PRIVATE SPACE",
+          label: data.sub_title,
           variant: "basic",
           contentMaxWidth: "mw-md-100",
-          titleLine1: "EXCLUSIVE",
-          titleLine2: "NIGHTLIFE EXPERIENCE",
-          text: "Welcome to the pinnacle of party perfection. Why settle for ordinary when our 3rd floor offers the extraordinary? Imagine an intimate space where every laugh and beat resonates with your favorite people. A playful night out indeed!",
+          title: data.title,
+          // titleLine1: "EXCLUSIVE",
+          // titleLine2: "NIGHTLIFE EXPERIENCE",
+          text: data.description,
           buttons: [
             {
               text: "See Detail",

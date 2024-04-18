@@ -1,4 +1,4 @@
-export const newsBannerData = () => {
+export const newsBannerData = (data: any) => {
   return {
     section_component: "SectionCover",
     type: "fullscreen",
@@ -10,12 +10,12 @@ export const newsBannerData = () => {
       data: [
         {
           breadcrumb: "/news",
-          img: "/img/news/super-club.jpg",
+          img: data.image_url,
           label: "",
           imgOverlay: "radial",
           variant: "basic",
-          title: "UNVEILING SUN, SAND, AND STORIES",
-          text: "Explore Atlas Beach Fest through our updates",
+          title: data.title,
+          text: data.description,
           textClassName: "mb-4",
         },
       ],
