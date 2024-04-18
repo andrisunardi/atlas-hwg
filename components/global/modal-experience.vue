@@ -15,24 +15,27 @@ const reserve_store = useReservation()
 const { selectedSection } = store
 
 const handleReserve = () => {
-  reserve_store.$reset()
-  emit("confirm")
-  // reserve_store.clickSection(selectedSection)
-  reserve_store.tablesCardFromLanding([selectedSection])
-  dataLayer({
-    event: "click_reserve_experience",
-    content_title: selectedSection.name,
-    content_price: selectedSection.price,
-  })
+  if (selectedSection.button) window.open(selectedSection.button.link, "_blank")
+  else {
+    reserve_store.$reset()
+    emit("confirm")
+    // reserve_store.clickSection(selectedSection)
+    reserve_store.tablesCardFromLanding([selectedSection])
+    dataLayer({
+      event: "click_reserve_experience",
+      content_title: selectedSection.name,
+      content_price: selectedSection.price,
+    })
 
-  localStorage.setItem("item_reserve", "click_reserve_experience")
-  localStorage.setItem("item_name", "Click Reserve Experience")
+    localStorage.setItem("item_reserve", "click_reserve_experience")
+    localStorage.setItem("item_name", "Click Reserve Experience")
 
-  router.push(
-    `/${
-      isSuperClub === true ? "super-club" : "beach-club"
-    }/reservation?section=selected`
-  )
+    router.push(
+      `/${
+        isSuperClub === true ? "super-club" : "beach-club"
+      }/reservation?section=selected`
+    )
+  }
 }
 </script>
 
