@@ -42,12 +42,11 @@ watch(
   (val) => {
     if (val === "#private-room") {
       _controller.clickSection({
-        img: getLVL3Data.value.image_url,
-        title: getLVL3Data.value.name,
+        image_url: getLVL3Data.value.image_url,
+        name: getLVL3Data.value.name,
         price: getLVL3Data.value.price,
-        capacity: getLVL3Data.value.maximum_capacity,
-        numberPeople: getLVL3Data.value.maximum_capacity,
-        inclusions: getLVL3Data.value.benefits,
+        maximum_capacity: getLVL3Data.value.maximum_capacity,
+        benefits: getLVL3Data.value.benefits,
         button: {
           label: "Book Now",
           link: "https://wa.me/6281119171168",
