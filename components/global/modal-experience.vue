@@ -27,10 +27,8 @@ const handleReserve = () => {
       content_price: selectedSection.price,
     })
 
-
     localStorage.setItem("item_reserve", "click_reserve_experience")
     localStorage.setItem("item_name", "Click Reserve Experience")
-
     router.push(
       `/${
         isSuperClub === true ? "super-club" : "beach-club"
