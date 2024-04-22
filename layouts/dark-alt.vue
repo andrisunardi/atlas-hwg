@@ -11,6 +11,14 @@
         :class="['btn btn-whatsapp', waScroll ? 'show' : '']"
         link="https://wa.me/6281119171168"
         target="_blank"
+        @click="
+          () =>
+            dataLayer({
+              event: 'contact_us',
+              contact_type: 'WhatsApp', // Talk to us
+              contact_section: 'Floating Button',
+            })
+        "
       >
         <img src="/img/common/img_icon-wa.svg" class="img-fluid" alt="wa" />
       </AntiButton>

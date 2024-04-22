@@ -4,8 +4,10 @@ import { Event } from "models/Event"
 export type EventDisplay = {
   id: number
   img: string
+  image_url: string
   title: string
   date: Moment
+  event_date: string
   label: string
   theme: string
   outlet: string
@@ -18,6 +20,7 @@ export type EventDisplay = {
   className: string
   general_admission_url: string
   credit: number
+  credit_description: string
 }
 
 export type BandDisplay = {

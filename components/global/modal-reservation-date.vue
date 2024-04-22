@@ -185,6 +185,7 @@ const handleSelect = (data: any) => {
       dataLayer({
         event: "choose_date",
         button_click: data.date,
+        content_title: data?.bands[0]?.name || "",
       })
     }
     if (data.event) {
