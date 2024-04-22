@@ -31,8 +31,8 @@ onMounted(async () => {
       spot_visit: `${getOrder?.detail?.table?.category?.name} (${getOrder?.detail?.table?.name})`,
       addon_package: getOrder?.table_package?.name || undefined,
       payment_method: getOrder?.payment?.type_text,
-      transaction_id: getOrder?.payment?.transaction_id,
       ecommerce: {
+        transaction_id: getOrder?.payment?.transaction_id,
         currency: "IDR",
         value: getOrder?.payment?.amount,
         coupon: "None",

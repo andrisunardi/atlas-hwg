@@ -26,6 +26,7 @@ const onSubmit = () => {
   dataLayer({
     event: "choose_date_event",
     content_title: selectedEvent.title,
+    date: moment(selectedEvent.event_date).format("YYYY-MM-DD"),
   })
   emit("submit")
 }
