@@ -11,6 +11,14 @@
         :class="['btn btn-whatsapp', waScroll ? 'show' : '']"
         link="https://api.whatsapp.com/send?fbclid=PAAaaSUYuChoj1zFQ38F5ZVeYebmoBh8Zf5PxCvvfGY9wGzOa0s4Ykyp22kmo_aem_Abzfd1qPBBF33tFX-jU1EZ2pvVaYTZUkIRCdp3ujEOgf68AYLOF-jTr-pYwQMnfH5cI&phone=6281119082168"
         target="_blank"
+        @click="
+          () =>
+            dataLayer({
+              event: 'contact_us',
+              contact_type: 'WhatsApp', // Talk to us
+              contact_section: 'Floating Button',
+            })
+        "
       >
         <img src="/img/common/img_icon-wa.svg" class="img-fluid" alt="wa" />
       </AntiButton>

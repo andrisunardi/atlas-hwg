@@ -95,7 +95,17 @@ const clickLink = (data: any) => {
           <div class="footer-contact">
             <p>
               <b>HOTLINE </b>
-              <a href="tel:+623613007222" class="btn-link contact-link">
+              <a
+                href="tel:+623613007222"
+                class="btn-link contact-link"
+                @click="
+                  () =>
+                    dataLayer({
+                      event: 'click_hotline',
+                      content_placement: 'Footer',
+                    })
+                "
+              >
                 +62 361 3007 222
               </a>
             </p>
@@ -104,6 +114,13 @@ const clickLink = (data: any) => {
               <a
                 href="mailto:cs@atlasbeachfest.com"
                 class="btn-link contact-link"
+                @click="
+                  () =>
+                    dataLayer({
+                      event: 'click_email',
+                      content_placement: 'Footer',
+                    })
+                "
               >
                 cs@atlasbeachfest.com
               </a>
@@ -159,7 +176,7 @@ const clickLink = (data: any) => {
             <a
               target="_blank"
               class="btn btn-link"
-              href="https://www.antikode.com"
+              href="https://www.antikode.com/?utm_source=atlas-website-footer&utm_medium=referral&utm_campaign=atlas-website"
             >
               Antikode </a
             >.

@@ -2,6 +2,8 @@
 import { onClickOutside } from "@vueuse/core"
 import { CURRENCY_LIST } from "@/utils/Constants"
 
+import { dataLayer } from "@/utils/Utils"
+
 const { navList, path } = defineProps({
   navList: {
     type: Object,
@@ -32,6 +34,11 @@ function toggleDropdownCurrency() {
 
 function handleCurrency(data) {
   _controller.setCurrency(data)
+
+  dataLayer({
+    event: "click_change_currency",
+    button_click: data,
+  })
 }
 
 onMounted(() => {
