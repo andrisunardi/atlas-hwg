@@ -188,10 +188,11 @@ console.log("selectedEvent", selectedEvent)
                 </a>
               </div>
 
-              <div class="credit-info">
+              <div v-if="selectedEvent?.credit_description" class="credit-info">
                 <i class="air ai-info-circle mr-1" />
-                {{ selectedEvent.credit || 100 }}% of your payment will be
-                included as credits for your purchases during the event
+                <span v-html="selectedEvent?.credit_description" />
+                <!-- {{ selectedEvent.credit || 100 }}% of your payment will be
+                included as credits for your purchases during the event -->
               </div>
               <div class="mb-5">
                 <AntiButton
