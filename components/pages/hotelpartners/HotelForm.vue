@@ -10,13 +10,9 @@ import { useVuelidate } from "@vuelidate/core"
 import { required, email, maxLength } from "@vuelidate/validators"
 import { countWords, dataLayer } from "@/utils/Utils"
 
-const { data, outlet_id } = defineProps({
+const { data } = defineProps({
   data: {
     type: Object,
-    required: true,
-  },
-  outlet_id: {
-    type: Number,
     required: true,
   },
 })
@@ -79,8 +75,13 @@ const submitForm = async () => {
       useNuxtApp().$toast["success"](
         `<b>MESSAGE SENT!</b>\n${submitForm.message}`
       )
+
+      console.log("submitForm", submitForm)
       dataLayer({
-        event: "contact_us_submit",
+        event: "click_send_message",
+        selected_hotel: _hotel.formHotel.name,
+        date_visit: moment(formData.value.date).format("YYYY-MM-DD"),
+        total_guests: `${formData.value.guest} PERSONS`,
       })
 
       formData.value.name = ""
@@ -95,6 +96,16 @@ const submitForm = async () => {
   } finally {
     submitting.value = false
   }
+}
+
+const fieldDataLayer = (name: string, type: string = "Text Box") => {
+  dataLayer({
+    event: "field_personal_data_click",
+    field_location: "Luxury Booking",
+    field_name: name, //mobile number, email, select hotel name, arrival date, etc
+    field_type: type,
+    field_section: "Luxuy Booking",
+  })
 }
 
 onMounted(async () => {
@@ -142,6 +153,7 @@ onMounted(async () => {
                     name="name"
                     placeholder="Name"
                     :class="{ error: v$.name.$errors.length }"
+                    @click="() => fieldDataLayer('name')"
                   />
                   <div
                     class="input-errors"
@@ -164,6 +176,7 @@ onMounted(async () => {
                     }"
                     :class="{ error: v$.mobileNumber.$errors.length }"
                     mode="international"
+                    @click="() => fieldDataLayer('mobileNumber')"
                   />
                   <div
                     class="input-errors"
@@ -185,6 +198,7 @@ onMounted(async () => {
                     name="email"
                     placeholder="Email"
                     :class="{ error: v$.email.$errors.length }"
+                    @click="() => fieldDataLayer('email')"
                   />
                   <div
                     class="input-errors"
@@ -223,6 +237,7 @@ onMounted(async () => {
                     input-class-name="input-padding"
                     format="dd-MM-yyyy"
                     :min-date="new Date()"
+                    @click="() => fieldDataLayer('date', 'datepicker')"
                   />
                   <div
                     class="input-errors"
@@ -255,6 +270,7 @@ onMounted(async () => {
                     placeholder="Total Guest"
                     class="input-padding"
                     :class="{ error: v$.guest.$errors.length }"
+                    @click="() => fieldDataLayer('guest')"
                   />
                   <div
                     class="input-errors"
@@ -277,6 +293,7 @@ onMounted(async () => {
                     placeholder="Message (e.g. I want to know the rate for private event)"
                     rows="5"
                     :class="{ error: v$.message.$errors.length }"
+                    @click="() => fieldDataLayer('message', 'textarea')"
                   />
                   <div
                     class="input-errors"

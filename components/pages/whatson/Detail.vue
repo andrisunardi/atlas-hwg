@@ -200,6 +200,13 @@ onMounted(() => {
                     />
                   </a>
                 </div>
+                <div
+                  v-if="_event.eventDetail?.credit_description"
+                  class="credit-info mt-3"
+                >
+                  <i class="air ai-info-circle mr-1" />
+                  <span v-html="_event.eventDetail?.credit_description" />
+                </div>
                 <div class="mb-3">
                   <AntiButton
                     variant="primary"

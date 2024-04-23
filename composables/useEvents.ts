@@ -88,12 +88,12 @@ export const useEvents = defineStore("events", {
         const { data } = await api.get({
           url: `/api/v1/event/${id}`,
         })
-
         const event: Event = Event.fromJson(data)
 
         this.eventDetail = {
           id: event.id,
           img: event.imageUrl,
+          credit_description: event.credit_description,
           title: event.name,
           date: event.event_date,
           label: moment(event.event_date).format("ddd DD MMMM YYYY"),

@@ -32,6 +32,7 @@ const qiscusScript = () => {
       options: {
         channel_id: 128790,
         extra_fields: [],
+        widgetCustomCSS: ".qcw-user-status { display: none }",
       },
     })
   }
