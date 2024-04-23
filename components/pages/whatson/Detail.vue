@@ -70,6 +70,8 @@ const handleReserve = async (
 onMounted(() => {
   shareUrl.value = window.location.href
 })
+
+console.log("_event.eventDetail", _event.eventDetail)
 </script>
 
 <template>
@@ -199,6 +201,13 @@ onMounted(() => {
                       alt="Apple Music"
                     />
                   </a>
+                </div>
+                <div
+                  v-if="_event.eventDetail?.credit_description"
+                  class="credit-info mt-3"
+                >
+                  <i class="air ai-info-circle mr-1" />
+                  <span v-html="_event.eventDetail?.credit_description" />
                 </div>
                 <div class="mb-3">
                   <AntiButton

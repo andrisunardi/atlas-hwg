@@ -188,7 +188,10 @@ console.log("selectedEvent", selectedEvent)
                 </a>
               </div>
 
-              <div v-if="selectedEvent?.credit_description" class="credit-info">
+              <div
+                v-if="selectedEvent?.credit_description"
+                class="credit-info mt-3"
+              >
                 <i class="air ai-info-circle mr-1" />
                 <span v-html="selectedEvent?.credit_description" />
                 <!-- {{ selectedEvent.credit || 100 }}% of your payment will be
