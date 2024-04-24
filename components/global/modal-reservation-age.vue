@@ -9,6 +9,8 @@ const emit = defineEmits<{
 
 const { data } = defineProps(["data"])
 
+const store = useReservation()
+
 const handleConfirm = () => {
   if (data.id) {
     emit("opentime")
@@ -33,7 +35,7 @@ const handleConfirm = () => {
         <h2 class="h1 text-uppercase text-secondary">
           This section is <br />
           intended for age <br />
-          14 AND above
+          {{ store?.selectedDate?.event?.id ? "16" : "14" }} AND above
         </h2>
         <p>Are you sure you want to choose this section?</p>
         <div class="row">
