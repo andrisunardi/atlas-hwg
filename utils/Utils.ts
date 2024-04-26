@@ -110,3 +110,9 @@ export const eventLink = (slug: string, id: number) =>
   slug.toLowerCase().replace("/", "").split(" ").join("-") +
   "-" +
   id
+
+export const experienceLink = (slug: string, id: number) =>
+  "/experience/" +
+  slug.toLowerCase().replace("/", "").split(" ").join("-") +
+  "-" +
+  id

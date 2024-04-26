@@ -20,8 +20,10 @@ const { data, theme } = defineProps({
 })
 
 const [target, anim] = useScrollAnim()
+const router = useRouter()
 
 const _controller = useSection()
+const outlet_id = useCookie<number>("outlet_id").value
 
 const { open, close } = useModal({
   component: ModalExperience,
@@ -38,9 +40,15 @@ const { open, close } = useModal({
 })
 
 const clickCard = (data: any) => {
+  console.log("data data", data)
+
   _controller.clickSection(data)
   open()
-
+  // router.push(
+  //   `/${
+  //     outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
+  //   }${experienceLink(data.name, data.id)}`
+  // )
   dataLayer({
     event: "click_experience",
     content_title: data.title,

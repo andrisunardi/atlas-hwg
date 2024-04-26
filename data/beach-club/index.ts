@@ -75,20 +75,20 @@ export const homeRsvpData = (data: any) => {
     },
     list: data.section,
     // list: [
-    //   {
-    //     title: "VVIP & VIP Sofa",
-    //     img: "/img/home/rsvp/beach-club/vvip_vip-sofa.jpg",
-    //     numberPeople: "8 - 12 Persons",
-    //     price: "IDR6.000.000",
-    //     description:
-    //       "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
-    //     inclusions: [
-    //       "Public pool access",
-    //       "Wi-Fi connection",
-    //       "Free towel 4pcs",
-    //     ],
-    //     buttonText: "Reserve",
-    //   },
+    // {
+    //   title: "VVIP & VIP Sofa",
+    //   img: "/img/home/rsvp/beach-club/vvip_vip-sofa.jpg",
+    //   numberPeople: "8 - 12 Persons",
+    //   price: "IDR6.000.000",
+    //   description:
+    //     "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
+    //   inclusions: [
+    //     "Public pool access",
+    //     "Wi-Fi connection",
+    //     "Free towel 4pcs",
+    //   ],
+    //   buttonText: "Reserve",
+    // },
     //   {
     //     title: "Ground Daybed",
     //     img: "/img/home/rsvp/beach-club/ground-daybed.jpg",
