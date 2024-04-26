@@ -2,6 +2,10 @@
 import moment from "moment-timezone"
 import { VueFinalModal, useModal } from "vue-final-modal"
 
+import { Swiper, SwiperSlide } from "swiper/vue"
+import { FreeMode } from "swiper/modules"
+import "swiper/css"
+
 import ModalAge from "@/components/global/modal-reservation-age.vue"
 import ModalSpot from "@/components/global/modal-reservation-spot.vue"
 import ModalTime from "./modal-reservation-table-time.vue"
@@ -324,7 +328,33 @@ watch(
       </div>
 
       <div class="container">
-        <ul v-if="fromOuterPage !== 'selected'" class="section-list pb-3">
+        <swiper
+          class="section-list pb-3"
+          slidesPerView="auto"
+          :freeMode="true"
+          :modules="[FreeMode]"
+        >
+          <swiper-slide
+            v-for="item in store.getLayout.listTab"
+            :style="`width: unset`"
+            :key="item.value"
+          >
+            <div
+              :class="[
+                'section-item',
+                item.value === selectSection.value ? 'active' : '',
+              ]"
+              @click="
+                () => {
+                  selectSection = item
+                }
+              "
+            >
+              {{ item.text }}
+            </div>
+          </swiper-slide>
+        </swiper>
+        <!-- <ul v-if="fromOuterPage !== 'selected'" class="section-list pb-3">
           <li
             v-for="(item, i) in store.getLayout.listTab"
             :class="[
@@ -340,7 +370,7 @@ watch(
           >
             {{ item.text }}
           </li>
-        </ul>
+        </ul> -->
         <div v-if="store.getLayout.listTab.length > 0 && !isLoading">
           <div v-if="viewType === 'card'" class="section-body">
             <div class="row row-0">
