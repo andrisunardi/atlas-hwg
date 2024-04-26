@@ -330,6 +330,7 @@ watch(
       <div class="container">
         <swiper
           class="section-list pb-3"
+          :space-between="10"
           slidesPerView="auto"
           :freeMode="true"
           :modules="[FreeMode]"

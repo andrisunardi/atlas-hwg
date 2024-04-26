@@ -589,9 +589,6 @@
       @media (min-width: grid.$md) {
         flex-wrap: wrap;
       }
-      .swiper-wrapper {
-        gap: 0.5rem;
-      }
       .section-item {
         color: var(--gray-400);
         border: 1px solid var(--gray-400);
