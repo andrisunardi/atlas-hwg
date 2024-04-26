@@ -48,6 +48,7 @@ const handleReserve = async (
 
   localStorage.setItem("item_reserve", "click_reserve_event")
   localStorage.setItem("item_name", "Click Reserve Event")
+  localStorage.setItem("selected_event_id", id.toString())
 
   await _reservation.clickEventTracker(id)
 
