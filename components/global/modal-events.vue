@@ -20,13 +20,9 @@ const isSubmiting = ref(false)
 const store = useEvents()
 const _reservation = useReservation()
 
-const selectedEventId = localStorage.getItem("selected_event_id")
-
 const { selectedEvent } = store
 
 const onSubmit = () => {
-  localStorage.setItem("selected_event_id", selectedEvent.id.toString())
-
   dataLayer({
     event: "choose_date_event",
     content_title: selectedEvent.title,
@@ -50,7 +46,6 @@ const handleReserve = async (
 
   localStorage.setItem("item_reserve", "click_reserve_event")
   localStorage.setItem("item_name", "Click Reserve Event")
-  localStorage.setItem("selected_event_id", id.toString())
 
   await _reservation.clickEventTracker(id)
 
@@ -202,7 +197,7 @@ const handleReserve = async (
               </div>
               <div class="mb-5 mt-4">
                 <AntiButton
-                  v-if="selectedEvent.id.toString() !== selectedEventId"
+                  v-if="!selectedEvent.is_reserved"
                   variant="primary"
                   class="btn-block mb-2"
                   @click="
