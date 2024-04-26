@@ -324,7 +324,7 @@ watch(
       </div>
 
       <div class="container">
-        <ul v-if="fromOuterPage !== 'selected'" class="section-list">
+        <ul v-if="fromOuterPage !== 'selected'" class="section-list pb-3">
           <li
             v-for="(item, i) in store.getLayout.listTab"
             :class="[
