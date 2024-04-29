@@ -22,6 +22,8 @@ export type EventDisplay = {
   credit: number
   credit_description: string
   is_reserved: boolean
+  button_name: string
+  button_link: string
 }
 
 export type BandDisplay = {

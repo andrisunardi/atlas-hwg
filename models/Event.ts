@@ -46,7 +46,9 @@ export class Event {
     public spotify: string,
     public youtube: string,
     public url: string,
-    public is_reserved: boolean
+    public is_reserved: boolean,
+    public button_name: string,
+    public button_link: string
   ) {
     this.RESERVATION_TYPE = ReservationType
     this.RESERVATION_PAYMENT_TYPE = ReservationPaymentType
@@ -104,7 +106,9 @@ export class Event {
       json.spotify,
       json.youtube,
       json.url,
-      json.is_reserved
+      json.is_reserved,
+      json.button_name,
+      json.button_link
     )
   }
 }
