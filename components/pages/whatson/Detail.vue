@@ -70,8 +70,6 @@ const handleReserve = async (
 onMounted(() => {
   shareUrl.value = window.location.href
 })
-
-console.log("_event.eventDetail", _event.eventDetail)
 </script>
 
 <template>
@@ -209,10 +207,11 @@ console.log("_event.eventDetail", _event.eventDetail)
                   <i class="air ai-info-circle mr-1" />
                   <span v-html="_event.eventDetail?.credit_description" />
                 </div>
-                <div class="mb-3">
+                <div class="mb-3 mt-4">
                   <AntiButton
+                    v-if="!_event.eventDetail.is_reserved"
                     variant="primary"
-                    class="btn-block mt-4"
+                    class="btn-block mb-2"
                     @click="
                       () => {
                         handleReserve(
@@ -232,7 +231,7 @@ console.log("_event.eventDetail", _event.eventDetail)
                   <AntiButton
                     v-if="_event.eventDetail.general_admission_url"
                     variant="primary"
-                    class="btn-ga btn-block mt-2"
+                    class="btn-ga btn-block"
                     :link="_event.eventDetail.general_admission_url"
                     target="_blank"
                     @click="

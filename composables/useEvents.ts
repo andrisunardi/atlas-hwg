@@ -41,6 +41,7 @@ export const useEvents = defineStore("events", {
             youtube: item.youtube,
             credit: item.credit,
             className: "hover-anim cursor-pointer",
+            is_reserved: item.is_reserved,
           }
         })
       } catch (error) {
@@ -76,6 +77,7 @@ export const useEvents = defineStore("events", {
             youtube: item.youtube,
             credit: item.credit,
             className: "hover-anim cursor-pointer",
+            is_reserved: item.is_reserved,
           }
         })
       } catch (error) {
@@ -111,6 +113,7 @@ export const useEvents = defineStore("events", {
           youtube: event.youtube,
           credit: event.credit,
           className: "hover-anim cursor-pointer",
+          is_reserved: event.is_reserved,
         }
       } catch (error) {
         api.handleError(error)

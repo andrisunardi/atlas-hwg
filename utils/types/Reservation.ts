@@ -21,6 +21,7 @@ export type EventDisplay = {
   general_admission_url: string
   credit: number
   credit_description: string
+  is_reserved: boolean
 }
 
 export type BandDisplay = {
