@@ -88,6 +88,7 @@ export const useEvents = defineStore("events", {
         const { data } = await api.get({
           url: `/api/v1/event/${id}`,
         })
+
         const event: Event = Event.fromJson(data)
 
         this.eventDetail = {

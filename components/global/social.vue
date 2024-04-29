@@ -14,10 +14,7 @@ function listSocial() {
 }
 
 const handledDataLayer = (data: any) => {
-  dataLayer({
-    event: "click_social",
-    platform_name: data.dataLayer.platform_name,
-  })
+  dataLayer(data.datalayer)
 }
 </script>
 

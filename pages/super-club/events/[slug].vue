@@ -11,20 +11,17 @@ const metaTag = ref({
   image: "",
 })
 
-
 onMounted(async () => {
   const slug: any = route?.params?.slug
   const id = slug && slug.split("-")[slug.split("-").length - 1]
 
   await _controller.getEventDetail(id)
-
   metaTag.value = {
     title: `${
       _controller.eventDetail.title || ""
     } At Atlas Beach Club Bali - Events | Atlas Beach Fest`,
     image: _controller.eventDetail.img,
   }
-
 })
 </script>
 

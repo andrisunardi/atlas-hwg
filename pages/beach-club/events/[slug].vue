@@ -25,7 +25,6 @@ onMounted(async () => {
     } At Atlas Beach Club Bali - Events | Atlas Beach Fest`,
     image: _controller.eventDetail.img,
   }
-
 })
 </script>
 
@@ -35,7 +34,6 @@ onMounted(async () => {
       :title="metaTag.title || 'Events | Atlas Beach Fest'"
       :image="metaTag.image || ''"
     />
-
     <PagesWhatsonDetail />
   </div>
 </template>
