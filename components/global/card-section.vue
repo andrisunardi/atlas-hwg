@@ -40,6 +40,7 @@ const outlet_id = useCookie<number>("outlet_id").value
       />
       <p class="mb-0">Up to {{ data.maximum_capacity }} People</p>
     </div>
+
     <ul v-if="data?.benefits" class="inclusion-list">
       <li
         v-for="(item, key) in data?.benefits"
@@ -58,25 +59,27 @@ const outlet_id = useCookie<number>("outlet_id").value
           {{ item }}
         </span>
       </li>
-      <div
-        class="inclusion-expand"
-        :class="viewMore ? 'mt-2' : 'margin-top:-1rem'"
-      >
-        <a
+      <div class="inclusion-expand mt-2">
+        <button
+          class="inclusion-expand-item"
           v-if="dataLenght > defaultLimit"
-          href="javascript:void(0)"
           @click="simple_toggle(!viewMore)"
-          >{{ viewMore ? "View Less" : "View More" }}</a
         >
+          {{ viewMore ? "View Less" : "View More" }}
+        </button>
       </div>
     </ul>
-    <AntiButton
-      variant="primary"
-      class="btn-block"
-      @click="() => emit('select', data)"
-    >
-      Choose Section
-    </AntiButton>
+    <div class="inclusion-expand-button">
+      <div class="inclusion-expand-button-children">
+        <AntiButton
+          variant="primary"
+          class="btn-block"
+          @click="() => emit('select', data)"
+        >
+          Choose Section
+        </AntiButton>
+      </div>
+    </div>
 
     <!-- <ul class="type-list">
       <li
