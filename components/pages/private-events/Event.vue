@@ -56,6 +56,7 @@ onMounted(() => {
               </small>
               <p class="mb-5 mb-lg-0">{{ item.price }}</p> -->
               <div @click="() => dataLayer(item.button.dataLayer)">
+                {{ console.log("item.button.link", item.button.link) }}
                 <AntiButton
                   variant="link-alt"
                   class-name="cta-contact"

@@ -3,24 +3,19 @@ definePageMeta({
   layout: "default-alt",
 })
 
-const dataExp = {
-  title: "VVIP & VIP Sofa",
-  img: "/img/home/rsvp/beach-club/vvip_vip-sofa.jpg",
-  numberPeople: "8 - 12 Persons",
-  price: "IDR6.000.000",
-  description:
-    "A stylish seating option situated gracefully above a pool, offering a serene and refreshing escape. You may find this daybed on middle section and right section.",
-  inclusions: ["Public pool access", "Wi-Fi connection", "Free towel 4pcs"],
-  buttonText: "Reserve",
-}
+const route = useRoute()
+const _experience = useExperience()
+
+onMounted(async () => {
+  const slug: any = route?.params?.slug
+  const id = slug && slug.split("-")[slug.split("-").length - 1]
+
+  await _experience.getExperienceDetail(id)
+})
 </script>
 <template>
   <div>
-    <!-- <AntiSeo
-      :title="newsStore.selectedNews[0]?.seo?.title"
-      :description="newsStore.selectedNews[0]?.seo?.description"
-      :image="newsStore.selectedNews[0]?.seo?.image"
-    /> -->
-    <PagesExperienceDetailExperience :data="dataExp" />
+    <AntiSeo />
+    <PagesExperienceDetailExperience :data="_experience.eventDetail" />
   </div>
 </template>

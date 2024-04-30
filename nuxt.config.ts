@@ -5,7 +5,7 @@ export default defineNuxtConfig({
     "~/assets/scss/dart-sass/main.scss",
     "vue-final-modal/style.css",
   ],
-  devtools: { enabled: true },
+  devtools: { enabled: false },
   modules: [
     "@nuxt/image",
     "@nuxt/image-edge",

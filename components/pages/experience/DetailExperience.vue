@@ -6,55 +6,51 @@ const { data } = defineProps({
   },
 })
 
-const router = useRouter()
-
-const store = useSection()
-const { selectedSection } = store
+const router = useRoute()
+const lastIndex = router?.path.lastIndexOf("-")
+const result = router?.path.substring(0, lastIndex)
 </script>
 <template>
   <section class="sc-news-detail-main py-main" ref="target">
     <div class="container">
-      <AntiBreadcrumb class="pt-5 pb-3" :path="router.path" />
+      <AntiBreadcrumb class="pt-5 pb-3" :path="result" />
     </div>
 
     <div class="container h-100">
       <div class="row row-5">
         <div class="col-md-5 col-left">
           <AntiRatioImage
-            v-if="selectedSection.image_url"
-            :src="selectedSection.image_url"
+            v-if="data.image_url"
+            :src="data.image_url"
             alt="Image"
             ratio="r-1-1 r-md-4-5"
             class="img-fluid mb-4 mb-md-0"
           />
         </div>
         <div class="col-md-7 col-right">
-          <h2 v-if="selectedSection.name" class="events-title mb-0">
-            {{ selectedSection.name }}
+          <h2 v-if="data.name" class="events-title mb-0">
+            {{ data.name }}
           </h2>
           <div class="row row-0 header-content">
-            <div v-if="selectedSection.price" class="col-6">
+            <div v-if="data.price" class="col-6">
               <span>Start From</span>
-              <p class="mb-0">IDR{{ formatPrice(selectedSection.price) }}</p>
+              <p class="mb-0">IDR{{ formatPrice(data.price) }}</p>
             </div>
-            <div v-if="selectedSection.maximum_capacity" class="col-6">
+            <div v-if="data.maximum_capacity" class="col-6">
               <span>Capacity</span>
-              <p class="mb-0">{{ selectedSection.maximum_capacity }} Persons</p>
+              <p class="mb-0">{{ data.maximum_capacity }} Persons</p>
             </div>
           </div>
           <div class="body-wrapper">
-            <p v-if="selectedSection.description">
-              {{ selectedSection.description }}
+            <p v-if="data.description">
+              {{ data.description }}
             </p>
-            <h6
-              v-if="selectedSection.benefits"
-              class="text-uppercase text-muted"
-            >
+            <h6 v-if="data.benefits" class="text-uppercase text-muted">
               Inclusions
             </h6>
-            <ul v-if="selectedSection.benefits" class="list-benefit">
+            <ul v-if="data.benefits" class="list-benefit">
               <li
-                v-for="(item, i) in selectedSection.benefits"
+                v-for="(item, i) in data.benefits"
                 class="benefit-item"
                 :key="i"
               >
