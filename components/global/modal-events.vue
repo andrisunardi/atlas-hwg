@@ -64,8 +64,6 @@ const handleReserve = async (
     isSubmiting.value = false
   }
 }
-
-console.log("selectedEvent", selectedEvent)
 </script>
 
 <template>
@@ -197,10 +195,11 @@ console.log("selectedEvent", selectedEvent)
                 <!-- {{ selectedEvent.credit || 100 }}% of your payment will be
                 included as credits for your purchases during the event -->
               </div>
-              <div class="mb-5">
+              <div class="mb-5 mt-4">
                 <AntiButton
+                  v-if="!selectedEvent.is_reserved"
                   variant="primary"
-                  class="btn-block mt-4"
+                  class="btn-block mb-2"
                   @click="
                     () => {
                       if (type === 'reservation') {
@@ -224,7 +223,7 @@ console.log("selectedEvent", selectedEvent)
                 <AntiButton
                   v-if="selectedEvent.general_admission_url"
                   variant="primary"
-                  class="btn-ga btn-block mt-2"
+                  class="btn-ga btn-block"
                   :link="selectedEvent.general_admission_url"
                   target="_blank"
                   @click="

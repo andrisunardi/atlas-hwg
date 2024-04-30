@@ -11,12 +11,14 @@ const stepList = ["Make a Booking", "Confirm Booking", "Payment"]
 
 <template>
   <div class="reservation-step">
-    <div
-      v-for="(item, i) in stepList"
-      :class="['step-item', active >= i ? 'active' : '']"
-    >
-      <div class="number">{{ i + 1 }}</div>
-      <p class="mb-0">{{ item }}</p>
-    </div>
+    <ul class="step-list">
+      <li
+        v-for="(item, i) in stepList"
+        :class="['step-item', active >= i ? 'active' : '']"
+      >
+        <div class="number">{{ i + 1 }}</div>
+        <p class="mb-0">{{ item }}</p>
+      </li>
+    </ul>
   </div>
 </template>

@@ -9,6 +9,7 @@ const _controller = useEvents()
 const metaTag = ref({
   title: "",
   image: "",
+  description: "",
 })
 
 onMounted(async () => {
@@ -17,13 +18,10 @@ onMounted(async () => {
 
   await _controller.getEventDetail(id)
 
-  console.log("_controller", _controller.eventDetail)
-
   metaTag.value = {
-    title: `${
-      _controller.eventDetail.title || ""
-    } At Atlas Beach Club Bali - Events | Atlas Beach Fest`,
-    image: _controller.eventDetail.img,
+    title: `${_controller.eventDetail.title || ""} at Atlas Beach Club Bali`,
+    image: _controller.eventDetail.img || "",
+    description: _controller.eventDetail.description || "",
   }
 })
 </script>
@@ -31,8 +29,9 @@ onMounted(async () => {
 <template>
   <div>
     <AntiSeo
-      :title="metaTag.title || 'Events | Atlas Beach Fest'"
-      :image="metaTag.image || ''"
+      :title="metaTag.title"
+      :image="metaTag.image"
+      :description="metaTag.description"
     />
     <PagesWhatsonDetail />
   </div>
