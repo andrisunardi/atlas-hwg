@@ -26,9 +26,18 @@ const { open, close } = useModal({
   }),
 })
 
+const router = useRouter()
+const outlet_id = useCookie<number>("outlet_id").value
+
 const clickCard = (data: any) => {
   _controller.clickSection(data)
-  open()
+  // open()
+
+  router.push(
+    `/${
+      outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
+    }${experienceLink(data.name, data.id)}`
+  )
 
   dataLayer({
     event: "click_experience",

@@ -48,12 +48,8 @@ const { data } = defineProps({
           :variant="data.args.cardVariant"
           :class="`grid-image-column__item  ${anim(i + 3, 'revealBlockInUp')}`"
         >
-          <AntiButton
-            v-if="item.button"
-            variant="link-alt"
-            :link="item.button.link"
-          >
-            {{ item.button.text }}
+          <AntiButton v-if="item.link" variant="link-alt" :link="item.link">
+            {{ "Contact Us" }}
           </AntiButton>
         </AntiCard>
       </div>
