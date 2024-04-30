@@ -5,7 +5,7 @@ export default defineNuxtConfig({
     "~/assets/scss/dart-sass/main.scss",
     "vue-final-modal/style.css",
   ],
-  devtools: { enabled: true },
+  devtools: { enabled: false },
   modules: [
     "@nuxt/image",
     "@nuxt/image-edge",
@@ -16,8 +16,8 @@ export default defineNuxtConfig({
     version: "0.9.0",
     enviroment: "DEVELOPMENT",
     public: {
-      //baseUrl: "https://dev-panelcustomer-atlas.holywings.id",
-      baseUrl: "https://customer.atlasbeachfest.com",
+      baseUrl: "https://dev-panelcustomer-atlas.holywings.id",
+      // baseUrl: "https://customer.atlasbeachfest.com",
     },
   },
   image: {
