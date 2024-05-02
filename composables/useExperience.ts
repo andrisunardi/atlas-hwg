@@ -34,7 +34,6 @@ export const useExperience = defineStore("experience", {
             "YYYY-MM-DD"
           )}`,
         })
-
         this.eventDetail = data
         return {
           id: data?.id,
@@ -58,8 +57,9 @@ export const useExperience = defineStore("experience", {
         api.handleError(error)
       }
     },
-    clickExperience(item: any) {
-      this.selectedEvent = item
+    clickExperience(data: any) {
+      console.log("clickExperience clickExperience", data)
+      this.selectedEvent = data
     },
   },
 })
