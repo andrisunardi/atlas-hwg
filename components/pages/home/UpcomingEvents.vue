@@ -5,7 +5,7 @@ import "swiper/css"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 // import ModalEvents from "@/components/global/modal-events.vue"
-import { dataLayer, eventLink } from "@/utils/Utils"
+import { dataLayer, eventLink, outletLink } from "@/utils/Utils"
 
 const { data } = defineProps({
   data: {
@@ -18,6 +18,7 @@ const [target, anim] = useScrollAnim()
 
 // Composable
 const router = useRouter()
+const route = useRoute()
 const _controller = useEvents()
 
 // const { open, close } = useModal({
@@ -33,13 +34,7 @@ const _controller = useEvents()
 
 const cardClick = (data: any) => {
   _controller.clickEvent(data)
-  router.push(
-    `/${
-      useCookie<number>("outlet_id").value === BEACH_CLUB_OUTLET_ID
-        ? "beach-club"
-        : "super-club"
-    }${eventLink(data.title, data.id)}`
-  )
+  router.push(`/${outletLink(route.path)}${eventLink(data.title, data.id)}`)
   dataLayer({
     event: "click_upcoming_event",
     content_title: data.title,

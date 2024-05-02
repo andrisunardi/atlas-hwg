@@ -2,9 +2,10 @@
 import { useModal } from "vue-final-modal"
 import ModalPromo from "@/components/global/modal-promo.vue"
 
-import { dataLayer } from "@/utils/Utils"
+import { dataLayer, outletLink } from "~/utils/Utils"
 
 const router = useRouter()
+const route = useRoute()
 
 const { data } = defineProps({
   data: {
@@ -32,9 +33,7 @@ const { open, close } = useModal({
         label: selectedData?.value?.button?.label || "Book Now",
         link:
           selectedData?.value?.button?.link ||
-          `/${
-            outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "night-club"
-          }/contact-us`,
+          `/${outletLink(route.path)}/contact-us`,
       },
       onConfirm() {
         close()
