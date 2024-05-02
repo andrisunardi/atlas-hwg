@@ -208,7 +208,7 @@ onMounted(() => {
                 </div>
                 <div class="mb-3 mt-4">
                   <AntiButton
-                    v-if="!_event.eventDetail.is_reserved"
+                    v-if="_event.eventDetail.is_reserved"
                     variant="primary"
                     class="btn-block mb-2"
                     @click="
