@@ -35,7 +35,6 @@ export const partnershipCollaborateData = (data: any) => {
     }
   })
 
-  console.log("handledata", handledata)
   return {
     section_component: "SectionGeneral",
     type: "three-column-grid-image",

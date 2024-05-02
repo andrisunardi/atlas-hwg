@@ -101,7 +101,6 @@ const getDate = store?.selectedDate?.date
   : moment().format("YYYY-MM-DD")
 
 const handleSelectSection = (data: any) => {
-  console.log("card view data", data)
   tempTable.value = data
   dataLayer({
     event: "choose_section",
@@ -123,8 +122,6 @@ const chooseTable = async (table: any) => {
       spot_visit: table.table.name,
       spot_list_term: "Map View",
     })
-
-    console.log("detail", getDetail)
 
     tempSpot.value = table.table
     getTableData.value = getDetail
