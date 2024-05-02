@@ -8,12 +8,15 @@ import ModalPayment from "@/components/global/modal-reservation-payment.vue"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { TableMap } from "@/models/TableMap"
-import { ecomDataLayer } from "@/utils/Utils"
+
+import { ecomDataLayer, outletLink } from "@/utils/Utils"
 
 const [target, anim] = useScrollAnim()
 const isSubmiting = ref(false)
 
 const router = useRouter()
+const route = useRoute()
+
 const store = useReservation()
 const _home = useHome()
 const { selectedSection, selectedTime, selectedDate } = store
@@ -142,11 +145,7 @@ const handleSubmit = async () => {
 
       window.open(submitForm.payment.invoice_url, "_blank")
       store.savePaymentInfo(submitForm.payment)
-      router.push(
-        `/${
-          outlet_id === NIGHT_CLUB_OUTLET_ID ? "super-club" : "beach-club"
-        }/reservation/payment`
-      )
+      router.push(`/${outletLink(route.path)}/reservation/payment`)
       // store.$reset()
     }
   } catch (error) {

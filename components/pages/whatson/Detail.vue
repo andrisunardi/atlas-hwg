@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import VueSocialSharing from "vue-social-sharing"
 
-import { dataLayer } from "@/utils/Utils"
 import moment, { Moment } from "moment-timezone"
 
+import { dataLayer, outletLink } from "~/utils/Utils"
+
 const router = useRouter()
+const route = useRoute()
 
 const _event = useEvents()
 const _reservation = useReservation()
@@ -57,12 +59,9 @@ const handleReserve = async (
   )
 
   if (eventReservation) {
-    const outlet_slug =
-      outlet_id.value === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
-
     _reservation.$reset()
     _reservation.clickDate(eventReservation)
-    router.push(`/${outlet_slug}/reservation`)
+    router.push(`/${outletLink(route.path)}/reservation`)
     isSubmiting.value = false
   }
 }

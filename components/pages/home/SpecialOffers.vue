@@ -6,10 +6,11 @@ import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { Swiper, SwiperSlide } from "swiper/vue"
 import "swiper/css"
 
-import { dataLayer } from "@/utils/Utils"
 import ModalPromo from "@/components/global/modal-promo.vue"
 
 import vector from "@/assets/lottie/vector-offer.json"
+
+import { dataLayer, outletLink } from "~/utils/Utils"
 
 const { data } = defineProps({
   data: {
@@ -17,6 +18,8 @@ const { data } = defineProps({
     required: true,
   },
 })
+
+const route = useRoute()
 
 const selectedData = ref(null)
 const animationData = ref(vector)
@@ -40,9 +43,7 @@ const { open, close } = useModal({
         label: selectedData?.value?.button?.label || "Book Now",
         link:
           selectedData?.value?.button?.link ||
-          `/${
-            outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "night-club"
-          }/contact-us`,
+          `/${outletLink(route.path)}/contact-us`,
       },
       onConfirm() {
         close()
