@@ -16,8 +16,6 @@ onBeforeMount(async () => {
   const getPage = await _page.getPage(BEACH_CLUB_OUTLET_ID, "about")
   pagedata.value = getPage
 })
-
-console.log("pagedata", pagedata)
 </script>
 
 <template>

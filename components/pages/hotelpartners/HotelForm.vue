@@ -76,7 +76,6 @@ const submitForm = async () => {
         `<b>MESSAGE SENT!</b>\n${submitForm.message}`
       )
 
-      console.log("submitForm", submitForm)
       dataLayer({
         event: "click_send_message",
         selected_hotel: _hotel.formHotel.name,
