@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { dataLayer, formatPrice } from "~/utils/Utils"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
 import { Swiper, SwiperSlide } from "swiper/vue"
@@ -7,6 +6,8 @@ import { Navigation } from "swiper/modules"
 
 import ModalExperience from "@/components/global/modal-experience.vue"
 import { useModal } from "vue-final-modal"
+
+import { dataLayer, formatPrice, outletLink } from "~/utils/Utils"
 
 const { data, theme } = defineProps({
   data: {
@@ -21,6 +22,8 @@ const { data, theme } = defineProps({
 
 const [target, anim] = useScrollAnim()
 const router = useRouter()
+const route = useRoute()
+
 
 const _controller = useSection()
 const outlet_id = useCookie<number>("outlet_id").value
@@ -42,11 +45,8 @@ const { open, close } = useModal({
 const clickCard = (data: any) => {
   _controller.clickSection(data)
   // open()
-  router.push(
-    `/${
-      outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
-    }${experienceLink(data.name, data.id)}`
-  )
+  router.push(`/${outletLink(route.path)}${experienceLink(data.name, data.id)}`)
+
   dataLayer({
     event: "click_experience",
     content_title: data.title,

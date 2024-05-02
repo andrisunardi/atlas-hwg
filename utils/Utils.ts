@@ -116,3 +116,11 @@ export const experienceLink = (slug: string, id: number) =>
   slug.toLowerCase().replace("/", "").split(" ").join("-") +
   "-" +
   id
+
+export const outletLink = (slug: string) => {
+  const getOutlet = slug.includes("beach-club")
+
+  if (getOutlet === true) return "beach-club"
+  else return "super-club"
+}
+

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { VueFinalModal } from "vue-final-modal"
-import { dataLayer } from "@/utils/Utils"
+import { dataLayer, outletLink } from "@/utils/Utils"
 import moment, { Moment } from "moment-timezone"
 
 const emit = defineEmits<{
@@ -13,6 +13,7 @@ const { type } = defineProps<{
 }>()
 
 const router = useRouter()
+const route = useRoute()
 const outlet_id = useCookie<number>("outlet_id")
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
 const isSubmiting = ref(false)
@@ -55,12 +56,9 @@ const handleReserve = async (
   )
 
   if (eventReservation) {
-    const outlet_slug =
-      outlet_id.value === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
-
     _reservation.$reset()
     _reservation.clickDate(eventReservation)
-    router.push(`/${outlet_slug}/reservation`)
+    router.push(`/${outletLink(route.path)}/reservation`)
     isSubmiting.value = false
   }
 }
