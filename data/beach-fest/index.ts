@@ -174,7 +174,7 @@ export const homeRsvpData = () => {
           text: "Reserve",
         },
         buttonRight: {
-          url: "/beach-club/experience",
+          url: "/beach-club/daybed",
           text: "View All",
         },
         category: "Atlas Beach Club",
@@ -225,7 +225,7 @@ export const homeRsvpData = () => {
           text: "Reserve 2",
         },
         buttonRight: {
-          url: "/super-club/experience",
+          url: "/super-club/sofa",
           text: "View All 2",
         },
         category: "Atlas Super Club",
