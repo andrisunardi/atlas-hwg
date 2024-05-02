@@ -44,7 +44,13 @@ const { open, close } = useModal({
 const clickCard = (data: any) => {
   _controller.clickSection(data)
   // open()
-  router.push(`/${outletLink(route.path)}${experienceLink(data.name, data.id)}`)
+  router.push(
+    `/${outletLink(route.path)}${experienceLink(
+      route.path,
+      data.name,
+      data.id
+    )}`
+  )
   dataLayer({
     event: "click_experience",
     content_title: data.title,
