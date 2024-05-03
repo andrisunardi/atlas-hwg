@@ -16,7 +16,7 @@ export default defineNuxtConfig({
     version: "0.9.0",
     enviroment: "DEVELOPMENT",
     public: {
-      baseUrl: process.env.BASE_URL,
+      baseUrl: process.env.NUXT_PUBLIC_BASE_URL,
       // baseUrl: "https://customer.atlasbeachfest.com",
     },
   },
