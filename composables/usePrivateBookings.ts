@@ -20,7 +20,6 @@ export const usePrivateBookings = defineStore("privateBookings", {
           params: { outlet_id },
         })
 
-        console.log("data stories", data)
         this.stories = await data.map((item: any) => {
           return {
             id: item.id,

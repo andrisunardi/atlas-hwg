@@ -63,7 +63,6 @@ onMounted(async () => {
   }
   if (!getLVL3Data.value) {
     const fetchData = await _controller.getLVL3()
-    console.log("fetchData", fetchData)
     getLVL3Data.value = fetchData
   }
 })

@@ -6,9 +6,34 @@ const { data } = defineProps({
   },
 })
 
-const router = useRoute()
-const lastIndex = router?.path.lastIndexOf("-")
-const result = router?.path.substring(0, lastIndex)
+const router = useRouter()
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
+
+const store = useSection()
+const reserve_store = useReservation()
+
+const route = useRoute()
+const lastIndex = route?.path.lastIndexOf("-")
+const result = route?.path.substring(0, lastIndex)
+
+const handleReserve = (data: any) => {
+  reserve_store.$reset()
+  reserve_store.tablesCardFromLanding([data])
+  dataLayer({
+    event: "click_reserve_experience",
+    content_title: data.name,
+    content_price: data.price,
+  })
+
+  localStorage.setItem("item_reserve", "click_reserve_experience")
+  localStorage.setItem("item_name", "Click Reserve Experience")
+
+  router.push(
+    `/${
+      isSuperClub === true ? "super-club" : "beach-club"
+    }/reservation?section=selected`
+  )
+}
 </script>
 <template>
   <section class="sc-news-detail-main py-main" ref="target">
@@ -57,8 +82,11 @@ const result = router?.path.substring(0, lastIndex)
                 {{ item }}
               </li>
             </ul>
-            <slot />
-            <AntiButton variant="primary" class="btn-block mb-3">
+            <AntiButton
+              variant="primary"
+              class="btn-block mb-3"
+              @click="() => handleReserve(data)"
+            >
               Reserve
             </AntiButton>
             <!-- <div class="navigation-wrapper mb-5">

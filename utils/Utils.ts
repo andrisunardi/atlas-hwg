@@ -111,11 +111,15 @@ export const eventLink = (slug: string, id: number) =>
   "-" +
   id
 
-export const experienceLink = (slug: string, id: number) =>
-  "/experience/" +
-  slug.toLowerCase().replace("/", "").split(" ").join("-") +
-  "-" +
-  id
+export const experienceLink = (outlet: string, slug: string, id: number) => {
+  const getSlug = outlet.includes("beach-club") ? "daybed" : "sofa"
+  return (
+    `/${getSlug}/` +
+    slug.toLowerCase().replace("/", "").split(" ").join("-") +
+    "-" +
+    id
+  )
+}
 
 export const outletLink = (slug: string) => {
   const getOutlet = slug.includes("beach-club")

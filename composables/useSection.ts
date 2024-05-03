@@ -30,8 +30,6 @@ export const useSection = defineStore("section", {
           },
         })
 
-        console.log("data", data)
-
         this.section = data
 
         // this.section = await data.map((item: any) => {
@@ -57,8 +55,6 @@ export const useSection = defineStore("section", {
         const { data } = await api.get({
           url: "/api/v1/table/private-room?outlet_id=102",
         })
-
-        console.log("data lvl 3", data)
 
         return data
       } catch (error) {

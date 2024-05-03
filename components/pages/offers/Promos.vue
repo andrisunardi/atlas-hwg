@@ -48,8 +48,6 @@ const clickCard = (data: any) => {
     content_title: data.title,
   })
 
-  console.log("data", data)
-
   const dataModal = {
     img: data.img,
     title: data.title,

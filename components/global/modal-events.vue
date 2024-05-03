@@ -195,7 +195,7 @@ const handleReserve = async (
               </div>
               <div class="mb-5 mt-4">
                 <AntiButton
-                  v-if="!selectedEvent.is_reserved"
+                  v-if="selectedEvent.is_reserved"
                   variant="primary"
                   class="btn-block mb-2"
                   @click="

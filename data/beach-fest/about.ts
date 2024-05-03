@@ -130,7 +130,7 @@ export const aboutBeachClubNightClubData = () => {
           label: "EXPERIENCE ATLAS BEACH CLUB",
           title: "CALMING POOLSIDE BY DAY",
           text: "Silence heals. Escape the hustle and bustle of your daily life in our sanctuary of a beach club.",
-          link: "/beach-club/experience",
+          link: "/beach-club/daybed",
         },
         {
           img: "/img/about/img_about-card-col-2.jpg",
@@ -138,7 +138,7 @@ export const aboutBeachClubNightClubData = () => {
           label: "EXPERIENCE ATLAS SUPER CLUB",
           title: "ELECTRIC DANCEFLOOR BY NIGHT",
           text: "You are the party. Immerse yourself in our atmospheric night club.",
-          link: "/super-club/experience",
+          link: "/super-club/daybed",
         },
       ],
     },
