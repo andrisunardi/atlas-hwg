@@ -128,8 +128,12 @@ const menuList = computed(() => [
   },
 ])
 
-onMounted(() => {
+onMounted(async () => {
+  await store.getTableSection(outlet_id.value)
+
   if (route.query.section === "selected") openSection()
+
+  console.log("store?.selectedSection", store?.selectedSection)
 })
 
 // ==================== DEFINE STATE ====================
