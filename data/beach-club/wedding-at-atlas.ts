@@ -30,6 +30,7 @@ export const weddingAtAtlasBannerData = () => {
               text: "DOWNLOAD BROCHURE",
               variant: "link",
               link: {
+                target: "_blank",
                 url: "https://atlasbeachfest.s3.ap-southeast-3.amazonaws.com/web-assets/AtlasWeddingPackage.pdf",
               },
               dataLayer: {
