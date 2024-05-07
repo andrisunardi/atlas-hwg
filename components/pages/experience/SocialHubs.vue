@@ -24,11 +24,10 @@ const { open, close } = useModal({
       title: selectedData?.value?.title,
       label: selectedData?.value?.label,
       text: selectedData?.value?.text,
-      location:
-        "https://360.atlasbeachfest.com/?_gl=1*eqrv1y*_ga*MTIwNjk2MzEwOC4xNjg3NTEwNjUw*_ga_1HE4F95LJY*MTY4OTIzMzI4NS44LjEuMTY4OTIzNDk0MS42MC4wLjA",
+      location: selectedData?.value?.location,
       button: {
         label: "Inquiry",
-        link: "/beach-club/contact-us",
+        link: selectedData?.value?.linkInquiry,
       },
       onConfirm() {
         close()
@@ -38,6 +37,7 @@ const { open, close } = useModal({
 })
 
 const clickCard = (data: any) => {
+  console.log("data data selected", data)
   selectedData.value = data
   open()
   dataLayer({
