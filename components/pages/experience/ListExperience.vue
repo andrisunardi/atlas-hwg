@@ -14,7 +14,7 @@ const { data } = defineProps({
   },
 })
 
-const _controller = useSection()
+const _controller = useExperience()
 
 const { open, close } = useModal({
   component: ModalExperience,
@@ -31,7 +31,7 @@ const router = useRouter()
 const outlet_id = useCookie<number>("outlet_id").value
 
 const clickCard = (data: any) => {
-  _controller.clickSection(data)
+  _controller.clickExperience(data)
   // open()
 
   router.push(
