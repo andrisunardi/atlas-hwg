@@ -56,13 +56,18 @@ const handleReserve = (data: any) => {
           <h2 v-if="data.name" class="events-title mb-0">
             {{ data.name }}
           </h2>
+
+          <div class="row row-0">
+            <p class="wrapper-flag">Under Maintenance</p>
+          </div>
+
           <div class="row row-0 header-content">
             <div v-if="data.price" class="col-6">
               <span>Start From</span>
               <p class="mb-0">IDR{{ formatPrice(data.price) }}</p>
             </div>
             <div v-if="data.maximum_capacity" class="col-6">
-              <span>Capacity</span>
+              <span>Perfect For</span>
               <p class="mb-0">{{ data.maximum_capacity }} Persons</p>
             </div>
           </div>
@@ -70,6 +75,7 @@ const handleReserve = (data: any) => {
             <p v-if="data.description">
               {{ data.description }}
             </p>
+
             <h6 v-if="data.benefits" class="text-uppercase text-muted">
               Inclusions
             </h6>
