@@ -254,7 +254,7 @@ export const useReservation = defineStore("reservation", {
       const api = useApi()
       try {
         const { data } = await api.get({
-          url: "/api/v1/relay/reservations/off-schedule",
+          url: "/api/v1/reservation/calendar",
           params: {
             outlet_id,
           },
