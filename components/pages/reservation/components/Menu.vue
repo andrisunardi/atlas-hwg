@@ -21,12 +21,28 @@ const outlet_id = useCookie<number>("outlet_id")
 const { open: openDate, close: closeDate } = useModal({
   component: ModalDate,
   attrs: computed(() => {
+    dataLayer({
+      event: "choose_date_477594907087579",
+      meta_event: "choose_date",
+    })
+    dataLayer({
+      event: "choose_date_7246300868616716289",
+      tiktok_trigger_event: "choose_date",
+    })
     return {
       onConfirm() {
         closeDate()
       },
       onSelect(val: any) {
         store.clickDate(val)
+        dataLayer({
+          event: "choose_date_event_477594907087579",
+          meta_event: "choose_date_event",
+        })
+        dataLayer({
+          event: "choose_date_event_7246300868616716289",
+          tiktok_trigger_event: "choose_date_event",
+        })
         closeDate()
       },
     }
@@ -80,6 +96,14 @@ const menuList = computed(() => [
       dataLayer({
         event: "click_date",
         button_click: store.dateActive ? "EDIT" : "CHOOSE DATE",
+      })
+      dataLayer({
+        event: "click_date_477594907087579",
+        meta_event: "click_date",
+      })
+      dataLayer({
+        event: "click_date_7246300868616716289",
+        tiktok_trigger_event: "click_date",
       })
     },
     specialPerformance: store.selectedDate.event?.title,

@@ -23,6 +23,15 @@ onMounted(async () => {
     } At Atlas Beach Club Bali - Events | Atlas Beach Fest`,
     image: _controller.eventDetail.img,
   }
+
+  dataLayer({
+    event: "PageView_Event_477594907087579",
+    meta_event: "PageView_Event",
+  })
+  dataLayer({
+    event: "PageView_Event_7246300868616716289",
+    tiktok_trigger_event: "PageView_Event",
+  })
 })
 </script>
 
