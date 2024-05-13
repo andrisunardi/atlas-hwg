@@ -48,6 +48,16 @@ const handleReserve = async (
     content_date: date,
   })
 
+  dataLayer({
+    event: "Click_Sofa_477594907087579",
+    meta_event: "Click_Sofa",
+  })
+
+  dataLayer({
+    event: "Click_Daybed_477594907087579",
+    meta_event: "Click_Daybed",
+  })
+
   localStorage.setItem("item_reserve", "click_reserve_event")
   localStorage.setItem("item_name", "Click Reserve Event")
 

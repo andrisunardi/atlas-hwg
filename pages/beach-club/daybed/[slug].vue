@@ -6,7 +6,7 @@ definePageMeta({
 const route = useRoute()
 const _experience = useExperience()
 
-onMounted(async () => {
+onBeforeMount(async () => {
   const slug: any = route?.params?.slug
   const id = slug && slug.split("-")[slug.split("-").length - 1]
 
@@ -16,6 +16,9 @@ onMounted(async () => {
 <template>
   <div>
     <AntiSeo />
-    <PagesExperienceDetailExperience :data="_experience.eventDetail" />
+    <PagesExperienceDetailExperience
+      v-if="_experience.experienceDetail"
+      :data="_experience.experienceDetail"
+    />
   </div>
 </template>

@@ -34,6 +34,13 @@ const handleReserve = (data: any) => {
     }/reservation?section=selected`
   )
 }
+
+onMounted(() => {
+  dataLayer({
+    event: "PageView_Daybed_477594907087579",
+    meta_event: "PageView_Daybed",
+  })
+})
 </script>
 <template>
   <section class="sc-news-detail-main py-main" ref="target">
@@ -45,8 +52,8 @@ const handleReserve = (data: any) => {
       <div class="row row-5">
         <div class="col-md-5 col-left">
           <AntiRatioImage
-            v-if="data.image_url"
-            :src="data.image_url"
+            v-if="data?.image_url"
+            :src="data?.image_url"
             alt="Image"
             ratio="r-1-1 r-md-4-5"
             class="img-fluid mb-4 mb-md-0"
@@ -95,14 +102,6 @@ const handleReserve = (data: any) => {
             >
               Reserve
             </AntiButton>
-            <!-- <div class="navigation-wrapper mb-5">
-                <AntiButton variant="link-secondary prev">Prev</AntiButton>
-                <AntiButton variant="link-secondary next">Next</AntiButton>
-              </div> -->
-            <!-- <p class="text-center small text-muted">
-                Booking process will be handled by our customer service through
-                WhatsApp
-              </p> -->
           </div>
         </div>
       </div>
