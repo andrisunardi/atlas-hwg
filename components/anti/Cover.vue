@@ -161,6 +161,7 @@ const dataLayer = (data: object) => {
                 <AntiButton
                   :variant="button.variant || 'primary'"
                   :link="button.link.url"
+                  :target="button.link.target"
                   :class="[button.className, anim(10, 'slideInUp')] || ''"
                   :size="button.size"
                   @click="

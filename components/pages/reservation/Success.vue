@@ -62,6 +62,11 @@ onMounted(async () => {
         ],
       },
     })
+
+    dataLayer({
+      event: "purchase_11011976309",
+      conversion_label: "6qpUCNXon50YEPXY9YIp",
+    })
   }
 })
 </script>

@@ -2,9 +2,10 @@
 import ModalExperience from "@/components/global/modal-experience.vue"
 import { useModal } from "vue-final-modal"
 
-import { dataLayer, formatPrice } from "~/utils/Utils"
+import { dataLayer, formatPrice, outletLink } from "~/utils/Utils"
 
 // import ModalExperience from "./components/HotelModal.vue"
+const route = useRoute()
 
 const { data } = defineProps({
   data: {
@@ -13,7 +14,7 @@ const { data } = defineProps({
   },
 })
 
-const _controller = useSection()
+const _controller = useExperience()
 
 const { open, close } = useModal({
   component: ModalExperience,
@@ -30,13 +31,15 @@ const router = useRouter()
 const outlet_id = useCookie<number>("outlet_id").value
 
 const clickCard = (data: any) => {
-  _controller.clickSection(data)
+  _controller.clickExperience(data)
   // open()
 
   router.push(
-    `/${
-      outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
-    }${experienceLink(data.name, data.id)}`
+    `/${outletLink(route.path)}${experienceLink(
+      route.path,
+      data.name,
+      data.id
+    )}`
   )
 
   dataLayer({

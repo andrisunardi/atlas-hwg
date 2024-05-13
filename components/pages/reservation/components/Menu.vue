@@ -6,7 +6,7 @@ import ModalDate from "@/components/global/modal-reservation-date.vue"
 import ModalSection from "@/components/global/modal-reservation-section.vue"
 import ModalPackage from "@/components/global/modal-reservation-package.vue"
 
-import { dataLayer } from "@/utils/Utils"
+import { dataLayer, outletLink } from "@/utils/Utils"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
 const [target, anim] = useScrollAnim("fadeInUp")
@@ -39,24 +39,12 @@ const { open: openSection, close: closeSection } = useModal({
     return {
       onConfirm() {
         closeSection()
-        router.push(
-          `/${
-            outlet_id.value === NIGHT_CLUB_OUTLET_ID
-              ? "super-club"
-              : "beach-club"
-          }/reservation`
-        )
+        router.push(`/${outletLink(route.path)}/reservation`)
       },
       onSelect(val: any) {
         store.clickSection(val)
         closeSection()
-        router.push(
-          `/${
-            outlet_id.value === NIGHT_CLUB_OUTLET_ID
-              ? "super-club"
-              : "beach-club"
-          }/reservation`
-        )
+        router.push(`/${outletLink(route.path)}/reservation`)
       },
     }
   }),
@@ -140,8 +128,12 @@ const menuList = computed(() => [
   },
 ])
 
-onMounted(() => {
+onMounted(async () => {
+  await store.getTableSection(outlet_id.value)
+
   if (route.query.section === "selected") openSection()
+
+  console.log("store?.selectedSection", store?.selectedSection)
 })
 
 // ==================== DEFINE STATE ====================

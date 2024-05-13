@@ -7,6 +7,8 @@ import ReservationStep from "@/components/global/reservation-step.vue"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { ecomDataLayer } from "@/utils/Utils"
 
+import { outletLink } from "~/utils/Utils"
+
 // ==================== DEFINE STATE ====================
 const { outlet_id } = defineProps({
   outlet_id: {
@@ -16,6 +18,8 @@ const { outlet_id } = defineProps({
 })
 
 const router = useRouter()
+const route = useRoute()
+
 const store = useReservation()
 const [target, anim] = useScrollAnim("fadeInUp")
 const renderMenu = ref(false)
@@ -90,11 +94,7 @@ const submitForm = () => {
   })
 
   store.submitForm(formData.value)
-  router.push(
-    `/${
-      outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
-    }/reservation/confirm`
-  )
+  router.push(`/${outletLink(route.path)}/reservation/confirm`)
 }
 // ==================== DEFINE FUNCTION ====================
 

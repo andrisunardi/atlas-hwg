@@ -70,7 +70,7 @@ export const homeRsvpData = (data: any) => {
   return {
     title: "Plan Your Visit",
     button: {
-      url: "/beach-club/experience",
+      url: "/beach-club/daybed",
       text: "View All",
     },
     list: data.section,

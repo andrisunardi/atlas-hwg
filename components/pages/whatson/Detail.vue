@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import VueSocialSharing from "vue-social-sharing"
 
-import { dataLayer } from "@/utils/Utils"
 import moment, { Moment } from "moment-timezone"
 
+import { dataLayer, outletLink } from "~/utils/Utils"
+
 const router = useRouter()
+const route = useRoute()
 
 const _event = useEvents()
 const _reservation = useReservation()
@@ -46,6 +48,16 @@ const handleReserve = async (
     content_date: date,
   })
 
+  dataLayer({
+    event: "Click_Sofa_477594907087579",
+    meta_event: "Click_Sofa",
+  })
+
+  dataLayer({
+    event: "Click_Daybed_477594907087579",
+    meta_event: "Click_Daybed",
+  })
+
   localStorage.setItem("item_reserve", "click_reserve_event")
   localStorage.setItem("item_name", "Click Reserve Event")
 
@@ -57,12 +69,9 @@ const handleReserve = async (
   )
 
   if (eventReservation) {
-    const outlet_slug =
-      outlet_id.value === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
-
     _reservation.$reset()
     _reservation.clickDate(eventReservation)
-    router.push(`/${outlet_slug}/reservation`)
+    router.push(`/${outletLink(route.path)}/reservation`)
     isSubmiting.value = false
   }
 }
@@ -209,7 +218,7 @@ onMounted(() => {
                 </div>
                 <div class="mb-3 mt-4">
                   <AntiButton
-                    v-if="!_event.eventDetail.is_reserved"
+                    v-if="_event.eventDetail.is_reserved"
                     variant="primary"
                     class="btn-block mb-2"
                     @click="

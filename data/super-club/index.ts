@@ -72,7 +72,7 @@ export const homeRsvpData = (data: any) => {
     title: "BOOK YOUR TABLE AND MORE",
     text: "Help us help you save a spot for the best night of your life.",
     button: {
-      url: "/super-club/experience",
+      url: "/super-club/sofa",
       text: "View All",
     },
     list: data.section,

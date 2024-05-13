@@ -28,7 +28,14 @@ const store = useReservation()
 const isLoading = ref(false)
 const openFilter = ref(false)
 const viewType = ref("card")
-const selectSection = ref<SectionList>({ value: null, text: null })
+const selectSection = ref<SectionList>({
+  value:
+    store?.selectedSection?.table_section?.id || store.tableSection[0].value,
+  text:
+    store?.selectedSection?.table_section?.name || store.tableSection[0].text,
+})
+
+console.log("store.tableSection[0]", store.tableSection[0])
 
 const getTableData: any = ref({})
 const tempTable = ref({})
@@ -101,7 +108,6 @@ const getDate = store?.selectedDate?.date
   : moment().format("YYYY-MM-DD")
 
 const handleSelectSection = (data: any) => {
-  console.log("card view data", data)
   tempTable.value = data
   dataLayer({
     event: "choose_section",
@@ -124,8 +130,6 @@ const chooseTable = async (table: any) => {
       spot_list_term: "Map View",
     })
 
-    console.log("detail", getDetail)
-
     tempSpot.value = table.table
     getTableData.value = getDetail
     if (table.table.category.with_kids) openTime()
@@ -147,16 +151,13 @@ const handleMapping = () => {
 }
 
 onMounted(async () => {
-  await store.getTableSection(outlet_id)
+  // await store.getTableSection(outlet_id)
   if (fromOuterPage !== "selected") {
     isLoading.value = true
-    await store.getTableCardList(
-      outlet_id,
-      store.tableSection[0].value,
-      getDate
-    )
 
-    selectSection.value = store.tableSection[0]
+    await store.getTableCardList(outlet_id, selectSection.value.value, getDate)
+    isLoading.value = false
+
     handleMapping()
   } else {
     handleSelectSection(store.tablesCard[0])
@@ -188,6 +189,8 @@ watch(
     }
   }
 )
+
+console.log("store.getLayout.listTab", store.getLayout.listTab)
 </script>
 
 <template>

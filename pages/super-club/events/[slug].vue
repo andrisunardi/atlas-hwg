@@ -17,8 +17,6 @@ onMounted(async () => {
 
   await _controller.getEventDetail(id)
 
-  console.log("_controller", _controller.eventDetail)
-
   metaTag.value = {
     title: `${
       _controller.eventDetail.title || ""

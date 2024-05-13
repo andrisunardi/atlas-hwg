@@ -6,9 +6,41 @@ const { data } = defineProps({
   },
 })
 
-const router = useRoute()
-const lastIndex = router?.path.lastIndexOf("-")
-const result = router?.path.substring(0, lastIndex)
+const router = useRouter()
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
+
+const store = useSection()
+const reserve_store = useReservation()
+
+const route = useRoute()
+const lastIndex = route?.path.lastIndexOf("-")
+const result = route?.path.substring(0, lastIndex)
+
+const handleReserve = (data: any) => {
+  reserve_store.$reset()
+  reserve_store.tablesCardFromLanding([data])
+  dataLayer({
+    event: "click_reserve_experience",
+    content_title: data.name,
+    content_price: data.price,
+  })
+
+  localStorage.setItem("item_reserve", "click_reserve_experience")
+  localStorage.setItem("item_name", "Click Reserve Experience")
+
+  router.push(
+    `/${
+      isSuperClub === true ? "super-club" : "beach-club"
+    }/reservation?section=selected`
+  )
+}
+
+onMounted(() => {
+  dataLayer({
+    event: "PageView_Daybed_477594907087579",
+    meta_event: "PageView_Daybed",
+  })
+})
 </script>
 <template>
   <section class="sc-news-detail-main py-main" ref="target">
@@ -20,8 +52,8 @@ const result = router?.path.substring(0, lastIndex)
       <div class="row row-5">
         <div class="col-md-5 col-left">
           <AntiRatioImage
-            v-if="data.image_url"
-            :src="data.image_url"
+            v-if="data?.image_url"
+            :src="data?.image_url"
             alt="Image"
             ratio="r-1-1 r-md-4-5"
             class="img-fluid mb-4 mb-md-0"
@@ -31,13 +63,18 @@ const result = router?.path.substring(0, lastIndex)
           <h2 v-if="data.name" class="events-title mb-0">
             {{ data.name }}
           </h2>
+
+          <div class="row row-0">
+            <p class="wrapper-flag">Under Maintenance</p>
+          </div>
+
           <div class="row row-0 header-content">
             <div v-if="data.price" class="col-6">
               <span>Start From</span>
               <p class="mb-0">IDR{{ formatPrice(data.price) }}</p>
             </div>
             <div v-if="data.maximum_capacity" class="col-6">
-              <span>Capacity</span>
+              <span>Perfect For</span>
               <p class="mb-0">{{ data.maximum_capacity }} Persons</p>
             </div>
           </div>
@@ -45,6 +82,7 @@ const result = router?.path.substring(0, lastIndex)
             <p v-if="data.description">
               {{ data.description }}
             </p>
+
             <h6 v-if="data.benefits" class="text-uppercase text-muted">
               Inclusions
             </h6>
@@ -57,18 +95,13 @@ const result = router?.path.substring(0, lastIndex)
                 {{ item }}
               </li>
             </ul>
-            <slot />
-            <AntiButton variant="primary" class="btn-block mb-3">
+            <AntiButton
+              variant="primary"
+              class="btn-block mb-3"
+              @click="() => handleReserve(data)"
+            >
               Reserve
             </AntiButton>
-            <!-- <div class="navigation-wrapper mb-5">
-                <AntiButton variant="link-secondary prev">Prev</AntiButton>
-                <AntiButton variant="link-secondary next">Next</AntiButton>
-              </div> -->
-            <!-- <p class="text-center small text-muted">
-                Booking process will be handled by our customer service through
-                WhatsApp
-              </p> -->
           </div>
         </div>
       </div>

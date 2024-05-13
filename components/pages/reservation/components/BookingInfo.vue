@@ -19,8 +19,6 @@ const {
   currency?: any
 }>()
 
-console.log("selectedDate", selectedDate)
-
 const [target, anim] = useScrollAnim("fadeInUp")
 const outlet_id = useCookie<number>("outlet_id").value
 </script>

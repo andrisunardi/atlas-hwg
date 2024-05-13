@@ -1,6 +1,6 @@
 export const experienceBannerData = (data: any) => {
   return {
-    breadcrumb: "/experience",
+    breadcrumb: "/sofa",
     label: data.sub_title,
     title: data.title,
     // titleLine1: "A new Way To",
