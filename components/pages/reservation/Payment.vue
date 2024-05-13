@@ -19,6 +19,16 @@ const payNow = () => {
     event: "click_payment",
     total_to_pay: currencyConverter(paymentInfo.amount, store.currency),
   })
+  // meta
+  dataLayer({
+    event: "click_payment_477594907087579",
+    meta_event: "click_payment",
+  })
+  // tiktok
+  dataLayer({
+    event: "click_payment_7246300868616716289",
+    tiktok_trigger_event: "click_payment",
+  })
   window.location.href = paymentInfo.invoice_url
 }
 

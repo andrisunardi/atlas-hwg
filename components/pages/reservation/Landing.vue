@@ -92,6 +92,16 @@ const submitForm = () => {
       ],
     },
   })
+  // meta
+  dataLayer({
+    event: "add_to_cart_477594907087579",
+    meta_event: "add_to_cart",
+  })
+  // tiktok
+  dataLayer({
+    event: "add_to_cart_7246300868616716289",
+    tiktok_trigger_event: "add_to_cart",
+  })
 
   store.submitForm(formData.value)
   router.push(`/${outletLink(route.path)}/reservation/confirm`)

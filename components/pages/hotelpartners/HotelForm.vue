@@ -105,6 +105,16 @@ const fieldDataLayer = (name: string, type: string = "Text Box") => {
     field_type: type,
     field_section: "Luxuy Booking",
   })
+  // meta
+  dataLayer({
+    event: "field_personal_data_click_477594907087579",
+    meta_event: "field_personal_data_click",
+  })
+  // tiktok
+  dataLayer({
+    event: "field_personal_data_click_7246300868616716289",
+    tiktok_trigger_event: "field_personal_data_click",
+  })
 }
 
 onMounted(async () => {

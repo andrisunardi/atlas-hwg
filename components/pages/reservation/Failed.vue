@@ -9,6 +9,17 @@ onMounted(() => {
   dataLayer({
     event: "failed_payment",
   })
+
+  // meta
+  dataLayer({
+    event: "failed_payment_477594907087579",
+    meta_event: "failed_payment",
+  })
+  // tiktok
+  dataLayer({
+    event: "failed_payment_7246300868616716289",
+    tiktok_trigger_event: "failed_payment",
+  })
 })
 </script>
 

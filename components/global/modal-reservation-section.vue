@@ -114,6 +114,17 @@ const handleSelectSection = (data: any) => {
     spot_visit: data.name,
     spot_list_term: "Card View",
   })
+  // meta
+  dataLayer({
+    event: "choose_section_477594907087579",
+    meta_event: "choose_section",
+  })
+  // tiktok
+  dataLayer({
+    event: "choose_section_7246300868616716289",
+    tiktok_trigger_event: "choose_section",
+  })
+
   if (data.with_kids) openSpot()
   else openAge()
 }
@@ -128,6 +139,17 @@ const chooseTable = async (table: any) => {
       event: "choose_section",
       spot_visit: table.table.name,
       spot_list_term: "Map View",
+    })
+
+    // meta
+    dataLayer({
+      event: "choose_spot_477594907087579",
+      meta_event: "choose_spot",
+    })
+    // tiktok
+    dataLayer({
+      event: "choose_spot_7246300868616716289",
+      tiktok_trigger_event: "choose_spot",
     })
 
     tempSpot.value = table.table

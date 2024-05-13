@@ -142,6 +142,16 @@ const handleSubmit = async () => {
           ],
         },
       })
+      // meta
+      dataLayer({
+        event: "begin_checkout_477594907087579",
+        meta_event: "begin_checkout",
+      })
+      // tiktok
+      dataLayer({
+        event: "begin_checkout_7246300868616716289",
+        tiktok_trigger_event: "begin_checkout",
+      })
 
       window.open(submitForm.payment.invoice_url, "_blank")
       store.savePaymentInfo(submitForm.payment)
