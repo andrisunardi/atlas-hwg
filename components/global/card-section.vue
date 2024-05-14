@@ -5,20 +5,6 @@ const { data } = defineProps<{
   data: any
 }>()
 
-const viewMore = ref(false)
-const defaultLimit = ref(3)
-const dataLimiter = ref(3)
-
-function simple_toggle(val: boolean) {
-  viewMore.value = val
-  if (val) {
-    dataLimiter.value = data.benefits.length
-  } else {
-    dataLimiter.value = defaultLimit.value
-  }
-}
-
-const dataLenght = computed(() => data?.benefits?.length ?? 0)
 const outlet_id = useCookie<number>("outlet_id").value
 </script>
 
@@ -41,34 +27,18 @@ const outlet_id = useCookie<number>("outlet_id").value
       <p class="mb-0">Up to {{ data.maximum_capacity }} People</p>
     </div>
     <ul v-if="data?.benefits" class="inclusion-list">
-      <li
-        v-for="(item, key) in data?.benefits"
-        :key="key"
-        class="inclusion-item"
-      >
+      <li v-for="(item, i) in data?.benefits" class="inclusion-item" :key="i">
         <img
-          v-if="key < dataLimiter"
           :src="`/img/common/img_icon-check${
             outlet_id === NIGHT_CLUB_OUTLET_ID ? '-2' : ''
           }.svg`"
           class="img-fluid"
           alt="check"
         />
-        <span v-if="key < dataLimiter">
+        <span>
           {{ item }}
         </span>
       </li>
-      <div
-        class="inclusion-expand"
-        :class="viewMore ? 'mt-2' : 'margin-top:-1rem'"
-      >
-        <a
-          v-if="dataLenght > defaultLimit"
-          href="javascript:void(0)"
-          @click="simple_toggle(!viewMore)"
-          >{{ viewMore ? "View Less" : "View More" }}</a
-        >
-      </div>
     </ul>
     <AntiButton
       variant="primary"

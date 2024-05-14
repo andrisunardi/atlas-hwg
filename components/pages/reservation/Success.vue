@@ -62,6 +62,22 @@ onMounted(async () => {
         ],
       },
     })
+
+    dataLayer({
+      event: "purchase_11011976309",
+      conversion_label: "6qpUCNXon50YEPXY9YIp",
+    })
+
+    // meta
+    dataLayer({
+      event: "purchase_477594907087579",
+      meta_event: "purchase",
+    })
+    // tiktok
+    dataLayer({
+      event: "purchase_7246300868616716289",
+      tiktok_trigger_event: "purchase",
+    })
   }
 })
 </script>

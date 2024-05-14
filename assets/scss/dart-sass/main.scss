@@ -807,3 +807,18 @@ p,
   margin-top: 16px;
   margin-bottom: 24px;
 }
+
+.btn:disabled {
+  background-color: var(--gray-200) !important;
+  border-color: var(--gray-200) !important;
+  .el-block {
+    opacity: 0 !important;
+  }
+}
+
+.confirm-checkbox {
+  transform: scale(1.5);
+  -ms-transform: scale(1.5);
+  -webkit-transform: scale(1.5);
+}
+

@@ -71,6 +71,7 @@ export const useExperience = defineStore("experience", {
             "YYYY-MM-DD"
           )}`,
         })
+
         this.experienceDetail = data
         return {
           id: data?.id,

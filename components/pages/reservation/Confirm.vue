@@ -13,6 +13,7 @@ import { ecomDataLayer, outletLink } from "@/utils/Utils"
 
 const [target, anim] = useScrollAnim()
 const isSubmiting = ref(false)
+const agreeChecked = ref(false)
 
 const router = useRouter()
 const route = useRoute()
@@ -141,6 +142,16 @@ const handleSubmit = async () => {
             },
           ],
         },
+      })
+      // meta
+      dataLayer({
+        event: "begin_checkout_477594907087579",
+        meta_event: "begin_checkout",
+      })
+      // tiktok
+      dataLayer({
+        event: "begin_checkout_7246300868616716289",
+        tiktok_trigger_event: "begin_checkout",
       })
 
       window.open(submitForm.payment.invoice_url, "_blank")
@@ -439,9 +450,28 @@ onMounted(() => {
               <VueToggles :width="50" checkedBg="#12C9D3" />
             </div>
           </div> -->
+          <div class="d-flex align-items-center mb-3" :class="[anim(9)]">
+            <input
+              type="checkbox"
+              v-model="agreeChecked"
+              class="confirm-checkbox mb-1"
+            />
+            <p class="col-auto mb-0">
+              By proceeding to payment, I agree to
+              <AntiButton
+                variant="link"
+                target="_blank"
+                class="tnc-button"
+                :link="_home?.outlet?.terms_and_conditions"
+              >
+                Atlas Beach Fest's Booking Terms and Conditions
+              </AntiButton>
+            </p>
+          </div>
           <AntiButton
+            :disabled="!agreeChecked"
             variant="primary"
-            :class-name="['btn-block mb-3', anim(8)]"
+            :class-name="['btn-block mb-5', anim(10)]"
             @click="handleSubmit"
           >
             <span v-if="!isSubmiting">Proceed to Payment</span>
@@ -449,18 +479,6 @@ onMounted(() => {
               <i class="ail ai-spinner-third" />
             </div>
           </AntiButton>
-          <p :class="['text-center mb-5', anim(9)]">
-            By proceeding to payment, I agree to
-            <!-- link="https://atlasbeachfest.s3.ap-southeast-3.amazonaws.com/web-assets/ABF-Booking-T%26C.pdf?_gl=1*bgynhh*_ga*MTgyMDc0NDM4OC4xNzA3MjAzMzAw*_ga_1HE4F95LJY*MTcwOTU0ODczMi40MS4xLjE3MDk1NDg3NTkuMzMuMC4w" -->
-            <AntiButton
-              variant="link"
-              target="_blank"
-              class="tnc-button"
-              :link="_home?.outlet?.terms_and_conditions"
-            >
-              Atlas Beach Fest's Booking Terms and Conditions
-            </AntiButton>
-          </p>
         </div>
       </div>
     </div>
