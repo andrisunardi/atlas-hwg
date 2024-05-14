@@ -815,3 +815,9 @@ p,
     opacity: 0 !important;
   }
 }
+
+.confirm-checkbox {
+  transform: scale(1.5);
+  -ms-transform: scale(1.5);
+  -webkit-transform: scale(1.5);
+}
