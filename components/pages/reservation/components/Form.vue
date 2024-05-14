@@ -23,6 +23,16 @@ const handleFieldDataLayer = (name: string, type: string) => {
     field_type: type, // Text Box, Text Box, Drop Down List
     field_section: "Reservation",
   })
+  // meta
+  dataLayer({
+    event: "field_personal_data_click_477594907087579",
+    meta_event: "field_personal_data_click",
+  })
+  // tiktok
+  dataLayer({
+    event: "field_personal_data_click_7246300868616716289",
+    tiktok_trigger_event: "field_personal_data_click",
+  })
 }
 
 const [target, anim] = useScrollAnim("fadeInUp")

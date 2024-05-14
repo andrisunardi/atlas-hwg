@@ -256,12 +256,7 @@ onMounted(() => {
                     variant="primary"
                     class="btn-block mb-2"
                   >
-                    <span v-if="!isSubmiting">{{
-                      _event.eventDetail.button_name
-                    }}</span>
-                    <div v-if="isSubmiting" class="ai-spin-anim">
-                      <i class="ail ai-spinner-third" />
-                    </div>
+                    <span>{{ _event.eventDetail.button_name }}</span>
                   </AntiButton>
                   <AntiButton
                     v-if="_event.eventDetail.general_admission_url"

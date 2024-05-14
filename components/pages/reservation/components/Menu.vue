@@ -75,6 +75,16 @@ const { open: openPackage, close: closePackage } = useModal({
       },
       onSelect(val: any) {
         store.clickPackage(val)
+        // meta
+        dataLayer({
+          event: "choose_package_477594907087579",
+          meta_event: "choose_package",
+        })
+        // tiktok
+        dataLayer({
+          event: "choose_package_7246300868616716289",
+          tiktok_trigger_event: "choose_package",
+        })
         closePackage()
       },
     }
@@ -127,6 +137,16 @@ const menuList = computed(() => [
         event: "click_section",
         button_click: store.sectionActive ? "EDIT" : "CHOOSE SECTION",
       })
+      // meta
+      dataLayer({
+        event: "click_section_477594907087579",
+        meta_event: "click_section",
+      })
+      // tiktok
+      dataLayer({
+        event: "click_section_7246300868616716289",
+        tiktok_trigger_event: "click_section",
+      })
     },
     selected: store.selectedSection,
     selectedSpot: store.selectedSpot,
@@ -141,7 +161,19 @@ const menuList = computed(() => [
     desc: store.selectedPackage.id
       ? "PACKAGE"
       : "Pick the most suitable package for you",
-    func: () => openPackage(),
+    func: () => {
+      openPackage()
+      // meta
+      dataLayer({
+        event: "click_package_477594907087579",
+        meta_event: "click_package",
+      })
+      // tiktok
+      dataLayer({
+        event: "click_package_7246300868616716289",
+        tiktok_trigger_event: "click_package",
+      })
+    },
     selected: store.selectedPackage.id,
     isSectionSelected: true,
     active: store.packageActive,

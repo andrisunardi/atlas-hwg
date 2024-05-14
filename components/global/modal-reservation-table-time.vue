@@ -35,6 +35,16 @@ const handleSelect = (selectedTime: any) => {
     spot_place: data.category.atlas_table.name,
     button_click: selectedTime.group.name,
   })
+  // meta
+  dataLayer({
+    event: "choose_spot_time_477594907087579",
+    meta_event: "choose_spot_time",
+  })
+  // tiktok
+  dataLayer({
+    event: "choose_spot_time_7246300868616716289",
+    tiktok_trigger_event: "choose_spot_time",
+  })
   store.clickTime(selectedTime)
   emit("confirm")
 }

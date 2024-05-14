@@ -1248,9 +1248,10 @@
     .inclusion-list {
       list-style: none;
       padding-left: 0;
+      margin-bottom: 0;
       margin-bottom: 0.5rem;
       .inclusion-item {
-        margin-bottom: 0.1rem;
+        margin-bottom: 0.25rem;
         color: var(--dark);
         display: flex;
         gap: 0.75rem;
@@ -1258,9 +1259,6 @@
         //   content: url("/img/common/img_icon-check.svg") !important;
         // }
       }
-    }
-    .inclusion-expand {
-      margin-bottom: 1rem;
     }
     .per-time {
       border: 1px solid var(--gray-100);

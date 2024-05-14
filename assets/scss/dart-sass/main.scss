@@ -807,3 +807,11 @@ p,
   margin-top: 16px;
   margin-bottom: 24px;
 }
+
+.btn:disabled {
+  background-color: var(--gray-200) !important;
+  border-color: var(--gray-200) !important;
+  .el-block {
+    opacity: 0 !important;
+  }
+}
