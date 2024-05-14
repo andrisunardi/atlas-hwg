@@ -58,6 +58,15 @@ const handleReserve = async (
     meta_event: "Click_Daybed",
   })
 
+  dataLayer({
+    event: "Click_Sofa_7246300868616716289",
+    tiktok_trigger_event: "Click_Sofa",
+  })
+  dataLayer({
+    event: "Click_Daybed_7246300868616716289",
+    tiktok_trigger_event: "Click_Daybed",
+  })
+
   localStorage.setItem("item_reserve", "click_reserve_event")
   localStorage.setItem("item_name", "Click Reserve Event")
 
