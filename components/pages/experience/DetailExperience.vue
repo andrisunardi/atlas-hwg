@@ -65,6 +65,7 @@ onMounted(() => {
           </h2>
 
 
+
           <div class="row row-0 header-content">
             <div v-if="data.price" class="col-6">
               <span>Start From</span>

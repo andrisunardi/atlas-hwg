@@ -16,6 +16,9 @@ onMounted(async () => {
 <template>
   <div>
     <AntiSeo />
-    <PagesExperienceDetailExperience :data="_experience.eventDetail" />
+    <PagesExperienceDetailExperience
+      v-if="_experience.experienceDetail"
+      :data="_experience.experienceDetail"
+    />
   </div>
 </template>
