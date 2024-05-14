@@ -451,8 +451,12 @@ onMounted(() => {
             </div>
           </div> -->
           <div class="d-flex align-items-center mb-3" :class="[anim(9)]">
-            <input type="checkbox" v-model="agreeChecked" class="mb-1" />
-            <p class="text-center col-auto mb-0">
+            <input
+              type="checkbox"
+              v-model="agreeChecked"
+              class="confirm-checkbox mb-1"
+            />
+            <p class="col-auto mb-0">
               By proceeding to payment, I agree to
               <AntiButton
                 variant="link"
