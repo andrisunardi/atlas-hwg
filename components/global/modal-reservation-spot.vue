@@ -83,6 +83,16 @@ const chooseTable = async (table: any) => {
       event: "choose_spot",
       button_click: getDetail.name,
     })
+    // meta
+    dataLayer({
+      event: "choose_spot_477594907087579",
+      meta_event: "choose_spot",
+    })
+    // tiktok
+    dataLayer({
+      event: "choose_spot_7246300868616716289",
+      tiktok_trigger_event: "choose_spot",
+    })
     selectedTable.value = table.table
     getTableData.value = getDetail
     openTime()

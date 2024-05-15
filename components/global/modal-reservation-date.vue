@@ -187,6 +187,16 @@ const handleSelect = (data: any) => {
         button_click: data.date,
         content_title: data?.bands[0]?.name || "",
       })
+      // meta
+      dataLayer({
+        event: "choose_date_477594907087579",
+        meta_event: "choose_date",
+      })
+      // tiktok
+      dataLayer({
+        event: "choose_date_7246300868616716289",
+        tiktok_trigger_event: "choose_date",
+      })
     }
     if (data.event) {
       dataTemp.value = data

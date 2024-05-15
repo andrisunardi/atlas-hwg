@@ -29,6 +29,16 @@ const onSubmit = () => {
     content_title: selectedEvent.title,
     date: moment(selectedEvent.event_date).format("YYYY-MM-DD"),
   })
+  // meta
+  dataLayer({
+    event: "choose_date_event_477594907087579",
+    meta_event: "choose_date_event",
+  })
+  // tiktok
+  dataLayer({
+    event: "choose_date_event_7246300868616716289",
+    tiktok_trigger_event: "choose_date_event",
+  })
   emit("submit")
 }
 

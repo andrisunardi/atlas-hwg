@@ -4,7 +4,7 @@
       <AntiCover
         img="/img/home/about/Atlas-Beach-Fest.jpg"
         img-height="h-vh-100 h-md-600px"
-        title-line1="OOPs, LOOKS LIKE"
+        title-line1="OOPS, LOOKS LIKE"
         title-line2="WE HIT A LITTLE BUMP!"
         content-max-width="w-md-750px"
         label=""

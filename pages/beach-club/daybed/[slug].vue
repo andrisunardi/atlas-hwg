@@ -11,17 +11,6 @@ onBeforeMount(async () => {
   const id = slug && slug.split("-")[slug.split("-").length - 1]
 
   await _experience.getExperienceDetail(id)
-
-  onMounted(() => {
-    dataLayer({
-      event: "PageView_Daybed_477594907087579",
-      meta_event: "PageView_Daybed",
-    })
-    dataLayer({
-      event: "PageView_Daybed_7246300868616716289",
-      tiktok_trigger_event: "PageView_Daybed",
-    })
-  })
 })
 </script>
 <template>
