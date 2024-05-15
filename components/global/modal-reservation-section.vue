@@ -27,7 +27,7 @@ const store = useReservation()
 
 const isLoading = ref(false)
 const openFilter = ref(false)
-const viewType = ref("card")
+const viewType = ref("map")
 const selectSection = ref<SectionList>({
   value:
     store?.selectedSection?.table_section?.id || store.tableSection[0].value,
@@ -236,7 +236,10 @@ console.log("store.getLayout.listTab", store.getLayout.listTab)
             party.
           </p>
         </div>
-        <div class="d-md-flex justify-content-between align-items-center">
+        <div
+          class="d-md-flex justify-content-between align-items-center"
+          style="display: none !important"
+        >
           <div v-if="fromOuterPage !== 'selected'" class="view-section">
             <div
               class="view-item"
