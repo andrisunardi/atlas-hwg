@@ -32,7 +32,7 @@ const handleSelect = (selectedTime: any) => {
   dataLayer({
     event: "choose_spot_time",
     spot_visit: data.category.name,
-    spot_place: data.category.atlas_table.name,
+    spot_place: data.name,
     button_click: selectedTime.group.name,
   })
   // meta
