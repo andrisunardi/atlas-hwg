@@ -67,32 +67,82 @@ const handleSelect = (selectedTime: any) => {
         <div class="card-body">
           <h1 class="text-secondary text-uppercase pt-4 pt-md-0">
             CHOOSE YOUR <br />
-            ENTRANCE TIME
+            SESSION
           </h1>
-          <button
-            class="btn d-flex p-0 mb-3"
-            v-tooltip="{
-              triggers: ['hover', 'click'],
-              content:
-                'There’s 1 hour grace period after finished time, for half day booking.',
-            }"
-          >
-            <img
-              :src="`/img/common/img_icon-info-round${
-                outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
-              }.svg`"
-              class="img-fluid mr-2"
-              alt="info"
-            />
-            <h6 class="mb-0 text-secondary">About Entry Time</h6>
-          </button>
+          <div class="wrapper-tooltip-reservation">
+            <button
+              class="btn d-flex p-0"
+              v-tooltip="{
+                triggers: ['hover', 'click'],
+                content: `In most cases, our team may be able to <br /> honour your request to stay longer or <br /> arrive sooner, however, please keep in <br /> mind that this is not always guaranteed <br /> during peak periods. <br /><br />If you wish to have maximum flexibility<br />with arrival and departure time, please<br />select the All Day option.`,
+                placement: 'bottom',
+                html: true,
+                popperOptions: {
+                  modifiers: {
+                    arrow: {
+                      enabled: false,
+                    },
+                  },
+                },
+              }"
+            >
+              <img
+                :src="`/img/common/img_icon-info-round${
+                  outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+                }.svg`"
+                class="img-fluid mr-2"
+                alt="info"
+              />
+              <h6 class="mb-0 text-secondary">About Session Duration</h6>
+            </button>
+            <div v-if="data?.reservation_available === false">
+              <p class="wrapper-flag">Under Maintenance</p>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-md-6 col-left">
+              <AntiRatioImage
+                v-if="data.category.img || data.category.image_url"
+                :src="data.category.img || data.category.image_url"
+                class-name="img-fluid"
+                alt="Image"
+                ratio=" r-4-3"
+                class="img-fluid mb-4 mb-md-0"
+              />
+            </div>
+            <div class="col-md-6 col-right">
+              <p class="text-muted-reservation text-uppercase mb-0">
+                {{ data?.category?.table_section?.name }}
+              </p>
+              <h6 class="text-uppercase font-size-20px">
+                {{ data?.category?.name }}
+              </h6>
+              <ul class="list-benefit-reservation">
+                <li class="title-benefit-item mb-2">
+                  Up to {{ data?.category?.maximum_capacity }} People
+                </li>
+
+                <li
+                  v-for="(item, i) in data?.category?.benefits"
+                  class="benefit-item"
+                  :key="i"
+                >
+                  {{ item }}
+                </li>
+              </ul>
+            </div>
+          </div>
+
           <ul v-if="data.prices" class="type-list">
             <li
               v-for="(item, i) in data.prices"
               class="type-item"
               :class="[
                 priceClass(item.group.id),
-                item.status !== TABLE_MAP_STATUS.Reservation ? 'disabled' : '',
+                item.status !== TABLE_MAP_STATUS.Reservation ||
+                data?.reservation_available == false
+                  ? 'disabled'
+                  : '',
               ]"
               @click="
                 () => {

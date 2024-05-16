@@ -5,6 +5,7 @@ const { data } = defineProps({
     required: true,
   },
 })
+console.log("data data", data)
 
 const router = useRouter()
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
