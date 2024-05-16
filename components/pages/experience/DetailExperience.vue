@@ -17,6 +17,30 @@ const lastIndex = route?.path.lastIndexOf("-")
 const result = route?.path.substring(0, lastIndex)
 
 const handleReserve = (data: any) => {
+  if (isSuperClub) {
+    // meta
+    dataLayer({
+      event: "Click_Sofa_477594907087579",
+      meta_event: "Click_Sofa",
+    })
+    // tiktok
+    dataLayer({
+      event: "Click_Sofa_7246300868616716289",
+      tiktok_trigger_event: "Click_Sofa",
+    })
+  } else {
+    // meta
+    dataLayer({
+      event: "Click_Daybed_477594907087579",
+      meta_event: "Click_Daybed",
+    })
+    // tiktok
+    dataLayer({
+      event: "Click_Daybed_7246300868616716289",
+      tiktok_trigger_event: "Click_Daybed",
+    })
+  }
+
   reserve_store.$reset()
   reserve_store.tablesCardFromLanding([data])
   dataLayer({
@@ -36,9 +60,16 @@ const handleReserve = (data: any) => {
 }
 
 onMounted(() => {
+  // meta
   dataLayer({
     event: "PageView_Daybed_477594907087579",
     meta_event: "PageView_Daybed",
+  })
+
+  // tiktok
+  dataLayer({
+    event: "PageView_Daybed_7246300868616716289",
+    tiktok_trigger_event: "PageView_Daybed",
   })
 })
 </script>
@@ -63,8 +94,6 @@ onMounted(() => {
           <h2 v-if="data.name" class="events-title mb-0">
             {{ data.name }}
           </h2>
-
-
 
           <div class="row row-0 header-content">
             <div v-if="data.price" class="col-6">

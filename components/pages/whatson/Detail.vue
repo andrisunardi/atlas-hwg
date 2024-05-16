@@ -87,6 +87,17 @@ const handleReserve = async (
 
 onMounted(() => {
   shareUrl.value = window.location.href
+
+  // meta
+  dataLayer({
+    event: "PageView_Event_477594907087579",
+    meta_event: "PageView_Event",
+  })
+  // tiktok
+  dataLayer({
+    event: "PageView_Event_7246300868616716289",
+    tiktok_trigger_event: "PageView_Event",
+  })
 })
 </script>
 
