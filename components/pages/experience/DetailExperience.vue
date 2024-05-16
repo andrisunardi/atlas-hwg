@@ -65,7 +65,6 @@ onMounted(() => {
     event: "PageView_Daybed_477594907087579",
     meta_event: "PageView_Daybed",
   })
-
   // tiktok
   dataLayer({
     event: "PageView_Daybed_7246300868616716289",
@@ -94,7 +93,6 @@ onMounted(() => {
           <h2 v-if="data.name" class="events-title mb-0">
             {{ data.name }}
           </h2>
-
           <div class="row row-0 header-content">
             <div v-if="data.price" class="col-6">
               <span>Start From</span>

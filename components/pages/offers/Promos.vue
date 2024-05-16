@@ -48,7 +48,6 @@ const clickCard = (data: any) => {
     content_title: data.title,
   })
 
-
   // meta
   dataLayer({
     event: "PageView_Offers_477594907087579",
