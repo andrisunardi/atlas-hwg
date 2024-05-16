@@ -22,9 +22,9 @@ const outlet_id = useCookie<number>("outlet_id").value
 const store = useReservation()
 
 const priceClass = (id: number) => {
-  if (id === 1) return "all-day"
+  if (id === 1 || id === 4) return "all-day"
   else if (id === 2) return "first-half"
-  else if (id === 3) return "second-half"
+  else if (id === 3 || id === 5) return "second-half"
   else return ""
 }
 
@@ -48,6 +48,8 @@ const handleSelect = (selectedTime: any) => {
   store.clickTime(selectedTime)
   emit("confirm")
 }
+
+console.log("data.prices", data.prices)
 </script>
 
 <template>

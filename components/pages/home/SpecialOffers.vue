@@ -58,6 +58,17 @@ const clickCard = (data: any) => {
     content_title: data.title,
   })
 
+  // meta
+  dataLayer({
+    event: "PageView_Offers_477594907087579",
+    meta_event: "PageView_Offers",
+  })
+  // tiktok
+  dataLayer({
+    event: "PageView_Offers_7246300868616716289",
+    tiktok_trigger_event: "PageView_Offers",
+  })
+
   const dataModal = {
     img: data.img,
     title: data.title,

@@ -141,17 +141,6 @@ const chooseTable = async (table: any) => {
       spot_list_term: "Map View",
     })
 
-    // meta
-    dataLayer({
-      event: "choose_spot_477594907087579",
-      meta_event: "choose_spot",
-    })
-    // tiktok
-    dataLayer({
-      event: "choose_spot_7246300868616716289",
-      tiktok_trigger_event: "choose_spot",
-    })
-
     tempSpot.value = table.table
     getTableData.value = getDetail
     if (table.table.category.with_kids) openTime()

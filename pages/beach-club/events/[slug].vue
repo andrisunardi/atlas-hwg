@@ -23,11 +23,6 @@ onMounted(async () => {
     image: _controller.eventDetail.img || "",
     description: _controller.eventDetail.description || "",
   }
-
-  dataLayer({
-    event: "PageView_Event_477594907087579",
-    meta_event: "PageView_Event",
-  })
 })
 </script>
 

@@ -48,25 +48,6 @@ const handleReserve = async (
     content_date: date,
   })
 
-  dataLayer({
-    event: "Click_Sofa_477594907087579",
-    meta_event: "Click_Sofa",
-  })
-
-  dataLayer({
-    event: "Click_Daybed_477594907087579",
-    meta_event: "Click_Daybed",
-  })
-
-  dataLayer({
-    event: "Click_Sofa_7246300868616716289",
-    tiktok_trigger_event: "Click_Sofa",
-  })
-  dataLayer({
-    event: "Click_Daybed_7246300868616716289",
-    tiktok_trigger_event: "Click_Daybed",
-  })
-
   localStorage.setItem("item_reserve", "click_reserve_event")
   localStorage.setItem("item_name", "Click Reserve Event")
 
@@ -87,6 +68,17 @@ const handleReserve = async (
 
 onMounted(() => {
   shareUrl.value = window.location.href
+
+  // meta
+  dataLayer({
+    event: "PageView_Event_477594907087579",
+    meta_event: "PageView_Event",
+  })
+  // tiktok
+  dataLayer({
+    event: "PageView_Event_7246300868616716289",
+    tiktok_trigger_event: "PageView_Event",
+  })
 })
 </script>
 
