@@ -206,12 +206,22 @@ p,
           padding-top: 5rem;
           justify-content: center;
         }
+
         .events-title {
           color: var(--secondary);
           text-transform: uppercase;
           font-size: 42px;
           @media (min-width: grid.$lg) {
             font-size: 80px;
+            line-height: 75px;
+            font-size: 64px;
+          }
+        }
+        .modal-title-reservation {
+          color: var(--secondary);
+          text-transform: uppercase;
+          font-size: 80px;
+          @media (min-width: grid.$lg) {
             line-height: 75px;
             font-size: 64px;
           }
@@ -777,6 +787,7 @@ p,
       background-color: var(--secondary);
       border-radius: 0;
       border: 1px solid var(--dark);
+      margin-left: 3rem;
     }
   }
 }
@@ -792,6 +803,10 @@ p,
 .text-muted {
   opacity: 0.6;
 }
+.text-muted-reservation {
+  color: #6a6a6a;
+  font-size: 14px;
+}
 .wrapper-flag {
   background-color: var(--orange);
   padding-left: 8px;
@@ -800,6 +815,7 @@ p,
   padding-bottom: 4px;
   border-radius: 70px;
   align-self: start;
+  text-align: center;
   text-transform: uppercase;
   font-size: 12px;
   letter-spacing: 2%;
@@ -821,4 +837,60 @@ p,
   transform: scale(1.5);
   -ms-transform: scale(1.5);
   -webkit-transform: scale(1.5);
+}
+
+.list-benefit-reservation::-webkit-scrollbar {
+  -webkit-appearance: none;
+  width: 7px;
+}
+
+.list-benefit-reservation::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.5);
+  -webkit-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+.list-benefit-reservation {
+  // padding-left: 2.5rem;
+  @media (max-width: 500px) {
+    padding-top: 0;
+    max-height: 100px;
+  }
+  margin-top: 1rem;
+  max-height: 190px;
+  list-style: none;
+  overflow-y: scroll;
+  .benefit-item {
+    padding-bottom: 0.5rem;
+    position: relative;
+    font-size: 14px;
+    // color: #231f20;
+    &::before {
+      content: url("/public/img/common/img_icon-check.svg");
+      position: absolute;
+      left: -2rem;
+      top: 0;
+    }
+  }
+}
+
+.title-benefit-item {
+  position: relative;
+  font-size: 14px;
+  &::before {
+    content: url("/public/img/common/img_icon-people.svg");
+    position: absolute;
+    left: -2rem;
+    top: 0;
+  }
+}
+.wrapper-tooltip-reservation {
+  @media (max-width: 500px) {
+    flex-direction: column;
+    justify-content: center; /* Optional: Centers the items vertically */
+    align-items: flex-start; /* Optional: Centers the items horizontally */
+  }
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
