@@ -27,7 +27,7 @@ const store = useReservation()
 
 const isLoading = ref(false)
 const openFilter = ref(false)
-const viewType = ref("card")
+const viewType = ref("map")
 const selectSection = ref<SectionList>({
   value:
     store?.selectedSection?.table_section?.id || store.tableSection[0].value,
@@ -166,6 +166,15 @@ onMounted(async () => {
   if (fromOuterPage !== "selected") {
     isLoading.value = true
 
+    if (selectSection.value.value !== 0) {
+      await store.getTableMapList(
+        outlet_id,
+        getDate,
+        undefined,
+        selectSection.value.value
+      )
+    }
+
     await store.getTableCardList(outlet_id, selectSection.value.value, getDate)
     isLoading.value = false
 
@@ -185,6 +194,7 @@ watch(
         selectSection.value.value,
         getDate
       )
+      console.log("watch masuk???")
 
       if (selectSection.value.value !== 0) {
         await store.getTableMapList(
@@ -225,7 +235,10 @@ console.log("store.getLayout.listTab", store.getLayout.listTab)
             party.
           </p>
         </div>
-        <div class="d-md-flex justify-content-between align-items-center">
+        <div
+          class="d-md-flex justify-content-between align-items-center"
+          style="display: none !important"
+        >
           <div v-if="fromOuterPage !== 'selected'" class="view-section">
             <div
               class="view-item"
