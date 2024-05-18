@@ -29,10 +29,11 @@ const priceClass = (id: number) => {
 }
 
 const handleSelect = (selectedTime: any) => {
+  console.log("data", data)
   dataLayer({
     event: "choose_spot_time",
     spot_visit: data.category.name,
-    spot_place: data.category.atlas_table.name,
+    spot_place: data.name,
     button_click: selectedTime.group.name,
   })
   // meta
@@ -95,7 +96,7 @@ console.log("data.prices", data.prices)
                 class="img-fluid mr-2"
                 alt="info"
               />
-              <h6 class="mb-0 text-secondary">About Session Duration</h6>
+              <h6 class="mb-2 text-secondary">About Session Duration</h6>
             </button>
             <div v-if="data?.reservation_available === false">
               <p class="wrapper-flag">Under Maintenance</p>

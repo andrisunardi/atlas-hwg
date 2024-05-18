@@ -864,7 +864,7 @@ p,
     padding-bottom: 0.5rem;
     position: relative;
     font-size: 14px;
-    color: #231f20;
+    // color: #231f20;
     &::before {
       content: url("/public/img/common/img_icon-check.svg");
       position: absolute;
@@ -877,7 +877,6 @@ p,
 .title-benefit-item {
   position: relative;
   font-size: 14px;
-  color: #231f20;
   &::before {
     content: url("/public/img/common/img_icon-people.svg");
     position: absolute;

@@ -166,6 +166,15 @@ onMounted(async () => {
   if (fromOuterPage !== "selected") {
     isLoading.value = true
 
+    if (selectSection.value.value !== 0) {
+      await store.getTableMapList(
+        outlet_id,
+        getDate,
+        undefined,
+        selectSection.value.value
+      )
+    }
+
     await store.getTableCardList(outlet_id, selectSection.value.value, getDate)
     isLoading.value = false
 
@@ -185,6 +194,7 @@ watch(
         selectSection.value.value,
         getDate
       )
+      console.log("watch masuk???")
 
       if (selectSection.value.value !== 0) {
         await store.getTableMapList(
