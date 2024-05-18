@@ -93,6 +93,11 @@ onMounted(() => {
           <h2 v-if="data.name" class="events-title mb-0">
             {{ data.name }}
           </h2>
+
+          <!-- <div class="row row-0">
+            <p class="wrapper-flag">Under Maintenance</p>
+          </div> -->
+
           <div class="row row-0 header-content">
             <div v-if="data.price" class="col-6">
               <span>Start From</span>

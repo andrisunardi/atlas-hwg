@@ -113,7 +113,6 @@ export const eventLink = (slug: string, id: number) =>
 
 export const experienceLink = (outlet: string, slug: string, id: number) => {
   const getSlug = outlet.includes("beach-club") ? "daybed" : "sofa"
-
   return (
     `/${getSlug}/` +
     slug.toLowerCase().replace("/", "").split(" ").join("-") +
@@ -128,4 +127,3 @@ export const outletLink = (slug: string) => {
   if (getOutlet === true) return "beach-club"
   else return "super-club"
 }
-

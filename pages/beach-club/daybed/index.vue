@@ -14,7 +14,6 @@ const _page = usePage()
 const pagedata = ref(null)
 const _controller = useExperience()
 
-
 onBeforeMount(async () => {
   const getPage = await _page.getPage(BEACH_CLUB_OUTLET_ID, "experience")
   pagedata.value = getPage
@@ -22,7 +21,6 @@ onBeforeMount(async () => {
   _section.getSection(BEACH_CLUB_OUTLET_ID)
 
   _controller.getListPublicSpace(BEACH_CLUB_OUTLET_ID)
-
 })
 </script>
 
@@ -36,6 +34,5 @@ onBeforeMount(async () => {
     />
     <PagesExperienceListExperience :data="experienceListData(_section)" />
     <PagesExperienceSocialHubs :data="experienceSocialHubsData(_controller)" />
-
   </div>
 </template>
