@@ -400,6 +400,8 @@
     background-color: var(--bd-wrapper);
     width: 100%;
     padding: 1.25rem 0;
+    overflow-y: auto;
+    max-height: 100vh;
     .close {
       top: 1rem;
       right: 1rem;
