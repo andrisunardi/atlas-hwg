@@ -42,8 +42,6 @@ p,
 .cover-text {
   @media (max-width: grid.$sm) {
     font-size: 14px;
-    margin-bottom: 32px;
-    margin-top: 16px;
     opacity: 0.8;
   }
 }
@@ -833,11 +831,11 @@ p,
   }
 }
 
-.confirm-checkbox {
-  transform: scale(1.5);
-  -ms-transform: scale(1.5);
-  -webkit-transform: scale(1.5);
-}
+// .confirm-checkbox {
+//   transform: scale(1.5);
+//   -ms-transform: scale(1.5);
+//   -webkit-transform: scale(1.5);
+// }
 
 .list-benefit-reservation::-webkit-scrollbar {
   -webkit-appearance: none;
