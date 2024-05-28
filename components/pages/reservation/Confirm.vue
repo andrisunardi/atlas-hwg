@@ -450,13 +450,8 @@ onMounted(() => {
               <VueToggles :width="50" checkedBg="#12C9D3" />
             </div>
           </div> -->
-          <div class="d-flex align-items-center mb-3" :class="[anim(9)]">
-            <input
-              type="checkbox"
-              v-model="agreeChecked"
-              class="confirm-checkbox mb-1"
-            />
-            <p class="col-auto mb-0">
+          <div class="mb-3" :class="[anim(9)]">
+            <p class="mb-0">
               By proceeding to payment, I agree to
               <AntiButton
                 variant="link"
@@ -469,7 +464,6 @@ onMounted(() => {
             </p>
           </div>
           <AntiButton
-            :disabled="!agreeChecked"
             variant="primary"
             :class-name="['btn-block mb-5', anim(10)]"
             @click="handleSubmit"
