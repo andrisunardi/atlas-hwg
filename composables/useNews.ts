@@ -66,7 +66,7 @@ export const useNews = defineStore("news", {
       )
       const json = await response.json()
 
-      this.selectedNews = json.map((item: any) => {
+      const arrangeJson = json.map((item: any) => {
         return {
           categories: item.categories[0],
           content: item.content.rendered,
@@ -80,6 +80,9 @@ export const useNews = defineStore("news", {
           },
         }
       })
+
+      this.selectedNews = arrangeJson
+      return arrangeJson
     },
   },
 })

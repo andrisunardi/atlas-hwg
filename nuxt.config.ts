@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  ssr: true,
   css: [
     "~/assets/scss/node-sass/anti.css",
     "~/assets/scss/dart-sass/main.scss",
