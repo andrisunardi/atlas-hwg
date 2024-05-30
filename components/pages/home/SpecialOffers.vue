@@ -58,6 +58,11 @@ const clickCard = (data: any) => {
     content_title: data.title,
   })
 
+  // GADS
+  dataLayer({
+    event: "PageView_Offers_11011976309",
+    conversion_label: "oG_-CNLon50YEPXY9YIp",
+  })
   // meta
   dataLayer({
     event: "PageView_Offers_477594907087579",

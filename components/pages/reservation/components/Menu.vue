@@ -228,12 +228,8 @@ onMounted(async () => {
           @click="item.func"
         >
           {{ item.buttonText }}
-          <!-- {{ item.active ? `Edit` : `${item.buttonText}` }} -->
         </AntiButton>
       </div>
-      <!-- <div class="info-section">
-        <span> <i class="air ai-info-circle" /> Choose Section First </span>
-      </div> -->
     </li>
   </ul>
 </template>

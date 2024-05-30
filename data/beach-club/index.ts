@@ -44,14 +44,14 @@ export const homeBannerData = (data: any) => {
   }
 }
 
-export const homeEventsData = (data: any) => {
+export const homeEventsData = (events: any) => {
   return {
     title: "Upcoming Events",
     button: {
       text: "View All",
       link: "/beach-club/events",
     },
-    events: data.events,
+    events,
   }
 }
 

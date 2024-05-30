@@ -9,25 +9,37 @@ const { data } = defineProps({
 })
 
 const listTab = [
-  {
-    name: "All",
-    target: 0,
-  },
-  {
-    name: "Press Release",
-    target: 125,
-  },
-  {
-    name: "Article",
-    target: 132,
-  },
+  { name: "All", target: 0 },
+  { name: "Press Release", target: 125 },
+  { name: "Article", target: 132 },
+]
+
+const listSEO = [
+  { id: 6289, event: "View_Banner_1D" },
+  { id: 6290, event: "View_Banner_Daybed" },
+  { id: 7109, event: "View_Banner_Floating" },
+  { id: 7110, event: "View_Banner_Slaycation" },
+  { id: 6211, event: "View_Banner_HappyHour" },
+  { id: 6295, event: "View_Banner_NYE" },
+  { id: 7885, event: "View_Banner_Banquet" },
+  { id: 6289, event: "View_Banner_1D" },
 ]
 
 const router = useRoute()
-const [target, anim] = useScrollAnim()
+
+onMounted(() => {
+  listSEO.forEach((el) => {
+    const getElement = document.querySelector(`.wp-image-${el.id}`)
+    getElement?.addEventListener("click", () => {
+      dataLayer({
+        event: el.event,
+      })
+    })
+  })
+})
 </script>
 <template>
-  <section class="sc-news-detail-main py-main" ref="target">
+  <section class="sc-news-detail-main py-main">
     <div class="container">
       <AntiBreadcrumb class="pt-5 pb-3" :path="router.path" />
     </div>
