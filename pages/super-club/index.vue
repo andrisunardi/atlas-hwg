@@ -27,21 +27,14 @@ const _section = useSection()
 const _menu = useMenu()
 const _offer = useOffers()
 
-const pagedata = ref(null)
+const getPage = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "home")
 
-onBeforeMount(async () => {
-  const getPage = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "home")
-  pagedata.value = getPage
-})
-
-onMounted(async () => {
-  _home.getDayPass(NIGHT_CLUB_OUTLET_ID)
-  _home.getAnnoncement(NIGHT_CLUB_OUTLET_ID)
-  _section.getSection(NIGHT_CLUB_OUTLET_ID)
-  _controller.getFeatured(NIGHT_CLUB_OUTLET_ID)
-  _offer.getFeatured(NIGHT_CLUB_OUTLET_ID)
-  _menu.getMenuFeatured(NIGHT_CLUB_OUTLET_ID)
-})
+await _home.getDayPass(NIGHT_CLUB_OUTLET_ID)
+await _home.getAnnoncement(NIGHT_CLUB_OUTLET_ID)
+await _section.getSection(NIGHT_CLUB_OUTLET_ID)
+await _controller.getFeatured(NIGHT_CLUB_OUTLET_ID)
+await _offer.getFeatured(NIGHT_CLUB_OUTLET_ID)
+await _menu.getMenuFeatured(NIGHT_CLUB_OUTLET_ID)
 
 // ==================== DEFINE MODAL ====================
 const { open: openMaintenance, close: closeMaintenance } = useModal({
@@ -73,9 +66,9 @@ watchEffect(() => {
   <div>
     <AntiSeo />
     <PagesHomeBanner
-      v-if="pagedata"
+      v-if="getPage"
       id-scroll="event"
-      :data="homeBannerData(pagedata)"
+      :data="homeBannerData(getPage)"
     />
     <PagesHomeUpcomingEvents :data="homeEventsData(_controller)" />
     <PagesHomeSpecialOffers :data="homeOffersData(_offer)" />

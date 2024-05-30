@@ -22,7 +22,7 @@ export const useEvents = defineStore("events", {
         const events: Event[] = data.map((item: any) => Event.fromJson(item))
         const limitedEvents = events.slice(0, 4)
 
-        this.events = limitedEvents.map((item: any) => {
+        const sendData = limitedEvents.map((item: any) => {
           // const slug = getEventSlug(item.name, item.event_date)
           return {
             id: item.id,
@@ -44,6 +44,10 @@ export const useEvents = defineStore("events", {
             is_reserved: item.is_reserved,
           }
         })
+
+        this.events = sendData
+
+        return sendData
       } catch (error) {
         api.handleError(error)
       }

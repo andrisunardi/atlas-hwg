@@ -69,6 +69,11 @@ const handleReserve = async (
 onMounted(() => {
   shareUrl.value = window.location.href
 
+  // GADS
+  dataLayer({
+    event: "PageView_Event_11011976309",
+    conversion_label: "oG_-CNLon50YEPXY9YIp",
+  })
   // meta
   dataLayer({
     event: "PageView_Event_477594907087579",
