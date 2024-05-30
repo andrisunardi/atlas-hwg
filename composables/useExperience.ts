@@ -41,8 +41,7 @@ export const useExperience = defineStore("experience", {
           params: { outlet_id },
         })
 
-        console.log("data exp", data)
-        this.socialHub = data.map((item: any) => {
+        const sendData = data.map((item: any) => {
           // const slug = getEventSlug(item.name, item.event_date)
           return {
             img: item?.image_url,
@@ -53,6 +52,7 @@ export const useExperience = defineStore("experience", {
             location: item?.link_view_location_360,
           }
         })
+        return sendData
       } catch (error) {
         api.handleError(error)
       }

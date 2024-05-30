@@ -47,7 +47,7 @@ export const useHotel = defineStore("hotel", {
           url: "/api/v1/hotel",
         })
 
-        this.hotels = await data.map((item: any) => {
+        const sendData = await data.map((item: any) => {
           return {
             id: item.id,
             title: item.name,
@@ -61,6 +61,8 @@ export const useHotel = defineStore("hotel", {
             type: item.type,
           }
         })
+
+        return sendData
       } catch (error) {
         api.handleError(error)
       }

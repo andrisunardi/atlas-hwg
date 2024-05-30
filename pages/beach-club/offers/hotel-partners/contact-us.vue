@@ -7,15 +7,10 @@ definePageMeta({
 
 const _page = usePage()
 
-const pagedata = ref(null)
-
-onBeforeMount(async () => {
-  const getPage = await _page.getPage(
-    BEACH_CLUB_OUTLET_ID,
-    "hotel-partners-contact-us"
-  )
-  pagedata.value = getPage
-})
+const pagedata = await _page.getPage(
+  BEACH_CLUB_OUTLET_ID,
+  "hotel-partners-contact-us"
+)
 </script>
 <template>
   <div>

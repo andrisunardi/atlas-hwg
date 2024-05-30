@@ -47,7 +47,7 @@ export const useMenu = defineStore("menu", {
           },
         })
 
-        this.menu = await data.map((item: MenuDisplay) => {
+        const sendData = await data.map((item: MenuDisplay) => {
           return {
             id: item.id,
             name: item.name,
@@ -56,6 +56,8 @@ export const useMenu = defineStore("menu", {
             link: item.link,
           }
         })
+
+        return sendData
       } catch (error) {
         api.handleError(error)
       }

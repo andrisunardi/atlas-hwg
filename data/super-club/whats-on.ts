@@ -33,7 +33,7 @@ export const whatsonEventData = (data: any) => {
       imgRatio: "r-1-1",
       title: "",
       text: "",
-      data: data.events,
+      data: data,
     },
     section_name: "event_list",
   }

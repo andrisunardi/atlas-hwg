@@ -13,17 +13,11 @@ definePageMeta({
 
 const store = usePrivateBookings()
 const _page = usePage()
-const pagedata = ref(null)
-
-onBeforeMount(async () => {
-  const getPage = await _page.getPage(
-    NIGHT_CLUB_OUTLET_ID,
-    "vip-private-bookings"
-  )
-  pagedata.value = getPage
-
-  store.getStories(NIGHT_CLUB_OUTLET_ID)
-})
+const pagedata = await _page.getPage(
+  NIGHT_CLUB_OUTLET_ID,
+  "vip-private-bookings"
+)
+const storiesData = await store.getStories(NIGHT_CLUB_OUTLET_ID)
 </script>
 
 <template>
@@ -35,9 +29,7 @@ onBeforeMount(async () => {
       v-if="pagedata"
       :data="privateEventsWeddingData(pagedata)"
     />
-    <PagesPrivateEventsStories
-      :data="privateEventsStoriesData(store.stories)"
-    />
+    <PagesPrivateEventsStories :data="privateEventsStoriesData(storiesData)" />
     <PagesPrivateEventsContact :data="privateEventsContactData()" />
   </div>
 </template>

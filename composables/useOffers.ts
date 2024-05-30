@@ -62,7 +62,7 @@ export const useOffers = defineStore("offers", {
           params: { outlet_id },
         })
 
-        this.offers = data.map((item: any) => ({
+        const sendData = data.map((item: any) => ({
           id: item.id,
           title: item.title,
           img: item.image_url,
@@ -75,6 +75,8 @@ export const useOffers = defineStore("offers", {
             tnc: item.terms_and_conditions,
           },
         }))
+
+        return sendData
       } catch (error) {
         api.handleError(error)
       }

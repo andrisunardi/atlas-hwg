@@ -34,7 +34,7 @@ export const whatsonEventData = (data: any) => {
       title: "",
       text: "",
       firstCardLarge: false,
-      data: data.events,
+      data: data,
     },
     section_name: "event_list",
   }

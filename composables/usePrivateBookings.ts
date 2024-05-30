@@ -20,7 +20,7 @@ export const usePrivateBookings = defineStore("privateBookings", {
           params: { outlet_id },
         })
 
-        this.stories = await data.map((item: any) => {
+        const sendData = await data.map((item: any) => {
           return {
             id: item.id,
             title: item.name,
@@ -30,6 +30,7 @@ export const usePrivateBookings = defineStore("privateBookings", {
             url: item.link,
           }
         })
+        return sendData
       } catch (error) {
         api.handleError(error)
       }
