@@ -6,24 +6,15 @@ definePageMeta({
 const route = useRoute()
 const _controller = useEvents()
 
-const metaTag = ref({
-  title: "",
-  image: "",
-  description: "",
-})
+const slug: any = route?.params?.slug
+const id = slug && slug.split("-")[slug.split("-").length - 1]
+const eventData: any = await _controller.getEventDetail(id)
 
-onMounted(async () => {
-  const slug: any = route?.params?.slug
-  const id = slug && slug.split("-")[slug.split("-").length - 1]
-
-  await _controller.getEventDetail(id)
-
-  metaTag.value = {
-    title: `${_controller.eventDetail.title || ""} at Atlas Beach Club Bali`,
-    image: _controller.eventDetail.img || "",
-    description: _controller.eventDetail.description || "",
-  }
-})
+const metaTag = {
+  title: `${eventData.title || ""} at Atlas Beach Club Bali`,
+  image: eventData.img || "",
+  description: eventData.description || "",
+}
 </script>
 
 <template>
@@ -33,6 +24,6 @@ onMounted(async () => {
       :image="metaTag.image"
       :description="metaTag.description"
     />
-    <PagesWhatsonDetail />
+    <PagesWhatsonDetail :data="eventData" />
   </div>
 </template>

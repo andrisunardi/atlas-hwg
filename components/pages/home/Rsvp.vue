@@ -45,11 +45,7 @@ const clickCard = (data: any) => {
   _controller.clickSection(data)
   // open()
   router.push(
-    `/${outletLink(route.path)}${experienceLink(
-      route.path,
-      data.name,
-      data.id
-    )}`
+    `/${outletLink(route.path)}${experienceLink(route.path, data.slug)}`
   )
   dataLayer({
     event: "click_experience",

@@ -7,21 +7,15 @@ definePageMeta({
 
 const _menu = useMenu()
 const _page = usePage()
-const pagedata = ref(null)
-
-onBeforeMount(async () => {
-  const getPage = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "menu")
-  pagedata.value = getPage
-
-  _menu.getMenu(NIGHT_CLUB_OUTLET_ID)
-})
+const pagedata = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "menu")
+const menuData = await _menu.getMenu(NIGHT_CLUB_OUTLET_ID)
 </script>
 
 <template>
   <div>
     <AntiSeo />
     <PagesMenuHeader />
-    <PagesMenuList v-if="pagedata" :data="menuListData(pagedata, _menu)" />
+    <PagesMenuList v-if="pagedata" :data="menuListData(pagedata, menuData)" />
   </div>
 </template>
 

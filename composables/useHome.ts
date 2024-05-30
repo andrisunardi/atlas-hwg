@@ -7,7 +7,7 @@
 //   image: string
 // }
 
-type Announcement = {
+export type Announcement = {
   title: string
   description: string
   image_url: string
@@ -33,7 +33,8 @@ export const useHome = defineStore("home", {
           },
         })
 
-        this.dayPass = data
+        // this.dayPass = data
+        return data
       } catch (error) {
         api.handleError(error)
       }
@@ -61,9 +62,11 @@ export const useHome = defineStore("home", {
           },
         })
 
-        this.announcement = data
+        // this.announcement = data
+        return data
       } catch (error) {
-        api.handleError(error)
+        return error
+        // api.handleError(error)
       }
     },
     async resetAnnouncment() {

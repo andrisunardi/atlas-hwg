@@ -33,7 +33,7 @@ export const experienceBannerData = (data: any) => {
 export const experienceListData = (data: any) => {
   return {
     type: "experience",
-    list: data.section,
+    list: data,
     // list: [
     //   {
     // img: "/img/experience/img_experience-list-1.jpg",

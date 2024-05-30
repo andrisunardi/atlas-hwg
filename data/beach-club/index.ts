@@ -62,7 +62,7 @@ export const homeOffersData = (data: any) => {
       text: "View All",
       link: "/beach-club/offers",
     },
-    list: data.offers,
+    list: data,
   }
 }
 
@@ -73,7 +73,7 @@ export const homeRsvpData = (data: any) => {
       url: "/beach-club/daybed",
       text: "View All",
     },
-    list: data.section,
+    list: data,
     // list: [
     // {
     //   title: "VVIP & VIP Sofa",
@@ -202,7 +202,7 @@ export const homeMapData = () => {
 }
 export const homeMenuData = (data: any) => {
   return {
-    list: data.menuFeatured,
+    list: data,
     // list: [
     //   {
     //     img: "/img/menu/beach-club-food.jpg",

@@ -11,17 +11,11 @@ import {
 
 const store = usePrivateBookings()
 const _page = usePage()
-const pagedata = ref(null)
-
-onBeforeMount(async () => {
-  const getPage = await _page.getPage(
-    BEACH_CLUB_OUTLET_ID,
-    "vip-private-bookings"
-  )
-  pagedata.value = getPage
-
-  store.getStories(BEACH_CLUB_OUTLET_ID)
-})
+const pagedata = await _page.getPage(
+  BEACH_CLUB_OUTLET_ID,
+  "vip-private-bookings"
+)
+const storiesData = await store.getStories(BEACH_CLUB_OUTLET_ID)
 </script>
 
 <template>
@@ -33,9 +27,7 @@ onBeforeMount(async () => {
       :data="privateEventsEventsData(pagedata)"
     />
     <PagesPrivateEventsWedding :data="privateEventsWeddingData()" />
-    <PagesPrivateEventsStories
-      :data="privateEventsStoriesData(store.stories)"
-    />
+    <PagesPrivateEventsStories :data="privateEventsStoriesData(storiesData)" />
     <PagesPrivateEventsContact :data="privateEventsContactData()" />
   </div>
 </template>

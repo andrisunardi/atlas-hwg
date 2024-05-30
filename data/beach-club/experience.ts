@@ -33,7 +33,7 @@ export const experienceBannerData = (data: any) => {
 export const experienceListData = (data: any) => {
   return {
     type: "experience",
-    list: data.section,
+    list: data,
   }
 }
 
@@ -50,7 +50,7 @@ export const experienceSocialHubsData = (data: any) => {
       fullWidth: false,
       imgRatio: "r-1-1",
       cardVariant: "overlay",
-      data: data?.socialHub,
+      data: data,
       // [
       //   {
       //     img: "/img/experience/pavilion.jpg",

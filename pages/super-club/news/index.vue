@@ -6,30 +6,28 @@ definePageMeta({
   layout: "dark",
 })
 
+const listTab = [
+  { name: "All", target: 0 },
+  { name: "Press Release", target: 124 },
+  { name: "Article", target: 132 },
+]
+
 const route = useRoute()
 const router = useRouter()
 
 const newsStore = useNews()
 const _page = usePage()
 
-const pagedata = ref(null)
 const page = ref(Number(route.query.page || 1))
+const newsList = ref({ total: 0, data: [] })
 const category = ref(Number(route.query.category) || 0)
 
-const listTab = [
-  {
-    name: "All",
-    target: 0,
-  },
-  {
-    name: "Press Release",
-    target: 124,
-  },
-  {
-    name: "Article",
-    target: 132,
-  },
-]
+const pagedata = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "news")
+const newsData = await newsStore.getAllNews(
+  NIGHT_CLUB_OUTLET_ID,
+  page.value,
+  category.value
+)
 
 const handlePagination = (data: any) => {
   window.scrollTo({
@@ -44,23 +42,23 @@ const handleCategory = (data: any) => {
 }
 
 onBeforeMount(async () => {
-  const getPage = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "news")
-  pagedata.value = getPage
-  newsStore.getAllNews(NIGHT_CLUB_OUTLET_ID, page.value, category.value)
+  newsList.value = newsData
 })
 
 watch(
   () => route.query,
-  (val) => {
+  async (val) => {
     if (val) {
       page.value = Number(val.page)
       category.value = Number(val.category)
 
-      newsStore.getAllNews(
+      const newNewsData = await newsStore.getAllNews(
         NIGHT_CLUB_OUTLET_ID,
         Number(val.page),
         Number(val.category)
       )
+
+      newsList.value = newNewsData
     }
   }
 )
@@ -77,13 +75,13 @@ watch(
       :handleClick="handleCategory"
     />
 
-    <PagesNewsForYou :data="newsListData(newsStore.displayNews)" />
+    <PagesNewsForYou :data="newsListData(newsList.data)" />
 
     <section class="pb-main">
       <div class="container">
         <Pagination
           v-model="page"
-          :records="newsStore.totalData"
+          :records="newsList.total"
           :per-page="12"
           @paginate="handlePagination"
           :options="{ chunk: 5 }"

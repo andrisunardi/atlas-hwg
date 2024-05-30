@@ -22,12 +22,15 @@ export const useFaq = defineStore("faq", {
           params: { outlet_id },
         })
 
-        this.faqList = data.map((item: any) => {
+        const sendData = data.map((item: any) => {
           return {
             name: item.name,
             faqs: item.faqs,
           }
         })
+
+        // this.faqList = sendData
+        return sendData
       } catch (error) {
         api.handleError(error)
       }

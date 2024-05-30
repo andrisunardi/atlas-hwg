@@ -10,12 +10,7 @@ import {
 } from "@/data/beach-club/about"
 
 const _page = usePage()
-const pagedata = ref(null)
-
-onBeforeMount(async () => {
-  const getPage = await _page.getPage(BEACH_CLUB_OUTLET_ID, "about")
-  pagedata.value = getPage
-})
+const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "about")
 </script>
 
 <template>
