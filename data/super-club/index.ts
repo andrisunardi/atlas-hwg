@@ -52,7 +52,7 @@ export const homeEventsData = (data: any) => {
       text: "View All",
       link: "/super-club/events",
     },
-    events: data.events,
+    events: data,
   }
 }
 
@@ -63,7 +63,7 @@ export const homeOffersData = (data: any) => {
       text: "View All",
       link: "/super-club/offers",
     },
-    list: data.offers,
+    list: data,
   }
 }
 
@@ -75,7 +75,7 @@ export const homeRsvpData = (data: any) => {
       url: "/super-club/sofa",
       text: "View All",
     },
-    list: data.section,
+    list: data,
     // list: [
     //   {
     //     title: "VIP Sofa",
@@ -140,7 +140,7 @@ export const homeMapData = () => {
 
 export const homeMenuData = (data: any) => {
   return {
-    list: data.menuFeatured,
+    list: data,
     // list: [
     //   {
     //     img: "/img/home/menu/menu-super-1.jpg",

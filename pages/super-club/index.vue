@@ -22,25 +22,26 @@ definePageMeta({
 
 const _page = usePage()
 const _home = useHome()
-const _controller = useEvents()
+const _event = useEvents()
 const _section = useSection()
 const _menu = useMenu()
 const _offer = useOffers()
 
-const getPage = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "home")
+const pagedata: any = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "home")
 
-await _home.getDayPass(NIGHT_CLUB_OUTLET_ID)
-await _home.getAnnoncement(NIGHT_CLUB_OUTLET_ID)
-await _section.getSection(NIGHT_CLUB_OUTLET_ID)
-await _controller.getFeatured(NIGHT_CLUB_OUTLET_ID)
-await _offer.getFeatured(NIGHT_CLUB_OUTLET_ID)
-await _menu.getMenuFeatured(NIGHT_CLUB_OUTLET_ID)
+const dayPassData: any = await _home.getDayPass(NIGHT_CLUB_OUTLET_ID)
+const announcementData: any = await _home.getAnnoncement(NIGHT_CLUB_OUTLET_ID)
+const sectionData: any = await _section.getSection(NIGHT_CLUB_OUTLET_ID)
+const eventData: any = await _event.getFeatured(NIGHT_CLUB_OUTLET_ID)
+const offerData: any = await _offer.getFeatured(NIGHT_CLUB_OUTLET_ID)
+const menuData: any = await _menu.getMenuFeatured(NIGHT_CLUB_OUTLET_ID)
 
 // ==================== DEFINE MODAL ====================
 const { open: openMaintenance, close: closeMaintenance } = useModal({
   component: ModalMaintenance,
   attrs: computed(() => {
     return {
+      data: announcementData,
       onConfirm() {
         _home.resetAnnouncment()
         closeMaintenance()
@@ -54,7 +55,7 @@ const { open: openMaintenance, close: closeMaintenance } = useModal({
 // })
 
 watchEffect(() => {
-  if (_home.announcement.is_active) {
+  if (announcementData.is_active) {
     setTimeout(() => {
       openMaintenance()
     }, 2000)
@@ -66,16 +67,16 @@ watchEffect(() => {
   <div>
     <AntiSeo />
     <PagesHomeBanner
-      v-if="getPage"
+      v-if="pagedata"
       id-scroll="event"
-      :data="homeBannerData(getPage)"
+      :data="homeBannerData(pagedata)"
     />
-    <PagesHomeUpcomingEvents :data="homeEventsData(_controller)" />
-    <PagesHomeSpecialOffers :data="homeOffersData(_offer)" />
-    <PagesHomeRsvp :data="homeRsvpData(_section)" theme="dark" />
+    <PagesHomeUpcomingEvents :data="homeEventsData(eventData)" />
+    <PagesHomeSpecialOffers :data="homeOffersData(offerData)" />
+    <PagesHomeRsvp :data="homeRsvpData(sectionData)" theme="dark" />
     <!-- <PagesAboutMap :data="homeMapData()" /> -->
-    <PagesHomeMenu :data="homeMenuData(_menu)" />
-    <PagesHomeAccess :data="homeAccessData(_home.dayPass)" />
+    <PagesHomeMenu :data="homeMenuData(menuData)" />
+    <PagesHomeAccess :data="homeAccessData(dayPassData)" />
     <!-- <PagesHomeGallery :data="homeGalleryData()" /> -->
   </div>
 </template>

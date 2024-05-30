@@ -45,7 +45,7 @@ export const useEvents = defineStore("events", {
           }
         })
 
-        this.events = sendData
+        // this.events = sendData
 
         return sendData
       } catch (error) {
