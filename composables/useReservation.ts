@@ -36,7 +36,7 @@ export const useReservation = defineStore("reservation", {
     nationality: <NationalityDisplay[]>[],
   }),
   persist: {
-    storage: persistedState.localStorage,
+    storage: persistedState.sessionStorage,
   },
   getters: {
     dateActive: (state) => (state?.selectedDate?.date ? "active" : ""),

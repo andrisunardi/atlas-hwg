@@ -23,9 +23,11 @@ const { open: openDate, close: closeDate } = useModal({
   attrs: computed(() => {
     return {
       onConfirm() {
+        router.push({ query: {} })
         closeDate()
       },
       onSelect(val: any) {
+        router.push({ query: {} })
         store.clickDate(val)
         closeDate()
       },
@@ -86,6 +88,7 @@ const menuList = computed(() => [
       ? "DATE"
       : "Max 180-day booking window from today",
     func: () => {
+      router.push({ query: { ck: "popup-choose-date" } })
       openDate()
       dataLayer({
         event: "click_date",
@@ -117,6 +120,7 @@ const menuList = computed(() => [
       : "Pick your spot to enjoy the view & party",
     func: () => {
       openSection()
+      router.push({ query: { ck: "popup-choose-section" } })
       dataLayer({
         event: "click_section",
         button_click: store.sectionActive ? "EDIT" : "CHOOSE SECTION",
@@ -170,10 +174,7 @@ const menuList = computed(() => [
 
 onMounted(async () => {
   await store.getTableSection(outlet_id.value)
-
   if (route.query.section === "selected") openSection()
-
-  console.log("store?.selectedSection", store?.selectedSection)
 })
 
 // ==================== DEFINE STATE ====================

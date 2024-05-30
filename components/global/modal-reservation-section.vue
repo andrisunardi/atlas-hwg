@@ -19,6 +19,7 @@ const emit = defineEmits<{
   (e: "confirm"): void
 }>()
 
+const router = useRouter()
 const route = useRoute()
 const fromOuterPage = route.query.section
 
@@ -35,8 +36,6 @@ const selectSection = ref<SectionList>({
     store?.selectedSection?.table_section?.name || store.tableSection[0].text,
 })
 
-console.log("store.tableSection[0]", store.tableSection[0])
-
 const getTableData: any = ref({})
 const tempTable = ref({})
 const tempSpot = ref({})
@@ -49,12 +48,24 @@ const { open: openAge, close: closeAge } = useModal({
       onClose() {
         getTableData.value = {}
         closeAge()
+        router.push({
+          query: {
+            ck: "popup-choose-section",
+          },
+        })
       },
       onConfirm() {
         closeAge()
         openSpot()
       },
       onOpentime() {
+        router.push({
+          query: {
+            ck: "popup-choose-section",
+            ck2: "popup-age-confirmation",
+            ck3: "popup-choose-spot-time",
+          },
+        })
         closeAge()
         openTime()
       },
@@ -85,12 +96,18 @@ const { open: openTime, close } = useModal({
     return {
       data: getTableData.value,
       onConfirm() {
+        router.push({ query: {} })
         emit("confirm")
         store.clickSection(getTableData.value?.category)
         store.clickSpot(tempSpot.value)
         close()
       },
       onClose() {
+        router.push({
+          query: {
+            ck: "popup-choose-section",
+          },
+        })
         close()
       },
     }
@@ -125,8 +142,20 @@ const handleSelectSection = (data: any) => {
     tiktok_trigger_event: "choose_section",
   })
 
-  if (data.with_kids) openSpot()
-  else openAge()
+  if (data.with_kids) {
+    openSpot()
+    router.push({
+      query: {
+        ck: "popup-choose-section",
+        ck3: "popup-choose-spot-time",
+      },
+    })
+  } else {
+    router.push({
+      query: { ck: "popup-choose-section", ck2: "popup-age-confirmation" },
+    })
+    openAge()
+  }
 }
 
 const chooseTable = async (table: any) => {
@@ -143,8 +172,20 @@ const chooseTable = async (table: any) => {
 
     tempSpot.value = table.table
     getTableData.value = getDetail
-    if (table.table.category.with_kids) openTime()
-    else openAge()
+    if (table.table.category.with_kids) {
+      router.push({
+        query: {
+          ck: "popup-choose-section",
+          ck3: "popup-choose-spot-time",
+        },
+      })
+      openTime()
+    } else {
+      router.push({
+        query: { ck: "popup-choose-section", ck2: "popup-age-confirmation" },
+      })
+      openAge()
+    }
   }
 }
 
