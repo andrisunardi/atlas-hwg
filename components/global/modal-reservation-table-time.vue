@@ -23,8 +23,8 @@ const store = useReservation()
 
 const priceClass = (id: number) => {
   if (id === 1 || id === 4) return "all-day"
-  else if (id === 2) return "first-half"
-  else if (id === 3 || id === 5) return "second-half"
+  else if (id === 2 || id === 5) return "first-half"
+  else if (id === 3 || id === 6) return "second-half"
   else return ""
 }
 
@@ -141,7 +141,7 @@ console.log("data.prices", data.prices)
               v-for="(item, i) in data.prices"
               class="type-item"
               :class="[
-                priceClass(item.group.id),
+                priceClass(i + 1),
                 item.status !== TABLE_MAP_STATUS.Reservation ||
                 data?.reservation_available == false
                   ? 'disabled'
