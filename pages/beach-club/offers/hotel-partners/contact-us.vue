@@ -5,6 +5,10 @@ definePageMeta({
   layout: "default-alt",
 })
 
+useSeoMeta({
+  title: "Contact Us | Atlas Beach Fest",
+})
+
 const _page = usePage()
 
 const pagedata = await _page.getPage(
@@ -14,7 +18,6 @@ const pagedata = await _page.getPage(
 </script>
 <template>
   <div>
-    <AntiSeo title="Contact Us | Atlas Beach Fest" />
     <PagesHotelpartnersHotelForm
       v-if="pagedata"
       :data="hotelcontactUsData(pagedata)"

@@ -5,11 +5,14 @@ import {
   weddingAtAtlasSunsetData,
   weddingAtAtlasContactData,
 } from "@/data/beach-club/wedding-at-atlas"
+
+useSeoMeta({
+  title: "Wedding at Atlas | Atlas Beach Fest",
+})
 </script>
 
 <template>
   <div>
-    <AntiSeo title="Wedding at Atlas | Atlas Beach Fest" />
     <PagesPrivateEventsWeddingBanner :data="weddingAtAtlasBannerData()" />
     <PagesPrivateEventsWeddingIntimate :data="weddingAtAtlasIntimateData()" />
     <PagesPrivateEventsWeddingSunset :data="weddingAtAtlasSunsetData()" />

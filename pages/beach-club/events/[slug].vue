@@ -15,15 +15,19 @@ const metaTag = {
   image: eventData.img || "",
   description: eventData.description || "",
 }
+
+useSeoMeta({
+  title: metaTag.title,
+  ogImage: metaTag.image,
+  description: metaTag.description,
+  twitterTitle: metaTag.title,
+  twitterImage: metaTag.image,
+  twitterDescription: metaTag.description,
+})
 </script>
 
 <template>
   <div>
-    <AntiSeo
-      :title="metaTag.title"
-      :image="metaTag.image"
-      :description="metaTag.description"
-    />
     <PagesWhatsonDetail :data="eventData" />
   </div>
 </template>

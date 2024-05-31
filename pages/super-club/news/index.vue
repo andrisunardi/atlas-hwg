@@ -6,6 +6,10 @@ definePageMeta({
   layout: "dark",
 })
 
+useSeoMeta({
+  title: "News | Atlas Beach Fest",
+})
+
 const listTab = [
   { name: "All", target: 0 },
   { name: "Press Release", target: 124 },
@@ -66,7 +70,6 @@ watch(
 
 <template>
   <div>
-    <AntiSeo title="News | Atlas Beach Fest" />
     <PagesNewsBanner v-if="pagedata" :data="newsBannerData(pagedata)" />
 
     <PagesNewsTab

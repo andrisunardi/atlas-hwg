@@ -56,7 +56,6 @@ watchEffect(() => {
 </script>
 <template>
   <div>
-    <AntiSeo />
     <PagesHomeBanner
       v-if="pagedata"
       id-scroll="event"

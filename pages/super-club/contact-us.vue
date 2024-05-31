@@ -10,12 +10,15 @@ definePageMeta({
   layout: "dark-alt",
 })
 
+useSeoMeta({
+  title: "Contact Us | Atlas Beach Fest",
+})
+
 const _page = usePage()
 const pagedata = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "contact-us")
 </script>
 <template>
   <div>
-    <AntiSeo title="Contact Us | Atlas Beach Fest" />
     <PagesContactusHeader
       v-if="pagedata"
       :data="contactUsHeaderData(pagedata)"

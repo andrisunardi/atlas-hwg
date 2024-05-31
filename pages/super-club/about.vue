@@ -12,13 +12,16 @@ definePageMeta({
   layout: "dark",
 })
 
+useSeoMeta({
+  title: "About | Atlas Beach Fest",
+})
+
 const _page = usePage()
 const pagedata = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "about")
 </script>
 
 <template>
   <div>
-    <AntiSeo title="About | Atlas Beach Fest" />
     <PagesAboutBanner v-if="pagedata" :data="aboutBannerData(pagedata)" />
     <PagesAboutDescription
       :data="aboutDescriptionData()"

@@ -5,6 +5,10 @@ definePageMeta({
   layout: "default-alt",
 })
 
+useSeoMeta({
+  title: "FAQ | Atlas Beach Fest",
+})
+
 const _faq = useFaq()
 const _page = usePage()
 const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "faq")
