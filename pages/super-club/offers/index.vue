@@ -4,6 +4,11 @@ import { offersBannerData, offersPromoData } from "@/data/super-club/offers"
 definePageMeta({
   layout: "dark",
 })
+
+useSeoMeta({
+  title: "Offers | Atlas Beach Fest",
+})
+
 const _offer = useOffers()
 const _page = usePage()
 
@@ -13,7 +18,6 @@ const offerList = await _offer.getList(NIGHT_CLUB_OUTLET_ID)
 
 <template>
   <div>
-    <AntiSeo title="Offers | Atlas Beach Fest" />
     <PagesOffersBanner v-if="pagedata" :data="offersBannerData(pagedata)" />
     <PagesOffersPromos :data="offersPromoData(offerList)" />
   </div>

@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { offersBannerData, offersPromoData } from "@/data/beach-club/offers"
 
+useSeoMeta({
+  title: "Offers | Atlas Beach Fest",
+})
+
 const _offer = useOffers()
 const _page = usePage()
 
@@ -10,7 +14,6 @@ const offerList = await _offer.getList(BEACH_CLUB_OUTLET_ID)
 
 <template>
   <div>
-    <AntiSeo title="Offers | Atlas Beach Fest" />
     <PagesOffersBanner v-if="pagedata" :data="offersBannerData(pagedata)" />
     <PagesOffersPromos :data="offersPromoData(offerList)" />
   </div>

@@ -5,6 +5,10 @@ definePageMeta({
   layout: "default-alt",
 })
 
+useSeoMeta({
+  title: "Menu | Atlas Beach Fest",
+})
+
 const _menu = useMenu()
 const _page = usePage()
 
@@ -14,7 +18,6 @@ const menudata = await _menu.getMenu(BEACH_CLUB_OUTLET_ID)
 
 <template>
   <div>
-    <AntiSeo />
     <PagesMenuHeader />
     <PagesMenuList v-if="pagedata" :data="menuListData(pagedata, menudata)" />
   </div>

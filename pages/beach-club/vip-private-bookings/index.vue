@@ -9,6 +9,10 @@ import {
   privateEventsContactData,
 } from "@/data/beach-club/private-events"
 
+useSeoMeta({
+  title: "VIP & Private Bookings | Atlas Beach Fest",
+})
+
 const store = usePrivateBookings()
 const _page = usePage()
 const pagedata = await _page.getPage(
@@ -20,7 +24,6 @@ const storiesData = await store.getStories(BEACH_CLUB_OUTLET_ID)
 
 <template>
   <div>
-    <AntiSeo title="VIP & Private Bookings | Atlas Beach Fest" />
     <!-- <PagesPrivateEventsBanner :data="privateEventsBannerData()" /> -->
     <PagesPrivateEventsEvent
       v-if="pagedata"

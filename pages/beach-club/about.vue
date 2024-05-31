@@ -9,13 +9,16 @@ import {
   aboutDescriptionData,
 } from "@/data/beach-club/about"
 
+useSeoMeta({
+  title: "About | Atlas Beach Fest",
+})
+
 const _page = usePage()
 const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "about")
 </script>
 
 <template>
   <div>
-    <AntiSeo title="About | Atlas Beach Fest" />
     <PagesAboutBanner v-if="pagedata" :data="aboutBannerData(pagedata)" />
     <PagesAboutDescription
       :data="aboutDescriptionData()"

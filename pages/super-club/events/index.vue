@@ -7,6 +7,10 @@ definePageMeta({
   layout: "dark",
 })
 
+useSeoMeta({
+  title: "Events | Atlas Beach Fest",
+})
+
 const _event = useEvents()
 const _page = usePage()
 
@@ -16,7 +20,6 @@ const eventData = await _event.getList(NIGHT_CLUB_OUTLET_ID)
 
 <template>
   <div>
-    <AntiSeo title="Events | Atlas Beach Fest" />
     <PagesWhatsonBanner v-if="pagedata" :data="whatsonBannerData(pagedata)" />
     <PagesWhatsonEventList :data="whatsonEventData(eventData)" />
   </div>

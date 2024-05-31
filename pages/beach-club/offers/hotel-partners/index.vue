@@ -4,6 +4,10 @@ import {
   hotelListData,
 } from "@/data/beach-club/hotel-partners"
 
+useSeoMeta({
+  title: "Hotel Partners | Atlas Beach Fest",
+})
+
 const _controller = useHotel()
 const _page = usePage()
 
@@ -13,7 +17,6 @@ const hoteList = await _controller.getHotel()
 
 <template>
   <div>
-    <AntiSeo />
     <PagesHotelpartnersBanner
       v-if="pagedata"
       :data="hotelPartnersBannerData(pagedata)"

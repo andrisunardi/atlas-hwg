@@ -206,7 +206,6 @@ onMounted(() => {
 
 <template>
   <div>
-    <!-- <AntiSeo /> -->
     <div class="landing-page in-transition row row-0 d-none d-lg-flex">
       <div
         v-for="(item, i) in data"
