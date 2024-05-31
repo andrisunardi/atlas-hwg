@@ -26,7 +26,7 @@ const handleFieldDataLayer = (name: string, type: string) => {
   // meta
   dataLayer({
     event: "field_personal_data_click_477594907087579",
-    meta_event: "field_personal_data_click",
+    meta_event: "Field_Pesonal_Data",
   })
   // tiktok
   dataLayer({

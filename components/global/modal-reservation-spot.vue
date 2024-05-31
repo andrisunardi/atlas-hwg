@@ -86,7 +86,7 @@ const chooseTable = async (table: any) => {
     // meta
     dataLayer({
       event: "choose_spot_477594907087579",
-      meta_event: "choose_spot",
+      meta_event: "Choose_Spot",
     })
     // tiktok
     dataLayer({

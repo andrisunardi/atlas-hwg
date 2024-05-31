@@ -51,12 +51,12 @@ const clickCard = (data: any) => {
   // meta
   dataLayer({
     event: "PageView_Offers_477594907087579",
-    meta_event: "PageView_Offers",
+    meta_event: "PageView_Offer",
   })
   // tiktok
   dataLayer({
     event: "PageView_Offers_7246300868616716289",
-    tiktok_trigger_event: "PageView_Offers",
+    tiktok_trigger_event: "PageView",
   })
 
   const dataModal = {

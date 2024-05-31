@@ -95,7 +95,7 @@ const submitForm = () => {
   // meta
   dataLayer({
     event: "add_to_cart_477594907087579",
-    meta_event: "add_to_cart",
+    meta_event: "Add_To_Cart",
   })
   // tiktok
   dataLayer({

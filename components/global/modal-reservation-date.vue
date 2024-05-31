@@ -193,7 +193,7 @@ const handleSelect = (data: any) => {
       // meta
       dataLayer({
         event: "choose_date_477594907087579",
-        meta_event: "choose_date",
+        meta_event: "Choose_Date",
       })
       // tiktok
       dataLayer({

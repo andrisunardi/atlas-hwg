@@ -146,7 +146,7 @@ const handleSubmit = async () => {
       // meta
       dataLayer({
         event: "begin_checkout_477594907087579",
-        meta_event: "begin_checkout",
+        meta_event: "Begin_Checkout",
       })
       // tiktok
       dataLayer({

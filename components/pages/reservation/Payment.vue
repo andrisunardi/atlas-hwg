@@ -22,7 +22,7 @@ const payNow = () => {
   // meta
   dataLayer({
     event: "click_payment_477594907087579",
-    meta_event: "click_payment",
+    meta_event: "Click Payment",
   })
   // tiktok
   dataLayer({

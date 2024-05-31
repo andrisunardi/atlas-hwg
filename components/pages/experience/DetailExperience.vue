@@ -22,7 +22,7 @@ const handleReserve = (data: any) => {
     // meta
     dataLayer({
       event: "Click_Sofa_477594907087579",
-      meta_event: "Click_Sofa",
+      meta_event: "Click Sofa",
     })
     // tiktok
     dataLayer({
