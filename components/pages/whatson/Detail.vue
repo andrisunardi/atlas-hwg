@@ -81,7 +81,7 @@ onMounted(() => {
   // tiktok
   dataLayer({
     event: "PageView_Event_7246300868616716289",
-    tiktok_trigger_event: "PageView_Event",
+    tiktok_trigger_event: "PageView",
   })
 })
 </script>

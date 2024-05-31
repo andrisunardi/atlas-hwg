@@ -39,7 +39,7 @@ const handleSelect = (selectedTime: any) => {
   // meta
   dataLayer({
     event: "choose_spot_time_477594907087579",
-    meta_event: "choose_spot_time",
+    meta_event: "Choose_Spot_Time",
   })
   // tiktok
   dataLayer({
