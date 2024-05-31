@@ -49,7 +49,7 @@ const { open: openAge, close: closeAge } = useModal({
         closeAge()
         router.push({
           query: {
-            ck: "popup-choose-section",
+            ck: route.query.ck,
           },
         })
       },
@@ -60,7 +60,7 @@ const { open: openAge, close: closeAge } = useModal({
       onOpentime() {
         router.push({
           query: {
-            ck: "popup-choose-section",
+            ck: route.query.ck,
             ck2: "popup-age-confirmation",
             ck3: "popup-choose-spot-time",
           },
@@ -104,7 +104,7 @@ const { open: openTime, close } = useModal({
       onClose() {
         router.push({
           query: {
-            ck: "popup-choose-section",
+            ck: route.query.ck,
           },
         })
         close()
@@ -145,13 +145,13 @@ const handleSelectSection = (data: any) => {
     openSpot()
     router.push({
       query: {
-        ck: "popup-choose-section",
+        ck: route.query.ck,
         ck3: "popup-choose-spot-time",
       },
     })
   } else {
     router.push({
-      query: { ck: "popup-choose-section", ck2: "popup-age-confirmation" },
+      query: { ck: route.query.ck, ck2: "popup-age-confirmation" },
     })
     openAge()
   }
@@ -179,14 +179,14 @@ const chooseTable = async (table: any) => {
     if (table.table.category.with_kids) {
       router.push({
         query: {
-          ck: "popup-choose-section",
+          ck: route.query.ck,
           ck3: "popup-choose-spot-time",
         },
       })
       openTime()
     } else {
       router.push({
-        query: { ck: "popup-choose-section", ck2: "popup-age-confirmation" },
+        query: { ck: route.query.ck, ck2: "popup-age-confirmation" },
       })
       openAge()
     }
