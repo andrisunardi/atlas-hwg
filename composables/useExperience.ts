@@ -69,7 +69,6 @@ export const useExperience = defineStore("experience", {
         })
 
         return data
-
       } catch (error) {
         api.handleError(error)
       }

@@ -9,6 +9,10 @@ definePageMeta({
   layout: "default-alt",
 })
 
+useSeoMeta({
+  title: "Daybed | Atlas Beach Fest",
+})
+
 const _section = useSection()
 const _page = usePage()
 const _controller = useExperience()
@@ -22,7 +26,6 @@ const publicSpaceData = await _controller.getListPublicSpace(
 
 <template>
   <div>
-    <AntiSeo />
     <div class="py-5" />
     <PagesExperienceBanner
       v-if="pagedata"

@@ -16,14 +16,19 @@ const metaTag = {
   } At Atlas Beach Club Bali - Events | Atlas Beach Fest`,
   image: eventData.img,
 }
+
+
+useSeoMeta({
+  title: metaTag.title,
+  ogImage: metaTag.image,
+  twitterTitle: metaTag.title,
+  twitterImage: metaTag.image,
+})
+
 </script>
 
 <template>
   <div>
-    <AntiSeo
-      :title="metaTag.title || 'Events | Atlas Beach Fest'"
-      :image="metaTag.image || ''"
-    />
     <PagesWhatsonDetail :data="eventData" />
   </div>
 </template>

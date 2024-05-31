@@ -39,7 +39,7 @@ const handleSelect = (selectedTime: any) => {
   // meta
   dataLayer({
     event: "choose_spot_time_477594907087579",
-    meta_event: "choose_spot_time",
+    meta_event: "Choose_Spot_Time",
   })
   // tiktok
   dataLayer({
@@ -141,12 +141,12 @@ console.log("data.prices", data.prices)
               v-for="(item, i) in data.prices"
               class="type-item"
               :class="[
-                priceClass(i + 1),
                 item.status !== TABLE_MAP_STATUS.Reservation ||
                 data?.reservation_available == false
                   ? 'disabled'
                   : '',
               ]"
+              :style="{ backgroundColor: item.group.color }"
               @click="
                 () => {
                   if (item.status === TABLE_MAP_STATUS.Reservation)

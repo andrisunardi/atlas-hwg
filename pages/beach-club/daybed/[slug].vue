@@ -11,6 +11,12 @@ const _experience = useExperience()
 const slug: any = route?.params?.slug
 const data = await _experience.getExperienceDetail(slug)
 
+
+useSeoMeta({
+  title: `${data.name} | Atlas Beach Fest`,
+})
+
+
 onMounted(() => {
   dataLayer({
     event: "PageView_Daybed_11011976309",
@@ -20,7 +26,6 @@ onMounted(() => {
 </script>
 <template>
   <div>
-    <AntiSeo />
     <PagesExperienceDetailExperience v-if="data" :data="data" />
   </div>
 </template>

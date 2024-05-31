@@ -96,7 +96,7 @@ const menuList = computed(() => [
       })
       dataLayer({
         event: "click_date_477594907087579",
-        meta_event: "click_date",
+        meta_event: "Clicks_Date",
       })
       dataLayer({
         event: "click_date_7246300868616716289",
@@ -128,7 +128,7 @@ const menuList = computed(() => [
       // meta
       dataLayer({
         event: "click_section_477594907087579",
-        meta_event: "click_section",
+        meta_event: "Clicks_Section",
       })
       // tiktok
       dataLayer({

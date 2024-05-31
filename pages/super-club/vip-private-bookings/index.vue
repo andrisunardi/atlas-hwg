@@ -11,6 +11,10 @@ definePageMeta({
   layout: "dark",
 })
 
+useSeoMeta({
+  title: "VIP & Private Bookings | Atlas Beach Fest",
+})
+
 const store = usePrivateBookings()
 const _page = usePage()
 const pagedata = await _page.getPage(
@@ -22,7 +26,6 @@ const storiesData = await store.getStories(NIGHT_CLUB_OUTLET_ID)
 
 <template>
   <div>
-    <AntiSeo title="VIP & Private Bookings | Atlas Beach Fest" />
     <!-- <PagesPrivateEventsBanner :data="privateEventsBannerData()" /> -->
     <!-- <PagesPrivateEventsEvent :data="privateEventsEventsData()" /> -->
     <PagesPrivateEventsWedding

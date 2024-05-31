@@ -338,13 +338,14 @@
 
 .reservation-step {
   background-color: var(--bd-wrapper);
+  margin-bottom: 1rem;
 
   .step-list {
     list-style: none;
     padding: 0.5rem 1rem;
     display: flex;
     overflow: auto;
-    margin-bottom: 1rem;
+    margin-bottom: 0;
     @media (min-width: grid.$md) {
       border-radius: 50px;
     }
