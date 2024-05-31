@@ -1,6 +1,6 @@
 <template>
-  <NuxtLayout name="404">
-    <div>
+  <div>
+    <NuxtLayout name="default">
       <AntiCover
         img="/img/home/about/Atlas-Beach-Fest.jpg"
         img-height="h-vh-100 h-md-600px"
@@ -14,6 +14,6 @@
           Back to Home
         </AntiButton>
       </AntiCover>
-    </div>
-  </NuxtLayout>
+    </NuxtLayout>
+  </div>
 </template>
