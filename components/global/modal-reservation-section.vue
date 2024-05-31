@@ -159,6 +159,11 @@ const handleSelectSection = (data: any) => {
 
 const chooseTable = async (table: any) => {
   if (table.action === 2) {
+    router.push({
+      query: {
+        ck: `popup-choose-${table.area.replace(" ", "-").toLowerCase()}`,
+      },
+    })
     selectSection.value = store.getLayout.listTab[table.tableId]
   } else if (table.status === 1) {
     const getDetail = await store.getTableView(table.tableId, getDate)
@@ -293,6 +298,13 @@ watch(
               ]"
               @click="
                 () => {
+                  router.push({
+                    query: {
+                      ck: `popup-choose-${item.text
+                        .replace(' ', '-')
+                        .toLowerCase()}`,
+                    },
+                  })
                   selectSection = item
                 }
               "

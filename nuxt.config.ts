@@ -35,11 +35,11 @@ export default defineNuxtConfig({
   ],
   app: {
     head: {
-      title: "Atlas Beach Fest",
+      title:
+        "World's Biggest Beach Club & Super Club in Bali | Atlas Beach Fest",
       meta: [
         { charset: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale-1" },
-        { hid: "description", name: "description", content: "Atlas" },
       ],
     },
     pageTransition: { name: "page", mode: "out-in" },

@@ -8,6 +8,24 @@ import "splitting/dist/splitting-cells.css"
 
 import moment from "moment-timezone"
 
+const seoMeta = {
+  title: "World's Biggest Beach Club & Super Club in Bali | Atlas Beach Fest",
+  description:
+    "Escape to paradise at Atlas Beach Club, the ultimate coastal experience with pristine sands, exclusive loungers, & tropical cocktails. Unwind & embrace pure bliss at the world's biggest beach club. Plan your visit now!",
+  image: "/favicon/richlink.png",
+}
+
+useSeoMeta({
+  title: seoMeta.title,
+  ogTitle: seoMeta.title,
+  description: seoMeta.description,
+  ogDescription: seoMeta.description,
+  ogImage: seoMeta.image,
+  twitterTitle: seoMeta.title,
+  twitterDescription: seoMeta.description,
+  twitterCard: "summary_large_image",
+})
+
 const nuxtApp = useNuxtApp()
 moment.tz.setDefault("Asia/Makassar")
 
