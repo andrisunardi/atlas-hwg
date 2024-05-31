@@ -12,6 +12,7 @@ dayjs.extend(weekOfYear)
 
 const store = useReservation()
 const _event = useEvents()
+const router = useRouter()
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -24,10 +25,12 @@ const { open, close } = useModal({
     return {
       type: "reservation",
       onConfirm() {
+        router.push({ query: { ck: "popup-choose-date" } })
         close()
       },
       onSubmit() {
         emit("select", dataTemp.value)
+        router.push({ query: {} })
         close()
       },
     }
@@ -202,6 +205,9 @@ const handleSelect = (data: any) => {
       dataTemp.value = data
       _event.clickEvent(data.event)
       open()
+      router.push({
+        query: { ck: "popup-choose-date", ck2: "popup-choose-event" },
+      })
     } else {
       emit("select", data)
     }

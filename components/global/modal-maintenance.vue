@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { VueFinalModal } from "vue-final-modal"
 
+const { data } = defineProps<{
+  data?: any
+}>()
+
 const emit = defineEmits<{
   (e: "confirm"): void
 }>()
-
-const _home = useHome()
 </script>
 
 <template>
@@ -20,19 +22,19 @@ const _home = useHome()
         <i class="ail ai-times" />
       </AntiButton>
     </div>
-    <img :src="_home.announcement.image_url" class="img-fluid" alt="banner" />
+    <img :src="data.image_url" class="img-fluid" alt="banner" />
     <div class="container">
-      <h2>{{ _home.announcement.title }}</h2>
+      <h2>{{ data.title }}</h2>
       <p>
-        {{ _home.announcement.description }}
+        {{ data.description }}
       </p>
       <AntiButton
         variant="primary"
         class-name="btn-block"
         @click="emit('confirm')"
-        :link="_home.announcement.link"
+        :link="data.link"
       >
-        {{ _home.announcement.button_name || "OK" }}
+        {{ data.button_name || "OK" }}
       </AntiButton>
     </div>
   </VueFinalModal>

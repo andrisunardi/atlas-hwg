@@ -62,7 +62,7 @@ export const offersPromoData = (data: any) => {
         { name: "Beach Club", target: "beach-club" },
         { name: "Super Club", target: "night-club" },
       ],
-      data: data.offers,
+      data: data,
       // data: [
       //   {
       //     img: "/img/offers/img-offers-1.jpg",

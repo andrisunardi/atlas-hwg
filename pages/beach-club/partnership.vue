@@ -7,16 +7,8 @@ import {
 
 const _page = usePage()
 
-const pagedata = ref(null)
-const partnershipdata = ref(null)
-
-onBeforeMount(async () => {
-  const getPage = await _page.getPage(BEACH_CLUB_OUTLET_ID, "partnership")
-  const getPartnership = await _page.getPartnership(BEACH_CLUB_OUTLET_ID)
-
-  pagedata.value = getPage
-  partnershipdata.value = getPartnership
-})
+const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "partnership")
+const partnershipdata = await _page.getPartnership(BEACH_CLUB_OUTLET_ID)
 </script>
 
 <template>

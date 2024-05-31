@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import VueSocialSharing from "vue-social-sharing"
-
 import moment, { Moment } from "moment-timezone"
-
 import { dataLayer, outletLink } from "~/utils/Utils"
+
+const { data } = defineProps<{ data: any }>()
 
 const router = useRouter()
 const route = useRoute()
@@ -13,7 +12,7 @@ const _reservation = useReservation()
 
 // const isSuperClub = router.currentRoute.value.path.includes("super-club")
 const outlet_id = useCookie<number>("outlet_id")
-// const pageData = ref(_event.eventDetail)
+// const pageData = ref(data)
 const isSubmiting = ref(false)
 
 const shareUrl = ref("")
@@ -69,6 +68,11 @@ const handleReserve = async (
 onMounted(() => {
   shareUrl.value = window.location.href
 
+  // GADS
+  dataLayer({
+    event: "PageView_Event_11011976309",
+    conversion_label: "oG_-CNLon50YEPXY9YIp",
+  })
   // meta
   dataLayer({
     event: "PageView_Event_477594907087579",
@@ -86,10 +90,10 @@ onMounted(() => {
   <section class="sc-whatson-detail">
     <div class="container">
       <AntiBreadcrumb
-        v-if="_event.eventDetail.title"
+        v-if="data.title"
         :path="`/${
           outlet_id === BEACH_CLUB_OUTLET_ID ? 'beach-club' : 'super-club'
-        }/events/${_event.eventDetail.title}`"
+        }/events/${data.title}`"
       />
       <!-- <AntiButton
         variant="link"
@@ -112,56 +116,53 @@ onMounted(() => {
           <div class="row row-5">
             <div class="col-md-5 col-xl-6 col-left">
               <AntiRatioImage
-                v-if="_event.eventDetail.img"
-                :src="_event.eventDetail.img"
+                v-if="data.img"
+                :src="data.img"
                 alt="Alan Walker"
                 ratio="r-1-1"
                 class="img-fluid my-3 my-md-0"
               />
             </div>
             <div class="col-md-7 col-xl-6 col-right">
-              <h2 v-if="_event.eventDetail.title" class="events-title mb-0">
-                {{ _event.eventDetail.title }}
+              <h2 v-if="data.title" class="events-title mb-0">
+                {{ data.title }}
               </h2>
               <div class="date-wrapper">
-                <h4 v-if="_event.eventDetail.label" class="date">
-                  {{ _event.eventDetail.label }}
+                <h4 v-if="data.label" class="date">
+                  {{ data.label }}
                 </h4>
-                <p v-if="_event.eventDetail?.outlet" class="place">
-                  {{ _event.eventDetail?.outlet }}
+                <p v-if="data?.outlet" class="place">
+                  {{ data?.outlet }}
                 </p>
               </div>
               <div class="body-wrapper">
-                <p v-if="_event.eventDetail?.description" class="mb-0">
-                  {{ _event.eventDetail?.description }}
+                <p v-if="data?.description" class="mb-0">
+                  {{ data?.description }}
                 </p>
                 <div class="mb-2">
                   <AntiButton
-                    v-if="_event.eventDetail.watch_teaser"
+                    v-if="data.watch_teaser"
                     variant="link-alt"
-                    :link="_event.eventDetail.watch_teaser"
+                    :link="data.watch_teaser"
                   >
                     Watch Teaser
                   </AntiButton>
                 </div>
-                <div
-                  class="mb-2"
-                  v-if="_event.eventDetail?.terms_and_condition"
-                >
+                <div class="mb-2" v-if="data?.terms_and_condition">
                   <h6 class="text-muted">TERMS & CONDITIONS</h6>
-                  <div v-html="_event.eventDetail?.terms_and_condition" />
+                  <div v-html="data?.terms_and_condition" />
                 </div>
                 <div class="music-list">
                   <a
-                    v-if="_event.eventDetail?.youtube"
-                    :href="_event.eventDetail?.youtube"
+                    v-if="data?.youtube"
+                    :href="data?.youtube"
                     target="_blank"
                     @click="
                       () =>
                         dataLayer({
                           event: 'click_social',
                           button_click: 'Youtube',
-                          content_title: _event.eventDetail.title,
+                          content_title: data.title,
                         })
                     "
                   >
@@ -172,15 +173,15 @@ onMounted(() => {
                     />
                   </a>
                   <a
-                    v-if="_event.eventDetail?.spotify"
-                    :href="_event.eventDetail?.spotify"
+                    v-if="data?.spotify"
+                    :href="data?.spotify"
                     target="_blank"
                     @click="
                       () =>
                         dataLayer({
                           event: 'click_social',
                           button_click: 'Spotify',
-                          content_title: _event.eventDetail.title,
+                          content_title: data.title,
                         })
                     "
                   >
@@ -191,15 +192,15 @@ onMounted(() => {
                     />
                   </a>
                   <a
-                    v-if="_event.eventDetail?.apple_music"
-                    :href="_event.eventDetail?.apple_music"
+                    v-if="data?.apple_music"
+                    :href="data?.apple_music"
                     target="_blank"
                     @click="
                       () =>
                         dataLayer({
                           event: 'click_social',
                           button_click: 'Apple Music',
-                          content_title: _event.eventDetail.title,
+                          content_title: data.title,
                         })
                     "
                   >
@@ -210,25 +211,22 @@ onMounted(() => {
                     />
                   </a>
                 </div>
-                <div
-                  v-if="_event.eventDetail?.credit_description"
-                  class="credit-info mt-3"
-                >
+                <div v-if="data?.credit_description" class="credit-info mt-3">
                   <i class="air ai-info-circle mr-1" />
-                  <span v-html="_event.eventDetail?.credit_description" />
+                  <span v-html="data?.credit_description" />
                 </div>
                 <div class="mb-3 mt-4">
                   <AntiButton
-                    v-if="_event.eventDetail.is_reserved"
+                    v-if="data.is_reserved"
                     variant="primary"
                     class="btn-block mb-2"
                     @click="
                       () => {
                         handleReserve(
-                          _event.eventDetail.title,
-                          _event.eventDetail.label,
-                          _event.eventDetail.date,
-                          _event.eventDetail.id
+                          data.title,
+                          data.label,
+                          data.date,
+                          data.id
                         )
                       }
                     "
@@ -239,28 +237,25 @@ onMounted(() => {
                     </div>
                   </AntiButton>
                   <AntiButton
-                    v-if="
-                      _event.eventDetail.button_name &&
-                      _event.eventDetail.button_link
-                    "
-                    :link="_event.eventDetail.button_link"
+                    v-if="data.button_name && data.button_link"
+                    :link="data.button_link"
                     target="_blank"
                     variant="primary"
                     class="btn-block mb-2"
                   >
-                    <span>{{ _event.eventDetail.button_name }}</span>
+                    <span>{{ data.button_name }}</span>
                   </AntiButton>
                   <AntiButton
-                    v-if="_event.eventDetail.general_admission_url"
+                    v-if="data.general_admission_url"
                     variant="primary"
                     class="btn-ga btn-block"
-                    :link="_event.eventDetail.general_admission_url"
+                    :link="data.general_admission_url"
                     target="_blank"
                     @click="
                       () =>
                         dataLayer({
                           event: 'click_reserve_event_general',
-                          content_title: _event.eventDetail.title,
+                          content_title: data.title,
                           button_click: 'General Admission',
                         })
                     "
@@ -278,7 +273,7 @@ onMounted(() => {
                     <ShareNetwork
                       :network="item.name"
                       :url="shareUrl"
-                      :title="`${_event.eventDetail.title} - Atlas Beach Fest`"
+                      :title="`${data.title} - Atlas Beach Fest`"
                     >
                       <img
                         class="img-fluid"

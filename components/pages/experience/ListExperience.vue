@@ -32,16 +32,9 @@ const outlet_id = useCookie<number>("outlet_id").value
 
 const clickCard = (data: any) => {
   _controller.clickExperience(data)
-  // open()
-
   router.push(
-    `/${outletLink(route.path)}${experienceLink(
-      route.path,
-      data.name,
-      data.id
-    )}`
+    `/${outletLink(route.path)}${experienceLink(route.path, data.slug)}`
   )
-
   dataLayer({
     event: "click_experience",
     content_title: data.title,

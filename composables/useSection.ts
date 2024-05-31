@@ -30,8 +30,8 @@ export const useSection = defineStore("section", {
           },
         })
 
-        this.section = data
-
+        // this.section = data
+        return data
         // this.section = await data.map((item: any) => {
         //   return {
         //     id: item.id,

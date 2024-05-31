@@ -41,10 +41,10 @@ export const useNews = defineStore("news", {
         outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
 
       const totalDataHeader = response.headers.get("X-WP-Total")
-      this.totalData =
+      const totalData =
         totalDataHeader !== null ? parseInt(totalDataHeader, 10) : 0
 
-      this.displayNews = json.map((item: any) => {
+      const contentData = json.map((item: any) => {
         // const category =
         //   item.categories[0] === NEWS_PRESS_RELEASE_ID
         //     ? "press-release"
@@ -59,6 +59,9 @@ export const useNews = defineStore("news", {
           date: moment(item.date).format("ddd DD MMMM YYYY"),
         }
       })
+
+      const sendData = { total: totalData, data: contentData }
+      return sendData
     },
     async getNewsDetail(slug: string | number) {
       let response = await fetch(
@@ -66,7 +69,7 @@ export const useNews = defineStore("news", {
       )
       const json = await response.json()
 
-      this.selectedNews = json.map((item: any) => {
+      const arrangeJson = json.map((item: any) => {
         return {
           categories: item.categories[0],
           content: item.content.rendered,
@@ -80,6 +83,8 @@ export const useNews = defineStore("news", {
           },
         }
       })
+
+      return arrangeJson
     },
   },
 })

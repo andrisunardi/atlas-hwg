@@ -7,14 +7,8 @@ import {
 const _controller = useHotel()
 const _page = usePage()
 
-const pagedata = ref(null)
-
-onBeforeMount(async () => {
-  const getPage = await _page.getPage(BEACH_CLUB_OUTLET_ID, "hotel-partners")
-  pagedata.value = getPage
-
-  _controller.getHotel()
-})
+const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "hotel-partners")
+const hoteList = await _controller.getHotel()
 </script>
 
 <template>
@@ -24,6 +18,6 @@ onBeforeMount(async () => {
       v-if="pagedata"
       :data="hotelPartnersBannerData(pagedata)"
     />
-    <PagesHotelpartnersListHotel :data="hotelListData(_controller)" />
+    <PagesHotelpartnersListHotel :data="hotelListData(hoteList)" />
   </div>
 </template>

@@ -11,17 +11,13 @@ definePageMeta({
 
 const _section = useSection()
 const _page = usePage()
-const pagedata = ref(null)
 const _controller = useExperience()
 
-onBeforeMount(async () => {
-  const getPage = await _page.getPage(BEACH_CLUB_OUTLET_ID, "experience")
-  pagedata.value = getPage
-
-  _section.getSection(BEACH_CLUB_OUTLET_ID)
-
-  _controller.getListPublicSpace(BEACH_CLUB_OUTLET_ID)
-})
+const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "experience")
+const sectionData = await _section.getSection(BEACH_CLUB_OUTLET_ID)
+const publicSpaceData = await _controller.getListPublicSpace(
+  BEACH_CLUB_OUTLET_ID
+)
 </script>
 
 <template>
@@ -32,7 +28,9 @@ onBeforeMount(async () => {
       v-if="pagedata"
       :data="experienceBannerData(pagedata)"
     />
-    <PagesExperienceListExperience :data="experienceListData(_section)" />
-    <PagesExperienceSocialHubs :data="experienceSocialHubsData(_controller)" />
+    <PagesExperienceListExperience :data="experienceListData(sectionData)" />
+    <PagesExperienceSocialHubs
+      :data="experienceSocialHubsData(publicSpaceData)"
+    />
   </div>
 </template>

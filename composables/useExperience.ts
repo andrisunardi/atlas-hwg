@@ -1,6 +1,4 @@
-// import { getEventSlug } from "~/utils/Utils"
 import moment from "moment-timezone"
-import { json } from "stream/consumers"
 
 interface DisplayExperience {
   id: number
@@ -32,8 +30,6 @@ interface DisplayPublicSpace {
 export const useExperience = defineStore("experience", {
   state: () => ({
     socialHub: <DisplayPublicSpace[]>[],
-
-    experienceDetail: <DisplayExperience>{},
     selectedExperience: <DisplayExperience>{},
   }),
   actions: {
@@ -45,8 +41,7 @@ export const useExperience = defineStore("experience", {
           params: { outlet_id },
         })
 
-        console.log("data exp", data)
-        this.socialHub = data.map((item: any) => {
+        const sendData = data.map((item: any) => {
           // const slug = getEventSlug(item.name, item.event_date)
           return {
             img: item?.image_url,
@@ -57,12 +52,13 @@ export const useExperience = defineStore("experience", {
             location: item?.link_view_location_360,
           }
         })
+        return sendData
       } catch (error) {
         api.handleError(error)
       }
     },
 
-    async getExperienceDetail(id: number) {
+    async getExperienceDetail(id: string) {
       const api = useApi()
 
       try {
@@ -72,25 +68,8 @@ export const useExperience = defineStore("experience", {
           )}`,
         })
 
-        this.experienceDetail = data
-        return {
-          id: data?.id,
-          name: data?.string,
-          benefits: data?.benefits,
-          description: data?.description,
-          image_url: data?.image_url,
-          is_promoted: data?.is_promoted,
-          is_show: data?.is_show,
-          maximum_capacity: data?.maximum_capacity,
-          price: data?.price,
-          price_weekday: data?.price_weekday,
-          price_weekend: data?.price_weekend,
-          sub_title: data?.sub_title,
-          title: data?.title,
-          type: data?.type,
-          type_text: data?.type_text,
-          with_kids: data?.with_kids,
-        }
+        return data
+
       } catch (error) {
         api.handleError(error)
       }

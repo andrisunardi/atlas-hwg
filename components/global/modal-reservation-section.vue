@@ -19,6 +19,7 @@ const emit = defineEmits<{
   (e: "confirm"): void
 }>()
 
+const router = useRouter()
 const route = useRoute()
 const fromOuterPage = route.query.section
 
@@ -26,16 +27,13 @@ const outlet_id = useCookie<number>("outlet_id").value
 const store = useReservation()
 
 const isLoading = ref(false)
-const openFilter = ref(false)
-const viewType = ref("map")
+// const openFilter = ref(false)
 const selectSection = ref<SectionList>({
   value:
     store?.selectedSection?.table_section?.id || store.tableSection[0].value,
   text:
     store?.selectedSection?.table_section?.name || store.tableSection[0].text,
 })
-
-console.log("store.tableSection[0]", store.tableSection[0])
 
 const getTableData: any = ref({})
 const tempTable = ref({})
@@ -49,12 +47,24 @@ const { open: openAge, close: closeAge } = useModal({
       onClose() {
         getTableData.value = {}
         closeAge()
+        router.push({
+          query: {
+            ck: route.query.ck,
+          },
+        })
       },
       onConfirm() {
         closeAge()
         openSpot()
       },
       onOpentime() {
+        router.push({
+          query: {
+            ck: route.query.ck,
+            ck2: "popup-age-confirmation",
+            ck3: "popup-choose-spot-time",
+          },
+        })
         closeAge()
         openTime()
       },
@@ -85,12 +95,18 @@ const { open: openTime, close } = useModal({
     return {
       data: getTableData.value,
       onConfirm() {
+        router.push({ query: {} })
         emit("confirm")
         store.clickSection(getTableData.value?.category)
         store.clickSpot(tempSpot.value)
         close()
       },
       onClose() {
+        router.push({
+          query: {
+            ck: route.query.ck,
+          },
+        })
         close()
       },
     }
@@ -125,12 +141,29 @@ const handleSelectSection = (data: any) => {
     tiktok_trigger_event: "choose_section",
   })
 
-  if (data.with_kids) openSpot()
-  else openAge()
+  if (data.with_kids) {
+    openSpot()
+    router.push({
+      query: {
+        ck: route.query.ck,
+        ck3: "popup-choose-spot-time",
+      },
+    })
+  } else {
+    router.push({
+      query: { ck: route.query.ck, ck2: "popup-age-confirmation" },
+    })
+    openAge()
+  }
 }
 
 const chooseTable = async (table: any) => {
   if (table.action === 2) {
+    router.push({
+      query: {
+        ck: `popup-choose-${table.area.replace(" ", "-").toLowerCase()}`,
+      },
+    })
     selectSection.value = store.getLayout.listTab[table.tableId]
   } else if (table.status === 1) {
     const getDetail = await store.getTableView(table.tableId, getDate)
@@ -143,8 +176,20 @@ const chooseTable = async (table: any) => {
 
     tempSpot.value = table.table
     getTableData.value = getDetail
-    if (table.table.category.with_kids) openTime()
-    else openAge()
+    if (table.table.category.with_kids) {
+      router.push({
+        query: {
+          ck: route.query.ck,
+          ck3: "popup-choose-spot-time",
+        },
+      })
+      openTime()
+    } else {
+      router.push({
+        query: { ck: route.query.ck, ck2: "popup-age-confirmation" },
+      })
+      openAge()
+    }
   }
 }
 
@@ -162,7 +207,6 @@ const handleMapping = () => {
 }
 
 onMounted(async () => {
-  // await store.getTableSection(outlet_id)
   if (fromOuterPage !== "selected") {
     isLoading.value = true
 
@@ -210,8 +254,6 @@ watch(
     }
   }
 )
-
-console.log("store.getLayout.listTab", store.getLayout.listTab)
 </script>
 
 <template>
@@ -235,123 +277,6 @@ console.log("store.getLayout.listTab", store.getLayout.listTab)
             party.
           </p>
         </div>
-        <div
-          class="d-md-flex justify-content-between align-items-center"
-          style="display: none !important"
-        >
-          <div v-if="fromOuterPage !== 'selected'" class="view-section">
-            <div
-              class="view-item"
-              :class="viewType === 'card' ? 'active' : ''"
-              @click="viewType = 'card'"
-            >
-              <img
-                :src="`/img/reservation/icon/card-view${
-                  outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
-                }.svg`"
-                class="img-fluid mr-2"
-                alt="info"
-              />
-              <h6 class="text-uppercase">Card View</h6>
-            </div>
-            <div
-              class="view-item"
-              :class="viewType === 'map' ? 'active' : ''"
-              @click="viewType = 'map'"
-            >
-              <img
-                :src="`/img/reservation/icon/map-view${
-                  outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
-                }.svg`"
-                class="img-fluid mr-2"
-                alt="info"
-              />
-              <h6 class="text-uppercase">Map View</h6>
-            </div>
-          </div>
-          <!-- <div class="filter-wrapper">
-            <div class="filter-button" @click="openFilter = !openFilter">
-              <h6 class="mb-0">Filter <span class="filtered">(2)</span></h6>
-            </div>
-            <div :class="['filter-modal', openFilter ? 'open' : '']">
-              <div class="filter-row">
-                <div class="filter-col">
-                  <h6 class="filter-tab">Guests</h6>
-                  <label class="font-size-14px mb-1">ADULTS</label>
-                  <div class="filter-list">
-                    <div class="checkbox-wrapper">
-                      <input
-                        type="checkbox"
-                        id="people"
-                        name="people"
-                        value="1-6"
-                      />
-                      <label for="people">1-6 people</label>
-                    </div>
-                    <div class="checkbox-wrapper">
-                      <input
-                        type="checkbox"
-                        id="people"
-                        name="people"
-                        value="6-10"
-                      />
-                      <label for="people">6-10 people</label>
-                    </div>
-                    <div class="checkbox-wrapper">
-                      <input
-                        type="checkbox"
-                        id="people"
-                        name="people"
-                        value="10+"
-                      />
-                      <label for="people">10+ people</label>
-                    </div>
-                  </div>
-                  <label class="font-size-14px mb-1">KIDS</label>
-                  <div class="filter-list">
-                    <div class="checkbox-wrapper">
-                      <input
-                        type="checkbox"
-                        id="kids"
-                        name="kids"
-                        value="no kids"
-                      />
-                      <label for="kids">No kids</label>
-                    </div>
-                    <div class="checkbox-wrapper">
-                      <input
-                        type="checkbox"
-                        id="kids"
-                        name="kids"
-                        value="with kids"
-                      />
-                      <label for="kids">With kids</label>
-                    </div>
-                  </div>
-                </div>
-                <div class="filter-col">
-                  <h6 class="filter-tab">Budget</h6>
-                  <div class="form">
-                    <input
-                      class="field-budget"
-                      type="text"
-                      id="budget"
-                      name="budget"
-                      placeholder="Insert Budget"
-                    />
-                    <input type="range" min="0" max="100" />
-                    <div class="range-input">
-                      <div class="range-label">
-                        <span>IDR 4,000,000</span>
-                        <span>IDR 25,000,000</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div> -->
-        </div>
       </div>
 
       <div class="container">
@@ -374,6 +299,13 @@ console.log("store.getLayout.listTab", store.getLayout.listTab)
               ]"
               @click="
                 () => {
+                  router.push({
+                    query: {
+                      ck: `popup-choose-${item.text
+                        .replace(' ', '-')
+                        .toLowerCase()}`,
+                    },
+                  })
                   selectSection = item
                 }
               "
@@ -400,20 +332,7 @@ console.log("store.getLayout.listTab", store.getLayout.listTab)
           </li>
         </ul> -->
         <div v-if="store.getLayout.listTab.length > 0 && !isLoading">
-          <div v-if="viewType === 'card'" class="section-body">
-            <div class="row row-0">
-              <div
-                v-for="(item, i) in store.tablesCard"
-                class="col-6 col-lg-3"
-                :key="i"
-              >
-                <div class="mb-3 mx-1">
-                  <CardSection :data="item" @select="handleSelectSection" />
-                </div>
-              </div>
-            </div>
-          </div>
-          <div v-if="viewType === 'map'" class="position-relative">
+          <div class="position-relative">
             <ReservationMapView
               :layout="currentLayout"
               @choose-table="chooseTable"

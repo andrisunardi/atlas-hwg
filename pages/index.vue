@@ -150,15 +150,13 @@ function onSwiper(swiper: any) {
 }
 
 const handleVideoHover = (id: string) => {
-  const vid = document.getElementById(id)
+  const vid: any = document.getElementById(id)
   vid?.play()
-  // if (vid && width.value >= 768) vid.play()
 }
 
 const handleVideoUnhover = (id: string) => {
-  const vid = document.getElementById(id)
+  const vid: any = document.getElementById(id)
   vid?.pause()
-  // if (vid && width.value >= 768) vid.pause()
 }
 
 const onSlideChange = (slide: any) => {
@@ -208,7 +206,7 @@ onMounted(() => {
 
 <template>
   <div>
-    <AntiSeo />
+    <!-- <AntiSeo /> -->
     <div class="landing-page in-transition row row-0 d-none d-lg-flex">
       <div
         v-for="(item, i) in data"

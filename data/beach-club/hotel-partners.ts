@@ -25,7 +25,7 @@ export const hotelPartnersBannerData = (data: any) => {
 export const hotelListData = (data: any) => {
   return {
     type: "hotel",
-    list: data.hotels,
+    list: data,
     // list: [
     //   {
     //     img: "/img/hotelspartners/img_hotelspartners-dummy-1.jpg",

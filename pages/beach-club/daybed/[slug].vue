@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { dataLayer } from "@/utils/Utils"
+
 definePageMeta({
   layout: "default-alt",
 })
@@ -6,19 +8,19 @@ definePageMeta({
 const route = useRoute()
 const _experience = useExperience()
 
-onBeforeMount(async () => {
-  const slug: any = route?.params?.slug
-  const id = slug && slug.split("-")[slug.split("-").length - 1]
+const slug: any = route?.params?.slug
+const data = await _experience.getExperienceDetail(slug)
 
-  await _experience.getExperienceDetail(id)
+onMounted(() => {
+  dataLayer({
+    event: "PageView_Daybed_11011976309",
+    conversion_label: "oG_-CNLon50YEPXY9YIp",
+  })
 })
 </script>
 <template>
   <div>
     <AntiSeo />
-    <PagesExperienceDetailExperience
-      v-if="_experience.experienceDetail"
-      :data="_experience.experienceDetail"
-    />
+    <PagesExperienceDetailExperience v-if="data" :data="data" />
   </div>
 </template>
