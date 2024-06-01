@@ -6,10 +6,11 @@ definePageMeta({
   layout: "dark",
 })
 
-
 useSeoMeta({
   title: "News | Atlas Beach Fest",
 })
+
+
 const listTab = [
   { name: "All", target: 0 },
   { name: "Press Release", target: 124 },

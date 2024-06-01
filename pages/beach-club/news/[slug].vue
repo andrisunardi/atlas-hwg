@@ -21,7 +21,6 @@ useSeoMeta({
 
 <template>
   <div>
-
     <PagesNewsDetailMain :data="data[0]" />
   </div>
 </template>

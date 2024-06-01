@@ -1211,7 +1211,7 @@
           background-color: var(--orange);
         }
         &.disabled {
-          background-color: #acaaaa;
+          background-color: #acaaaa !important;
           cursor: default;
           &:hover {
             filter: unset;

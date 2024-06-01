@@ -82,15 +82,6 @@ onMounted(async () => {
       conversion_label: "6qpUCNXon50YEPXY9YIp",
       conversion_value: orderData.payment.amount,
     })
-    dataLayer({
-      event: "purchase_7246300868616716289",
-      tiktok_trigger_event: "CompletePayment",
-    })
-    dataLayer({
-      event: "purchase_11011976309",
-      conversion_label: "6qpUCNXon50YEPXY9YIp",
-      conversion_value: orderData.payment.amount,
-    })
   }
 })
 </script>
