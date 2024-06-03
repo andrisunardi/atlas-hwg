@@ -52,6 +52,12 @@ watchEffect(() => {
     }, 2000)
   }
 })
+
+useSeoMeta({
+  title: pagedata.meta_title,
+  description: pagedata.meta_description,
+})
+
 // ==================== DEFINE MODAL ====================
 </script>
 <template>
