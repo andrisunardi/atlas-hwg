@@ -4,15 +4,16 @@ import {
   hotelListData,
 } from "@/data/beach-club/hotel-partners"
 
-useSeoMeta({
-  title: "Hotel Partners | Atlas Beach Fest",
-})
-
 const _controller = useHotel()
 const _page = usePage()
 
 const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "hotel-partners")
 const hoteList = await _controller.getHotel()
+
+useSeoMeta({
+  title: pagedata.meta_title,
+  description: pagedata.meta_description,
+})
 </script>
 
 <template>

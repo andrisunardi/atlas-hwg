@@ -2,10 +2,6 @@
 import { BEACH_CLUB_OUTLET_ID } from "~/utils/Constants"
 import { newsBannerData, newsListData } from "@/data/beach-club/news"
 
-useSeoMeta({
-  title: "News | Atlas Beach Fest",
-})
-
 const listTab = [
   { name: "All", target: 0 },
   { name: "Press Release", target: 124 },
@@ -28,6 +24,11 @@ const newsData = await newsStore.getAllNews(
   page.value,
   category.value
 )
+
+useSeoMeta({
+  title: pagedata.meta_title,
+  description: pagedata.meta_description,
+})
 
 const handlePagination = (data: any) => {
   window.scrollTo({

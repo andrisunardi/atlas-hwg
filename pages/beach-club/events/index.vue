@@ -3,15 +3,16 @@ import { BEACH_CLUB_OUTLET_ID } from "~/utils/Constants"
 
 import { whatsonBannerData, whatsonEventData } from "@/data/beach-club/whats-on"
 
-useSeoMeta({
-  title: "Events | Atlas Beach Fest",
-})
-
 const _page = usePage()
 const _event = useEvents()
 
 const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "events")
 const eventData = await _event.getList(BEACH_CLUB_OUTLET_ID)
+
+useSeoMeta({
+  title: pagedata.meta_title,
+  description: pagedata.meta_description,
+})
 </script>
 
 <template>

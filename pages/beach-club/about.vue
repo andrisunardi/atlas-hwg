@@ -9,12 +9,13 @@ import {
   aboutDescriptionData,
 } from "@/data/beach-club/about"
 
-useSeoMeta({
-  title: "About | Atlas Beach Fest",
-})
-
 const _page = usePage()
 const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "about")
+
+useSeoMeta({
+  title: pagedata.meta_title,
+  description: pagedata.meta_description,
+})
 </script>
 
 <template>

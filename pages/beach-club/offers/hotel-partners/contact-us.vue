@@ -5,16 +5,17 @@ definePageMeta({
   layout: "default-alt",
 })
 
-useSeoMeta({
-  title: "Contact Us | Atlas Beach Fest",
-})
-
 const _page = usePage()
 
 const pagedata = await _page.getPage(
   BEACH_CLUB_OUTLET_ID,
   "hotel-partners-contact-us"
 )
+
+useSeoMeta({
+  title: pagedata.meta_title,
+  description: pagedata.meta_description,
+})
 </script>
 <template>
   <div>
