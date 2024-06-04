@@ -71,7 +71,7 @@ const clickCard = (data: any) => {
   // tiktok
   dataLayer({
     event: "PageView_Offers_7246300868616716289",
-    tiktok_trigger_event: "PageView_",
+    tiktok_trigger_event: "PageView",
   })
 
   const dataModal = {

@@ -169,9 +169,18 @@ const chooseTable = async (table: any) => {
     const getDetail = await store.getTableView(table.tableId, getDate)
 
     dataLayer({
-      event: "choose_section",
-      spot_visit: table.table.name,
-      spot_list_term: "Map View",
+      event: "choose_spot",
+      button_click: getDetail.name,
+    })
+    // meta
+    dataLayer({
+      event: "choose_spot_477594907087579",
+      meta_event: "Choose_Spot",
+    })
+    // tiktok
+    dataLayer({
+      event: "choose_spot_7246300868616716289",
+      tiktok_trigger_event: "choose_spot",
     })
 
     tempSpot.value = table.table
@@ -313,23 +322,6 @@ watch(
             </div>
           </swiper-slide>
         </swiper>
-        <!-- <ul v-if="fromOuterPage !== 'selected'" class="section-list pb-3">
-          <li
-            v-for="(item, i) in store.getLayout.listTab"
-            :class="[
-              'section-item',
-              item.value === selectSection.value ? 'active' : '',
-            ]"
-            @click="
-              () => {
-                selectSection = item
-              }
-            "
-            :key="i"
-          >
-            {{ item.text }}
-          </li>
-        </ul> -->
         <div v-if="store.getLayout.listTab.length > 0 && !isLoading">
           <div class="position-relative">
             <ReservationMapView
