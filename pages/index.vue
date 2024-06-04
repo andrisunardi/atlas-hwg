@@ -66,15 +66,6 @@ const data = [
           platform_name: "Whatsapp - Atlas Beach Club",
         },
       },
-      // {
-      //   name: "line",
-      //   img: "/img/social/img_social-line-white.svg",
-      //   link: "https://www.facebook.com/atlasbeachclub/",
-      //   datalayer: {
-      //     event: "click_social_landing_page",
-      //     platform_name: "Line - Atlas Beach Club",
-      //   },
-      // },
     ],
   },
   {
@@ -132,15 +123,6 @@ const data = [
           platform_name: "Whatsapp - Atlas Super Club",
         },
       },
-      // {
-      //   name: "line",
-      //   img: "/img/social/img_social-line-white.svg",
-      //   link: "https://www.facebook.com/atlassuperclub/",
-      //   datalayer: {
-      //     event: "click_social_landing_page",
-      //     platform_name: "Line - Atlas Super Club",
-      //   },
-      // },
     ],
   },
 ]

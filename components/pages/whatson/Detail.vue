@@ -7,12 +7,11 @@ const { data } = defineProps<{ data: any }>()
 const router = useRouter()
 const route = useRoute()
 
-const _event = useEvents()
 const _reservation = useReservation()
 
-// const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
 const outlet_id = useCookie<number>("outlet_id")
-// const pageData = ref(data)
+
 const isSubmiting = ref(false)
 
 const shareUrl = ref("")
@@ -91,9 +90,9 @@ onMounted(() => {
     <div class="container">
       <AntiBreadcrumb
         v-if="data.title"
-        :path="`/${
-          outlet_id === BEACH_CLUB_OUTLET_ID ? 'beach-club' : 'super-club'
-        }/events/${data.title}`"
+        :path="`/${!isSuperClub ? 'beach-club' : 'super-club'}/events/${
+          data.title
+        }`"
       />
       <!-- <AntiButton
         variant="link"
@@ -277,11 +276,7 @@ onMounted(() => {
                     >
                       <img
                         class="img-fluid"
-                        :src="
-                          outlet_id === BEACH_CLUB_OUTLET_ID
-                            ? item.icon
-                            : item.iconAlt
-                        "
+                        :src="!isSuperClub ? item.icon : item.iconAlt"
                         :alt="item.name"
                       />
                     </ShareNetwork>

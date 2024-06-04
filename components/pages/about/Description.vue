@@ -12,22 +12,21 @@ const { data } = defineProps({
   },
 })
 
+const router = useRouter()
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
+
 const [trigger, anim] = useScrollAnim()
 </script>
 
 <template>
   <section class="sc-about-description py-main" ref="trigger">
     <img
-      :src="`/img/about/img_about-desc${
-        outlet_id === BEACH_CLUB_OUTLET_ID ? '' : '-super'
-      }-gfx.svg`"
+      :src="`/img/about/img_about-desc${!isSuperClub ? '' : '-super'}-gfx.svg`"
       class="img-fluid img-gfx"
       alt="gfx"
     />
     <img
-      :src="`/img/about/img_about-desc${
-        outlet_id === BEACH_CLUB_OUTLET_ID ? '' : '-super'
-      }-gfx.svg`"
+      :src="`/img/about/img_about-desc${!isSuperClub ? '' : '-super'}-gfx.svg`"
       class="img-fluid img-gfx gfx-2"
       alt="gfx"
     />

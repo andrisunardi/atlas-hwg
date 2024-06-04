@@ -10,12 +10,9 @@ import {
   homeEventsData,
   homeOffersData,
   homeRsvpData,
-  // homeMapData,
-  // homeGalleryData,
   homeAccessData,
   homeMenuData,
 } from "@/data/beach-club"
-import { Announcement } from "composables/useHome"
 
 const _page = usePage()
 const _home = useHome()
