@@ -493,3 +493,18 @@
     }
   }
 }
+
+.navbar-login {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--bd-wrapper);
+  z-index: 1000;
+  .container-fluid {
+    display: flex;
+    justify-content: center;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+}
