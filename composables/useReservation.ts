@@ -149,8 +149,8 @@ export const useReservation = defineStore("reservation", {
     async getTableMapList(
       outlet_id: number,
       date: string,
-      table_category_id: number | undefined,
-      table_section_id: number | undefined
+      table_category_id?: number | undefined,
+      table_section_id?: number | undefined
     ) {
       const api = useApi()
 

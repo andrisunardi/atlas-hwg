@@ -59,7 +59,10 @@ const { open: openTime, close } = useModal({
   }),
 })
 
-const outlet_id = useCookie<number>("outlet_id")
+const router = useRouter()
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
+
 const store = useReservation()
 
 const isLoading = ref(false)
@@ -127,7 +130,7 @@ const handleMapping = () => {
 
 onMounted(async () => {
   isLoading.value = true
-  await store.getTableMapList(outlet_id.value, getDate, data.id, undefined)
+  await store.getTableMapList(outlet_id, getDate, data.id, undefined)
   handleMapping()
   isLoading.value = false
 })

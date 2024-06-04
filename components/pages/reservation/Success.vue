@@ -4,10 +4,14 @@ import moment from "moment-timezone"
 
 const [target, anim] = useScrollAnim()
 
-const store = useReservation()
 const route = useRoute()
+const router = useRouter()
+
+const store = useReservation()
 const orderData: any = ref(null)
-const outlet_id = useCookie<number>("outlet_id").value
+
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
 
 onMounted(async () => {
   const api = useApi()

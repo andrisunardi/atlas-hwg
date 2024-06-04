@@ -25,7 +25,6 @@ const router = useRouter()
 const route = useRoute()
 
 const _controller = useSection()
-const outlet_id = useCookie<number>("outlet_id").value
 
 const { open, close } = useModal({
   component: ModalExperience,

@@ -37,8 +37,10 @@ const { open, close } = useModal({
   }),
 })
 
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
+
 const dataTemp = ref({})
-const outlet_id = useCookie<number>("outlet_id")
 const daysListSchedule = ref<any>([])
 
 const colorList = [
@@ -215,7 +217,7 @@ const handleSelect = (data: any) => {
 }
 
 onMounted(async () => {
-  await store.getSchedule(outlet_id.value)
+  await store.getSchedule(outlet_id)
   handleSchedule()
 })
 

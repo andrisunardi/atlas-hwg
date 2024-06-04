@@ -15,7 +15,8 @@ const route = useRoute()
 const router = useRouter()
 const store = useReservation()
 
-const outlet_id = useCookie<number>("outlet_id")
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
 
 // ==================== DEFINE MODAL ====================
 const { open: openDate, close: closeDate } = useModal({
@@ -108,7 +109,7 @@ const menuList = computed(() => [
     active: store.dateActive,
     buttonText: store.dateActive ? "EDIT" : "CHOOSE DATE",
     icon: `/img/reservation/icon/calendar${
-      outlet_id.value === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
+      outlet_id === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
     }.svg`,
   },
   {
@@ -141,7 +142,7 @@ const menuList = computed(() => [
     active: store.sectionActive,
     buttonText: store.sectionActive ? "EDIT" : "CHOOSE SECTION",
     icon: `/img/reservation/icon/location${
-      outlet_id.value === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
+      outlet_id === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
     }.svg`,
   },
   {
@@ -167,13 +168,13 @@ const menuList = computed(() => [
     active: store.packageActive,
     buttonText: "COMING SOON",
     icon: `/img/reservation/icon/bottle${
-      outlet_id.value === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
+      outlet_id === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
     }.svg`,
   },
 ])
 
 onMounted(async () => {
-  await store.getTableSection(outlet_id.value)
+  await store.getTableSection(outlet_id)
   if (route.query.section === "selected") openSection()
 })
 
