@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { useModal } from "vue-final-modal"
-import ModalEvents from "@/components/global/modal-events.vue"
 import { dataLayer, eventLink, outletLink } from "@/utils/Utils"
 
 const { data } = defineProps({
@@ -12,21 +10,10 @@ const { data } = defineProps({
 
 const router = useRouter()
 const route = useRoute()
+const isSuperClub: boolean =
+  router.currentRoute.value.path.includes("super-club")
 
 const _controller = useEvents()
-
-const outlet_id = useCookie<number>("outlet_id").value
-
-// const { open, close } = useModal({
-//   component: ModalEvents,
-//   attrs: computed(() => {
-//     return {
-//       onConfirm() {
-//         close()
-//       },
-//     }
-//   }),
-// })
 
 const clickCard = (data: any) => {
   _controller.clickEvent(data)
@@ -42,7 +29,32 @@ const clickCard = (data: any) => {
 
 <template>
   <section class="sc-whatson-event-list">
-    <SectionGeneral v-bind="data" :onClick="clickCard" />
+    <SectionGeneral
+      v-if="data.args.data.length > 0"
+      v-bind="data"
+      :onClick="clickCard"
+    />
+    <div
+      v-if="data.args.data.length <= 0"
+      class="container empty-event py-main"
+    >
+      <div class="empty-container">
+        <h6 class="text-muted text-uppercase">
+          Currently, there’s no upcoming event, but...
+        </h6>
+        <h2 class="text-secondary text-uppercase">
+          you can still experience a Good Time at ATLAS BEACHCLUB
+        </h2>
+        <AntiButton
+          variant="primary"
+          :link="
+            isSuperClub === true ? '/super-club/sofa' : '/beach-club/daybed'
+          "
+        >
+          See Atlas Experience
+        </AntiButton>
+      </div>
+    </div>
   </section>
 </template>
 

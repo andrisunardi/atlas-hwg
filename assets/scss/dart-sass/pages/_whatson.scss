@@ -222,3 +222,12 @@
     }
   }
 }
+
+.empty-event {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  .empty-container {
+    max-width: 600px;
+  }
+}
