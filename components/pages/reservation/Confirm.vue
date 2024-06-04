@@ -21,7 +21,9 @@ const route = useRoute()
 const store = useReservation()
 const _home = useHome()
 const { selectedSection, selectedTime, selectedDate } = store
-const outlet_id = useCookie<number>("outlet_id").value
+
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
 
 // ==================== DEFINE MODAL ====================
 const { open: openVoucher, close: closeVoucher } = useModal({
@@ -50,7 +52,6 @@ const { open: openPayment, close: closePayment } = useModal({
 
 // ==================== DEFINE FUNCTION ====================
 const handleSubmit = async () => {
-  const outlet_id = useCookie<number>("outlet_id").value
   try {
     isSubmiting.value = true
 

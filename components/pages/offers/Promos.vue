@@ -15,7 +15,6 @@ const { data } = defineProps({
 })
 
 const selectedData = ref(null)
-const outlet_id = useCookie<number>("outlet_id").value
 
 const { open, close } = useModal({
   component: ModalPromo,

@@ -6,6 +6,6 @@ definePageMeta({
 
 <template>
   <div class="overflow-hidden">
-    <PagesReservationLanding :outlet_id="NIGHT_CLUB_OUTLET_ID" />
+    <PagesReservationLanding />
   </div>
 </template>

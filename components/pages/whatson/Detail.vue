@@ -10,7 +10,7 @@ const route = useRoute()
 const _reservation = useReservation()
 
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
-const outlet_id = useCookie<number>("outlet_id")
+const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
 
 const isSubmiting = ref(false)
 
@@ -52,7 +52,7 @@ const handleReserve = async (
   await _reservation.clickEventTracker(id)
 
   const eventReservation = await _reservation.clickDateFromEvent(
-    outlet_id.value,
+    outlet_id,
     moment(momentDate).format("YYYY-MM-DD")
   )
 

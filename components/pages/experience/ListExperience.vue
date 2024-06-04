@@ -28,7 +28,8 @@ const { open, close } = useModal({
 })
 
 const router = useRouter()
-const outlet_id = useCookie<number>("outlet_id").value
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
 
 const clickCard = (data: any) => {
   _controller.clickExperience(data)

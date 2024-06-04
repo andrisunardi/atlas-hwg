@@ -23,7 +23,6 @@ const route = useRoute()
 
 const selectedData = ref(null)
 const animationData = ref(vector)
-const outlet_id = useCookie<number>("outlet_id").value
 
 const [target, anim, targetIsVisble] = useScrollAnim()
 
