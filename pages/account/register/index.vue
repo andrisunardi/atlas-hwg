@@ -10,7 +10,7 @@ definePageMeta({
   layout: "login",
 })
 
-const renderForm = ref(false)
+const router = useRouter()
 
 const formData = ref({
   fullname: "",
@@ -40,11 +40,8 @@ const submitForm = () => {
   if (v$.value.$pending || v$.value.$error) return
 
   console.log("value", formData.value)
+  router.push("/register/verification")
 }
-
-onMounted(async () => {
-  renderForm.value = true
-})
 </script>
 
 <template>

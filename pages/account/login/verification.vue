@@ -9,30 +9,33 @@ definePageMeta({
 const inputRef = ref("")
 
 const focusInput = () => {
-  document.getElementById("code").focus()
+  const getInput = document.getElementById("code")
+  if (getInput) getInput.focus()
 }
 
-const inputChange = (e) => {
+const inputChange = (e: any) => {
   const tempInput = inputRef.value
-  const filterInput = e.target.value.replace(/\D/g, "")
 
-  if (filterInput === e.target.value && filterInput.length <= 6)
-    inputRef.value = filterInput
+  if (e.target.value.length <= 6) inputRef.value = e.target.value
   else {
     inputRef.value = ""
     inputRef.value = tempInput
   }
 }
 
-onMounted(() => {
-  focusInput()
-})
+onMounted(() => focusInput())
 </script>
 
 <template>
   <div>
     <section class="sc-login py-main">
       <div class="container mw-sm">
+        <div class="back-wrapper">
+          <AntiButton variant="link" link="/account/login">
+            <i class="ail ai-angle-left mr-2" />
+            <span> Back </span>
+          </AntiButton>
+        </div>
         <div class="login-wrapper">
           <div class="header mb-0">
             <h1 class="text-secondary">VERIFICATION</h1>
@@ -46,7 +49,7 @@ onMounted(() => {
                 <input
                   :value="inputRef"
                   @input="inputChange"
-                  type="text"
+                  type="number"
                   id="code"
                   name="code"
                   placeholder="code"
