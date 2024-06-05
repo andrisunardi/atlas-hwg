@@ -77,8 +77,6 @@ const getDate = store.selectedDate.date
   : moment().format("YYYY-MM-DD")
 
 const chooseTable = async (table: any) => {
-  console.log("wew??")
-
   const getDetail = await store.getTableView(table.table.id, getDate)
   if (
     table.status === TABLE_MAP_STATUS.Reservation ||
