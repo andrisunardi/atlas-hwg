@@ -8,14 +8,11 @@ const { data } = defineProps({
 console.log("data data", data)
 
 const router = useRouter()
+const route = useRoute()
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
 
 const store = useSection()
 const reserve_store = useReservation()
-
-const route = useRoute()
-const lastIndex = route?.path.lastIndexOf("-")
-const result = route?.path.substring(0, lastIndex)
 
 const handleReserve = (data: any) => {
   if (isSuperClub) {
@@ -76,7 +73,7 @@ onMounted(() => {
 <template>
   <section class="sc-news-detail-main py-main" ref="target">
     <div class="container">
-      <AntiBreadcrumb class="pt-5 pb-3" :path="result" />
+      <AntiBreadcrumb class="pt-5 pb-3" :path="route?.path" />
     </div>
 
     <div class="container h-100">
@@ -91,8 +88,8 @@ onMounted(() => {
           />
         </div>
         <div class="col-md-7 col-right">
-          <h2 v-if="data.name" class="events-title mb-0">
-            {{ data.name }}
+          <h2 class="events-title mb-0">
+            {{ data.title || data.name }}
           </h2>
 
           <!-- <div class="row row-0">

@@ -116,7 +116,7 @@ const handledatalayer = (data: any) => {
               variant="boxless"
               :img="item.image_url"
               imgRatio="r-4-3"
-              :title="item.name"
+              :title="item.title || item.name"
               @click="clickCard(item)"
             >
               <div class="row row-0 body-wrapper">
