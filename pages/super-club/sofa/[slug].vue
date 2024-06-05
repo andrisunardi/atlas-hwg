@@ -9,8 +9,19 @@ const _experience = useExperience()
 const slug: any = route?.params?.slug
 const data = await _experience.getExperienceDetail(slug)
 
+const metaTag = {
+  title: data.meta_title,
+  description: data.meta_description,
+  image: data.image_url,
+}
+
 useSeoMeta({
-  title: `${data.title || data.name} | Atlas Beach Fest`,
+  title: metaTag.title,
+  description: metaTag.description,
+  ogImage: metaTag.image,
+  twitterTitle: metaTag.title,
+  twitterDescription: metaTag.description,
+  twitterImage: metaTag.image,
 })
 </script>
 
