@@ -88,10 +88,12 @@ onMounted(() => {
 <template>
   <section class="sc-whatson-detail">
     <div class="container">
-      <AntiBreadcrumb v-if="data.title" <<<<<<< HEAD :path="`/${ outlet_id ===
-      BEACH_CLUB_OUTLET_ID ? 'beach-club' : 'super-club'
-      }/events/${data.title}`" ======= :path="`/${!isSuperClub ? 'beach-club' :
-      'super-club'}/events/${ data.title }`" >>>>>>> release />
+      <AntiBreadcrumb
+        v-if="data.title"
+        :path="`/${!isSuperClub ? 'beach-club' : 'super-club'}/events/${
+          data.title
+        }`"
+      />
       <!-- <AntiButton
         variant="link"
         :link="`/${
