@@ -127,6 +127,14 @@
   }
 }
 
+.dp__main {
+  &.error {
+    input {
+      border: 1px solid var(--danger) !important;
+    }
+  }
+}
+
 .bd-dark {
   .form {
     input,

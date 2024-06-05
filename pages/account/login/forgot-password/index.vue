@@ -8,12 +8,10 @@ definePageMeta({
 
 const formData = ref({
   email: "",
-  password: "",
 })
 
 const rules = {
   email: { required, email },
-  password: { required },
 }
 
 const v$ = useVuelidate(rules, formData)
@@ -34,21 +32,13 @@ const submitForm = () => {
       <div class="container mw-sm">
         <div class="login-wrapper">
           <div class="header">
-            <h1 class="text-secondary">LOGIN</h1>
-            <p>Welcome to Atlas Beach Club</p>
-          </div>
-          <button class="btn btn-google">
-            <img src="/img/common/img_icon-google.png" alt="google" />
-            <span> Connect with Google </span>
-          </button>
-          <div class="line-dashed">
-            <div class="dashed" />
-            <span class="text">OR</span>
+            <h1 class="text-secondary">RESET PASSWORD</h1>
+            <p>Enter registered email address to receive verification code</p>
           </div>
           <form class="form" @submit.prevent="submitForm">
             <div class="form-row">
               <div class="col-12">
-                <div class="input-wrapper">
+                <div class="input-wrapper mb-5">
                   <input
                     v-model="formData.email"
                     type="text"
@@ -68,37 +58,6 @@ const submitForm = () => {
                 </div>
               </div>
               <div class="col-12">
-                <div class="input-wrapper">
-                  <input
-                    v-model="formData.password"
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Password"
-                  />
-                  <div
-                    class="input-errors"
-                    v-for="error of v$.password.$errors"
-                    :key="error.$uid"
-                  >
-                    <span class="font-size-12px text-danger">
-                      {{ error.$message }}
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div class="col-12">
-                <div class="d-flex justify-content-end mb-4">
-                  <AntiButton
-                    type="button"
-                    variant="link-secondary"
-                    class="text-capitalize"
-                  >
-                    Forgot Password?
-                  </AntiButton>
-                </div>
-              </div>
-              <div class="col-12">
                 <AntiButton
                   type="submit"
                   variant="primary"
@@ -107,15 +66,12 @@ const submitForm = () => {
                   Continue
                 </AntiButton>
                 <div class="d-flex justify-content-center">
-                  <span
-                    >Don’t have an account?
-                    <nuxt-link
-                      to="/sandbox/register"
-                      class="text-secondary font-weight-bold"
-                    >
-                      Register Now
-                    </nuxt-link>
-                  </span>
+                  <nuxt-link
+                    to="/sandbox/login"
+                    class="text-secondary font-weight-bold"
+                  >
+                    Return to Login
+                  </nuxt-link>
                 </div>
               </div>
             </div>
