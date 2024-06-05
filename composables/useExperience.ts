@@ -74,7 +74,6 @@ export const useExperience = defineStore("experience", {
       }
     },
     clickExperience(data: any) {
-      console.log("clickExperience clickExperience", data)
       this.selectedExperience = data
     },
   },

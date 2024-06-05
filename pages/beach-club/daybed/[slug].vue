@@ -12,7 +12,7 @@ const slug: any = route?.params?.slug
 const data = await _experience.getExperienceDetail(slug)
 
 useSeoMeta({
-  title: `${data.name} | Atlas Beach Fest`,
+  title: `${data.title || data.name} | Atlas Beach Fest`,
 })
 
 onMounted(() => {

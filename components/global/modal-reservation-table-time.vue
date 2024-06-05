@@ -31,7 +31,6 @@ const priceClass = (id: number) => {
 }
 
 const handleSelect = (selectedTime: any) => {
-  console.log("data", data)
   dataLayer({
     event: "choose_spot_time",
     spot_visit: data.category.name,
@@ -51,8 +50,6 @@ const handleSelect = (selectedTime: any) => {
   store.clickTime(selectedTime)
   emit("confirm")
 }
-
-console.log("data.prices", data.prices)
 </script>
 
 <template>

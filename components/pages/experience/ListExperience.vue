@@ -64,7 +64,7 @@ const clickCard = (data: any) => {
               variant="overlay"
               :img="item.image_url"
               imgRatio="r-3-4"
-              :title="item.name"
+              :title="item.title || item.name"
               title-class-name="h1 text-uppercase"
             >
               <div class="row row-0 body-wrapper">
