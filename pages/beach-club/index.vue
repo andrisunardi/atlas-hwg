@@ -15,6 +15,7 @@ import {
 } from "@/data/beach-club"
 import { Announcement } from "composables/useHome"
 
+// ======================== FETCH DATA ===========================
 const _page = usePage()
 const _home = useHome()
 const _event = useEvents()
@@ -29,6 +30,14 @@ const sectionData: any = await _section.getSection(BEACH_CLUB_OUTLET_ID)
 const eventData: any = await _event.getFeatured(BEACH_CLUB_OUTLET_ID)
 const offerData: any = await _offer.getFeatured(BEACH_CLUB_OUTLET_ID)
 const menuData: any = await _menu.getMenuFeatured(BEACH_CLUB_OUTLET_ID)
+// ======================== FETCH DATA ===========================
+
+// ======================== SEO ===========================
+useSeoMeta({
+  title: pagedata.meta_title,
+  description: pagedata.meta_description,
+})
+// ======================== SEO ===========================
 
 // ==================== DEFINE MODAL ====================
 const { open: openMaintenance, close: closeMaintenance } = useModal({
@@ -50,12 +59,6 @@ watchEffect(() => {
     }, 2000)
   }
 })
-
-useSeoMeta({
-  title: pagedata.meta_title,
-  description: pagedata.meta_description,
-})
-
 // ==================== DEFINE MODAL ====================
 </script>
 <template>
