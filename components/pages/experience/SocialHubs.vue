@@ -37,7 +37,6 @@ const { open, close } = useModal({
 })
 
 const clickCard = (data: any) => {
-  console.log("data data selected", data)
   selectedData.value = data
   open()
   dataLayer({
