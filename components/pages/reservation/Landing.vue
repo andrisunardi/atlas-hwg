@@ -10,20 +10,19 @@ import { ecomDataLayer } from "@/utils/Utils"
 import { outletLink } from "~/utils/Utils"
 
 // ==================== DEFINE STATE ====================
-const { outlet_id } = defineProps({
-  outlet_id: {
-    type: Number,
-    required: true,
-  },
-})
+const [target, anim] = useScrollAnim("fadeInUp")
 
 const router = useRouter()
 const route = useRoute()
-
 const store = useReservation()
-const [target, anim] = useScrollAnim("fadeInUp")
-const renderMenu = ref(false)
 
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
+
+const renderMenu = ref(false)
+// ==================== DEFINE STATE ====================
+
+// ==================== DEFINE FORM ====================
 const currentForm = store.formData
 const formData = ref({
   name: currentForm.name || "",
@@ -44,7 +43,7 @@ const rules = {
 }
 
 const v$ = useVuelidate(rules, formData)
-// ==================== DEFINE STATE ====================
+// ==================== DEFINE FORM ====================
 
 // ==================== DEFINE FUNCTION ====================
 const submitForm = () => {

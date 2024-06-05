@@ -17,14 +17,12 @@ const metaTag = {
   image: eventData.img,
 }
 
-
 useSeoMeta({
   title: metaTag.title,
   ogImage: metaTag.image,
   twitterTitle: metaTag.title,
   twitterImage: metaTag.image,
 })
-
 </script>
 
 <template>

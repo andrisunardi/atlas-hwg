@@ -28,7 +28,8 @@ const { open, close } = useModal({
 })
 
 const router = useRouter()
-const outlet_id = useCookie<number>("outlet_id").value
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
 
 const clickCard = (data: any) => {
   _controller.clickExperience(data)
@@ -63,7 +64,7 @@ const clickCard = (data: any) => {
               variant="overlay"
               :img="item.image_url"
               imgRatio="r-3-4"
-              :title="item.name"
+              :title="item.title || item.name"
               title-class-name="h1 text-uppercase"
             >
               <div class="row row-0 body-wrapper">

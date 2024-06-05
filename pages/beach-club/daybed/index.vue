@@ -9,19 +9,20 @@ definePageMeta({
   layout: "default-alt",
 })
 
-useSeoMeta({
-  title: "Daybed | Atlas Beach Fest",
-})
-
 const _section = useSection()
 const _page = usePage()
 const _controller = useExperience()
 
-const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "experience")
+const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "daybed")
 const sectionData = await _section.getSection(BEACH_CLUB_OUTLET_ID)
 const publicSpaceData = await _controller.getListPublicSpace(
   BEACH_CLUB_OUTLET_ID
 )
+
+useSeoMeta({
+  title: pagedata.meta_title,
+  description: pagedata.meta_description,
+})
 </script>
 
 <template>

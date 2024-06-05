@@ -36,6 +36,11 @@ const eventData: any = await _event.getFeatured(NIGHT_CLUB_OUTLET_ID)
 const offerData: any = await _offer.getFeatured(NIGHT_CLUB_OUTLET_ID)
 const menuData: any = await _menu.getMenuFeatured(NIGHT_CLUB_OUTLET_ID)
 
+useSeoMeta({
+  title: pagedata.meta_title,
+  description: pagedata.meta_description,
+})
+
 // ==================== DEFINE MODAL ====================
 const { open: openMaintenance, close: closeMaintenance } = useModal({
   component: ModalMaintenance,

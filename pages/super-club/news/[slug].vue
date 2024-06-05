@@ -7,7 +7,6 @@ const router = useRoute()
 const newsStore = useNews()
 const slug = router.params.slug.toString()
 
-
 const data = await newsStore.getNewsDetail(slug)
 
 useSeoMeta({
@@ -18,7 +17,6 @@ useSeoMeta({
   twitterDescription: data[0]?.seo?.description,
   twitterImage: data[0]?.seo?.image,
 })
-
 </script>
 
 <template>

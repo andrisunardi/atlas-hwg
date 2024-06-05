@@ -7,12 +7,11 @@ const { data } = defineProps<{ data: any }>()
 const router = useRouter()
 const route = useRoute()
 
-const _event = useEvents()
 const _reservation = useReservation()
 
-// const isSuperClub = router.currentRoute.value.path.includes("super-club")
-const outlet_id = useCookie<number>("outlet_id")
-// const pageData = ref(data)
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
+
 const isSubmiting = ref(false)
 
 const shareUrl = ref("")
@@ -53,7 +52,7 @@ const handleReserve = async (
   await _reservation.clickEventTracker(id)
 
   const eventReservation = await _reservation.clickDateFromEvent(
-    outlet_id.value,
+    outlet_id,
     moment(momentDate).format("YYYY-MM-DD")
   )
 
@@ -89,12 +88,10 @@ onMounted(() => {
 <template>
   <section class="sc-whatson-detail">
     <div class="container">
-      <AntiBreadcrumb
-        v-if="data.title"
-        :path="`/${
-          outlet_id === BEACH_CLUB_OUTLET_ID ? 'beach-club' : 'super-club'
-        }/events/${data.title}`"
-      />
+      <AntiBreadcrumb v-if="data.title" <<<<<<< HEAD :path="`/${ outlet_id ===
+      BEACH_CLUB_OUTLET_ID ? 'beach-club' : 'super-club'
+      }/events/${data.title}`" ======= :path="`/${!isSuperClub ? 'beach-club' :
+      'super-club'}/events/${ data.title }`" >>>>>>> release />
       <!-- <AntiButton
         variant="link"
         :link="`/${
@@ -277,11 +274,7 @@ onMounted(() => {
                     >
                       <img
                         class="img-fluid"
-                        :src="
-                          outlet_id === BEACH_CLUB_OUTLET_ID
-                            ? item.icon
-                            : item.iconAlt
-                        "
+                        :src="!isSuperClub ? item.icon : item.iconAlt"
                         :alt="item.name"
                       />
                     </ShareNetwork>

@@ -25,7 +25,6 @@ const router = useRouter()
 const route = useRoute()
 
 const _controller = useSection()
-const outlet_id = useCookie<number>("outlet_id").value
 
 const { open, close } = useModal({
   component: ModalExperience,
@@ -117,7 +116,7 @@ const handledatalayer = (data: any) => {
               variant="boxless"
               :img="item.image_url"
               imgRatio="r-4-3"
-              :title="item.name"
+              :title="item.title || item.name"
               @click="clickCard(item)"
             >
               <div class="row row-0 body-wrapper">

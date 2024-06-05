@@ -7,16 +7,16 @@ definePageMeta({
   layout: "dark",
 })
 
-
-useSeoMeta({
-  title: "Events | Atlas Beach Fest",
-})
-
 const _event = useEvents()
 const _page = usePage()
 
 const pagedata = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "events")
 const eventData = await _event.getList(NIGHT_CLUB_OUTLET_ID)
+
+useSeoMeta({
+  title: pagedata.meta_title,
+  description: pagedata.meta_description,
+})
 </script>
 
 <template>

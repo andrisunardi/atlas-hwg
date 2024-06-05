@@ -23,7 +23,6 @@ const route = useRoute()
 
 const selectedData = ref(null)
 const animationData = ref(vector)
-const outlet_id = useCookie<number>("outlet_id").value
 
 const [target, anim, targetIsVisble] = useScrollAnim()
 
@@ -66,7 +65,7 @@ const clickCard = (data: any) => {
   // meta
   dataLayer({
     event: "PageView_Offers_477594907087579",
-    meta_event: "PageView_Offer",
+    meta_event: "Pageview_Offer",
   })
   // tiktok
   dataLayer({
