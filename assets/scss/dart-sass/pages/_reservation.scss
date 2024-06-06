@@ -184,7 +184,7 @@
       background-color: var(--bd-wrapper);
       padding: 1.25rem;
 
-      margin-bottom: 2rem;
+      margin-bottom: 5rem;
 
       @media (min-width: grid.$md) {
         margin-bottom: 9rem;
@@ -210,7 +210,7 @@
     background-color: var(--bd-wrapper);
     padding: 1rem;
     @media (max-width: grid.$md) {
-      margin-bottom: 5rem;
+      margin-bottom: 2rem;
     }
     h6 {
       text-transform: uppercase;

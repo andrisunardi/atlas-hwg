@@ -25,7 +25,7 @@ const emit = defineEmits<{
           <div class="col-6">
             <AntiButton
               variant="outline-primary"
-              class-name="btn-block"
+              class-name="btn-block text-nowrap"
               @click="emit('finish')"
             >
               Finish my booking
