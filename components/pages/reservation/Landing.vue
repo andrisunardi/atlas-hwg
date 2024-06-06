@@ -116,6 +116,7 @@ onMounted(async () => {
   const dateTracker = useCookie<boolean>("dateTracker")
   dateTracker.value = false
 })
+
 // ==================== DEFINE LIFESYCLE ====================
 </script>
 
@@ -155,6 +156,8 @@ onMounted(async () => {
                 :formData="formData"
                 :submitForm="submitForm"
                 :nationalityList="store.nationality"
+                :dateActive="store.dateActive"
+                :sectionActive="store.sectionActive"
               />
             </div>
             <div class="col-lg-4 position-relative">
