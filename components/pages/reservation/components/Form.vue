@@ -8,12 +8,15 @@ import Datepicker from "@vuepic/vue-datepicker"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { dataLayer } from "@/utils/Utils"
 
-const { validate, formData, submitForm } = defineProps<{
-  validate?: any
-  formData?: any
-  submitForm?: any
-  nationalityList?: any
-}>()
+const { validate, formData, submitForm, dateActive, sectionActive } =
+  defineProps<{
+    validate?: any
+    formData?: any
+    submitForm?: any
+    nationalityList?: any
+    dateActive?: any
+    sectionActive?: any
+  }>()
 
 const handleFieldDataLayer = (name: string, type: string) => {
   dataLayer({
@@ -36,6 +39,31 @@ const handleFieldDataLayer = (name: string, type: string) => {
 }
 
 const [target, anim] = useScrollAnim("fadeInUp")
+
+const isFormExist = () => {
+  if (
+    formData.name &&
+    formData.mobileNumber &&
+    formData.email &&
+    formData.nationality
+  )
+    return true
+  else false
+}
+
+watchEffect(() => {
+  if (dateActive && sectionActive && isFormExist()) {
+    setTimeout(() => {
+      const targetElement = document.getElementById("summary")
+
+      if (targetElement) {
+        const targetRect = targetElement.getBoundingClientRect()
+        const scrollTopPosition = window.scrollY + targetRect.top - 250
+        window.scrollTo({ top: scrollTopPosition, behavior: "smooth" })
+      }
+    }, 500)
+  }
+})
 </script>
 
 <template>
@@ -49,7 +77,11 @@ const [target, anim] = useScrollAnim("fadeInUp")
 
     <h5 :class="['text-uppercase', anim(9)]">Contact Details</h5>
 
-    <form :class="['form', anim(11)]" @submit.prevent="submitForm">
+    <form
+      :class="['form', anim(11)]"
+      @submit.prevent="submitForm"
+      id="form-reservation"
+    >
       <div class="form-row">
         <div class="col-12">
           <div
