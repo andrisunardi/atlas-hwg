@@ -36,12 +36,8 @@ const isFormExist = () => {
 }
 </script>
 <template>
-  <div
-    v-if="dateActive && sectionActive && isFormExist()"
-    class="sticky-checkout"
-    ref="target"
-  >
-    <div class="container-fluid">
+  <div v-if="dateActive && sectionActive" class="sticky-checkout" ref="target">
+    <div class="container-fluid px-0">
       <div class="row">
         <div class="offset-lg-8 col-lg-4">
           <div :class="['checkout-wrapper', anim(1)]">
@@ -71,6 +67,7 @@ const isFormExist = () => {
                 <AntiButton
                   variant="primary"
                   class-name="btn-block"
+                  :disabled="!isFormExist()"
                   @click="submitForm"
                 >
                   Check Out
