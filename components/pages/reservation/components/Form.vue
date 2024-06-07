@@ -40,16 +40,16 @@ const handleFieldDataLayer = (name: string, type: string) => {
 
 const [target, anim] = useScrollAnim("fadeInUp")
 
-const isFormExist = () => {
-  if (
-    formData.name &&
-    formData.mobileNumber &&
-    formData.email &&
-    formData.nationality
-  )
-    return true
-  else false
-}
+// const isFormExist = () => {
+//   if (
+//     formData.name &&
+//     formData.mobileNumber &&
+//     formData.email &&
+//     formData.nationality
+//   )
+//     return true
+//   else false
+// }
 </script>
 
 <template>
