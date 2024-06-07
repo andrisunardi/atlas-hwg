@@ -172,13 +172,28 @@ const menuList = computed(() => [
     }.svg`,
   },
 ])
+// ==================== DEFINE STATE ====================
 
+// ==================== DEFINE LIFECYCLE ====================
 onMounted(async () => {
   await store.getTableSection(outlet_id)
   if (route.query.section === "selected") openSection()
 })
 
-// ==================== DEFINE STATE ====================
+watchEffect(() => {
+  if (menuList.value[0]?.active && menuList.value[1]?.active) {
+    setTimeout(() => {
+      const targetElement = document.getElementById("form-reservation")
+
+      if (targetElement) {
+        const targetRect = targetElement.getBoundingClientRect()
+        const scrollTopPosition = window.scrollY + targetRect.top - 250
+        window.scrollTo({ top: scrollTopPosition, behavior: "smooth" })
+      }
+    }, 500)
+  }
+})
+// ==================== DEFINE LIFECYCLE ====================
 </script>
 
 <template>

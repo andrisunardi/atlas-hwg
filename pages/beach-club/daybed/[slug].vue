@@ -21,6 +21,8 @@ const metaTag = {
 useSeoMeta({
   title: metaTag.title,
   description: metaTag.description,
+  ogTitle: metaTag.title,
+  ogDescription: metaTag.description,
   ogImage: metaTag.image,
   twitterTitle: metaTag.title,
   twitterDescription: metaTag.description,
