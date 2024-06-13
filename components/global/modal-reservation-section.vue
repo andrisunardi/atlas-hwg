@@ -19,6 +19,13 @@ const emit = defineEmits<{
   (e: "confirm"): void
 }>()
 
+const colorList = [
+  { color: "hold", text: "On Hold" },
+  { color: "danger", text: "Sold Out" },
+  { color: "secondary", text: "Walk-In Only" },
+  { color: "selected", text: "Selected" },
+]
+
 const router = useRouter()
 const route = useRoute()
 const fromOuterPage = route.query.section
@@ -286,6 +293,12 @@ watch(
             Pick your spot and entry time for when you’ll enjoy the view and
             party.
           </p>
+        </div>
+        <div class="color-list">
+          <div v-for="(item, i) in colorList" class="color-item" :key="i">
+            <div :class="['color-sample', item.color]" />
+            <p class="mb-0">{{ item.text }}</p>
+          </div>
         </div>
       </div>
 
