@@ -416,6 +416,14 @@
       i {
         font-size: 1.5rem;
       }
+      &.alt {
+        i {
+          color: white;
+          @media (min-width: grid.$md) {
+            color: black;
+          }
+        }
+      }
     }
 
     .modal-title {
@@ -1196,11 +1204,11 @@
 }
 
 .card-section {
+  .card-header {
+    padding: 0;
+  }
   .card-body {
-    padding: 0.5rem;
-    @media (min-width: grid.$md) {
-      padding: 1rem;
-    }
+    padding: 1rem;
     .card-title {
       color: var(--dark);
       text-transform: uppercase;
@@ -1218,14 +1226,13 @@
       list-style: none;
       .type-item {
         z-index: 1000;
-        color: var(--white);
-        padding: 0.5rem 1rem;
+        color: var(--dark);
+        padding: 0.25rem 0.5rem;
         margin-bottom: 0.35rem;
         transition: var(--transition-base);
-        @media (min-width: grid.$md) {
-          display: flex;
-          justify-content: space-between;
-        }
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid black;
         cursor: pointer;
         &:hover {
           filter: brightness(95%);
@@ -1240,10 +1247,17 @@
           background-color: var(--orange);
         }
         &.disabled {
-          background-color: #acaaaa !important;
+          border-color: transparent !important;
+          background-color: var(--gray-100) !important;
+          color: var(--white);
           cursor: default;
           &:hover {
             filter: unset;
+          }
+          .type-col-right {
+            .price {
+              color: var(--white) !important;
+            }
           }
         }
         .type-col-left {
