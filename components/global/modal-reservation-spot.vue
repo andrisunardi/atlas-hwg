@@ -22,22 +22,10 @@ const { data } = defineProps({
 })
 
 const colorList = [
-  {
-    color: "hold",
-    text: "On Hold",
-  },
-  {
-    color: "danger",
-    text: "Sold Out",
-  },
-  {
-    color: "secondary",
-    text: "Walk-In Only",
-  },
-  {
-    color: "selected",
-    text: "Selected",
-  },
+  { color: "hold", text: "On Hold" },
+  { color: "danger", text: "Sold Out" },
+  { color: "secondary", text: "Walk-In Only" },
+  { color: "selected", text: "Selected" },
 ]
 
 const selectedTable = ref({})

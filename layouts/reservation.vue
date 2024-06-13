@@ -77,6 +77,7 @@ onMounted(() => {
 
   // update price
   store.updatePrice()
+  store.resetFullscreen()
 })
 </script>
 

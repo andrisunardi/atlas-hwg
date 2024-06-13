@@ -176,13 +176,13 @@ onMounted(() => {
     checkDirection()
   })
 
-  setTimeout(() => {
-    const getWrapper = document.querySelectorAll(".landing-page")
-    getWrapper.forEach((wrapper) => {
-      wrapper?.classList.remove("in-transition")
-    })
-    handleVideoHover(`landing-video-0`)
-  }, 3500)
+  // setTimeout(() => {
+  //   const getWrapper = document.querySelectorAll(".landing-page")
+  //   getWrapper.forEach((wrapper) => {
+  //     wrapper?.classList.remove("in-transition")
+  //   })
+  //   handleVideoHover(`landing-video-0`)
+  // }, 3500)
 })
 </script>
 
@@ -268,11 +268,10 @@ onMounted(() => {
       @swiper="onSwiper"
       :direction="'vertical'"
       :speed="1000"
-      :slidesPerView="1.25"
+      :slidesPerView="2"
       :spaceBetween="0"
       :mousewheel="true"
       :modules="[Mousewheel]"
-      :onSlideChangeTransitionEnd="onSlideChange"
       :allowTouchMove="false"
       class="landing-page in-transition d-lg-none"
     >
@@ -294,7 +293,7 @@ onMounted(() => {
             :style="{ backgroundImage: `url(${item.background})` }"
             :class="['cover-landing', currentSlide === i ? 'hide' : '']"
           />
-          <AntiButton
+          <!-- <AntiButton
             variant=""
             :class="[
               'btn-hint fadeInUp d18',
@@ -307,7 +306,7 @@ onMounted(() => {
               <span class="chevron-1" />
               <span class="chevron-2" />
             </div>
-          </AntiButton>
+          </AntiButton> -->
           <div class="row-top">
             <img
               :src="item.logo"

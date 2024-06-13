@@ -29,7 +29,6 @@ const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
 const store = useReservation()
 
 const isLoading = ref(false)
-// const openFilter = ref(false)
 const selectSection = ref<SectionList>({
   value:
     store?.selectedSection?.table_section?.id || store.tableSection[0].value,
@@ -97,6 +96,7 @@ const { open: openTime, close } = useModal({
     return {
       data: getTableData.value,
       onConfirm() {
+        store.fullscreenMode()
         router.push({ query: {} })
         emit("confirm")
         store.clickSection(getTableData.value?.category)
@@ -309,14 +309,16 @@ watch(
               ]"
               @click="
                 () => {
-                  router.push({
-                    query: {
-                      ck: `popup-choose-${item.text
-                        .replace(' ', '-')
-                        .toLowerCase()}`,
-                    },
-                  })
-                  selectSection = item
+                  if (!isLoading) {
+                    router.push({
+                      query: {
+                        ck: `popup-choose-${item.text
+                          .replace(' ', '-')
+                          .toLowerCase()}`,
+                      },
+                    })
+                    selectSection = item
+                  }
                 }
               "
             >
@@ -324,16 +326,19 @@ watch(
             </div>
           </swiper-slide>
         </swiper>
-        <div v-if="store.getLayout.listTab.length > 0 && !isLoading">
-          <div class="position-relative">
-            <ReservationMapView
-              :layout="currentLayout"
-              @choose-table="chooseTable"
-            />
-          </div>
-        </div>
+
+        <ReservationMapView
+          :layout="currentLayout"
+          :isLoading="isLoading"
+          @choose-table="chooseTable"
+          @reset-map="
+            () => {
+              selectSection = store.getLayout.listTab[0]
+            }
+          "
+        />
       </div>
-      <div
+      <!-- <div
         v-if="store.getLayout.listTab.length <= 0 || isLoading"
         class="container position-relative h-75"
       >
@@ -344,7 +349,7 @@ watch(
             alt="logo"
           />
         </div>
-      </div>
+      </div> -->
     </div>
   </VueFinalModal>
 </template>
