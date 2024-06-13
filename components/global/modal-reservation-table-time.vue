@@ -157,7 +157,7 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                   class="text-dark"
                   @click="handleShowMore"
                 >
-                  View More
+                  {{ showMore ? "View Less" : "View More" }}
                   <i :class="`air ai-angle-${showMore ? 'up' : 'down'}`" />
                 </AntiButton>
               </div>

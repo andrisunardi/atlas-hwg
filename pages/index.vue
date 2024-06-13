@@ -9,7 +9,7 @@ definePageMeta({
 })
 
 const swiperRef = ref()
-const currentSlide = ref(0)
+const currentSlide = ref(1)
 
 const data = [
   {
@@ -148,13 +148,14 @@ const onSlideChange = (slide: any) => {
   handleVideoHover(`landing-video-${slide.realIndex}`)
 }
 
-const arrowClick = (id: any) => {
-  if (id <= 0) swiperRef.value.slideTo(1)
-  else swiperRef.value.slideTo(0)
-}
+// const arrowClick = (id: any) => {
+//   if (id <= 0) swiperRef.value.slideTo(1)
+//   else swiperRef.value.slideTo(0)
+// }
 
 let touchstartY = 0
 let touchendY = 0
+let videoChangeLoop
 
 function checkDirection() {
   if (touchendY < touchstartY) swiperRef.value.slideTo(1)
@@ -176,14 +177,26 @@ onMounted(() => {
     checkDirection()
   })
 
-  // setTimeout(() => {
-  //   const getWrapper = document.querySelectorAll(".landing-page")
-  //   getWrapper.forEach((wrapper) => {
-  //     wrapper?.classList.remove("in-transition")
-  //   })
-  //   handleVideoHover(`landing-video-0`)
-  // }, 3500)
+  setTimeout(() => {
+    const getWrapper = document.querySelectorAll(".landing-page")
+    getWrapper.forEach((wrapper) => {
+      wrapper?.classList.remove("in-transition")
+    })
+  }, 5000)
+
+  videoChangeLoop = setInterval(() => {
+    console.log("suk")
+    if (currentSlide.value === 0) {
+      currentSlide.value = 1
+      handleVideoHover(`landing-video-${1}`)
+    } else {
+      currentSlide.value = 0
+      handleVideoHover(`landing-video-${0}`)
+    }
+  }, 5000)
 })
+
+onBeforeUnmount(() => clearInterval(videoChangeLoop))
 </script>
 
 <template>
@@ -266,6 +279,7 @@ onMounted(() => {
     </div>
     <swiper
       @swiper="onSwiper"
+      @slideChange="onSlideChange"
       :direction="'vertical'"
       :speed="1000"
       :slidesPerView="2"
@@ -310,7 +324,7 @@ onMounted(() => {
           <div class="row-top">
             <img
               :src="item.logo"
-              class="img-fluid navbar-img fadeInUp d5"
+              class="img-fluid navbar-img fadeInUp d5 mb-3"
               alt="Navbar"
             />
           </div>
