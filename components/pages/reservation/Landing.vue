@@ -130,7 +130,7 @@ onMounted(async () => {
             <h1 :class="['reservation-title mb-0', anim(1)]">
               PLAN YOUR VISIT
             </h1>
-            <p :class="anim(2)">
+            <p :class="anim(2)" class="mb-0">
               You are one step away from partying at Atlas
               {{
                 outlet_id === BEACH_CLUB_OUTLET_ID ? "Beach Club" : "Super Club"

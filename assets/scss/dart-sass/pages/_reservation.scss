@@ -12,14 +12,21 @@
   }
 }
 
-.atlas-loading {
+.atlas-loading-wrapper {
   z-index: 100;
   position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  .img-loading {
-    animation: rotateImg 2s ease-in-out infinite;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(#000000, 0.5);
+  .atlas-loading {
+    .img-loading {
+      animation: rotateImg 2s ease-in-out infinite;
+    }
   }
 }
 
@@ -169,7 +176,7 @@
     }
   }
   .form-wrapper {
-    margin-top: 1.5rem;
+    margin-top: 1rem;
     @media (min-width: grid.$md) {
       margin-top: 3rem;
     }
@@ -409,6 +416,14 @@
       i {
         font-size: 1.5rem;
       }
+      &.alt {
+        i {
+          color: white;
+          @media (min-width: grid.$md) {
+            color: black;
+          }
+        }
+      }
     }
 
     .modal-title {
@@ -482,28 +497,35 @@
         padding: 0.5rem;
         overflow: auto;
         position: relative;
-        min-height: 500px;
+        min-height: 275px;
+        @media (min-width: grid.$md) {
+          min-height: 500px;
+        }
         table {
-          min-width: 740px;
+          // min-width: 740px;
           width: 100%;
           thead {
             th {
-              width: 14.3%;
               text-align: center;
               font-weight: normal;
-              font-size: 14px;
+              font-size: 11px;
+              width: 14.29%;
+              @media (min-width: grid.$md) {
+                font-size: 14px;
+              }
             }
           }
           tbody {
             td {
-              height: 90px;
-              padding: 0.25rem;
+              padding: 0.05rem;
+              @media (min-width: grid.$md) {
+                padding: 0.25rem;
+              }
               .date-wrapper {
                 position: relative;
                 border: 1.5px solid var(--gray-100);
                 background-color: var(--white);
                 border-color: var(--gray-100);
-                padding: 0.5rem;
                 width: 100%;
                 height: 100%;
                 display: flex;
@@ -511,6 +533,12 @@
                 justify-content: space-between;
                 transition: var(--transition-base);
                 cursor: pointer;
+                padding: 0.15rem;
+                height: 46px;
+                @media (min-width: grid.$md) {
+                  height: 90px;
+                  padding: 0.5rem;
+                }
                 &:hover {
                   filter: brightness(95%);
                   border-color: var(--primary);
@@ -518,11 +546,20 @@
                 .date-number {
                   display: flex;
                   justify-content: flex-end;
+                  font-size: 10px;
+                  @media (min-width: grid.$md) {
+                    font-size: 14px;
+                  }
                 }
                 .date-text {
                   text-transform: uppercase;
                   font-weight: 700;
-                  line-height: 18px;
+                  font-size: 9px;
+                  line-height: 10px;
+                  @media (min-width: grid.$md) {
+                    font-size: 1rem;
+                    line-height: 18px;
+                  }
                 }
                 &.unavailable {
                   background-color: var(--gray-100);
@@ -604,6 +641,10 @@
         cursor: pointer;
         white-space: nowrap;
         display: inline-block;
+        font-size: 0.75rem;
+        @media (min-width: grid.$md) {
+          font-size: 1rem;
+        }
         &:hover {
           filter: brightness(95%);
         }
@@ -1167,11 +1208,12 @@
 }
 
 .card-section {
+  .card-header {
+    padding: 0;
+    filter: brightness(75%);
+  }
   .card-body {
-    padding: 0.5rem;
-    @media (min-width: grid.$md) {
-      padding: 1rem;
-    }
+    padding: 1rem;
     .card-title {
       color: var(--dark);
       text-transform: uppercase;
@@ -1189,14 +1231,13 @@
       list-style: none;
       .type-item {
         z-index: 1000;
-        color: var(--white);
-        padding: 0.5rem 1rem;
+        color: var(--dark);
+        padding: 0.25rem 0.5rem;
         margin-bottom: 0.35rem;
         transition: var(--transition-base);
-        @media (min-width: grid.$md) {
-          display: flex;
-          justify-content: space-between;
-        }
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid black;
         cursor: pointer;
         &:hover {
           filter: brightness(95%);
@@ -1211,10 +1252,17 @@
           background-color: var(--orange);
         }
         &.disabled {
-          background-color: #acaaaa !important;
+          border-color: transparent !important;
+          background-color: var(--gray-100) !important;
+          color: var(--white);
           cursor: default;
           &:hover {
             filter: unset;
+          }
+          .type-col-right {
+            .price {
+              color: var(--white) !important;
+            }
           }
         }
         .type-col-left {

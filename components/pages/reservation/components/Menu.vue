@@ -145,32 +145,32 @@ const menuList = computed(() => [
       outlet_id === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
     }.svg`,
   },
-  {
-    title: store.selectedPackage.id ? store.selectedPackage.name : "Package",
-    desc: store.selectedPackage.id
-      ? "PACKAGE"
-      : "Pick the most suitable package for you",
-    func: () => {
-      openPackage()
-      // meta
-      dataLayer({
-        event: "click_package_477594907087579",
-        meta_event: "click_package",
-      })
-      // tiktok
-      dataLayer({
-        event: "click_package_7246300868616716289",
-        tiktok_trigger_event: "click_package",
-      })
-    },
-    selected: store.selectedPackage.id,
-    isSectionSelected: true,
-    active: store.packageActive,
-    buttonText: "COMING SOON",
-    icon: `/img/reservation/icon/bottle${
-      outlet_id === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
-    }.svg`,
-  },
+  // {
+  //   title: store.selectedPackage.id ? store.selectedPackage.name : "Package",
+  //   desc: store.selectedPackage.id
+  //     ? "PACKAGE"
+  //     : "Pick the most suitable package for you",
+  //   func: () => {
+  //     openPackage()
+  //     // meta
+  //     dataLayer({
+  //       event: "click_package_477594907087579",
+  //       meta_event: "click_package",
+  //     })
+  //     // tiktok
+  //     dataLayer({
+  //       event: "click_package_7246300868616716289",
+  //       tiktok_trigger_event: "click_package",
+  //     })
+  //   },
+  //   selected: store.selectedPackage.id,
+  //   isSectionSelected: true,
+  //   active: store.packageActive,
+  //   buttonText: "COMING SOON",
+  //   icon: `/img/reservation/icon/bottle${
+  //     outlet_id === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
+  //   }.svg`,
+  // },
 ])
 // ==================== DEFINE STATE ====================
 
