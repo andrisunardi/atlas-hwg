@@ -8,10 +8,6 @@ import {
   aboutDescriptionData,
 } from "@/data/super-club/about"
 
-definePageMeta({
-  layout: "dark",
-})
-
 const _page = usePage()
 const pagedata = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "about")
 
@@ -24,10 +20,7 @@ useSeoMeta({
 <template>
   <div>
     <PagesAboutBanner v-if="pagedata" :data="aboutBannerData(pagedata)" />
-    <PagesAboutDescription
-      :data="aboutDescriptionData()"
-      :outlet_id="NIGHT_CLUB_OUTLET_ID"
-    />
+    <PagesAboutDescription :data="aboutDescriptionData()" />
     <PagesAboutEntertainmentDestination :data="aboutEntertainmentData()" />
     <PagesAboutGallery :data="aboutGalleryData()" />
     <!-- <PagesAboutExperienceView :data="aboutExperienceData()" /> -->

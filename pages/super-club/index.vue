@@ -16,10 +16,6 @@ import {
   homeOffersData,
 } from "@/data/super-club"
 
-definePageMeta({
-  layout: "dark",
-})
-
 const _page = usePage()
 const _home = useHome()
 const _event = useEvents()

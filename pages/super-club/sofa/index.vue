@@ -4,10 +4,6 @@ import {
   experienceListData,
 } from "@/data/super-club/experience"
 
-definePageMeta({
-  layout: "dark",
-})
-
 const _section = useSection()
 const _page = usePage()
 const pagedata = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "experience")

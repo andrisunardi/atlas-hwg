@@ -14,6 +14,9 @@ const store = useReservation()
 const _event = useEvents()
 const router = useRouter()
 
+const page = usePage()
+const outlet_id = page.getOutletId
+
 const emit = defineEmits<{
   (e: "confirm"): void
   (e: "select"): void
@@ -38,7 +41,6 @@ const { open, close } = useModal({
 })
 
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
-const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
 
 const dataTemp = ref({})
 const daysListSchedule = ref<any>([])

@@ -21,10 +21,7 @@ useSeoMeta({
 <template>
   <div>
     <PagesAboutBanner v-if="pagedata" :data="aboutBannerData(pagedata)" />
-    <PagesAboutDescription
-      :data="aboutDescriptionData()"
-      :outlet_id="BEACH_CLUB_OUTLET_ID"
-    />
+    <PagesAboutDescription :data="aboutDescriptionData()" />
     <PagesAboutEntertainmentDestination :data="aboutEntertainmentData()" />
     <PagesAboutGallery :data="aboutGalleryData()" />
     <!-- <PagesAboutExperienceView :data="aboutExperienceData()" /> -->

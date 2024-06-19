@@ -21,9 +21,8 @@ const {
 
 const [target, anim] = useScrollAnim("fadeInUp")
 
-const router = useRouter()
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
-const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
+const page = usePage()
+const outlet_id = page.getOutletId
 </script>
 
 <template>

@@ -1,7 +1,31 @@
 export const usePage = defineStore("page", {
   state: () => ({
+    outlet_id: <number>BEACH_CLUB_OUTLET_ID,
     page: {},
   }),
+  getters: {
+    isBeachClub: () => {
+      const router = useRoute()
+      const isBeachClub = router.fullPath.includes("beach-club")
+
+      return isBeachClub
+    },
+    isSuperClub: () => {
+      const router = useRoute()
+      const isSuperClub = router.fullPath.includes("super-club")
+
+      return isSuperClub
+    },
+    getOutletId: () => {
+      const router = useRoute()
+      const isSuperClub = router.fullPath.includes("super-club")
+      const outlet_id = isSuperClub
+        ? NIGHT_CLUB_OUTLET_ID
+        : BEACH_CLUB_OUTLET_ID
+
+      return outlet_id
+    },
+  },
   actions: {
     async getPage(outlet_id: number, slug: string) {
       const api = useApi()

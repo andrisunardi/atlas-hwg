@@ -11,6 +11,7 @@ const props = defineProps<{
   liveMap?: boolean
 }>()
 
+const page = usePage()
 const store = useReservation()
 const emit = defineEmits(["chooseTable", "resetMap"])
 
@@ -27,7 +28,7 @@ function setupPanzoom() {
       startX: 0,
       maxScale: 4,
       // minScale: 0.75 /* 1 -> disable zoomout */,
-      minScale: isSuperClub() ? 0.5 : 0.75 /* 1 -> disable zoomout */,
+      minScale: page.isSuperClub ? 0.5 : 0.75 /* 1 -> disable zoomout */,
       panOnlyWhenZoomed: true,
       pinchAndPan: true,
       overflow: "scroll",

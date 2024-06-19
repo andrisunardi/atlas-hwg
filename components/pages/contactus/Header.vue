@@ -6,16 +6,15 @@ import { useVuelidate } from "@vuelidate/core"
 import { required, email, maxLength } from "@vuelidate/validators"
 import { countWords, dataLayer } from "@/utils/Utils"
 
-const { data, outlet_id } = defineProps({
+const { data } = defineProps({
   data: {
     type: Object,
     required: true,
   },
-  outlet_id: {
-    type: Number,
-    required: true,
-  },
 })
+
+const page = usePage()
+const outlet_id = page.getOutletId
 
 const _contact = useContact()
 

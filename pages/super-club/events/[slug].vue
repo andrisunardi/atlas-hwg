@@ -1,8 +1,4 @@
 <script setup lang="ts">
-definePageMeta({
-  layout: "dark-alt",
-})
-
 const route = useRoute()
 const _controller = useEvents()
 

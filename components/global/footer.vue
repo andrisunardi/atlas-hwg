@@ -13,16 +13,12 @@ import {
 } from "@/data/navbar-list"
 import { dataLayer } from "@/utils/Utils"
 
-const { outlet_id } = defineProps({
-  outlet_id: {
-    type: Number,
-    required: true,
-  },
-})
-
+const page = usePage()
 const _contact = useContact()
 const router = useRouter()
 const submitting = ref(false)
+
+const outlet_id = page.getOutletId
 
 const validationSchema = toTypedSchema(
   yup.object({

@@ -45,17 +45,11 @@ export const useReservation = defineStore("reservation", {
       state?.selectedSection?.id ? "active table" : "",
     packageActive: (state) => (state?.selectedPackage?.id ? "active" : ""),
     getLayout: (state) => {
-      const outlet_id = useCookie<number>("outlet_id")
+      const router = useRoute()
+      const isSuperClub = router.fullPath.includes("super-club")
 
-      const layout =
-        outlet_id.value === NIGHT_CLUB_OUTLET_ID
-          ? SUPER_CLUB_LAYOUT
-          : BEACH_CLUB_LAYOUT
-
-      const tableLayout =
-        outlet_id.value === NIGHT_CLUB_OUTLET_ID
-          ? SUPER_CLUB_TABLE
-          : BEACH_CLUB_TABLE
+      const layout = isSuperClub ? SUPER_CLUB_LAYOUT : BEACH_CLUB_LAYOUT
+      const tableLayout = isSuperClub ? SUPER_CLUB_TABLE : BEACH_CLUB_TABLE
 
       return {
         layout,
