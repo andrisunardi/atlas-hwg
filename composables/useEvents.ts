@@ -90,11 +90,11 @@ export const useEvents = defineStore("events", {
         api.handleError(error)
       }
     },
-    async getEventDetail(id: number) {
+    async getEventDetail(slug: string) {
       const api = useApi()
       try {
         const { data } = await api.get({
-          url: `/api/v1/event/${id}`,
+          url: `/api/v1/event/${slug}`,
         })
 
         const event: Event = Event.fromJson(data)

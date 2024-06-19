@@ -51,7 +51,7 @@ onMounted(async () => {
 
 <template>
   <div>
-    <NuxtLayout :name="statusCode === 503 ? 'maintenance' : 'default'">
+    <NuxtLayout :name="statusCode === 503 ? 'maintenance' : '404'">
       <AntiCover
         :img="
           isSuperClub
@@ -63,7 +63,7 @@ onMounted(async () => {
         :title-line2="errData.title2"
         content-max-width="w-md-750px"
         label=""
-        :img-overlay="50"
+        :img-overlay="20"
         :text="errData.description"
       >
         <AntiButton

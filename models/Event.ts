@@ -85,10 +85,10 @@ export class Event {
   public static fromJson(json: any): Event {
     return new Event(
       json.id,
-      json.title,
+      json.name,
       json.description,
       json.image_url,
-      moment(json.event_date),
+      moment(json.date),
       json.open_gate,
       json.outlet?.id,
       json.outlet?.name,
@@ -101,7 +101,7 @@ export class Event {
       json.general_admission_url,
       json.inclusion_list,
       json.is_using_ticket,
-      json.terms_and_condition,
+      json.terms_and_conditions,
       json.apple_music,
       json.spotify,
       json.youtube,
