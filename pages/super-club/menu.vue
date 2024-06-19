@@ -7,8 +7,8 @@ const pagedata = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "menu")
 const menuData = await _menu.getMenu(NIGHT_CLUB_OUTLET_ID)
 
 useSeoMeta({
-  title: pagedata.meta_title,
-  description: pagedata.meta_description,
+  title: pagedata?.meta_title,
+  description: pagedata?.meta_description,
 })
 </script>
 

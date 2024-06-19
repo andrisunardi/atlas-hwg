@@ -9,8 +9,8 @@ const pagedata = await _page.getPage(
 )
 
 useSeoMeta({
-  title: pagedata.meta_title,
-  description: pagedata.meta_description,
+  title: pagedata?.meta_title,
+  description: pagedata?.meta_description,
 })
 </script>
 <template>

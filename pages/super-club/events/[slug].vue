@@ -8,21 +8,21 @@ const id = slug && slug.split("-")[slug.split("-").length - 1]
 const eventData: any = await _controller.getEventDetail(id)
 const metaTag = {
   title: `${
-    eventData.title || ""
+    eventData?.title || ""
   } At Atlas Beach Club Bali - Events | Atlas Beach Fest`,
-  image: eventData.img,
+  image: eventData?.img,
 }
 
 useSeoMeta({
-  title: metaTag.title,
-  ogImage: metaTag.image,
-  twitterTitle: metaTag.title,
-  twitterImage: metaTag.image,
+  title: metaTag?.title,
+  ogImage: metaTag?.image,
+  twitterTitle: metaTag?.title,
+  twitterImage: metaTag?.image,
 })
 </script>
 
 <template>
   <div>
-    <PagesWhatsonDetail :data="eventData" />
+    <PagesWhatsonDetail v-if="eventData" :data="eventData" />
   </div>
 </template>

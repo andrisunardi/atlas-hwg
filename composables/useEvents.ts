@@ -15,7 +15,7 @@ export const useEvents = defineStore("events", {
       const api = useApi()
       try {
         const { data } = await api.get({
-          url: "/api/v1/event/hot",
+          url: "/api/v1/event/promoted",
           params: { outlet_id },
         })
 
