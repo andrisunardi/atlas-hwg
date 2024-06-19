@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from "vue"
 import Panzoom, { PanzoomObject } from "@panzoom/panzoom"
 import { MapLayout } from "~~/models/MapLayout"
 import { TableMap } from "~~/models/TableMap"
-import { isSuperClub, snakeCase } from "~/utils/Utils"
+import { snakeCase } from "~/utils/Utils"
 
 const props = defineProps<{
   layout: MapLayout
@@ -21,6 +21,8 @@ const lockScreen = ref(false)
 
 const tables = computed(() => props.layout.maps)
 const areaMap = computed(() => props.layout.background)
+
+console.log("tables", tables)
 
 function setupPanzoom() {
   if (map.value) {
@@ -80,7 +82,7 @@ function rotateText(area: TableMap) {
 
 function setStrokeWidth(area: TableMap): number {
   if (area.tableId == 24492 || area.tableId == 24495)
-    return 5 /* for backstage tables */
+    return 5 /* for backstage */
   return 2
 }
 
@@ -191,7 +193,7 @@ onMounted(() => {
       :class="store.fullscreen ? 'controller-fullscreen' : ''"
     >
       <div></div>
-      <div class="map-ctrl">
+      <!-- <div class="map-ctrl">
         <button
           type="button"
           class="btn-map-ctrl"
@@ -199,7 +201,7 @@ onMounted(() => {
         >
           <i class="air ai-expand" />
         </button>
-      </div>
+      </div> -->
     </div>
   </div>
 </template>

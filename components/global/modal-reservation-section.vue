@@ -33,8 +33,6 @@ const fromOuterPage = route.query.section
 const page = usePage()
 const outlet_id = page.getOutletId
 
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
-
 const store = useReservation()
 
 const isLoading = ref(false)
@@ -105,7 +103,7 @@ const { open: openTime, close } = useModal({
     return {
       data: getTableData.value,
       onConfirm() {
-        store.fullscreenMode()
+        // store.fullscreenMode()
         router.push({ query: {} })
         emit("confirm")
         store.clickSection(getTableData.value?.category)
@@ -124,10 +122,9 @@ const { open: openTime, close } = useModal({
   }),
 })
 
+const getLayout = store.getLayout.tableLayout
 const currentLayout = computed(() =>
-  MapLayout.fromJson(
-    store.getLayout.tableLayout.find((x) => x.id === selectSection.value.value)
-  )
+  MapLayout.fromJson(getLayout.find((x) => x.id === selectSection.value.value))
 )
 
 const getDate = store?.selectedDate?.date
@@ -273,6 +270,10 @@ watch(
     }
   }
 )
+
+watchEffect(() => {
+  console.log("currentLayout.maps[0]", currentLayout.value.maps[0])
+})
 </script>
 
 <template>
