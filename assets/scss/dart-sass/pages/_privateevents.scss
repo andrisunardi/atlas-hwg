@@ -123,7 +123,7 @@
   overflow: hidden;
   @media (min-width: grid.$lg) {
     min-height: 800px;
-    height: 100vh;
+    height: 100dvh;
   }
   .cover-bg {
     position: absolute;
