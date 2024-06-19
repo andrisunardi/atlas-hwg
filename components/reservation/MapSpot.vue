@@ -15,6 +15,7 @@ const props = defineProps<{
   }
 }>()
 
+const page = usePage()
 const emit = defineEmits(["chooseTable"])
 
 const map = ref<HTMLDivElement | null>(null)
@@ -40,7 +41,7 @@ function setupPanzoom() {
       startX: 0,
       maxScale: 4,
       // minScale: 0.75 /* 1 -> disable zoomout */,
-      minScale: isSuperClub() ? 0.5 : 0.75 /* 1 -> disable zoomout */,
+      minScale: page.isSuperClub ? 0.5 : 0.75 /* 1 -> disable zoomout */,
       panOnlyWhenZoomed: true,
       pinchAndPan: true,
       overflow: "scroll",

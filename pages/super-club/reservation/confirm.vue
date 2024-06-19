@@ -1,6 +1,6 @@
 <script setup>
 definePageMeta({
-  layout: "dark-reservation",
+  layout: "reservation",
 })
 </script>
 

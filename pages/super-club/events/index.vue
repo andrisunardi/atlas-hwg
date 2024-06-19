@@ -3,10 +3,6 @@ import { NIGHT_CLUB_OUTLET_ID } from "~/utils/Constants"
 
 import { whatsonBannerData, whatsonEventData } from "@/data/super-club/whats-on"
 
-definePageMeta({
-  layout: "dark",
-})
-
 const _event = useEvents()
 const _page = usePage()
 

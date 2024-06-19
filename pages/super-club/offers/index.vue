@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { offersBannerData, offersPromoData } from "@/data/super-club/offers"
 
-definePageMeta({
-  layout: "dark",
-})
-
 const _offer = useOffers()
 const _page = usePage()
 

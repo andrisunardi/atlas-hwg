@@ -7,10 +7,6 @@ import {
   privateEventsContactData,
 } from "@/data/super-club/private-events"
 
-definePageMeta({
-  layout: "dark",
-})
-
 const store = usePrivateBookings()
 const _page = usePage()
 const pagedata = await _page.getPage(

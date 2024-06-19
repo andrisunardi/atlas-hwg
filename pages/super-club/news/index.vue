@@ -2,10 +2,6 @@
 import { NIGHT_CLUB_OUTLET_ID } from "~/utils/Constants"
 import { newsBannerData, newsListData } from "@/data/super-club/news"
 
-definePageMeta({
-  layout: "dark",
-})
-
 const listTab = [
   { name: "All", target: 0 },
   { name: "Press Release", target: 124 },

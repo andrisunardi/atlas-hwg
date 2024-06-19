@@ -1,8 +1,4 @@
 <script setup lang="ts">
-definePageMeta({
-  layout: "dark-alt",
-})
-
 const router = useRoute()
 const newsStore = useNews()
 const slug = router.params.slug.toString()

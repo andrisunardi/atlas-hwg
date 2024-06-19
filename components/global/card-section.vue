@@ -7,7 +7,6 @@ const { data } = defineProps<{
 
 const router = useRouter()
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
-const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
 </script>
 
 <template>
@@ -21,7 +20,7 @@ const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
     <div class="people-info">
       <img
         :src="`/img/common/img_icon-people${
-          outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+          isSuperClub === true ? '-super' : ''
         }.svg`"
         class="img-fluid"
         alt="people"
@@ -32,7 +31,7 @@ const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
       <li v-for="(item, i) in data?.benefits" class="inclusion-item" :key="i">
         <img
           :src="`/img/common/img_icon-check${
-            outlet_id === NIGHT_CLUB_OUTLET_ID ? '-2' : ''
+            isSuperClub === true ? '-2' : ''
           }.svg`"
           class="img-fluid"
           alt="check"

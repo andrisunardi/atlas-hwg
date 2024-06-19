@@ -74,7 +74,7 @@ p,
 }
 
 .fullscreen {
-  min-height: calc(100vh - 126px);
+  min-height: calc(100dvh - 126px);
 }
 
 .bd-landing {
@@ -170,7 +170,7 @@ p,
   z-index: 1000 !important;
   .modal-atlas-wrapper {
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     background-color: var(--modal-bg);
     .modal-body-wrapper {
       z-index: 100;
@@ -194,7 +194,7 @@ p,
         justify-content: center;
 
         @media (min-width: grid.$md) {
-          height: 100vh;
+          height: 100dvh;
           padding-top: 5rem;
         }
       }
@@ -685,7 +685,7 @@ p,
     }
     &.mobile {
       .cover-landing {
-        // min-height: 100vh;
+        // min-height: 100dvh;
         background-attachment: fixed;
         background-position: center;
         background-repeat: no-repeat;

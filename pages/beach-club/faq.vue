@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { FaqContactUsData } from "@/data/beach-club/faq"
 
-definePageMeta({
-  layout: "default-alt",
-})
-
 const _faq = useFaq()
 const _page = usePage()
 const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "faq")

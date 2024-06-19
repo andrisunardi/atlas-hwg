@@ -5,10 +5,6 @@ import {
   partnershipContactData,
 } from "@/data/super-club/partnership"
 
-definePageMeta({
-  layout: "dark",
-})
-
 const _page = usePage()
 
 const pagedata = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "partnership")
