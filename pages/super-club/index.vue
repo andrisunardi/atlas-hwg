@@ -33,8 +33,8 @@ const offerData: any = await _offer.getFeatured(NIGHT_CLUB_OUTLET_ID)
 const menuData: any = await _menu.getMenuFeatured(NIGHT_CLUB_OUTLET_ID)
 
 useSeoMeta({
-  title: pagedata.meta_title,
-  description: pagedata.meta_description,
+  title: pagedata?.meta_title,
+  description: pagedata?.meta_description,
 })
 
 // ==================== DEFINE MODAL ====================
@@ -71,12 +71,22 @@ watchEffect(() => {
       id-scroll="event"
       :data="homeBannerData(pagedata)"
     />
-    <PagesHomeUpcomingEvents :data="homeEventsData(eventData)" />
-    <PagesHomeSpecialOffers :data="homeOffersData(offerData)" />
-    <PagesHomeRsvp :data="homeRsvpData(sectionData)" theme="dark" />
+    <PagesHomeUpcomingEvents
+      v-if="eventData"
+      :data="homeEventsData(eventData)"
+    />
+    <PagesHomeSpecialOffers
+      v-if="offerData"
+      :data="homeOffersData(offerData)"
+    />
+    <PagesHomeRsvp
+      v-if="sectionData"
+      :data="homeRsvpData(sectionData)"
+      theme="dark"
+    />
     <!-- <PagesAboutMap :data="homeMapData()" /> -->
-    <PagesHomeMenu :data="homeMenuData(menuData)" />
-    <PagesHomeAccess :data="homeAccessData(dayPassData)" />
+    <PagesHomeMenu v-if="menuData" :data="homeMenuData(menuData)" />
+    <PagesHomeAccess v-if="dayPassData" :data="homeAccessData(dayPassData)" />
     <!-- <PagesHomeGallery :data="homeGalleryData()" /> -->
   </div>
 </template>

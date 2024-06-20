@@ -26,8 +26,8 @@ const newsData = await newsStore.getAllNews(
 )
 
 useSeoMeta({
-  title: pagedata.meta_title,
-  description: pagedata.meta_description,
+  title: pagedata?.meta_title,
+  description: pagedata?.meta_description,
 })
 
 const handlePagination = (data: any) => {

@@ -15,9 +15,11 @@ export const useEvents = defineStore("events", {
       const api = useApi()
       try {
         const { data } = await api.get({
-          url: "/api/v1/event/hot",
+          url: "/api/v1/event/promoted",
           params: { outlet_id },
         })
+
+        console.log("data event", data)
 
         const events: Event[] = data.map((item: any) => Event.fromJson(item))
         const limitedEvents = events.slice(0, 4)
@@ -42,6 +44,7 @@ export const useEvents = defineStore("events", {
             credit: item.credit,
             className: "hover-anim cursor-pointer",
             is_reserved: item.is_reserved,
+            slug: item.slug,
           }
         })
 
@@ -82,6 +85,7 @@ export const useEvents = defineStore("events", {
             credit: item.credit,
             className: "hover-anim cursor-pointer",
             is_reserved: item.is_reserved,
+            slug: item.slug,
           }
         })
 
@@ -90,11 +94,11 @@ export const useEvents = defineStore("events", {
         api.handleError(error)
       }
     },
-    async getEventDetail(id: number) {
+    async getEventDetail(slug: string) {
       const api = useApi()
       try {
         const { data } = await api.get({
-          url: `/api/v1/event/${id}`,
+          url: `/api/v1/event/${slug}`,
         })
 
         const event: Event = Event.fromJson(data)

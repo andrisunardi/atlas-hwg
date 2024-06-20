@@ -62,77 +62,58 @@ export const useApi = defineStore("api", () => {
       return true
     }
 
-    if (error.response?.status == 422) {
-      const errors = error.response.data.data
-      const message: string[] = []
+    throw showError({
+      statusCode: error.response?.status,
+      statusMessage: error?.response?.data?.message,
+    })
 
-      Object.keys(errors).forEach((key) => {
-        if (errors[key] instanceof Array) {
-          message.push(errors[key][0])
-        }
-      })
+    // if (error.response?.status == 422) {
+    //   const errors = error?.response?.data
+    //   const message: string[] = []
 
-      // snackbar.error({
-      //   title: `${message.join("<br>")}`,
-      // });
-      alert(`${message.join("<br>")}`)
-      handled = true
-    } else if (error.response?.status == 503) {
-      // snackbar.error({
-      //   title: "Server under maintenance. Please try again later.",
-      // });
+    //   Object.keys(errors).forEach((key) => {
+    //     if (errors[key] instanceof Array) {
+    //       message.push(errors[key][0])
+    //     }
+    //   })
 
-      // alert("Server under maintenance. Please try again later.")
-      useNuxtApp().$toast["error"](
-        `<b>Server under maintenance. Please try again later.</b>`
-      )
-      handled = true
-    } else if (error.response?.status >= 500) {
-      // const message = "Server error. Please try again later."
-      // snackbar.error({
-      //   title: message,
-      // });
-      // alert(message)
-      useNuxtApp().$toast["error"](
-        `<b>Server error. Please try again later.</b>`
-      )
-      handled = true
-    } else if (error.response?.status == 401) {
-      // snackbar.error({
-      //   title: "Session Expired",
-      //   cancellable: false,
-      //   callback: () => {
-      //     auth.logout({
-      //       callback() {
-      //         navigateTo("/");
-      //       },
-      //     });
-      //   },
-      // });
-      handled = true
-    } else if (error.response?.status == 400) {
-      const code = error.response.data.data.code
-      if (code == "refresh_required") {
-        window.location.reload()
-        return true
-      } else {
-        // snackbar.error({
-        //   title: error.response.data.data.message,
-        // });
-        useNuxtApp().$toast["error"](
-          `<b>SOMETHING WENT WRONG.</b> \n${error.response.data.data.message}`
-        )
-        // alert(error.response.data.data.message)
+    //   alert(`${message.join("<br>")}`)
+    //   handled = true
+    // } else if (error?.response?.status === 503) {
+    //   throw showError({
+    //     statusCode: error.response?.status,
+    //     statusMessage: error?.response?.data?.message,
+    //   })
+    // } else if (error.response?.status >= 500) {
+    //   useNuxtApp().$toast["error"](
+    //     `<b>Server error. Please try again later.</b>`
+    //   )
+    //   handled = true
+    // } else if (error.response?.status == 401) {
+    //   handled = true
+    // } else if (error.response?.status == 400) {
+    //   const code = error?.response?.data.code
+    //   if (code == "refresh_required") {
+    //     window.location.reload()
+    //     return true
+    //   } else {
+    //     useNuxtApp().$toast["error"](
+    //       `<b>SOMETHING WENT WRONG.</b> \n${error?.response?.data?.message}`
+    //     )
 
-        handled = true
-      }
-    } else if (error.response?.status == 403) {
-      const code = error.response.data.data.message
-      useNuxtApp().$toast["error"](`<b>SOMETHING WENT WRONG.</b> \n${code}`)
-      // Handle other error
-    } else {
-      // Handle other error
-    }
+    //     handled = true
+    //   }
+    // } else if (error.response?.status == 403) {
+    //   const code = error?.response?.data?.message
+    //   useNuxtApp().$toast["error"](`<b>SOMETHING WENT WRONG.</b> \n${code}`)
+    //   // Handle other error
+    // } else {
+    //   throw createError({
+    //     statusCode: error?.response?.status,
+    //     statusMessage: error?.response?.data?.message,
+    //   })
+    //   // Handle other error
+    // }
 
     return handled
   }

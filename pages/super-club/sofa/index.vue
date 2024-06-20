@@ -10,8 +10,8 @@ const pagedata = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "experience")
 const sectionData = await _section.getSection(NIGHT_CLUB_OUTLET_ID)
 
 useSeoMeta({
-  title: pagedata.meta_title,
-  description: pagedata.meta_description,
+  title: pagedata?.meta_title,
+  description: pagedata?.meta_description,
 })
 </script>
 

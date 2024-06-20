@@ -34,7 +34,7 @@ const _controller = useEvents()
 
 const cardClick = (data: any) => {
   _controller.clickEvent(data)
-  router.push(`/${outletLink(route.path)}${eventLink(data.title, data.id)}`)
+  router.push(`/${outletLink(route.path)}/events/${data.slug}`)
   dataLayer({
     event: "click_upcoming_event",
     content_title: data.title,

@@ -33,8 +33,8 @@ const menuData: any = await _menu.getMenuFeatured(BEACH_CLUB_OUTLET_ID)
 
 // ======================== SEO ===========================
 useSeoMeta({
-  title: pagedata.meta_title,
-  description: pagedata.meta_description,
+  title: pagedata?.meta_title,
+  description: pagedata?.meta_description,
 })
 // ======================== SEO ===========================
 
@@ -67,12 +67,18 @@ watchEffect(() => {
       id-scroll="event"
       :data="homeBannerData(pagedata)"
     />
-    <PagesHomeUpcomingEvents :data="homeEventsData(eventData)" />
-    <PagesHomeSpecialOffers :data="homeOffersData(offerData)" />
-    <PagesHomeRsvp :data="homeRsvpData(sectionData)" />
+    <PagesHomeUpcomingEvents
+      v-if="eventData"
+      :data="homeEventsData(eventData)"
+    />
+    <PagesHomeSpecialOffers
+      v-if="offerData"
+      :data="homeOffersData(offerData)"
+    />
+    <PagesHomeRsvp v-if="sectionData" :data="homeRsvpData(sectionData)" />
     <!-- <PagesAboutMap :data="homeMapData()" /> -->
-    <PagesHomeMenu :data="homeMenuData(menuData)" />
-    <PagesHomeAccess :data="homeAccessData(dayPassData)" />
+    <PagesHomeMenu v-if="menuData" :data="homeMenuData(menuData)" />
+    <PagesHomeAccess v-if="dayPassData" :data="homeAccessData(dayPassData)" />
     <!-- <PagesHomeGallery :data="homeGalleryData()" /> -->
   </div>
 </template>
