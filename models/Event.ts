@@ -48,7 +48,8 @@ export class Event {
     public url: string,
     public is_reserved: boolean,
     public button_name: string,
-    public button_link: string
+    public button_link: string,
+    public slug: string
   ) {
     this.RESERVATION_TYPE = ReservationType
     this.RESERVATION_PAYMENT_TYPE = ReservationPaymentType
@@ -108,7 +109,8 @@ export class Event {
       json.url,
       json.is_reserved,
       json.button_name,
-      json.button_link
+      json.button_link,
+      json.slug
     )
   }
 }

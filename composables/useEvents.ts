@@ -19,6 +19,8 @@ export const useEvents = defineStore("events", {
           params: { outlet_id },
         })
 
+        console.log("data event", data)
+
         const events: Event[] = data.map((item: any) => Event.fromJson(item))
         const limitedEvents = events.slice(0, 4)
 
@@ -42,6 +44,7 @@ export const useEvents = defineStore("events", {
             credit: item.credit,
             className: "hover-anim cursor-pointer",
             is_reserved: item.is_reserved,
+            slug: item.slug,
           }
         })
 
@@ -82,6 +85,7 @@ export const useEvents = defineStore("events", {
             credit: item.credit,
             className: "hover-anim cursor-pointer",
             is_reserved: item.is_reserved,
+            slug: item.slug,
           }
         })
 

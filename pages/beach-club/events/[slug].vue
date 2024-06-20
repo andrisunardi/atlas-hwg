@@ -3,8 +3,8 @@ const route = useRoute()
 const _controller = useEvents()
 
 const slug: any = route?.params?.slug
-const id = slug && slug.split("-")[slug.split("-").length - 1]
-const eventData: any = await _controller.getEventDetail(id)
+// const id = slug && slug.split("-")[slug.split("-").length - 1]
+const eventData: any = await _controller.getEventDetail(slug)
 
 const metaTag = {
   title: `${eventData.title || ""} at Atlas Beach Club Bali`,
