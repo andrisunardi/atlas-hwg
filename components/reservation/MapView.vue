@@ -193,7 +193,7 @@ onMounted(() => {
       :class="store.fullscreen ? 'controller-fullscreen' : ''"
     >
       <div></div>
-      <!-- <div class="map-ctrl">
+      <div class="map-ctrl">
         <button
           type="button"
           class="btn-map-ctrl"
@@ -201,7 +201,7 @@ onMounted(() => {
         >
           <i class="air ai-expand" />
         </button>
-      </div> -->
+      </div>
     </div>
   </div>
 </template>
