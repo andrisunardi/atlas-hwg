@@ -14,6 +14,9 @@ const { navbarAlt } = defineProps({
   },
 })
 
+console.log("navbarAlt inside", navbarAlt)
+
+const page = usePage()
 const router = useRouter()
 const store = useGlobalStore()
 const mobileNav = ref(false)
@@ -23,8 +26,8 @@ const dropdownRef = ref(null)
 const navState = computed(() => {
   return store // Access the global state
 })
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
-const isBeachClub = router.currentRoute.value.path.includes("beach-club")
+const isSuperClub = computed(() => page.isSuperClub)
+const isBeachClub = computed(() => page.isBeachClub)
 
 const time = ref("")
 const marqueeText = ref(
@@ -147,7 +150,11 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
         <div class="col-1 col-xl-2 col-middle">
           <nuxt-link
             :to="
-              isSuperClub ? '/super-club' : isBeachClub ? '/beach-club' : '/'
+              isSuperClub === true
+                ? '/super-club'
+                : isBeachClub
+                ? '/beach-club'
+                : '/'
             "
           >
             <img

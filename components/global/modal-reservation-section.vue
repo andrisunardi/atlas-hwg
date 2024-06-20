@@ -19,17 +19,23 @@ const emit = defineEmits<{
   (e: "confirm"): void
 }>()
 
+const colorList = [
+  { color: "hold", text: "On Hold" },
+  { color: "danger", text: "Sold Out" },
+  { color: "secondary", text: "Walk-In Only" },
+  { color: "selected", text: "Selected" },
+]
+
 const router = useRouter()
 const route = useRoute()
 const fromOuterPage = route.query.section
 
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
-const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
+const page = usePage()
+const outlet_id = page.getOutletId
 
 const store = useReservation()
 
 const isLoading = ref(false)
-// const openFilter = ref(false)
 const selectSection = ref<SectionList>({
   value:
     store?.selectedSection?.table_section?.id || store.tableSection[0].value,
@@ -97,6 +103,7 @@ const { open: openTime, close } = useModal({
     return {
       data: getTableData.value,
       onConfirm() {
+        // store.fullscreenMode()
         router.push({ query: {} })
         emit("confirm")
         store.clickSection(getTableData.value?.category)
@@ -115,10 +122,9 @@ const { open: openTime, close } = useModal({
   }),
 })
 
+const getLayout = store.getLayout.tableLayout
 const currentLayout = computed(() =>
-  MapLayout.fromJson(
-    store.getLayout.tableLayout.find((x) => x.id === selectSection.value.value)
-  )
+  MapLayout.fromJson(getLayout.find((x) => x.id === selectSection.value.value))
 )
 
 const getDate = store?.selectedDate?.date
@@ -265,6 +271,10 @@ watch(
     }
   }
 )
+
+watchEffect(() => {
+  console.log("currentLayout.maps[0]", currentLayout.value.maps[0])
+})
 </script>
 
 <template>
@@ -288,6 +298,12 @@ watch(
             party.
           </p>
         </div>
+        <div class="color-list">
+          <div v-for="(item, i) in colorList" class="color-item" :key="i">
+            <div :class="['color-sample', item.color]" />
+            <p class="mb-0">{{ item.text }}</p>
+          </div>
+        </div>
       </div>
 
       <div class="container">
@@ -310,14 +326,16 @@ watch(
               ]"
               @click="
                 () => {
-                  router.push({
-                    query: {
-                      ck: `popup-choose-${item.text
-                        .replace(' ', '-')
-                        .toLowerCase()}`,
-                    },
-                  })
-                  selectSection = item
+                  if (!isLoading) {
+                    router.push({
+                      query: {
+                        ck: `popup-choose-${item.text
+                          .replace(' ', '-')
+                          .toLowerCase()}`,
+                      },
+                    })
+                    selectSection = item
+                  }
                 }
               "
             >
@@ -325,16 +343,19 @@ watch(
             </div>
           </swiper-slide>
         </swiper>
-        <div v-if="store.getLayout.listTab.length > 0 && !isLoading">
-          <div class="position-relative">
-            <ReservationMapView
-              :layout="currentLayout"
-              @choose-table="chooseTable"
-            />
-          </div>
-        </div>
+
+        <ReservationMapView
+          :layout="currentLayout"
+          :isLoading="isLoading"
+          @choose-table="chooseTable"
+          @reset-map="
+            () => {
+              selectSection = store.getLayout.listTab[0]
+            }
+          "
+        />
       </div>
-      <div
+      <!-- <div
         v-if="store.getLayout.listTab.length <= 0 || isLoading"
         class="container position-relative h-75"
       >
@@ -345,7 +366,7 @@ watch(
             alt="logo"
           />
         </div>
-      </div>
+      </div> -->
     </div>
   </VueFinalModal>
 </template>

@@ -15,9 +15,8 @@ const [target, anim] = useScrollAnim("fadeInUp")
 const router = useRouter()
 const route = useRoute()
 const store = useReservation()
-
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
-const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
+const page = usePage()
+const outlet_id = page.getOutletId
 
 const renderMenu = ref(false)
 // ==================== DEFINE STATE ====================
@@ -130,7 +129,7 @@ onMounted(async () => {
             <h1 :class="['reservation-title mb-0', anim(1)]">
               PLAN YOUR VISIT
             </h1>
-            <p :class="anim(2)">
+            <p :class="anim(2)" class="mb-0">
               You are one step away from partying at Atlas
               {{
                 outlet_id === BEACH_CLUB_OUTLET_ID ? "Beach Club" : "Super Club"

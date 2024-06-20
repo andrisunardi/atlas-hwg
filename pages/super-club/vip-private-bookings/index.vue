@@ -7,10 +7,6 @@ import {
   privateEventsContactData,
 } from "@/data/super-club/private-events"
 
-definePageMeta({
-  layout: "dark",
-})
-
 const store = usePrivateBookings()
 const _page = usePage()
 const pagedata = await _page.getPage(
@@ -20,8 +16,8 @@ const pagedata = await _page.getPage(
 const storiesData = await store.getStories(NIGHT_CLUB_OUTLET_ID)
 
 useSeoMeta({
-  title: pagedata.meta_title,
-  description: pagedata.meta_description,
+  title: pagedata?.meta_title,
+  description: pagedata?.meta_description,
 })
 </script>
 

@@ -2,10 +2,6 @@
 import { dataLayer } from "@/utils/Utils"
 import Description from "components/pages/about/Description.vue"
 
-definePageMeta({
-  layout: "default-alt",
-})
-
 const route = useRoute()
 const _experience = useExperience()
 

@@ -22,22 +22,10 @@ const { data } = defineProps({
 })
 
 const colorList = [
-  {
-    color: "hold",
-    text: "On Hold",
-  },
-  {
-    color: "danger",
-    text: "Sold Out",
-  },
-  {
-    color: "secondary",
-    text: "Walk-In Only",
-  },
-  {
-    color: "selected",
-    text: "Selected",
-  },
+  { color: "hold", text: "On Hold" },
+  { color: "danger", text: "Sold Out" },
+  { color: "secondary", text: "Walk-In Only" },
+  { color: "selected", text: "Selected" },
 ]
 
 const selectedTable = ref({})
@@ -59,9 +47,8 @@ const { open: openTime, close } = useModal({
   }),
 })
 
-const router = useRouter()
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
-const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
+const page = usePage()
+const outlet_id = page.getOutletId
 
 const store = useReservation()
 

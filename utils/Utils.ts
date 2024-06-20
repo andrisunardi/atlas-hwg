@@ -77,13 +77,6 @@ export function currencyConverter(value: number, currency: string) {
   return `${selectCurrency.currency} ${formatPrice(newValue)}`
 }
 
-export function isSuperClub() {
-  const outlet_id = useCookie<number>("outlet_id")
-
-  if (outlet_id.value === NIGHT_CLUB_OUTLET_ID) return true
-  return false
-}
-
 export function convertTo12HourFormat(time24: string) {
   // Split the time string into hours and minutes
   var [hours, minutes] = time24.split(":").map(Number)

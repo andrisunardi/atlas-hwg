@@ -5,10 +5,16 @@
   width: 100%;
   z-index: 11;
   padding: 0.25rem;
+  display: flex;
+  justify-content: space-between;
+  &.alt {
+    bottom: 0;
+    left: 0;
+    top: unset !important;
+  }
   .map-ctrl {
     display: flex;
     gap: 0.5rem;
-    justify-content: flex-end;
     @media (max-width: grid.$md) {
       gap: 0.35rem;
     }
@@ -35,6 +41,9 @@
           font-size: 0.5rem;
         }
       }
+      &.back {
+        width: 75px;
+      }
     }
   }
 }
@@ -53,4 +62,20 @@
     height: 100%;
     z-index: 10;
   }
+}
+
+.controller-fullscreen {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+}
+
+.map-fullscreen {
+  position: fixed;
+  width: 100vw;
+  height: 100dvh;
+  left: 0;
+  top: 0;
+  z-index: 10;
 }

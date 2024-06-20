@@ -17,18 +17,18 @@ const { data } = defineProps({
   },
 })
 
-const router = useRouter()
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
-const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
+const page = usePage()
+const outlet_id = page.getOutletId
 
 const store = useReservation()
+const showMore = ref(false)
 
-const priceClass = (id: number) => {
-  if (id === 1 || id === 4) return "all-day"
-  else if (id === 2 || id === 5) return "first-half"
-  else if (id === 3 || id === 6) return "second-half"
-  else return ""
-}
+// const priceClass = (id: number) => {
+//   if (id === 1 || id === 4) return "all-day"
+//   else if (id === 2 || id === 5) return "first-half"
+//   else if (id === 3 || id === 6) return "second-half"
+//   else return ""
+// }
 
 const handleSelect = (selectedTime: any) => {
   dataLayer({
@@ -50,6 +50,8 @@ const handleSelect = (selectedTime: any) => {
   store.clickTime(selectedTime)
   emit("confirm")
 }
+
+const handleShowMore = () => (showMore.value = !showMore.value)
 </script>
 
 <template>
@@ -60,17 +62,27 @@ const handleSelect = (selectedTime: any) => {
     content-transition="vfm-fade"
   >
     <div class="modal-body-wrapper modal-lg py-0">
-      <div class="close">
+      <div class="close alt">
         <AntiButton variant="" class-name="p-1" @click="emit('close')">
           <i class="ail ai-times" />
         </AntiButton>
       </div>
-      <div class="card-section px-4">
+      <div class="card-section">
+        <div class="card-header d-md-none">
+          <AntiRatioImage
+            v-if="data.category.img || data.category.image_url"
+            :src="data.category.img || data.category.image_url"
+            class-name="img-fluid"
+            alt="Image"
+            ratio="r-21-9"
+            class="img-fluid"
+          />
+        </div>
         <div class="card-body">
-          <h1 class="text-secondary text-uppercase pt-4 pt-md-0">
-            CHOOSE YOUR <br />
+          <h2 class="h1 text-secondary text-uppercase">
+            CHOOSE YOUR <br class="d-md-block d-none" />
             SESSION
-          </h1>
+          </h2>
           <div class="wrapper-tooltip-reservation">
             <button
               class="btn d-flex p-0"
@@ -102,7 +114,7 @@ const handleSelect = (selectedTime: any) => {
             </div>
           </div>
           <div class="row mb-3">
-            <div class="col-md-6 col-left">
+            <div class="col-md-6 col-left d-md-block d-none">
               <AntiRatioImage
                 v-if="data.category.img || data.category.image_url"
                 :src="data.category.img || data.category.image_url"
@@ -119,7 +131,10 @@ const handleSelect = (selectedTime: any) => {
               <h6 class="text-uppercase font-size-20px">
                 {{ data?.category?.name }}
               </h6>
-              <ul class="list-benefit-reservation">
+              <ul
+                class="list-benefit-reservation"
+                :class="showMore ? 'expand' : ''"
+              >
                 <li class="title-benefit-item mb-2">
                   Up to {{ data?.category?.maximum_capacity }} People
                 </li>
@@ -132,9 +147,23 @@ const handleSelect = (selectedTime: any) => {
                   {{ item }}
                 </li>
               </ul>
+              <div
+                v-if="data?.category?.benefits.length > 3"
+                class="d-flex d-md-none justify-content-center"
+              >
+                <AntiButton
+                  variant="link"
+                  class="text-dark"
+                  @click="handleShowMore"
+                >
+                  {{ showMore ? "View Less" : "View More" }}
+                  <i :class="`air ai-angle-${showMore ? 'up' : 'down'}`" />
+                </AntiButton>
+              </div>
             </div>
           </div>
 
+          <h5 class="text-secondary text-uppercase">Choose Time Slot</h5>
           <ul v-if="data.prices" class="type-list">
             <li
               v-for="(item, i) in data.prices"
@@ -145,7 +174,7 @@ const handleSelect = (selectedTime: any) => {
                   ? 'disabled'
                   : '',
               ]"
-              :style="{ backgroundColor: item.group.color }"
+              :style="{ borderColor: item.group.color }"
               @click="
                 () => {
                   if (item.status === TABLE_MAP_STATUS.Reservation)
@@ -162,7 +191,7 @@ const handleSelect = (selectedTime: any) => {
                 </span>
               </div>
               <div class="type-col-right">
-                <span class="price">
+                <span class="price" :style="{ color: item.group.color }">
                   {{ currencyConverter(item.price, store.currency) }}
                 </span>
               </div>

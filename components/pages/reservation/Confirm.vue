@@ -22,8 +22,8 @@ const store = useReservation()
 const _home = useHome()
 const { selectedSection, selectedTime, selectedDate } = store
 
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
-const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
+const page = usePage()
+const outlet_id = page.getOutletId
 
 // ==================== DEFINE MODAL ====================
 const { open: openVoucher, close: closeVoucher } = useModal({

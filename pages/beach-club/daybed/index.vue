@@ -5,10 +5,6 @@ import {
   experienceSocialHubsData,
 } from "@/data/beach-club/experience"
 
-definePageMeta({
-  layout: "default-alt",
-})
-
 const _section = useSection()
 const _page = usePage()
 const _controller = useExperience()
@@ -20,8 +16,8 @@ const publicSpaceData = await _controller.getListPublicSpace(
 )
 
 useSeoMeta({
-  title: pagedata.meta_title,
-  description: pagedata.meta_description,
+  title: pagedata?.meta_title,
+  description: pagedata?.meta_description,
 })
 </script>
 

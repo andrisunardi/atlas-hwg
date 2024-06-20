@@ -6,10 +6,6 @@ const { data } = defineProps({
     type: Object,
     required: true,
   },
-  outlet_id: {
-    type: Number,
-    required: true,
-  },
 })
 
 const router = useRouter()

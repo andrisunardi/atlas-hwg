@@ -19,6 +19,7 @@ import SUPER_CLUB_TABLE from "@/utils/layout/super-club-table"
 
 export const useReservation = defineStore("reservation", {
   state: () => ({
+    fullscreen: <boolean>false,
     reservation_id: <number | null>null,
     schedule: <ScheduleDisplay[]>[],
     tables: [],
@@ -44,17 +45,12 @@ export const useReservation = defineStore("reservation", {
       state?.selectedSection?.id ? "active table" : "",
     packageActive: (state) => (state?.selectedPackage?.id ? "active" : ""),
     getLayout: (state) => {
-      const outlet_id = useCookie<number>("outlet_id")
+      const router = useRoute()
+      console.log("router", router)
+      const isSuperClub = router.path.includes("super-club")
 
-      const layout =
-        outlet_id.value === NIGHT_CLUB_OUTLET_ID
-          ? SUPER_CLUB_LAYOUT
-          : BEACH_CLUB_LAYOUT
-
-      const tableLayout =
-        outlet_id.value === NIGHT_CLUB_OUTLET_ID
-          ? SUPER_CLUB_TABLE
-          : BEACH_CLUB_TABLE
+      const layout = isSuperClub ? SUPER_CLUB_LAYOUT : BEACH_CLUB_LAYOUT
+      const tableLayout = isSuperClub ? SUPER_CLUB_TABLE : BEACH_CLUB_TABLE
 
       return {
         layout,
@@ -335,6 +331,48 @@ export const useReservation = defineStore("reservation", {
           useNuxtApp().$toast["warning"](
             `<b>The price in your cart has been updated due to recent changes.</b>`
           )
+        }
+      }
+    },
+    async resetFullscreen() {
+      this.fullscreen = false
+    },
+    async fullscreenMode() {
+      function requestFullScreen(element: any) {
+        if (element.requestFullscreen) element.requestFullscreen()
+        else if (element.mozRequestFullScreen)
+          element.mozRequestFullScreen() // Firefox
+        else if (element.webkitRequestFullscreen)
+          element.webkitRequestFullscreen() // Chrome, Safari and Opera
+        else if (element.msRequestFullscreen) element.msRequestFullscreen() // IE/Edge
+      }
+
+      function closeFullscreen(element: any) {
+        if (element.exitFullscreen) element.exitFullscreen()
+        else if (element.webkitExitFullscreen)
+          element.webkitExitFullscreen() /* Safari */
+        else if (element.msExitFullscreen) element.msExitFullscreen() /* IE11 */
+      }
+
+      if (this.fullscreen) {
+        if (screen.orientation && screen.orientation.unlock) {
+          closeFullscreen(document.documentElement)
+          this.fullscreen = false
+          screen.orientation.unlock().catch(function (error) {
+            console.error("Orientation unlock failed:", error)
+          })
+        } else {
+          console.error("Screen Orientation API not supported on this browser.")
+        }
+      } else {
+        if (screen.orientation && screen.orientation.lock) {
+          requestFullScreen(document.documentElement)
+          this.fullscreen = true
+          screen.orientation.lock("landscape").catch(function (error) {
+            console.error("Orientation lock failed:", error)
+          })
+        } else {
+          console.error("Screen Orientation API not supported on this browser.")
         }
       }
     },

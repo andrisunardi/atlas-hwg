@@ -13,18 +13,15 @@ const _page = usePage()
 const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "about")
 
 useSeoMeta({
-  title: pagedata.meta_title,
-  description: pagedata.meta_description,
+  title: pagedata?.meta_title,
+  description: pagedata?.meta_description,
 })
 </script>
 
 <template>
   <div>
     <PagesAboutBanner v-if="pagedata" :data="aboutBannerData(pagedata)" />
-    <PagesAboutDescription
-      :data="aboutDescriptionData()"
-      :outlet_id="BEACH_CLUB_OUTLET_ID"
-    />
+    <PagesAboutDescription :data="aboutDescriptionData()" />
     <PagesAboutEntertainmentDestination :data="aboutEntertainmentData()" />
     <PagesAboutGallery :data="aboutGalleryData()" />
     <!-- <PagesAboutExperienceView :data="aboutExperienceData()" /> -->

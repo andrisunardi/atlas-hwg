@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { offersBannerData, offersPromoData } from "@/data/super-club/offers"
 
-definePageMeta({
-  layout: "dark",
-})
-
 const _offer = useOffers()
 const _page = usePage()
 
@@ -12,8 +8,8 @@ const pagedata = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "offers")
 const offerList = await _offer.getList(NIGHT_CLUB_OUTLET_ID)
 
 useSeoMeta({
-  title: pagedata.meta_title,
-  description: pagedata.meta_description,
+  title: pagedata?.meta_title,
+  description: pagedata?.meta_description,
 })
 </script>
 

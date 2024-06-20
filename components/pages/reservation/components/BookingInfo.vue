@@ -21,13 +21,16 @@ const {
 
 const [target, anim] = useScrollAnim("fadeInUp")
 
-const router = useRouter()
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
-const outlet_id = isSuperClub ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
+const page = usePage()
+const outlet_id = page.getOutletId
 </script>
 
 <template>
-  <div :class="['booking-info', anim(12)]" ref="target" id="summary">
+  <div
+    :class="['booking-info d-none d-lg-block', anim(12)]"
+    ref="target"
+    id="summary"
+  >
     <h6 class="booking-title mb-0">Your Booking</h6>
     <!-- ********** State when the booking isn't set yet ********** -->
     <p

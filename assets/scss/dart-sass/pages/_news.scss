@@ -45,9 +45,12 @@
     margin-bottom: 1.5rem;
   }
   .news-detail-main__title {
-    font-size: 2.25rem;
     color: var(--secondary);
     text-transform: uppercase;
+    font-size: 1.5rem;
+    @media (min-width: 768px) {
+      font-size: 2.25rem;
+    }
   }
   .news-detail-main__label {
     font-size: 0.875rem;

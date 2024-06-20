@@ -74,8 +74,7 @@
         border-color: none;
       }
       &::placeholder {
-        color: black;
-        opacity: 0.5; /* Firefox */
+        color: var(--gray-300);
       }
       &:focus {
         outline-color: rgba(black, 0.05);
@@ -127,6 +126,25 @@
   }
 }
 
+.dp__main {
+  input {
+    &::placeholder {
+      color: var(--gray-500);
+      opacity: 1;
+    }
+  }
+}
+
+.v-select {
+  .vs__selected-options {
+    .vs__search {
+      &::placeholder {
+        color: var(--gray-500) !important;
+      }
+    }
+  }
+}
+
 .bd-dark {
   .form {
     input,
@@ -166,6 +184,22 @@
     }
     .vti__dropdown-list {
       background-color: var(--dark);
+    }
+  }
+  .dp__main {
+    input {
+      &::placeholder {
+        color: var(--gray-500);
+      }
+    }
+  }
+  .v-select {
+    .vs__selected-options {
+      .vs__search {
+        &::placeholder {
+          color: var(--gray-500) !important;
+        }
+      }
     }
   }
 }

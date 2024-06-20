@@ -40,30 +40,16 @@ const handleFieldDataLayer = (name: string, type: string) => {
 
 const [target, anim] = useScrollAnim("fadeInUp")
 
-const isFormExist = () => {
-  if (
-    formData.name &&
-    formData.mobileNumber &&
-    formData.email &&
-    formData.nationality
-  )
-    return true
-  else false
-}
-
-watchEffect(() => {
-  if (dateActive && sectionActive && isFormExist()) {
-    setTimeout(() => {
-      const targetElement = document.getElementById("summary")
-
-      if (targetElement) {
-        const targetRect = targetElement.getBoundingClientRect()
-        const scrollTopPosition = window.scrollY + targetRect.top - 250
-        window.scrollTo({ top: scrollTopPosition, behavior: "smooth" })
-      }
-    }, 500)
-  }
-})
+// const isFormExist = () => {
+//   if (
+//     formData.name &&
+//     formData.mobileNumber &&
+//     formData.email &&
+//     formData.nationality
+//   )
+//     return true
+//   else false
+// }
 </script>
 
 <template>
