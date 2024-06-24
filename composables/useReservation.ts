@@ -335,7 +335,14 @@ export const useReservation = defineStore("reservation", {
       }
     },
     async resetFullscreen() {
+      function closeFullscreen(element: any) {
+        if (element.exitFullscreen) element.exitFullscreen()
+        else if (element.webkitExitFullscreen)
+          element.webkitExitFullscreen() /* Safari */
+        else if (element.msExitFullscreen) element.msExitFullscreen() /* IE11 */
+      }
       this.fullscreen = false
+      closeFullscreen(document)
     },
     async fullscreenMode() {
       function requestFullScreen(element: any) {
@@ -354,15 +361,14 @@ export const useReservation = defineStore("reservation", {
         else if (element.msExitFullscreen) element.msExitFullscreen() /* IE11 */
       }
 
+      console.log("screen.orientation", screen.orientation)
       if (this.fullscreen) {
         if (screen.orientation && screen.orientation.unlock) {
-          closeFullscreen(document.documentElement)
+          closeFullscreen(document)
           this.fullscreen = false
           screen.orientation.unlock().catch(function (error) {
             console.error("Orientation unlock failed:", error)
           })
-        } else {
-          console.error("Screen Orientation API not supported on this browser.")
         }
       } else {
         if (screen.orientation && screen.orientation.lock) {
@@ -371,8 +377,6 @@ export const useReservation = defineStore("reservation", {
           screen.orientation.lock("landscape").catch(function (error) {
             console.error("Orientation lock failed:", error)
           })
-        } else {
-          console.error("Screen Orientation API not supported on this browser.")
         }
       }
     },
