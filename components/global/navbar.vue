@@ -14,8 +14,6 @@ const { navbarAlt } = defineProps({
   },
 })
 
-console.log("navbarAlt inside", navbarAlt)
-
 const page = usePage()
 const router = useRouter()
 const store = useGlobalStore()
@@ -259,6 +257,24 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
         </nuxt-link>
       </div>
       <div class="col-right">
+        <AntiButton
+          variant="outline-light"
+          class="btn-navbar mr-2"
+          :link="`${
+            isSuperClub === true ? '/super-club' : '/beach-club'
+          }/reservation`"
+          @click="
+            () => {
+              setItemId()
+              dataLayer({
+                event: 'click_reserve_header',
+                content_title: 'reserve',
+              })
+            }
+          "
+        >
+          Reserve
+        </AntiButton>
         <AntiButton
           variant=""
           size=""
