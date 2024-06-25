@@ -1,9 +1,102 @@
+@use "../utils/grid";
+
 .account-body {
   padding-top: 114px;
   .col-left {
-    border-right: 1px solid var(--primary);
+    @media (min-width: grid.$md) {
+      padding-right: 1rem;
+      border-right: 1px solid var(--primary);
+    }
+    .img-profile {
+      border-radius: 50%;
+      max-width: 48px;
+    }
+    .ai-qrcode {
+      font-size: 2rem;
+    }
+    .membership {
+      position: relative;
+      padding: 1rem;
+      background-color: var(--primary);
+      color: var(--white);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      @media (min-width: grid.$md) {
+        margin-bottom: 2.5rem;
+      }
+      img {
+        position: absolute;
+        left: 0;
+        top: 0;
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      p {
+        font-weight: 500;
+      }
+    }
+    .profile-nav {
+      list-style: none;
+      padding-left: 0;
+      @media (max-width: grid.$md) {
+        display: none;
+      }
+      .nav-item {
+        cursor: pointer;
+        display: flex;
+        padding: 1rem;
+        transition: var(--transition-base);
+        border-left: 2px solid rgba(white, 0);
+        filter: grayscale(1);
+        color: gray;
+        &.active,
+        &:hover {
+          border-color: var(--primary);
+          filter: unset;
+          color: var(--dark);
+        }
+        &:hover {
+          border-color: rgba(white, 0);
+        }
+        &.logout {
+          margin-top: 3rem;
+          border-color: rgba(white, 0) !important;
+          filter: unset !important;
+          color: var(--danger) !important;
+        }
+      }
+    }
+    .profile-nav-swiper {
+      overflow: visible !important;
+      margin-bottom: 2rem;
+      @media (min-width: grid.$md) {
+        display: none;
+      }
+      .nav-swiper-item {
+        display: flex;
+        filter: grayscale(1);
+        color: gray;
+        text-wrap: nowrap;
+        padding: 1rem 0.75rem;
+        border-bottom: 2px solid rgba(white, 0);
+        &.active {
+          border-color: var(--primary);
+          filter: unset;
+          color: var(--dark);
+        }
+        &.logout {
+          border-color: rgba(white, 0) !important;
+          filter: unset !important;
+          color: var(--danger) !important;
+        }
+      }
+    }
   }
   .col-right {
-    padding: 3rem;
+    @media (min-width: grid.$md) {
+      padding: 3rem;
+    }
   }
 }

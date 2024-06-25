@@ -6,8 +6,80 @@
       <GlobalNavbar navbarAlt />
       <div class="container account-body">
         <div class="row row-0">
-          <div class="col-md-3 col-body col-left py-5">
-            <h1>ini kiri</h1>
+          <div class="col-md-3 col-body col-left py-md-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="d-flex align-items-center">
+                <img
+                  src="/img/common/img_profile.png"
+                  class="img-fluid img-profile mr-3"
+                  alt="profile"
+                />
+                <h3 class="text-uppercase text-secondary mb-0">John Kaze</h3>
+              </div>
+              <i class="air ai-qrcode text-muted" />
+            </div>
+            <div class="membership">
+              <img
+                src="/img/common/img_profile-gfx.png"
+                class="img-fluid"
+                alt="gfx"
+              />
+              <div>
+                <p class="mb-2 font-size-12px">Membership</p>
+                <h5 class="mb-2">Poseidon Package</h5>
+                <p class="mb-0 font-size-12px">
+                  Valid until: <b>Sunday, 14 Dec 2024</b>
+                </p>
+              </div>
+            </div>
+            <ul class="profile-nav">
+              <li
+                v-for="(item, i) in listNav"
+                class="nav-item"
+                :class="i === 0 ? 'active' : ''"
+                :key="i"
+              >
+                <img :src="item.icon" class="img-fluid mr-2" alt="icon" />
+                <h5 class="mb-0 text-uppercase">{{ item.title }}</h5>
+              </li>
+              <li class="nav-item logout">
+                <img
+                  src="/img/profile/nav-logout.svg"
+                  class="img-fluid mr-2"
+                  alt="icon"
+                />
+                <h5 class="mb-0 text-uppercase">Logout</h5>
+              </li>
+            </ul>
+
+            <Swiper
+              class="profile-nav-swiper"
+              slides-per-view="auto"
+              :space-between="0"
+              :freeMode="true"
+              :modules="[FreeMode]"
+            >
+              <SwiperSlide
+                :style="{ width: 'unset' }"
+                v-for="(item, i) in listNav"
+                :key="i"
+              >
+                <div class="nav-swiper-item" :class="i === 0 ? 'active' : ''">
+                  <img :src="item.icon" class="img-fluid mr-2" alt="icon" />
+                  <h5 class="mb-0 text-uppercase">{{ item.title }}</h5>
+                </div>
+              </SwiperSlide>
+              <SwiperSlide :style="{ width: 'unset' }">
+                <div class="nav-swiper-item logout">
+                  <img
+                    src="/img/profile/nav-logout.svg"
+                    class="img-fluid mr-2"
+                    alt="icon"
+                  />
+                  <h5 class="mb-0 text-uppercase">Logout</h5>
+                </div>
+              </SwiperSlide>
+            </Swiper>
           </div>
           <div class="col-md-9 col-right">
             <slot />
@@ -25,6 +97,9 @@ import { ModalsContainer } from "vue-final-modal"
 
 import "swiper/css"
 import "swiper/css/navigation"
+import { Swiper, SwiperSlide } from "swiper/vue"
+import { FreeMode } from "swiper/modules"
+
 import GlobalNavbar from "@/components/global/navbar.vue"
 import GlobalFooter from "@/components/global/footer.vue"
 import GlobalLoader from "@/components/global/loader.vue"
@@ -32,11 +107,15 @@ import GlobalLoader from "@/components/global/loader.vue"
 import { computed, onMounted } from "vue"
 import { useGlobalStore } from "@/store/global"
 
-import { dataLayer } from "@/utils/Utils"
-
 const store = useGlobalStore()
 const waScroll = ref(false)
 const navAlt = ref(false)
+
+const listNav = [
+  { title: "My Reservation", icon: "/img/profile/nav-note.svg", link: "/" },
+  { title: "My Voucher", icon: "/img/profile/nav-voucher.svg", link: "/" },
+  { title: "Manage Profile", icon: "/img/profile/nav-people.svg", link: "/" },
+]
 
 const loaderState = computed(() => {
   return store.loader
