@@ -33,14 +33,15 @@
               </div>
             </div>
             <ul class="profile-nav">
-              <li
-                v-for="(item, i) in listNav"
-                class="nav-item"
-                :class="i === 0 ? 'active' : ''"
-                :key="i"
-              >
-                <img :src="item.icon" class="img-fluid mr-2" alt="icon" />
-                <h5 class="mb-0 text-uppercase">{{ item.title }}</h5>
+              <li v-for="(item, i) in listNav" :key="i">
+                <nuxt-link
+                  :href="item.link"
+                  class="nav-item"
+                  :class="route.path === item.link ? 'active' : ''"
+                >
+                  <img :src="item.icon" class="img-fluid mr-2" alt="icon" />
+                  <h5 class="mb-0 text-uppercase">{{ item.title }}</h5>
+                </nuxt-link>
               </li>
               <li class="nav-item logout">
                 <img
@@ -58,16 +59,21 @@
               :space-between="0"
               :freeMode="true"
               :modules="[FreeMode]"
+              :initialSlide="initialSlide"
             >
               <SwiperSlide
                 :style="{ width: 'unset' }"
                 v-for="(item, i) in listNav"
                 :key="i"
               >
-                <div class="nav-swiper-item" :class="i === 0 ? 'active' : ''">
+                <nuxt-link
+                  :href="item.link"
+                  class="nav-swiper-item"
+                  :class="route.path === item.link ? 'active' : ''"
+                >
                   <img :src="item.icon" class="img-fluid mr-2" alt="icon" />
                   <h5 class="mb-0 text-uppercase">{{ item.title }}</h5>
-                </div>
+                </nuxt-link>
               </SwiperSlide>
               <SwiperSlide :style="{ width: 'unset' }">
                 <div class="nav-swiper-item logout">
@@ -107,15 +113,18 @@ import GlobalLoader from "@/components/global/loader.vue"
 import { computed, onMounted } from "vue"
 import { useGlobalStore } from "@/store/global"
 
+const route = useRoute()
 const store = useGlobalStore()
 const waScroll = ref(false)
 const navAlt = ref(false)
 
+//prettier-ignore
 const listNav = [
-  { title: "My Reservation", icon: "/img/profile/nav-note.svg", link: "/" },
-  { title: "My Voucher", icon: "/img/profile/nav-voucher.svg", link: "/" },
-  { title: "Manage Profile", icon: "/img/profile/nav-people.svg", link: "/" },
+  { id: 0, title: "My Reservation", icon: "/img/profile/nav-note.svg", link: "/account/my-reservation" },
+  { id: 1, title: "My Voucher", icon: "/img/profile/nav-voucher.svg", link: "/account/my-voucher" },
+  { id: 2, title: "Manage Profile", icon: "/img/profile/nav-people.svg", link: "/account/manage-profile" },
 ]
+const initialSlide = listNav.find((x) => x.link === route.path).id
 
 const loaderState = computed(() => {
   return store.loader
@@ -130,6 +139,7 @@ function handleScroll() {
 }
 
 onMounted(() => {
+  console.log("route", route)
   window.addEventListener("scroll", handleScroll)
 
   document.querySelector("body").classList.remove("bd-dark")
