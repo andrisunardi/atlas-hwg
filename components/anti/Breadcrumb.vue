@@ -1,6 +1,6 @@
 <template>
   <ol :id="id" :class="['breadcrumb', theme, className]">
-    <li class="breadcrumb-item" :key="'home-path'">
+    <li v-if="!noRootUrl" class="breadcrumb-item" :key="'home-path'">
       <AntiButton variant="link" :link="homeLink">Home</AntiButton>
     </li>
     <template v-if="isObjectPath">
@@ -38,6 +38,7 @@
 <script>
 import { useRouter } from "vue-router"
 import { RouterLink } from "vue-router"
+import { boolean } from "yup"
 
 export default {
   props: {
@@ -45,6 +46,7 @@ export default {
     path: [Object, String],
     className: String,
     theme: String,
+    noRootUrl: boolean,
   },
   setup(props) {
     const router = useRouter()
@@ -65,10 +67,12 @@ export default {
 
     const homeLink = breadcrumbHome()
 
+    console.log("props", props)
     return {
       homeLink,
       isObjectPath,
       defaultPathItems,
+      noRootUrl: props.noRootUrl,
     }
   },
 }

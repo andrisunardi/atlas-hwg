@@ -110,3 +110,108 @@
     }
   }
 }
+
+.reservation-status {
+  border-radius: 4px 4px 0 0;
+  padding: 0.5rem;
+  background-color: #fff7e9;
+  color: #e59e1d;
+  display: flex;
+  justify-content: space-between;
+  .status-pay {
+    display: flex;
+    // align-items: center;
+    gap: 1rem;
+    .hr-line {
+      border-right: 1px solid var(--gray-400);
+    }
+  }
+}
+
+.account-reservation {
+  .reservation-list {
+    list-style-type: none;
+    padding-left: 0;
+    a {
+      color: unset;
+    }
+    .reservation-item {
+      transition: var(--transition-base);
+      border: 1px solid var(--gray-100);
+      &:hover {
+        filter: brightness(98%);
+      }
+      .item-body {
+        background-color: var(--white);
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        .item-thumbnail {
+          width: 80px;
+        }
+        .item-status {
+          padding: 0px 8px;
+          border-radius: 70px;
+          background: var(--orange);
+          span {
+            color: var(--white);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+          }
+        }
+      }
+      .item-footer {
+        padding: 1rem 1.5rem;
+        background-color: var(--cyan-light);
+        display: flex;
+        justify-content: space-between;
+        .footer-left {
+          display: flex;
+          gap: 1rem;
+          .reservation-info {
+            display: flex;
+          }
+        }
+      }
+    }
+  }
+}
+
+.account-reservation-detail {
+  .detail-wrapper {
+    position: relative;
+    border: 1px solid var(--gray-100);
+    padding: 1rem;
+    .detail-item {
+      margin-bottom: 0.5rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: start;
+      .detail-icon {
+        min-width: 24px;
+      }
+    }
+    .detail-section {
+      display: flex;
+      gap: 1rem;
+      .section-thumbnail {
+        width: 80px;
+      }
+    }
+    .item-status {
+      position: absolute;
+      right: 1.25rem;
+      top: 1.25rem;
+      padding: 0px 8px;
+      border-radius: 70px;
+      background: var(--orange);
+      span {
+        color: var(--white);
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+    }
+  }
+}

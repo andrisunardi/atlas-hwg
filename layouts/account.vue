@@ -37,7 +37,7 @@
                 <nuxt-link
                   :href="item.link"
                   class="nav-item"
-                  :class="route.path === item.link ? 'active' : ''"
+                  :class="item.id === initialSlide ? 'active' : ''"
                 >
                   <img :src="item.icon" class="img-fluid mr-2" alt="icon" />
                   <h5 class="mb-0 text-uppercase">{{ item.title }}</h5>
@@ -69,7 +69,7 @@
                 <nuxt-link
                   :href="item.link"
                   class="nav-swiper-item"
-                  :class="route.path === item.link ? 'active' : ''"
+                  :class="item.id === initialSlide ? 'active' : ''"
                 >
                   <img :src="item.icon" class="img-fluid mr-2" alt="icon" />
                   <h5 class="mb-0 text-uppercase">{{ item.title }}</h5>
@@ -124,7 +124,7 @@ const listNav = [
   { id: 1, title: "My Voucher", icon: "/img/profile/nav-voucher.svg", link: "/account/my-voucher" },
   { id: 2, title: "Manage Profile", icon: "/img/profile/nav-people.svg", link: "/account/manage-profile" },
 ]
-const initialSlide = listNav.find((x) => x.link === route.path).id
+const initialSlide = listNav.find((x) => route.path.includes(x.link)).id
 
 const loaderState = computed(() => {
   return store.loader
