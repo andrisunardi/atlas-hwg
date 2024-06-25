@@ -22,7 +22,7 @@ export default <Layout[]>[
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
-        area: "Left Section",
+        area: "Palm Cove",
       },
       {
         tableId: 2, // middle
@@ -32,7 +32,7 @@ export default <Layout[]>[
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
-        area: "Mid Section",
+        area: "Nirwana",
       },
       {
         tableId: 3, // backstage
@@ -40,7 +40,7 @@ export default <Layout[]>[
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
-        area: "Backstage",
+        area: "The Main Stage",
       },
       {
         tableId: 4, // vvip
@@ -48,7 +48,7 @@ export default <Layout[]>[
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
-        area: "V V I P",
+        area: "Sultan's",
       },
       {
         tableId: 5, // right
@@ -59,7 +59,7 @@ export default <Layout[]>[
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
-        area: "Right Section",
+        area: "Surf Side",
       },
       {
         tableId: 6, // sliding
@@ -69,7 +69,7 @@ export default <Layout[]>[
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
-        area: "Sliding Pool",
+        area: "Kids Zone",
       },
       {
         tableId: 7, // poolbar
@@ -77,7 +77,7 @@ export default <Layout[]>[
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
-        area: "Poolbar Section",
+        area: "Hidden Island",
       },
     ],
     background: mainMap,

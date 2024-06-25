@@ -194,13 +194,13 @@ onMounted(() => {
     >
       <div></div>
       <div class="map-ctrl">
-        <button
+        <!-- <button
           type="button"
           class="btn-map-ctrl"
           @click="store.fullscreenMode"
         >
           <i class="air ai-expand" />
-        </button>
+        </button> -->
       </div>
     </div>
   </div>

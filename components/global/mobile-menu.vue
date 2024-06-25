@@ -129,7 +129,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
         </li>
       </ul>
     </div>
-    <div :class="['bottom-menu py-main']">
+    <!-- <div :class="['bottom-menu py-main']">
       <div class="container d-block">
         <AntiButton
           id="nav-link-button"
@@ -152,7 +152,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
           ]"
         />
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
 
