@@ -124,7 +124,9 @@ const listNav = [
   { id: 1, title: "My Voucher", icon: "/img/profile/nav-voucher.svg", link: "/account/my-voucher" },
   { id: 2, title: "Manage Profile", icon: "/img/profile/nav-people.svg", link: "/account/manage-profile" },
 ]
-const initialSlide = listNav.find((x) => route.path.includes(x.link)).id
+const initialSlide = computed(
+  () => listNav.find((x) => route.path.includes(x.link)).id
+)
 
 const loaderState = computed(() => {
   return store.loader

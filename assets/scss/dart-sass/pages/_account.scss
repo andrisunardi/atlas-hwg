@@ -57,9 +57,6 @@
           filter: unset;
           color: var(--dark);
         }
-        &:hover {
-          border-color: rgba(white, 0);
-        }
         &.logout {
           margin-top: 3rem;
           border-color: rgba(white, 0) !important;
@@ -186,7 +183,7 @@
       margin-bottom: 0.5rem;
       display: flex;
       gap: 0.5rem;
-      align-items: start;
+      align-items: flex-start;
       .detail-icon {
         min-width: 24px;
       }
@@ -225,15 +222,106 @@
 }
 
 .voucher-redeem {
+  position: relative;
   border: 2px solid var(--primary);
   padding: 2rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  &.alt {
+    border: 1px solid var(--gray-200);
+  }
+}
+.voucher-progress {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  background-color: var(--gray-400);
+  .progress-bar {
+    transition: var(--transition-base);
+    background-color: var(--primary);
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 25%;
+  }
 }
 
 .dotted-line {
   margin-top: 2rem;
   margin-bottom: 2rem;
   border-bottom: 2px dashed var(--gray-100);
+}
+
+.voucher-list {
+  .voucher-item {
+    padding: 0.5rem 0;
+    background-color: #e6f6f7;
+    .item-wrapper {
+      padding: 0.5rem 1.5rem;
+    }
+  }
+}
+
+.value-wrapper {
+  background-color: var(--white);
+  font-size: 1rem;
+
+  font-weight: bold;
+  border: 1px solid var(--gray-400);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.redeem-tnc {
+  padding: 1.25rem;
+  border: 1px solid var(--gray-200);
+  ol {
+    padding-left: 1.25rem;
+    li {
+      color: var(--gray-600);
+    }
+  }
+}
+
+.modal-voucher {
+  .modal-body-wrapper {
+    max-height: 95dvh;
+    overflow: auto;
+    background-color: var(--white);
+    padding: 1.5rem;
+    @media (min-width: grid.$md) {
+      padding: 2.5rem;
+    }
+    .voucher-header {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .btn-close {
+      position: absolute !important;
+      padding: 0 !important;
+      font-size: 1.75rem;
+      right: 0;
+      top: -10px;
+    }
+    .voucher-body {
+      margin-bottom: 1.25rem;
+      padding: 1.5rem;
+      border: 1px solid var(--gray-200);
+      overflow: hidden;
+      ol {
+        padding-left: 1rem;
+      }
+    }
+    .voucher-amount {
+      background-color: #e6f6f7;
+      padding: 0.5rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
 }
