@@ -85,6 +85,7 @@ $yellow:     #ffc107 !default;
 $green:      #28a745 !default;
 $teal:       #20c997 !default;
 $cyan:       #12C9D3 !default;
+$cyan-mid:   #E6F6F7 !default;
 $cyan-light: #F3F9FA !default;
 $royal-blue: #374299 !default;
 $golden:     #cba67d !default; // Antikode
@@ -142,6 +143,7 @@ $colors: map-merge(
     "green":      $green,
     "teal":       $teal,
     "cyan":       $cyan,
+    "cyan-mid":   $cyan-mid,
     "cyan-light": $cyan-light,
     "royal-blue": $royal-blue,
     "white":      $white,

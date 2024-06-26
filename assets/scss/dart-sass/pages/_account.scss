@@ -93,7 +93,7 @@
   }
   .col-right {
     @media (min-width: grid.$md) {
-      padding: 3rem;
+      padding: 3rem 0 3rem 3rem;
     }
   }
 }
@@ -322,6 +322,46 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+    }
+  }
+}
+
+.activate-voucher {
+  .activate-body {
+    position: relative;
+    padding: 1.5rem;
+    background-color: #e6f6f7;
+    display: flex;
+    gap: 1rem;
+    .gfx-voucher {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+    }
+    .icon-wrapper {
+      min-width: 32px;
+    }
+    .remaining-voucher {
+      background-color: var(--primary);
+      border-radius: 70px;
+      padding: 4px 8px;
+      span {
+        color: var(--white);
+        font-weight: bold;
+        font-size: 12px;
+        text-transform: uppercase;
+      }
+    }
+  }
+  .activate-footer {
+    padding: 1.5rem;
+    background-color: var(--cyan-light);
+    .voucher-code-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background-color: var(--white);
     }
   }
 }

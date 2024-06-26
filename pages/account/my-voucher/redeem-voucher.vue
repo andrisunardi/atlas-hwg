@@ -20,6 +20,11 @@ const { open, close } = useModal({
 
 <template>
   <div class="account-voucher">
+    <AntiBreadcrumb
+      class="pb-3"
+      :noRootUrl="true"
+      :path="`/account/my-voucher/redeem-voucher`"
+    />
     <div class="d-flex justify-content-between align-items-center mb-4">
       <h1 class="text-uppercase text-secondary mb-0">Redeem Voucher</h1>
     </div>
