@@ -59,7 +59,15 @@ function handleScroll() {
 
 function handleNavAlt() {
   let isAlt
-  const listPage = ["contact-us", "faq", "menu", "daybed", "events/", "news/"]
+  const listPage = [
+    "contact-us",
+    "faq",
+    "menu",
+    "daybed",
+    "events/",
+    "news/",
+    "membership/benefit",
+  ]
   const route = useRoute()
   listPage.forEach((item) => {
     const validateAlt = route.fullPath.includes(item)

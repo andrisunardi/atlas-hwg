@@ -20,6 +20,7 @@
 @use "pages/whatson";
 @use "pages/faq";
 @use "pages/menu";
+@use "pages/membership";
 @use "pages/super-club";
 
 @use "pages/reservation";
@@ -411,49 +412,6 @@ p,
         color: var(--white);
         background-color: var(--primary);
       }
-    }
-  }
-}
-
-.accordion {
-  .accordion-item {
-    border-bottom: 1px solid var(--gray-200);
-    .accordion-header {
-      .accordion-button {
-        background-color: unset;
-        position: relative;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        width: 100%;
-        padding: 1rem 0;
-        font-size: 1rem;
-        text-align: left;
-        border: 0;
-        border-radius: 0;
-        overflow-anchor: none;
-        font-weight: bold;
-        font-size: 18;
-        @media (min-width: grid.$md) {
-          font-size: 24px;
-        }
-        &::after {
-          content: "";
-          transition: transform 0.2s ease-in-out;
-          width: 15px;
-          height: 7.5px;
-          background-color: var(--primary);
-          clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-        }
-        &.collapsed {
-          &::after {
-            transform: rotate(180deg);
-          }
-        }
-      }
-    }
-    .accordion-body {
-      padding-bottom: 1rem;
     }
   }
 }
