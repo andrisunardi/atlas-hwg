@@ -52,6 +52,8 @@ const handleSelect = (selectedTime: any) => {
 }
 
 const handleShowMore = () => (showMore.value = !showMore.value)
+
+console.log("data session", data)
 </script>
 
 <template>
@@ -68,7 +70,7 @@ const handleShowMore = () => (showMore.value = !showMore.value)
         </AntiButton>
       </div>
       <div class="card-section">
-        <div class="card-header d-md-none">
+        <div class="card-header d-md-none position-relative">
           <AntiRatioImage
             v-if="data.category.img || data.category.image_url"
             :src="data.category.img || data.category.image_url"
@@ -77,6 +79,9 @@ const handleShowMore = () => (showMore.value = !showMore.value)
             ratio="r-21-9"
             class="img-fluid"
           />
+          <div v-if="data?.category?.announcement" class="wrapper-flag mb-0">
+            <span> {{ data?.category?.announcement }} </span>
+          </div>
         </div>
         <div class="card-body">
           <h2 class="h1 text-secondary text-uppercase">
@@ -109,9 +114,6 @@ const handleShowMore = () => (showMore.value = !showMore.value)
               />
               <h6 class="mb-2 text-secondary">About Session Duration</h6>
             </button>
-            <div v-if="data?.reservation_available === false">
-              <p class="wrapper-flag">Under Maintenance</p>
-            </div>
           </div>
           <div class="row mb-3">
             <div class="col-md-6 col-left d-md-block d-none">
@@ -173,11 +175,15 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                 data?.reservation_available == false
                   ? 'disabled'
                   : '',
+                data?.category?.announcement ? 'disabled' : '',
               ]"
               :style="{ borderColor: item.group.color }"
               @click="
                 () => {
-                  if (item.status === TABLE_MAP_STATUS.Reservation)
+                  if (
+                    item.status === TABLE_MAP_STATUS.Reservation &&
+                    !data?.category?.announcement
+                  )
                     handleSelect(item)
                 }
               "

@@ -823,6 +823,9 @@ p,
   font-size: 14px;
 }
 .wrapper-flag {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
   background-color: var(--orange);
   padding-left: 8px;
   padding-right: 8px;

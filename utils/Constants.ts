@@ -6,13 +6,13 @@ export const NEWS_ARTICLE = 132
 
 export const BEACH_CLUB_SECTION_LIST = [
   { value: 0, text: "All Section" },
-  { value: 1, text: "Left Section" },
-  { value: 2, text: "Mid Section" },
-  { value: 3, text: "Backstage" },
-  { value: 4, text: "VVIP" },
-  { value: 5, text: "Right Section" },
-  { value: 7, text: "Sliding Pool" },
-  { value: 8, text: "Poolbar Section" },
+  { value: 1, text: "Palm Cove" },
+  { value: 2, text: "Nirwana" },
+  { value: 3, text: "The Main Stage" },
+  { value: 4, text: "Sultan's" },
+  { value: 5, text: "Surf Side" },
+  { value: 7, text: "Kids Zone" },
+  { value: 8, text: "Hidden Island" },
 ]
 
 export const SUPER_CLUB_SECTION_LIST = [
