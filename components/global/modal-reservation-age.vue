@@ -7,7 +7,10 @@ const emit = defineEmits<{
   (e: "opentime"): void
 }>()
 
+const router = useRouter()
 const { data } = defineProps(["data"])
+
+const isSuperClub = router.currentRoute.value.path.includes("super-club")
 
 const store = useReservation()
 
@@ -35,7 +38,7 @@ const handleConfirm = () => {
         <h2 class="h1 text-uppercase text-secondary">
           This section is <br />
           intended for age <br />
-          16 AND above
+          {{ isSuperClub ? "18" : "16" }} AND above
         </h2>
         <p>Are you sure you want to choose this section?</p>
         <div class="row">
