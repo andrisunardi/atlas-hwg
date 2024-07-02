@@ -69,7 +69,11 @@ const { open, close } = useModal({
             <ul class="package-benefit mb-3">
               <li v-for="(item2, j) in item.benefits" :key="j">{{ item2 }}</li>
             </ul>
-            <AntiButton variant="link" class-name="btn-block mb-3">
+            <AntiButton
+              variant="link"
+              class-name="btn-block mb-3"
+              @click="open"
+            >
               See All Benefit
             </AntiButton>
             <AntiButton

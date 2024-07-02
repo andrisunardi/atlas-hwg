@@ -35,7 +35,7 @@ const { open, close } = useModal({
           <h3 class="mb-0 text-gray-500">0/4</h3>
         </div>
         <div>
-          <AntiButton variant="primary" class="px-5">
+          <AntiButton link="/account/my-voucher" variant="primary" class="px-5">
             <img
               src="/img/profile/btn-voucher.svg"
               class="img-fluid mr-2"

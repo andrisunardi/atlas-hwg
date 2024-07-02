@@ -152,12 +152,12 @@ const submitForm = () => {
                 </AntiButton>
                 <div class="d-flex justify-content-center">
                   <span>
-                    Don't have an account?
+                    Already have an account?
                     <nuxt-link
-                      to="/account/register"
+                      to="/account/login"
                       class="text-secondary font-weight-bold"
                     >
-                      Register Now
+                      Login Now
                     </nuxt-link>
                   </span>
                 </div>

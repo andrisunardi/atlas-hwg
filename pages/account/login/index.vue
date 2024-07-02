@@ -6,6 +6,8 @@ definePageMeta({
   layout: "login",
 })
 
+const router = useRouter()
+
 const formData = ref({
   email: "",
 })
@@ -23,6 +25,7 @@ const submitForm = () => {
   if (v$.value.$pending || v$.value.$error) return
 
   console.log("value", formData.value)
+  router.push("/account/login/verification")
 }
 </script>
 
@@ -82,7 +85,7 @@ const submitForm = () => {
                   <span
                     >Don’t have an account?
                     <nuxt-link
-                      to="/sandbox/register"
+                      to="/account/register"
                       class="text-secondary font-weight-bold"
                     >
                       Register Now

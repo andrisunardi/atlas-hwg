@@ -114,13 +114,21 @@
                 <div class="row row-1 mt-2">
                   <div class="col-6"></div>
                   <div class="col-3">
-                    <AntiButton variant="outline-primary" class="btn-block">
+                    <AntiButton
+                      variant="outline-primary"
+                      class="btn-block"
+                      link="/account/membership"
+                    >
                       <span class="d-md-none">Subs</span>
                       <span class="d-none d-md-block">Subscribe</span>
                     </AntiButton>
                   </div>
                   <div class="col-3">
-                    <AntiButton variant="outline-primary" class="btn-block">
+                    <AntiButton
+                      variant="outline-primary"
+                      class="btn-block"
+                      link="/account/membership"
+                    >
                       <span class="d-md-none">Subs</span>
                       <span class="d-none d-md-block">Subscribe</span>
                     </AntiButton>

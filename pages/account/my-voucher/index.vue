@@ -75,7 +75,12 @@ definePageMeta({
                 </p>
               </div>
               <div>
-                <AntiButton variant="outline-primary">Use Now</AntiButton>
+                <AntiButton
+                  variant="outline-primary"
+                  link="/account/my-voucher/activate-voucher/dummy"
+                >
+                  Use Now
+                </AntiButton>
               </div>
             </div>
           </div>

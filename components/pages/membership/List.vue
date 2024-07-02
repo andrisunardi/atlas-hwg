@@ -54,7 +54,11 @@ const listPackage = [
                 </ul>
                 <div class="row">
                   <div class="col-md-6">
-                    <AntiButton variant="primary" class="btn-block mb-2">
+                    <AntiButton
+                      variant="primary"
+                      class="btn-block mb-2"
+                      link="/account/membership"
+                    >
                       Subscribe
                     </AntiButton>
                   </div>
