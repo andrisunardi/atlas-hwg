@@ -9,13 +9,20 @@ definePageMeta({
     <div class="d-flex justify-content-between align-items-center mb-4">
       <h1 class="text-uppercase text-secondary mb-0">My Voucher</h1>
       <div>
-        <AntiButton variant="link-alt" class="link-history">
+        <AntiButton variant="link-alt" class="link-history d-none d-md-block">
           Voucher History
         </AntiButton>
+        <button class="btn p-0 d-md-none">
+          <img
+            src="/img/common/img_history.svg"
+            class="img-fluid"
+            alt="history"
+          />
+        </button>
       </div>
     </div>
     <div class="voucher-redeem">
-      <h3 class="mb-0">
+      <h3 class="mb-md-0">
         YOU HAVE VOUCHERS <br />
         WAITING TO BE REDEEMED
       </h3>

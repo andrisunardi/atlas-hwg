@@ -2,7 +2,7 @@
 
 .account-body {
   padding-top: 114px;
-  .col-left {
+  .body-left {
     @media (min-width: grid.$md) {
       padding-right: 1rem;
       border-right: 1px solid var(--primary);
@@ -91,7 +91,8 @@
       }
     }
   }
-  .col-right {
+  .body-right {
+    position: relative;
     @media (min-width: grid.$md) {
       padding: 3rem 0 3rem 3rem;
     }
@@ -106,6 +107,14 @@
       border-radius: 50%;
     }
   }
+  .login-wrapper {
+    max-width: 500px;
+    border: 1px solid var(--gray-200);
+    padding: 1.25rem;
+    .header {
+      text-align: center;
+    }
+  }
 }
 
 .reservation-status {
@@ -113,8 +122,10 @@
   padding: 0.5rem;
   background-color: #fff7e9;
   color: #e59e1d;
-  display: flex;
-  justify-content: space-between;
+  @media (min-width: grid.$md) {
+    display: flex;
+    justify-content: space-between;
+  }
   .status-pay {
     display: flex;
     // align-items: center;
@@ -140,6 +151,7 @@
     filter: brightness(98%);
   }
   .item-body {
+    position: relative;
     background-color: var(--white);
     padding: 1rem 1.5rem;
     display: flex;
@@ -148,6 +160,9 @@
       width: 80px;
     }
     .item-status {
+      position: absolute;
+      right: 1.25rem;
+      top: 1.25rem;
       padding: 0px 8px;
       border-radius: 70px;
       background: var(--orange);
@@ -225,9 +240,11 @@
   position: relative;
   border: 2px solid var(--primary);
   padding: 2rem 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  @media (min-width: grid.$md) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
   &.alt {
     border: 1px solid var(--gray-200);
   }

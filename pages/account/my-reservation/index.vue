@@ -6,7 +6,7 @@ definePageMeta({
 
 <template>
   <div class="account-reservation">
-    <h1 class="mb-5 text-uppercase text-secondary">My Reservation</h1>
+    <h1 class="mb-md-5 text-uppercase text-secondary">My Reservation</h1>
     <ul class="reservation-list">
       <li>
         <div class="reservation-status">

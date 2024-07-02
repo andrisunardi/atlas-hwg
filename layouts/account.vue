@@ -6,7 +6,7 @@
       <GlobalNavbar navbarAlt />
       <div class="container account-body">
         <div class="row row-0">
-          <div class="col-md-3 col-body col-left py-md-5">
+          <div class="col-md-3 col-body body-left py-md-5">
             <div class="d-flex justify-content-between align-items-center mb-3">
               <div class="d-flex align-items-center">
                 <img
@@ -24,13 +24,15 @@
                 class="img-fluid"
                 alt="gfx"
               />
-              <div>
-                <p class="mb-2 font-size-12px">Membership</p>
-                <h5 class="mb-2">Poseidon Package</h5>
-                <p class="mb-0 font-size-12px">
-                  Valid until: <b>Sunday, 14 Dec 2024</b>
-                </p>
-              </div>
+              <nuxt-link href="/account/membership" class="text-white">
+                <div>
+                  <p class="mb-2 font-size-12px">Membership</p>
+                  <h5 class="mb-2">Poseidon Package</h5>
+                  <p class="mb-0 font-size-12px">
+                    Valid until: <b>Sunday, 14 Dec 2024</b>
+                  </p>
+                </div>
+              </nuxt-link>
             </div>
             <ul class="profile-nav">
               <li v-for="(item, i) in listNav" :key="i">
@@ -87,7 +89,7 @@
               </SwiperSlide>
             </Swiper>
           </div>
-          <div class="col-md-9 col-right">
+          <div class="col-md-9 body-right">
             <slot />
           </div>
         </div>
@@ -125,7 +127,7 @@ const listNav = [
   { id: 2, title: "Manage Profile", icon: "/img/profile/nav-people.svg", link: "/account/manage-profile" },
 ]
 const initialSlide = computed(
-  () => listNav.find((x) => route.path.includes(x.link)).id
+  () => listNav.find((x) => route.path.includes(x.link))?.id
 )
 
 const loaderState = computed(() => {

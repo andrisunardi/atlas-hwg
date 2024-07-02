@@ -11,12 +11,28 @@
               Packages
             </h1>
             <div class="d-flex">
-              <div :class="['btn-list-tab mr-1 active']">Benefits</div>
-              <div :class="['btn-list-tab mr-1']">Price</div>
+              <button
+                :class="[
+                  'btn-list-tab mr-1',
+                  activeTab === 'benefits' ? 'active' : '',
+                ]"
+                @click="() => (activeTab = 'benefits')"
+              >
+                Benefits
+              </button>
+              <button
+                :class="[
+                  'btn-list-tab mr-1',
+                  activeTab === 'price' ? 'active' : '',
+                ]"
+                @click="() => (activeTab = 'price')"
+              >
+                Price
+              </button>
             </div>
           </div>
           <div class="col-md-8">
-            <div class="table-benefit">
+            <div v-if="activeTab === 'benefits'" class="table-benefit">
               <div class="benefit-header">
                 <div class="row">
                   <div class="col-6">
@@ -41,7 +57,7 @@
               <div class="benefit-body">
                 <CAccordion
                   always-open
-                  v-for="(item, i) in listMembership"
+                  v-for="(item, i) in benefitsList"
                   :active-item-key="i"
                   :key="i"
                 >
@@ -112,6 +128,91 @@
                 </div>
               </div>
             </div>
+            <div v-if="activeTab === 'price'" class="table-benefit">
+              <div class="benefit-header">
+                <div class="row row-1">
+                  <div class="col-3">
+                    <h3 class="mb-0">Durations</h3>
+                  </div>
+                  <div
+                    class="col-3 d-flex justify-content-center align-items-center"
+                  >
+                    <h6 class="mb-0">
+                      <span class="d-none d-md-block">Adult</span> WNI
+                    </h6>
+                  </div>
+                  <div
+                    class="col-3 d-flex justify-content-center align-items-center"
+                  >
+                    <h6 class="mb-0">
+                      <span class="d-none d-md-block">Adult</span> WNA
+                    </h6>
+                  </div>
+                  <div
+                    class="col-3 d-flex justify-content-center align-items-center"
+                  >
+                    <h6 class="mb-0">
+                      Business <span class="d-none d-md-block">Owner</span>
+                    </h6>
+                  </div>
+                </div>
+              </div>
+              <div class="benefit-body">
+                <CAccordion
+                  always-open
+                  v-for="(item, i) in priceList"
+                  :active-item-key="i"
+                  :key="i"
+                >
+                  <CAccordionItem :item-key="i">
+                    <CAccordionHeader> {{ item.title }} </CAccordionHeader>
+                    <CAccordionBody>
+                      <div
+                        v-for="(item2, j) in item.list"
+                        class="row row-1"
+                        :class="j % 2 === 0 ? 'bg-odd' : ''"
+                        :key="j"
+                      >
+                        <div class="col-3">
+                          <div class="col-benefit">
+                            <p class="mb-0">
+                              {{ item2.label }}
+                            </p>
+                          </div>
+                        </div>
+                        <div class="col-3">
+                          <div
+                            class="col-benefit d-flex justify-content-center align-items-center"
+                          >
+                            <span class="font-weight-bold text-secondary">
+                              {{ item2.wni }}
+                            </span>
+                          </div>
+                        </div>
+                        <div class="col-3">
+                          <div
+                            class="col-benefit d-flex justify-content-center align-items-center"
+                          >
+                            <span class="font-weight-bold text-secondary">
+                              {{ item2.wna }}
+                            </span>
+                          </div>
+                        </div>
+                        <div class="col-3">
+                          <div
+                            class="col-benefit d-flex justify-content-center align-items-center"
+                          >
+                            <span class="font-weight-bold text-secondary">
+                              {{ item2.business }}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </CAccordionBody>
+                  </CAccordionItem>
+                </CAccordion>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -127,7 +228,7 @@ import {
   CAccordionHeader,
 } from "@coreui/vue"
 
-const listMembership = [
+const benefitsList = [
   {
     title: "Beach Club",
     //prettier-ignore
@@ -171,4 +272,26 @@ const listMembership = [
     ],
   },
 ]
+
+const priceList = [
+  {
+    title: "Atlantis Package",
+    //prettier-ignore
+    list: [
+      { label: "Weekly", wni: "IDR 400.000", wna: 'IDR 500.000', business: "-" }
+    ],
+  },
+  {
+    title: "Poseidon Package",
+    //prettier-ignore
+    list: [
+      { label: "Weekly", wni: "IDR 400.000", wna: 'IDR 500.000', business: "-" },
+      { label: "Monthly", wni: "IDR 400.000", wna: 'IDR 500.000', business: "-" },
+      { label: "Quarterly", wni: "IDR 400.000", wna: 'IDR 500.000', business: "-" },
+      { label: "Annualy", wni: "IDR 400.000", wna: 'IDR 500.000', business: "-" },
+    ],
+  },
+]
+
+const activeTab = ref("benefits")
 </script>
