@@ -18,13 +18,13 @@
               </div>
               <i class="air ai-qrcode text-muted" />
             </div>
-            <div class="membership">
-              <img
-                src="/img/common/img_profile-gfx.png"
-                class="img-fluid"
-                alt="gfx"
-              />
-              <nuxt-link href="/account/membership" class="text-white">
+            <nuxt-link href="/account/membership" class="membership-link">
+              <div class="membership">
+                <img
+                  src="/img/common/img_profile-gfx.png"
+                  class="img-fluid"
+                  alt="gfx"
+                />
                 <div>
                   <p class="mb-2 font-size-12px">Membership</p>
                   <h5 class="mb-2">Poseidon Package</h5>
@@ -32,8 +32,8 @@
                     Valid until: <b>Sunday, 14 Dec 2024</b>
                   </p>
                 </div>
-              </nuxt-link>
-            </div>
+              </div>
+            </nuxt-link>
             <ul class="profile-nav">
               <li v-for="(item, i) in listNav" :key="i">
                 <nuxt-link
