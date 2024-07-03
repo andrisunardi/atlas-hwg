@@ -34,6 +34,10 @@ onMounted(() => {
 </script>
 <template>
   <div>
-    <PagesExperienceDetailExperience v-if="data" :data="data" />
+    <PagesExperienceDetailExperience
+      v-if="data"
+      :data="data"
+      :breadcrumb="`/daybed/${data.title}`"
+    />
   </div>
 </template>

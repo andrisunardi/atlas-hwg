@@ -465,14 +465,20 @@ p,
 .breadcrumb {
   background-color: unset;
   padding-left: 0;
-  @media (max-width: grid.$sm) {
-    display: none;
-  }
+  // @media (max-width: grid.$sm) {
+  //   display: none;
+  // }
   .breadcrumb-item {
     text-transform: uppercase;
     display: flex;
     align-items: center;
     font-weight: bold;
+
+    .last-slug {
+      @media (max-width: grid.$md) {
+        font-size: 12px;
+      }
+    }
 
     &::before {
       font-family: "Anti Icons Regular";

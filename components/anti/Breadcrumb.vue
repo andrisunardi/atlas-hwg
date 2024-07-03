@@ -20,12 +20,14 @@
         class="breadcrumb-item"
       >
         <template v-if="i + 1 >= defaultPathItems.length">
-          <span>{{ item.replaceAll("-", " ") }}</span>
+          <span class="last-slug">{{ item.replaceAll("-", " ") }}</span>
         </template>
         <template v-else>
           <AntiButton
             variant="link"
-            :link="`/${defaultPathItems.slice(0, i + 1).join('/')}`"
+            :link="`${noRootUrl ? '' : homeLink}/${defaultPathItems
+              .slice(0, i + 1)
+              .join('/')}`"
           >
             {{ item.replaceAll("-", " ") }}
           </AntiButton>

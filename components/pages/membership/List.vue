@@ -35,9 +35,9 @@ const listPackage = [
           world
         </h2>
       </div>
-      <div class="container px-sm-down-0">
-        <div class="row">
-          <div v-for="(item, i) in listPackage" class="col-md-6" :key="i">
+      <div class="container">
+        <div class="row row-1">
+          <div v-for="(item, i) in listPackage" class="col-6" :key="i">
             <div class="membership-package">
               <img :src="item.img" class="img-fluid" alt="banner" />
               <div class="package-body">

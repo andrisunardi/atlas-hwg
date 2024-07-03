@@ -42,14 +42,14 @@
                     class="col-3 d-flex justify-content-center align-items-center"
                   >
                     <h6 class="mb-0">
-                      Atlantis <span class="d-none d-md-block">Package</span>
+                      Atlantis <span class="d-none d-md-inline">Package</span>
                     </h6>
                   </div>
                   <div
                     class="col-3 d-flex justify-content-center align-items-center"
                   >
                     <h6 class="mb-0">
-                      Poseidon <span class="d-none d-md-block">Package</span>
+                      Poseidon <span class="d-none d-md-inline">Package</span>
                     </h6>
                   </div>
                 </div>
@@ -116,21 +116,19 @@
                   <div class="col-3">
                     <AntiButton
                       variant="outline-primary"
-                      class="btn-block"
+                      class="btn-block px-0"
                       link="/account/membership"
                     >
-                      <span class="d-md-none">Subs</span>
-                      <span class="d-none d-md-block">Subscribe</span>
+                      Subscribe
                     </AntiButton>
                   </div>
                   <div class="col-3">
                     <AntiButton
                       variant="outline-primary"
-                      class="btn-block"
+                      class="btn-block px-0"
                       link="/account/membership"
                     >
-                      <span class="d-md-none">Subs</span>
-                      <span class="d-none d-md-block">Subscribe</span>
+                      Subscribe
                     </AntiButton>
                   </div>
                 </div>
@@ -146,14 +144,16 @@
                     class="col-3 d-flex justify-content-center align-items-center"
                   >
                     <h6 class="mb-0">
-                      <span class="d-none d-md-block">Adult</span> WNI
+                      <span class="d-md-inline d-none">Adult</span>
+                      WNI
                     </h6>
                   </div>
                   <div
                     class="col-3 d-flex justify-content-center align-items-center"
                   >
                     <h6 class="mb-0">
-                      <span class="d-none d-md-block">Adult</span> WNA
+                      <span class="d-md-inline d-none">Adult</span>
+                      WNA
                     </h6>
                   </div>
                   <div

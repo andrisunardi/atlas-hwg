@@ -25,6 +25,10 @@ useSeoMeta({
 
 <template>
   <div>
-    <PagesExperienceDetailExperience v-if="data" :data="data" />
+    <PagesExperienceDetailExperience
+      v-if="data"
+      :data="data"
+      :breadcrumb="`/sofa/${data.title || data.name}`"
+    />
   </div>
 </template>
