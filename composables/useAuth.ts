@@ -49,7 +49,6 @@ export const useAuth = defineStore("auth", {
       }
     },
     async handleLogout() {
-      const router = useRouter()
       const token = useCookie<string | null>("authToken")
       this.authenticated = false
       token.value = null

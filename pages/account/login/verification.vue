@@ -112,7 +112,8 @@ watchEffect(async () => {
                   @click="handleResend"
                   :disabled="count > 0"
                 >
-                  <span>Resend Code in {{ minutes() }}:{{ seconds() }}</span>
+                  <span>Resend Code in </span>
+                  <span v-if="count > 0">{{ minutes() }}:{{ seconds() }}</span>
                 </button>
               </div>
             </div>
