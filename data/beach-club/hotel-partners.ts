@@ -58,7 +58,7 @@ export const hotelcontactUsData = (data: any) => {
     contactList: [
       {
         label: "Hotline",
-        text: "+62 361 3007 222",
+        text: "+62 361 3007 222 (Free of Charge)",
         url: "tel:+623613007222",
       },
       {

@@ -116,17 +116,13 @@ watch(
             {{ data.text }}
           </p>
           <div class="row row-contact">
-            <div
-              v-for="(item, i) in data.contactList"
-              class="col-lg-6"
-              :key="i"
-            >
+            <div v-for="(item, i) in data.contactList" class="col-12" :key="i">
               <label>{{ item.label }}</label>
               <div>
                 <a
                   :href="item.url"
                   target="_blank"
-                  class="btn-link contact-link"
+                  class="btn-link contact-link mb-3"
                 >
                   {{ item.text }}
                 </a>

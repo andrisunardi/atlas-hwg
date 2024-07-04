@@ -77,8 +77,8 @@ const clickLink = (data: any) => {
 <template>
   <footer class="footer">
     <div class="container pt-5 pb-3">
-      <div class="row">
-        <div class="col-lg-3 col-left">
+      <div class="row row-5">
+        <div class="col-lg-4 col-left">
           <AntiImage
             src="/img/navbar/img_navbar-primary.png"
             className="img-fluid footer-logo"
@@ -102,7 +102,7 @@ const clickLink = (data: any) => {
                     })
                 "
               >
-                +62 361 3007 222
+                +62 361 3007 222 (Free of Charge)
               </a>
             </p>
             <p>
@@ -148,7 +148,7 @@ const clickLink = (data: any) => {
             <Social />
           </div>
         </div>
-        <div class="offset-lg-1 col-lg-4 col-middle pt-md-down-3">
+        <div class="col-lg-4 col-middle pt-md-down-3">
           <label class="footer-label">Other Links</label>
           <ul class="footer-link">
             <li
