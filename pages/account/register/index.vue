@@ -5,16 +5,19 @@ import { useVuelidate } from "@vuelidate/core"
 import { required, email, minLength } from "@vuelidate/validators"
 import { VueTelInput } from "vue-tel-input"
 import Datepicker from "@vuepic/vue-datepicker"
+import vSelect from "vue-select"
 
 definePageMeta({
   layout: "login",
 })
 
 const router = useRouter()
+const store = useReservation()
 
 const formData = ref({
   fullname: "",
   email: "",
+  nationality: "",
   mobileNumber: "",
   date: "",
 })
@@ -22,6 +25,7 @@ const formData = ref({
 const rules = {
   fullname: { required, minLength: minLength(6) },
   email: { required, email },
+  nationality: { required },
   mobileNumber: { required, minLength: minLength(10) },
   date: { required },
 }
@@ -42,6 +46,10 @@ const submitForm = () => {
   console.log("value", formData.value)
   router.push("/register/verification")
 }
+
+onMounted(() => {
+  store.getNationality()
+})
 </script>
 
 <template>
@@ -92,6 +100,28 @@ const submitForm = () => {
                   <div
                     class="input-errors"
                     v-for="error of v$.email.$errors"
+                    :key="error.$uid"
+                  >
+                    <span class="font-size-12px text-danger">
+                      {{ error.$message }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="input-wrapper">
+                  <vSelect
+                    v-model="formData.nationality"
+                    :options="store.nationality"
+                    id="nationality"
+                    name="nationality"
+                    placeholder="Nationality"
+                    :searchable="true"
+                    :clearable="false"
+                  />
+                  <div
+                    class="input-errors"
+                    v-for="error of v$.nationality.$errors"
                     :key="error.$uid"
                   >
                     <span class="font-size-12px text-danger">

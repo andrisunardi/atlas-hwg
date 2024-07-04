@@ -7,6 +7,7 @@ import { required, email, maxLength, minLength } from "@vuelidate/validators"
 
 definePageMeta({
   layout: "account",
+  middleware: "auth",
 })
 
 const formData = ref({

@@ -46,12 +46,17 @@
                 </nuxt-link>
               </li>
               <li class="nav-item logout">
-                <img
-                  src="/img/profile/nav-logout.svg"
-                  class="img-fluid mr-2"
-                  alt="icon"
-                />
-                <h5 class="mb-0 text-uppercase">Logout</h5>
+                <button
+                  class="btn d-flex p-0 text-danger"
+                  @click="openLogout()"
+                >
+                  <img
+                    src="/img/profile/nav-logout.svg"
+                    class="img-fluid mr-2"
+                    alt="icon"
+                  />
+                  <h5 class="mb-0 text-uppercase">Logout</h5>
+                </button>
               </li>
             </ul>
 
@@ -78,14 +83,17 @@
                 </nuxt-link>
               </SwiperSlide>
               <SwiperSlide :style="{ width: 'unset' }">
-                <div class="nav-swiper-item logout">
+                <button
+                  class="btn nav-swiper-item logout p-0 text-danger"
+                  @click="openLogout()"
+                >
                   <img
                     src="/img/profile/nav-logout.svg"
                     class="img-fluid mr-2"
                     alt="icon"
                   />
                   <h5 class="mb-0 text-uppercase">Logout</h5>
-                </div>
+                </button>
               </SwiperSlide>
             </Swiper>
           </div>
@@ -101,7 +109,7 @@
 </template>
 
 <script setup>
-import { ModalsContainer } from "vue-final-modal"
+import { ModalsContainer, useModal } from "vue-final-modal"
 
 import "swiper/css"
 import "swiper/css/navigation"
@@ -114,11 +122,25 @@ import GlobalLoader from "@/components/global/loader.vue"
 // import initSmoothScrolling from "@/hooks/useSmoothScrolling"
 import { computed, onMounted } from "vue"
 import { useGlobalStore } from "@/store/global"
+import ModalLogout from "@/components/global/modal-logout.vue"
 
+const authApi = useAuth()
 const route = useRoute()
 const store = useGlobalStore()
 const waScroll = ref(false)
 const navAlt = ref(false)
+
+const { open: openLogout, close } = useModal({
+  component: ModalLogout,
+  attrs: computed(() => {
+    return {
+      type: "reservation",
+      onClose() {
+        close()
+      },
+    }
+  }),
+})
 
 //prettier-ignore
 const listNav = [

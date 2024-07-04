@@ -1,5 +1,11 @@
 @use "../utils/grid";
 
+.btn-resend {
+  &:disabled {
+    color: var(--gray-700);
+  }
+}
+
 .account-body {
   padding-top: 114px;
   .body-left {
@@ -153,11 +159,14 @@
   .item-body {
     position: relative;
     background-color: var(--white);
-    padding: 1rem 1.5rem;
     display: flex;
     justify-content: space-between;
+    padding: 1rem 0.75rem;
+    @media (min-width: grid.$md) {
+      padding: 1rem 1.5rem;
+    }
     .item-thumbnail {
-      width: 80px;
+      width: 100px;
     }
     .item-status {
       position: absolute;
@@ -175,15 +184,20 @@
     }
   }
   .item-footer {
-    padding: 1rem 1.5rem;
     background-color: var(--cyan-light);
-    display: flex;
-    justify-content: space-between;
+    padding: 1rem 0.75rem;
+    @media (min-width: grid.$md) {
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
     .footer-left {
       display: flex;
       gap: 1rem;
       .reservation-info {
-        display: flex;
+        @media (min-width: grid.$md) {
+          display: flex;
+        }
       }
     }
   }

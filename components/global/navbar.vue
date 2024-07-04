@@ -1,11 +1,14 @@
 <script lang="ts" setup>
 import moment from "moment-timezone"
-
-import GlobalMobileMenu from "@/components/global/mobile-menu.vue"
-import { useGlobalStore } from "@/store/global"
-import { superClubMenu, beachClubMenu, defaultMenu } from "@/data/navbar-list"
+import { useModal } from "vue-final-modal"
 import { onClickOutside } from "@vueuse/core"
+
+import ModalLogout from "@/components/global/modal-logout.vue"
+import GlobalMobileMenu from "@/components/global/mobile-menu.vue"
+
+import { useGlobalStore } from "@/store/global"
 import { dataLayer } from "@/utils/Utils"
+import { superClubMenu, beachClubMenu, defaultMenu } from "@/data/navbar-list"
 
 const { navbarAlt } = defineProps({
   navbarAlt: {
@@ -14,12 +17,17 @@ const { navbarAlt } = defineProps({
   },
 })
 
+const authApi = useAuth()
 const page = usePage()
 const router = useRouter()
 const store = useGlobalStore()
 const mobileNav = ref(false)
+
 const dropdownNav = ref(false)
 const dropdownRef = ref(null)
+
+const loggedNav = ref(false)
+const loggedRef = ref(null)
 
 const navState = computed(() => {
   return store // Access the global state
@@ -33,15 +41,28 @@ const marqueeText = ref(
 )
 
 const dropdownList = [
-  {
-    title: "Atlas Beach Club",
-    url: "/beach-club",
-  },
-  {
-    title: "Atlas Super Club",
-    url: "/super-club",
-  },
+  { title: "Atlas Beach Club", url: "/beach-club" },
+  { title: "Atlas Super Club", url: "/super-club" },
 ]
+
+const loggedInList = [
+  { title: "My Reservation", url: "/account/my-reservation" },
+  { title: "My Membership", url: "/account/membership" },
+  { title: "Manage Profile", url: "/account/manage-profile" },
+  { title: "Logout", url: "#logout" },
+]
+
+const { open: openLogout, close } = useModal({
+  component: ModalLogout,
+  attrs: computed(() => {
+    return {
+      type: "reservation",
+      onClose() {
+        close()
+      },
+    }
+  }),
+})
 
 onMounted(() => {
   window.addEventListener("scroll", handleScroll)
@@ -62,6 +83,10 @@ function toggleMobileNav() {
 
 function toggleDropdownNav() {
   dropdownNav.value = !dropdownNav.value
+}
+
+function toggleLoggedNav() {
+  loggedNav.value = !loggedNav.value
 }
 
 function filteredNavbarMenu() {
@@ -99,6 +124,7 @@ const setItemId = () => {
 }
 
 onClickOutside(dropdownRef, () => (dropdownNav.value = false))
+onClickOutside(loggedRef, () => (loggedNav.value = false))
 </script>
 
 <template>
@@ -202,6 +228,62 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
                   </li>
                 </ul>
               </div>
+            </li>
+            <li ref="loggedRef" class="nav-item position-relative">
+              <AntiButton
+                v-if="authApi.authenticated"
+                variant=""
+                class="dropdown-button"
+                @click="toggleLoggedNav"
+              >
+                <img
+                  src="/img/common/img_profile.png"
+                  class="img-fluid nav-profile-img"
+                  alt="profile"
+                />
+              </AntiButton>
+              <AntiButton
+                v-if="!authApi.authenticated"
+                variant="link"
+                :class="['nav-button']"
+                link="/account/login"
+              >
+                Login
+              </AntiButton>
+              <div
+                :class="['dropdown-wrapper logged-in', loggedNav ? '' : 'hide']"
+              >
+                <ul class="dropdown-list">
+                  <li
+                    v-for="(item, i) in loggedInList"
+                    @click="toggleLoggedNav"
+                    :key="i"
+                  >
+                    <nuxt-link
+                      :class="[
+                        'list-item',
+                        filteredNavbarTitle() === item.title ? 'active' : '',
+                        item.url === '#logout' ? 'text-danger' : '',
+                      ]"
+                      :href="item.url"
+                      @click="item.url === '#logout' ? openLogout() : null"
+                    >
+                      <span>
+                        {{ item.title }}
+                      </span>
+                    </nuxt-link>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li v-if="authApi.authenticated" class="nav-item">
+              <AntiButton
+                variant="link"
+                :class="['nav-button']"
+                link="/beach-club/membership"
+              >
+                Membership
+              </AntiButton>
             </li>
             <li class="nav-item">
               <AntiButton

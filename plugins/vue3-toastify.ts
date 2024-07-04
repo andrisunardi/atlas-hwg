@@ -14,6 +14,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     theme: "colored",
     hideProgressBar: true,
     transition: "slide",
+    position: "top-center",
   })
 
   return {

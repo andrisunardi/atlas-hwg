@@ -4,28 +4,34 @@ import { required, email } from "@vuelidate/validators"
 
 definePageMeta({
   layout: "login",
+  middleware: "auth",
 })
 
 const router = useRouter()
+const authApi = useAuth()
 
 const formData = ref({
-  email: "",
+  accountId: "",
 })
 
 const rules = {
-  email: { required, email },
+  accountId: { required },
 }
 
 const v$ = useVuelidate(rules, formData)
 
-const submitForm = () => {
+const submitForm = async () => {
   v$.value.$touch() // Trigger validation
 
   // If there are pending validations or errors, don't submit the form
   if (v$.value.$pending || v$.value.$error) return
 
-  console.log("value", formData.value)
-  router.push("/account/login/verification")
+  const getOtp = await authApi.handleOtp(formData.value.accountId)
+
+  if (getOtp === 200) {
+    authApi.setTempAccountId(formData.value.accountId)
+    router.push("/account/login/verification")
+  }
 }
 </script>
 
@@ -56,15 +62,15 @@ const submitForm = () => {
               <div class="col-12">
                 <div class="input-wrapper mb-5">
                   <input
-                    v-model="formData.email"
+                    v-model="formData.accountId"
                     type="text"
-                    id="email"
-                    name="email"
-                    placeholder="Email"
+                    id="accountId"
+                    name="accountId"
+                    placeholder="Email / Mobile Number"
                   />
                   <div
                     class="input-errors"
-                    v-for="error of v$.email.$errors"
+                    v-for="error of v$.accountId.$errors"
                     :key="error.$uid"
                   >
                     <span class="font-size-12px text-danger">
@@ -83,7 +89,7 @@ const submitForm = () => {
                 </AntiButton>
                 <div class="d-flex justify-content-center">
                   <span
-                    >Don’t have an account?
+                    >Don't have an account?
                     <nuxt-link
                       to="/account/register"
                       class="text-secondary font-weight-bold"

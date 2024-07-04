@@ -76,25 +76,6 @@
           @media (min-width: grid.$xl) {
             gap: 40px;
           }
-          .nav-button {
-            padding: 0;
-            font-weight: 400;
-            color: var(--white);
-            text-transform: capitalize;
-            &:hover {
-              color: var(--white);
-            }
-            &::before {
-              bottom: -0.25rem;
-              background-color: var(--white);
-            }
-            &.active {
-              color: var(--white);
-              &::before {
-                transform: scale3d(1, 1, 1);
-              }
-            }
-          }
         }
       }
       .col-middle {
@@ -205,18 +186,6 @@
       .col-left {
         .nav-list {
           .nav-item {
-            .nav-button {
-              color: var(--dark);
-              &:hover {
-                color: var(--primary);
-              }
-              &::before {
-                background-color: var(--primary);
-              }
-              &.active {
-                color: var(--primary);
-              }
-            }
           }
         }
       }
@@ -392,6 +361,7 @@
       background-color: var(--white);
       display: block;
       border-bottom: 1px solid var(--gray-100);
+      white-space: nowrap;
       &:hover {
         filter: brightness(90%);
         color: var(--primary);
@@ -403,6 +373,22 @@
       }
     }
   }
+  &.logged-in {
+    left: -75%;
+    width: 350%;
+    .dropdown-list {
+      .list-item {
+        font-weight: bold;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--primary);
+      }
+    }
+  }
+}
+
+.nav-profile-img {
+  max-width: 32px;
+  border-radius: 50%;
 }
 
 .navbar-reservation {
@@ -507,5 +493,40 @@
     justify-content: center;
     padding-top: 1rem;
     padding-bottom: 1rem;
+  }
+}
+
+.nav-button {
+  padding: 0;
+  font-weight: 400;
+  color: var(--white);
+  text-transform: capitalize;
+  &:hover {
+    color: var(--white);
+  }
+  &::before {
+    bottom: -0.25rem;
+    background-color: var(--white);
+  }
+  &.active {
+    color: var(--white);
+    &::before {
+      transform: scale3d(1, 1, 1);
+    }
+  }
+}
+
+.is-scrolled {
+  .nav-button {
+    color: var(--dark);
+    &:hover {
+      color: var(--primary);
+    }
+    &::before {
+      background-color: var(--primary);
+    }
+    &.active {
+      color: var(--primary);
+    }
   }
 }

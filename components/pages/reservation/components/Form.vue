@@ -8,15 +8,21 @@ import Datepicker from "@vuepic/vue-datepicker"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { dataLayer } from "@/utils/Utils"
 
-const { validate, formData, submitForm, dateActive, sectionActive } =
-  defineProps<{
-    validate?: any
-    formData?: any
-    submitForm?: any
-    nationalityList?: any
-    dateActive?: any
-    sectionActive?: any
-  }>()
+const {
+  validate,
+  formData,
+  submitForm,
+  nationalityList,
+  dateActive,
+  sectionActive,
+} = defineProps<{
+  validate?: any
+  formData?: any
+  submitForm?: any
+  nationalityList?: any
+  dateActive?: any
+  sectionActive?: any
+}>()
 
 const handleFieldDataLayer = (name: string, type: string) => {
   dataLayer({
@@ -50,6 +56,8 @@ const [target, anim] = useScrollAnim("fadeInUp")
 //     return true
 //   else false
 // }
+
+// console.log("nationalityList", nationalityList)
 </script>
 
 <template>

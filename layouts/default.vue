@@ -41,6 +41,7 @@ import { useGlobalStore } from "@/store/global"
 
 import { dataLayer } from "@/utils/Utils"
 
+const route = useRoute()
 const store = useGlobalStore()
 const waScroll = ref(false)
 const navAlt = ref(false)
@@ -104,6 +105,13 @@ async function changeTheme() {
 }
 
 onMounted(() => {
+  const loggedIn = route.query?.loggedIn
+
+  if (loggedIn) {
+    useNuxtApp().$toast["success"](
+      `<b>WELCOME TO ATLAS BEACH CLUB!</b>\n<span>SEASIDE LUXURY AWAITS</span>`
+    )
+  }
   window.addEventListener("scroll", handleScroll)
   setTimeout(() => {
     store.loader = false

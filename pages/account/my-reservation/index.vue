@@ -25,10 +25,10 @@ definePageMeta({
         <nuxt-link href="/account/my-reservation/test">
           <div class="reservation-item">
             <div class="item-body">
-              <div class="d-flex">
+              <div class="d-md-flex">
                 <img
                   src="/img/about/img_about-collaborate-2.jpg"
-                  class="item-thumbnail img-fluid mr-3"
+                  class="item-thumbnail img-fluid mb-3 mb-md-0 mr-3"
                   alt="thumbnail"
                 />
                 <div>
@@ -52,7 +52,7 @@ definePageMeta({
                     <img
                       :src="`/img/reservation/img_reservation-calendar.svg`"
                       alt="calendar"
-                      class="img-fluid"
+                      class="img-fluid mb-2"
                     />
                   </div>
                   <div>
@@ -67,7 +67,7 @@ definePageMeta({
                     <img
                       :src="`/img/reservation/img_reservation-time.svg`"
                       alt="calendar"
-                      class="img-fluid"
+                      class="img-fluid mb-2"
                     />
                   </div>
                   <div>
@@ -78,17 +78,27 @@ definePageMeta({
                   </div>
                 </div>
               </div>
-              <div class="footer-right">
+              <div class="footer-right mt-md-0 mt-4">
                 <h5 class="mb-0">IDR2.000.000</h5>
-                <p
-                  class="mb-0 text-secondary text-uppercase font-size-12px float-right"
-                >
+                <p class="mb-0 text-secondary text-uppercase font-size-12px">
                   Paid with BCA VA
                 </p>
               </div>
             </div>
           </div>
         </nuxt-link>
+        <!-- <div
+          class="d-flex justify-content-center align-items-center flex-column"
+        >
+          <h6 class="text-gray-200 text-uppercase text-center">
+            WELL, YOU HAVE no RESERVATION YET, but...
+          </h6>
+          <h2 class="h1 text-gray-400 text-uppercase text-center">
+            Grab the limited <br />
+            spots now
+          </h2>
+          <AntiButton variant="primary" class-name="px-5">Reserve</AntiButton>
+        </div> -->
       </li>
     </ul>
   </div>
