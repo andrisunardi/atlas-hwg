@@ -26,7 +26,7 @@ const submitForm = async () => {
   // If there are pending validations or errors, don't submit the form
   if (v$.value.$pending || v$.value.$error) return
 
-  const getOtp = await authApi.handleOtp(formData.value.accountId)
+  // await authApi.handleOtp(formData.value.accountId)
 
   authApi.setTempAccountId(formData.value.accountId)
   router.push("/account/login/verification")

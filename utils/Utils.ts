@@ -115,3 +115,48 @@ export const outletLink = (slug: string) => {
   if (getOutlet === true) return "beach-club"
   else return "super-club"
 }
+
+export function validateAccountId(input: string) {
+  // Regular expression for validating an email
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+  // Regular expression for validating a phone number
+  // This regex checks for numbers starting with "08" or other digits
+  const phoneRegex = /^(\+?\d{1,3}[-.\s]?|08)\d{7,14}$/
+
+  if (emailRegex.test(input)) {
+    return "email"
+  } else if (phoneRegex.test(input)) {
+    return "WhatsApp"
+  } else {
+    return "invalid"
+  }
+}
+
+export function maskAccountId(accountId: string, accountType: string) {
+  if (accountType === "WhatsApp") {
+    // Ensure the phone number is a string
+    accountId = accountId.toString()
+
+    // Check if the phone number length is sufficient
+    if (accountId.length < 3) {
+      throw new Error("Phone number is too short to mask properly.")
+    }
+
+    // Mask the middle digits
+    let masked =
+      accountId.slice(0, 2) +
+      "*".repeat(accountId.length - 3) +
+      accountId.slice(-1)
+    return masked
+  } else if (accountType === "email") {
+    // Split the email into local part and domain
+    const [localPart, domain] = accountId.split("@")
+
+    // Replace all characters in the local part with '*' except for the first one
+    const maskedLocalPart = localPart[0] + "*".repeat(localPart.length - 1)
+
+    // Join the masked local part with the domain
+    return `${maskedLocalPart}@${domain}`
+  }
+}

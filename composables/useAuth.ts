@@ -1,16 +1,16 @@
 import moment from "moment"
 
 interface RegisterFormType {
-  fullname: string
+  fullname?: string
   email: string
-  nationality: {
-    label: string
-    value: string
-    id: number
+  nationality?: {
+    label?: string
+    value?: string
+    id?: number
   }
   mobileNumber: string
-  date: Date
-  gender: number
+  date?: Date
+  gender?: number
 }
 
 export const useAuth = defineStore("auth", {
@@ -46,6 +46,10 @@ export const useAuth = defineStore("auth", {
     async setTempRegisterForm(formData: any) {
       this.tempRegisterForm = formData
     },
+    async clearTemp() {
+      this.tempAccountId = ""
+      this.tempRegisterForm = {}
+    },
     async handleRegister(otp: string, otpType: string) {
       const api = useApi()
       try {
@@ -58,7 +62,7 @@ export const useAuth = defineStore("auth", {
             date_of_birth: moment(this.tempRegisterForm.date).format(
               "YYYY-MM-DD"
             ),
-            nationality_id: this.tempRegisterForm.nationality.id,
+            nationality_id: this?.tempRegisterForm?.nationality?.id,
             confirmation_code: otp,
             otp_by: otpType,
             gender: this.tempRegisterForm.gender,

@@ -47,7 +47,6 @@ const submitForm = async () => {
   if (v$.value.$pending || v$.value.$error) return
 
   authApi.setTempRegisterForm(formData.value)
-  await authApi.handleOtp(formData.value.email)
   router.push("/account/register/verification")
 }
 

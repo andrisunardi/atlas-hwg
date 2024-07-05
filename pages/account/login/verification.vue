@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { useVuelidate } from "@vuelidate/core"
-import { required, email } from "@vuelidate/validators"
+import { maskAccountId, validateAccountId } from "@/utils/Utils"
 
 definePageMeta({
   layout: "login",
@@ -13,6 +12,7 @@ const count = ref(60)
 let intervalId: any = null
 
 const inputRef = ref("")
+const accountType = validateAccountId(authApi.tempAccountId)
 
 const focusInput = () => {
   const getInput = document.getElementById("code")
@@ -20,17 +20,13 @@ const focusInput = () => {
 }
 
 const inputChange = (e: any) => {
-  const tempInput = inputRef.value
-
   if (e.target.value.length <= 6) inputRef.value = e.target.value
-  else {
-    inputRef.value = ""
-    inputRef.value = tempInput
-  }
+  if (e.target.value.length >= 6) document.getElementById("code")?.blur()
 }
 
 const handleResend = async () => {
   await authApi.handleOtp(authApi.tempAccountId)
+  count.value = 60
 }
 
 const minutes = () => {
@@ -42,23 +38,36 @@ const seconds = () => {
   return secs < 10 ? "0" + secs : secs
 }
 
-onMounted(() => {
-  focusInput()
+const handleGetOtp = async () => {
+  const getAccountId = authApi?.tempAccountId
+  if (getAccountId) await authApi.handleOtp(getAccountId)
+}
 
+onMounted(() => {
+  handleGetOtp()
+
+  focusInput()
   intervalId = setInterval(() => {
     if (count.value > 0) count.value--
-  }, 1000) // Update every second
+  }, 1000)
+  // Update every second
 })
 
 onUnmounted(() => clearInterval(intervalId))
 
 watchEffect(async () => {
   if (inputRef.value.length === 6) {
-    const loginRes = await authApi.handleLogin(inputRef.value)
+    try {
+      const loginRes = await authApi.handleLogin(inputRef.value)
 
-    if (loginRes.status === 200) {
-      router.push("/beach-club?loggedIn=1")
-    } else inputRef.value = ""
+      if (loginRes.status === 200) {
+        authApi.clearTemp()
+        router.push("/beach-club?loggedIn=1")
+      }
+    } catch (error) {
+      inputRef.value = ""
+      document.getElementById("code")?.focus()
+    }
   }
 })
 </script>
@@ -77,8 +86,8 @@ watchEffect(async () => {
           <div class="header mb-0">
             <h1 class="text-secondary">VERIFICATION</h1>
             <p>
-              Please enter the code that we provide via email to
-              {{ authApi.tempAccountId }}
+              Please enter the code that we provide via {{ accountType }} to
+              {{ maskAccountId(authApi.tempAccountId, accountType) }}
             </p>
           </div>
           <div class="form-row">
@@ -91,7 +100,6 @@ watchEffect(async () => {
                   id="code"
                   name="code"
                   placeholder="code"
-                  :disabled="inputRef.length >= 6"
                 />
               </div>
               <button class="btn code-wrapper mb-3" @click="focusInput">
@@ -112,8 +120,10 @@ watchEffect(async () => {
                   @click="handleResend"
                   :disabled="count > 0"
                 >
-                  <span>Resend Code in </span>
-                  <span v-if="count > 0">{{ minutes() }}:{{ seconds() }}</span>
+                  <span v-if="count > 0">
+                    Resend Code in {{ minutes() }}:{{ seconds() }}
+                  </span>
+                  <span v-else>Resend Code</span>
                 </button>
               </div>
             </div>
