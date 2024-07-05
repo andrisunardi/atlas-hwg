@@ -13,6 +13,7 @@ definePageMeta({
 
 const router = useRouter()
 const store = useReservation()
+const authApi = useAuth()
 
 const formData = ref({
   fullname: "",
@@ -20,6 +21,7 @@ const formData = ref({
   nationality: "",
   mobileNumber: "",
   date: "",
+  gender: "",
 })
 
 const rules = {
@@ -28,6 +30,7 @@ const rules = {
   nationality: { required },
   mobileNumber: { required, minLength: minLength(10) },
   date: { required },
+  gender: { required },
 }
 
 const v$ = useVuelidate(rules, formData)
@@ -37,14 +40,15 @@ const handleError = (errors: any) => {
   return ""
 }
 
-const submitForm = () => {
+const submitForm = async () => {
   v$.value.$touch() // Trigger validation
 
   // If there are pending validations or errors, don't submit the form
   if (v$.value.$pending || v$.value.$error) return
 
-  console.log("value", formData.value)
-  router.push("/register/verification")
+  authApi.setTempRegisterForm(formData.value)
+  await authApi.handleOtp(formData.value.email)
+  router.push("/account/register/verification")
 }
 
 onMounted(() => {
@@ -172,6 +176,42 @@ onMounted(() => {
                   </div>
                 </div>
               </div>
+              <div class="col-12 mb-3">
+                <p class="mb-1">Gender</p>
+                <div class="d-flex" :style="{ gap: '1rem' }">
+                  <div class="cursor-pointer">
+                    <input
+                      type="radio"
+                      id="male"
+                      value="1"
+                      class="mr-2"
+                      v-model="formData.gender"
+                    />
+                    <label class="cursor-pointer mb-0" for="male">Male</label>
+                  </div>
+                  <div class="cursor-pointer">
+                    <input
+                      type="radio"
+                      id="female"
+                      value="2"
+                      class="mr-2"
+                      v-model="formData.gender"
+                    />
+                    <label class="cursor-pointer mb-0" for="female">
+                      Female
+                    </label>
+                  </div>
+                </div>
+                <div
+                  class="input-errors"
+                  v-for="error of v$.gender.$errors"
+                  :key="error.$uid"
+                >
+                  <span class="font-size-12px text-danger">
+                    {{ error.$message }}
+                  </span>
+                </div>
+              </div>
               <div class="col-12">
                 <AntiButton
                   type="submit"
@@ -182,12 +222,12 @@ onMounted(() => {
                 </AntiButton>
                 <div class="d-flex justify-content-center">
                   <span>
-                    Already have an account?
+                    Have an account?
                     <nuxt-link
                       to="/account/login"
                       class="text-secondary font-weight-bold"
                     >
-                      Login Now
+                      Login
                     </nuxt-link>
                   </span>
                 </div>

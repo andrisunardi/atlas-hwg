@@ -72,6 +72,10 @@ p,
   gap: 1.25rem;
 }
 
+input[type="radio"] {
+  width: unset;
+}
+
 .section-title {
   color: var(--royal-blue);
   font-size: 42px;

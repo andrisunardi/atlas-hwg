@@ -28,10 +28,8 @@ const submitForm = async () => {
 
   const getOtp = await authApi.handleOtp(formData.value.accountId)
 
-  if (getOtp === 200) {
-    authApi.setTempAccountId(formData.value.accountId)
-    router.push("/account/login/verification")
-  }
+  authApi.setTempAccountId(formData.value.accountId)
+  router.push("/account/login/verification")
 }
 </script>
 

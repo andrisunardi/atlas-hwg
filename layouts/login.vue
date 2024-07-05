@@ -1,6 +1,12 @@
 <script setup>
 import NavbarLogin from "@/components/global/navbar-login.vue"
 
+useHead({
+  bodyAttrs: {
+    class: `bd-login`,
+  },
+})
+
 onMounted(() => {
   document.documentElement.style.setProperty("--primary", "#12C9D3")
   document.documentElement.style.setProperty("--secondary", "#374299")
