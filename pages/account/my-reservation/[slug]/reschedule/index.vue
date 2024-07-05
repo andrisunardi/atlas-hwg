@@ -1,6 +1,7 @@
 <script setup>
 definePageMeta({
   layout: "account",
+  middleware: "auth",
 })
 const router = useRoute()
 const slug = router.params.slug.toString()

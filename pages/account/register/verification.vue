@@ -16,7 +16,7 @@ const inputRef = ref("")
 const otpVia = String(route?.query?.via || "email")
 const accountId =
   otpVia === "WhatsApp"
-    ? authApi?.tempRegisterForm?.mobileNumber
+    ? authApi?.tempRegisterForm?.mobileNumber?.replaceAll(" ", "")
     : authApi?.tempRegisterForm?.email
 
 const focusInput = () => {
@@ -30,7 +30,8 @@ const inputChange = (e: any) => {
 }
 
 const handleResend = async () => {
-  await authApi.handleOtp(authApi.tempAccountId)
+  await authApi.handleOtp(accountId)
+  count.value = 60
 }
 
 const minutes = () => {
@@ -43,13 +44,7 @@ const seconds = () => {
 }
 
 const handleGetOtp = async () => {
-  const getAccountId =
-    otpVia === "WhatsApp"
-      ? authApi?.tempRegisterForm?.mobileNumber.replaceAll(" ", "")
-      : authApi?.tempRegisterForm?.email
-
-  console.log("getAccountId", getAccountId)
-  if (getAccountId) await authApi.handleOtp(getAccountId)
+  if (accountId) await authApi.handleOtp(accountId)
 }
 
 const changeMethod = () => {
@@ -134,8 +129,10 @@ watchEffect(async () => {
                   @click="handleResend"
                   :disabled="count > 0"
                 >
-                  <span>Resend Code in </span>
-                  <span v-if="count > 0">{{ minutes() }}:{{ seconds() }}</span>
+                  <span v-if="count > 0">
+                    Resend Code in {{ minutes() }}:{{ seconds() }}
+                  </span>
+                  <span v-else>Resend Code</span>
                 </button>
               </div>
             </div>

@@ -108,7 +108,7 @@ export const useAuth = defineStore("auth", {
       this.authenticated = false
       token.value = null
 
-      window.location.reload()
+      window.location.href = "/beach-club"
     },
   },
 })

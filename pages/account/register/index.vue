@@ -16,12 +16,12 @@ const store = useReservation()
 const authApi = useAuth()
 
 const formData = ref({
-  fullname: "",
-  email: "",
-  nationality: "",
-  mobileNumber: "",
-  date: "",
-  gender: "",
+  fullname: authApi?.tempRegisterForm?.fullname || "",
+  email: authApi?.tempRegisterForm?.email || "",
+  nationality: authApi?.tempRegisterForm?.nationality || "",
+  mobileNumber: authApi?.tempRegisterForm?.mobileNumber || "",
+  date: authApi?.tempRegisterForm?.date || "",
+  gender: authApi?.tempRegisterForm?.gender || "",
 })
 
 const rules = {
