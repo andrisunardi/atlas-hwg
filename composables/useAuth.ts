@@ -90,5 +90,34 @@ export const useAuth = defineStore("auth", {
 
       window.location.href = "/beach-club"
     },
+    async handleEditProfile(formData: any) {
+      const api = useApi()
+      const { name, gender, email, mobileNumber, date, nationality } = formData
+
+      console.log("formData", formData)
+      try {
+        const { data } = await api.post({
+          url: "/api/v1/profile/edit",
+          params: {
+            name,
+            gender,
+            email,
+            date_of_birth: moment(date).format("YYYY-MM-DD"),
+            phone: mobileNumber,
+            nationality_id: nationality?.id,
+          },
+        })
+
+        if (data.status === 200) {
+          console.log("data", data)
+        }
+
+        return data
+      } catch (error: any) {
+        console.log("error", error)
+        const errorMsg = error.response.data.data.message
+        useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
+      }
+    },
   },
 })

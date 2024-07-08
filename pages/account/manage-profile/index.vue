@@ -1,5 +1,6 @@
 <script setup>
 import { useModal } from "vue-final-modal"
+import vSelect from "vue-select"
 import Datepicker from "@vuepic/vue-datepicker"
 import { VueTelInput } from "vue-tel-input"
 import { useVuelidate } from "@vuelidate/core"
@@ -13,6 +14,7 @@ definePageMeta({
 })
 
 const authApi = useAuth()
+const store = useReservation()
 
 const { open, close } = useModal({
   component: ModalProfileQrcode,
@@ -29,21 +31,34 @@ const formData = ref({
   name: "",
   email: "",
   mobileNumber: "",
+  nationality: "",
   date: "",
+  gender: "",
 })
 
 const rules = {
   name: { required, minLength: minLength(6) },
   email: { required, email },
   mobileNumber: { required, minLength: minLength(10) },
+  nationality: { required },
   date: { required },
+  gender: { required },
 }
 
 const v$ = useVuelidate(rules, formData)
 
-const submitForm = () => {
-  console.log(formData)
+const submitForm = async () => {
+  v$.value.$touch() // Trigger validation
+
+  // If there are pending validations or errors, don't submit the form
+  if (v$.value.$pending || v$.value.$error) return
+
+  await authApi.handleEditProfile(formData.value)
 }
+
+onMounted(() => {
+  store.getNationality()
+})
 </script>
 
 <template>
@@ -109,6 +124,28 @@ const submitForm = () => {
             </div>
           </div>
         </div>
+        <div class="col-12">
+          <div class="input-wrapper">
+            <vSelect
+              v-model="formData.nationality"
+              :options="store.nationality"
+              id="nationality"
+              name="nationality"
+              placeholder="Nationality"
+              :searchable="true"
+              :clearable="false"
+            />
+            <div
+              class="input-errors"
+              v-for="error of v$.nationality.$errors"
+              :key="error.$uid"
+            >
+              <span class="font-size-12px text-danger">
+                {{ error.$message }}
+              </span>
+            </div>
+          </div>
+        </div>
         <div class="col-md-12">
           <div class="input-wrapper">
             <VueTelInput
@@ -147,6 +184,40 @@ const submitForm = () => {
                 {{ error.$message }}
               </span>
             </div>
+          </div>
+        </div>
+        <div class="col-12 mb-3">
+          <p class="mb-1">Gender</p>
+          <div class="d-flex" :style="{ gap: '1rem' }">
+            <div class="cursor-pointer">
+              <input
+                type="radio"
+                id="male"
+                value="1"
+                class="mr-2"
+                v-model="formData.gender"
+              />
+              <label class="cursor-pointer mb-0" for="male">Male</label>
+            </div>
+            <div class="cursor-pointer">
+              <input
+                type="radio"
+                id="female"
+                value="2"
+                class="mr-2"
+                v-model="formData.gender"
+              />
+              <label class="cursor-pointer mb-0" for="female"> Female </label>
+            </div>
+          </div>
+          <div
+            class="input-errors"
+            v-for="error of v$.gender.$errors"
+            :key="error.$uid"
+          >
+            <span class="font-size-12px text-danger">
+              {{ error.$message }}
+            </span>
           </div>
         </div>
         <div class="col-12">

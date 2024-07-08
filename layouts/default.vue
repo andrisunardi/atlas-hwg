@@ -1,8 +1,8 @@
 <template>
   <div>
     <NuxtLoadingIndicator />
-    <!-- <GlobalLoader /> -->
-    <div :class="loaderState ? '' : ''">
+    <GlobalLoader />
+    <div :class="loaderState ? 'd-none' : ''">
       <GlobalNavbar :navbarAlt="handleNavAlt()" />
       <slot />
       <GlobalFooter />
