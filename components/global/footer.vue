@@ -92,7 +92,7 @@ const clickLink = (data: any) => {
             <p>
               <b>HOTLINE </b>
               <a
-                href="tel:+623613007222"
+                href="https://atlasbeachfest-id.scan-jkt.miitel.app/scancall/13603905e9773bfe"
                 class="btn-link contact-link"
                 @click="
                   () =>
