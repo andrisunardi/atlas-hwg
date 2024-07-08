@@ -95,7 +95,7 @@ function filteredNavbarMenu() {
   } else if (router.currentRoute.value.path.includes("beach-club")) {
     return beachClubMenu.filter((x) => x.title !== "Home")
   }
-  return defaultMenu.filter((x) => x.title !== "Home")
+  return beachClubMenu.filter((x) => x.title !== "Home")
 }
 
 function filteredNavbarTitle() {
@@ -104,7 +104,7 @@ function filteredNavbarTitle() {
   } else if (router.currentRoute.value.path.includes("beach-club")) {
     return "Atlas Beach Club"
   }
-  return "Atlas Beach Fest"
+  return "Atlas Beach Club"
 }
 
 function handleTimeInterval() {

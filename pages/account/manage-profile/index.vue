@@ -1,13 +1,28 @@
 <script setup>
+import { useModal } from "vue-final-modal"
 import Datepicker from "@vuepic/vue-datepicker"
 import { VueTelInput } from "vue-tel-input"
-
 import { useVuelidate } from "@vuelidate/core"
 import { required, email, maxLength, minLength } from "@vuelidate/validators"
+
+import ModalProfileQrcode from "@/components/global/modal-profile-qrcode.vue"
 
 definePageMeta({
   layout: "account",
   middleware: "auth-protection",
+})
+
+const authApi = useAuth()
+
+const { open, close } = useModal({
+  component: ModalProfileQrcode,
+  attrs: computed(() => {
+    return {
+      onClose() {
+        close()
+      },
+    }
+  }),
 })
 
 const formData = ref({
@@ -43,7 +58,7 @@ const submitForm = () => {
         />
         <AntiButton variant="outline-primary">Upload New Picture</AntiButton>
       </div>
-      <AntiButton variant="" class="px-0">
+      <AntiButton variant="" class="px-0" @click="open">
         <div class="d-flex align-items-center">
           <i class="air ai-qrcode text-primary mr-2" />
           <h6 class="mb-0 text-primary">SHOW ACCOUNT QRCODE</h6>
@@ -136,8 +151,8 @@ const submitForm = () => {
         </div>
         <div class="col-12">
           <AntiButton variant="primary" class="btn-block" type="submit">
-            Save Changes</AntiButton
-          >
+            Save Changes
+          </AntiButton>
         </div>
       </div>
     </form>

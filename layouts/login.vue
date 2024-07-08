@@ -8,6 +8,7 @@ useHead({
 })
 
 onMounted(() => {
+  document.querySelector("body").classList.remove("bd-dark")
   document.documentElement.style.setProperty("--primary", "#12C9D3")
   document.documentElement.style.setProperty("--secondary", "#374299")
   document.documentElement.style.setProperty("--modal-bg", "#ffffff")

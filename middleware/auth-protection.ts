@@ -1,5 +1,5 @@
 // middleware/auth.ts
-export default defineNuxtRouteMiddleware((to, from) => {
+export default defineNuxtRouteMiddleware((to) => {
   const token = useCookie("authToken") // get token from cookies
 
   // if token exist
