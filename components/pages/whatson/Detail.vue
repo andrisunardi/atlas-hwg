@@ -107,7 +107,7 @@ onMounted(() => {
           class="img-fluid img-gfx"
           alt="gfx"
         /> -->
-        <div class="container modal-container h-100">
+        <div class="modal-container h-100">
           <div class="row row-5">
             <div class="col-md-5 col-xl-6 col-left">
               <AntiRatioImage
@@ -131,9 +131,7 @@ onMounted(() => {
                 </p>
               </div>
               <div class="body-wrapper">
-                <p v-if="data?.description" class="mb-0">
-                  {{ data?.description }}
-                </p>
+                <div v-if="data?.description" v-html="data?.description" />
                 <div class="mb-2">
                   <AntiButton
                     v-if="data.watch_teaser"
