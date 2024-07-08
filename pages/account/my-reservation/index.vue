@@ -1,7 +1,7 @@
 <script setup>
 definePageMeta({
   layout: "account",
-  // middleware: "auth",
+  middleware: "auth-protection",
 })
 </script>
 

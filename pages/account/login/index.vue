@@ -9,11 +9,10 @@ import {
 
 definePageMeta({
   layout: "login",
-  middleware: "auth",
+  middleware: "auth-protection",
 })
 
 const router = useRouter()
-const authApi = useAuth()
 
 const formData = ref({
   accountId: "",

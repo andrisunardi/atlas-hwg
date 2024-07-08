@@ -2,12 +2,23 @@ import moment from "moment"
 
 export const useAuth = defineStore("auth", {
   state: () => ({
+    accountInfo: <AccountInfoType>{},
     authenticated: <boolean>false,
   }),
-  persist: {
-    storage: persistedState.sessionStorage,
-  },
   actions: {
+    async handleAccountInfo() {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/profile",
+        })
+
+        this.accountInfo = data.user
+      } catch (error: any) {
+        console.log("error handle Account Info", error)
+        api.handleError(error)
+      }
+    },
     async handleOtp(accountId: string) {
       const api = useApi()
       try {
@@ -18,12 +29,7 @@ export const useAuth = defineStore("auth", {
 
         return response.status
       } catch (error: any) {
-        // const errorMsg = error.response.data.data.message
-
         console.log("error", error)
-        // useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
-
-        // api.handleError(error)
       }
     },
     async handleRegister(otp: string, otpType: string, form: RegisterFormType) {

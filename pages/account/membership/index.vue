@@ -4,7 +4,7 @@ import ModalMembership from "@/components/global/modal-membership.vue"
 
 definePageMeta({
   layout: "account",
-  middleware: "auth",
+  middleware: "auth-protection",
 })
 
 const listPackage = [
