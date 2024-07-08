@@ -5,6 +5,8 @@ import { LottieAnimation } from "lottie-web-vue"
 import { superClubMenu, beachClubMenu, defaultMenu } from "@/data/navbar-list"
 import vector from "@/assets/lottie/vector-menu.json"
 
+const authApi = useAuth()
+
 const router = useRouter()
 const route = useRoute()
 
@@ -12,13 +14,18 @@ const currentPath = ref(route.path)
 const props = defineProps<{
   open: boolean
   dropdownList: any
+  loggedInList: any
   filteredNavbarTitle: Function
   toggleMobileNav: Function
+  openLogout: Function
 }>()
 const animation = ref()
 const animationData = ref(vector)
 const dropdownNav = ref(false)
 const dropdownRef = ref(null)
+
+const mobileLoginNav = ref(false)
+const mobileLoginRef = ref(null)
 
 // const isSuperClub = router.currentRoute.value.path.includes("super-club")
 
@@ -40,6 +47,11 @@ function playReverse() {
 
 function toggleDropdownNav() {
   dropdownNav.value = !dropdownNav.value
+}
+
+function toggleMobileLoginNav() {
+  console.log("wew?")
+  mobileLoginNav.value = !mobileLoginNav.value
 }
 
 function filteredNavbarMenu() {
@@ -70,6 +82,7 @@ watch(
 )
 
 onClickOutside(dropdownRef, () => (dropdownNav.value = false))
+onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
 </script>
 
 <template>
@@ -113,7 +126,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
           </ul>
         </div>
       </div>
-      <ul class="nav-list">
+      <ul class="nav-list w-100">
         <li
           v-for="(item, i) in filteredNavbarMenu()"
           :key="i"
@@ -123,12 +136,68 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
             props.open ? `fadeInUp d${3 + i}` : `fadeOutUp d${3 + i}`,
           ]"
         >
-          <nuxt-link @click="toggleMobileNav" :to="item.link">
+          <nuxt-link @click="toggleMobileNav()" :to="item.link">
             {{ item.title }}
           </nuxt-link>
         </li>
-        <hr />
+        <hr
+          class="border-white w-100"
+          :class="props.open ? `fadeInUp d${2}` : `fadeOutUp d${2}`"
+        />
         <li
+          v-if="authApi.authenticated === true"
+          :class="[
+            'nav-item mobile-login we',
+            props.open ? `fadeInUp d${3}` : `fadeOutUp d${3}`,
+          ]"
+          @click="toggleMobileLoginNav"
+        >
+          <div class="d-flex justify-content-center align-items-center">
+            <img
+              src="/img/common/img_profile.png"
+              class="img-fluid nav-profile-img mr-2"
+              alt="profile"
+            />
+          </div>
+          <span>{{ authApi?.accountInfo?.name }}</span>
+          <div class="ml-2 angle-down" />
+          <div
+            ref="mobileLoginRef"
+            class="mobile-login-wrapper"
+            :class="mobileLoginNav ? '' : 'hide'"
+          >
+            <ul class="mobile-login-list">
+              <li
+                v-for="(item, i) in loggedInList"
+                :class="item.url === '#logout' ? 'logout-text' : ''"
+                :key="i"
+              >
+                <nuxt-link
+                  :class="[
+                    filteredNavbarTitle() === item.title ? 'active' : '',
+                  ]"
+                  :href="item.url"
+                  @click="
+                    item.url === '#logout' ? openLogout() : toggleMobileNav()
+                  "
+                >
+                  {{ item.title }}
+                </nuxt-link>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li
+          v-if="authApi.authenticated === true"
+          :class="[
+            'nav-item',
+            props.open ? `fadeInUp d${4}` : `fadeOutUp d${4}`,
+          ]"
+        >
+          <nuxt-link to="/beach-club/membership">Membership</nuxt-link>
+        </li>
+        <li
+          v-if="authApi.authenticated === false"
           :class="[
             'nav-item',
             props.open ? `fadeInUp d${3}` : `fadeOutUp d${3}`,

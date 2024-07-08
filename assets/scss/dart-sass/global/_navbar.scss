@@ -238,7 +238,7 @@
   }
   .dropdown-position {
     position: absolute;
-    left: 2.25rem;
+    left: 1.25rem;
     top: -3rem;
     .dropdown-button {
       font-size: 1.25rem;
@@ -256,7 +256,7 @@
   }
   .nav-list {
     list-style: none;
-    padding-left: 1rem;
+    padding-left: 0;
     .nav-item {
       position: relative;
       font-size: 1.5rem;
@@ -381,6 +381,11 @@
         font-weight: bold;
         text-transform: uppercase;
         border-bottom: 1px solid var(--primary);
+        &.logout-text {
+          span {
+            color: var(--danger) !important;
+          }
+        }
       }
     }
   }
@@ -389,6 +394,56 @@
 .nav-profile-img {
   max-width: 32px;
   border-radius: 50%;
+}
+
+.mobile-login {
+  position: relative;
+  display: flex;
+  align-items: center;
+  z-index: 10;
+  .angle-down {
+    content: "";
+    width: 12px;
+    height: 6px;
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+    background-color: var(--white);
+  }
+  span {
+    color: var(--white);
+  }
+  .mobile-login-wrapper {
+    z-index: 100;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    opacity: 1;
+    transition: var(--transition-base);
+    &.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .mobile-login-list {
+      list-style: none;
+      padding-left: 0;
+      background-color: var(--white);
+      li {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+        border-bottom: 1px solid var(--primary);
+        text-align: center;
+        a {
+          text-transform: uppercase;
+          color: var(--black) !important;
+          font-size: 1rem;
+        }
+        &.logout-text {
+          a {
+            color: var(--danger) !important;
+          }
+        }
+      }
+    }
+  }
 }
 
 .navbar-reservation {

@@ -50,7 +50,7 @@ const submitForm = () => {
   <div class="account-manage-profile">
     <h1 class="mb-4 text-secondary text-uppercase">Manage Profile</h1>
     <div class="mb-3 d-md-flex justify-content-between align-items-center">
-      <div class="header-left d-flex">
+      <div class="header-left d-flex mb-3 mb-md-0">
         <img
           src="/img/common/img_profile.png"
           alt="profile"

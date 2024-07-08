@@ -9,20 +9,18 @@ import vSelect from "vue-select"
 
 definePageMeta({
   layout: "login",
+  middleware: "auth-protection",
 })
 
-interface RegisterFormType {
-  fullname?: string
-  email: string
-  nationality?: {
-    label?: string
-    value?: string
-    id?: number
-  }
-  mobileNumber: string
-  date?: Date
-  gender?: number
-}
+const _page = usePage()
+const pagedata: any = await _page.getPage(undefined, "register")
+
+// ======================== SEO ===========================
+useSeoMeta({
+  title: pagedata?.meta_title,
+  description: pagedata?.meta_description,
+})
+// ======================== SEO ===========================
 
 const cookieRegisterForm = useCookie("tempRegisterForm")
 const isRegisterForm = cookieRegisterForm.value

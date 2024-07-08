@@ -12,6 +12,16 @@ definePageMeta({
   middleware: "auth-protection",
 })
 
+const _page = usePage()
+const pagedata: any = await _page.getPage(undefined, "login")
+
+// ======================== SEO ===========================
+useSeoMeta({
+  title: pagedata?.meta_title,
+  description: pagedata?.meta_description,
+})
+// ======================== SEO ===========================
+
 const router = useRouter()
 
 const formData = ref({

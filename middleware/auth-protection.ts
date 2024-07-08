@@ -7,6 +7,6 @@ export default defineNuxtRouteMiddleware((to) => {
     return navigateTo("/account/my-reservation")
 
   // if token doesn't exist redirect to log in
-  if (!token.value && to.meta.layout !== "login")
+  if (!token.value && to.meta.layout === "account")
     return navigateTo("/account/login")
 })

@@ -90,6 +90,11 @@ input[type="radio"] {
   min-height: calc(100dvh - 126px);
 }
 
+#qismo-widget {
+  position: absolute;
+  z-index: 1;
+}
+
 .bd-landing {
   #qismo-widget,
   #qcw-welcome-iframe {
@@ -899,4 +904,12 @@ input[type="radio"] {
   width: 1rem;
   height: 1rem;
   background-color: var(--secondary);
+}
+
+.bd-dark {
+  .logged-in {
+    .list-item {
+      background-color: var(--black);
+    }
+  }
 }
