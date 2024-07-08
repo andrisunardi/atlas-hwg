@@ -20,7 +20,7 @@ const animationData = ref(vector)
 const dropdownNav = ref(false)
 const dropdownRef = ref(null)
 
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
+// const isSuperClub = router.currentRoute.value.path.includes("super-club")
 
 function playAnimation() {
   if (animation) {
@@ -126,6 +126,15 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
           <nuxt-link @click="toggleMobileNav" :to="item.link">
             {{ item.title }}
           </nuxt-link>
+        </li>
+        <hr />
+        <li
+          :class="[
+            'nav-item',
+            props.open ? `fadeInUp d${3}` : `fadeOutUp d${3}`,
+          ]"
+        >
+          <nuxt-link to="/account/login">Login</nuxt-link>
         </li>
       </ul>
     </div>

@@ -11,9 +11,11 @@ const authApi = useAuth()
 const count = ref(60)
 let intervalId: any = null
 
-const inputRef = ref("")
-const accountType = validateAccountId(authApi.tempAccountId)
+const cookieAccountId = useCookie("tempAccountId") // get token from cookies
+const accountIdValue = cookieAccountId.value || ""
+const accountType = validateAccountId(accountIdValue)
 
+const inputRef = ref("")
 const focusInput = () => {
   const getInput = document.getElementById("code")
   if (getInput) getInput.focus()
@@ -25,7 +27,7 @@ const inputChange = (e: any) => {
 }
 
 const handleResend = async () => {
-  await authApi.handleOtp(authApi.tempAccountId)
+  await authApi.handleOtp(accountIdValue)
   count.value = 60
 }
 
@@ -38,13 +40,12 @@ const seconds = () => {
   return secs < 10 ? "0" + secs : secs
 }
 
-const handleGetOtp = async () => {
-  const getAccountId = authApi?.tempAccountId
-  if (getAccountId) await authApi.handleOtp(getAccountId)
+const handleGetOtp = async (accountId: string) => {
+  if (accountId) await authApi.handleOtp(accountId)
 }
 
 onMounted(() => {
-  handleGetOtp()
+  handleGetOtp(accountIdValue)
 
   focusInput()
   intervalId = setInterval(() => {
@@ -58,10 +59,10 @@ onUnmounted(() => clearInterval(intervalId))
 watchEffect(async () => {
   if (inputRef.value.length === 6) {
     try {
-      const loginRes = await authApi.handleLogin(inputRef.value)
+      const loginRes = await authApi.handleLogin(inputRef.value, accountIdValue)
 
       if (loginRes.status === 200) {
-        authApi.clearTemp()
+        cookieAccountId.value = null
         router.push("/beach-club?loggedIn=1")
       }
     } catch (error) {
@@ -76,7 +77,7 @@ watchEffect(async () => {
   <div>
     <section class="sc-login py-main">
       <div class="container mw-sm">
-        <div class="back-wrapper mb-2">
+        <div class="back-wrapper mb-4">
           <AntiButton variant="link" link="/account/login">
             <i class="ail ai-angle-left mr-2" />
             <span> Back </span>
@@ -87,7 +88,7 @@ watchEffect(async () => {
             <h1 class="text-secondary">VERIFICATION</h1>
             <p>
               Please enter the code that we provide via {{ accountType }} to
-              {{ maskAccountId(authApi.tempAccountId, accountType) }}
+              {{ maskAccountId(accountIdValue, accountType) }}
             </p>
           </div>
           <div class="form-row">

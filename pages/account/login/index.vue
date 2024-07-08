@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { useVuelidate } from "@vuelidate/core"
 import { required, email } from "@vuelidate/validators"
+import {
+  useTokenClient,
+  type AuthCodeFlowSuccessResponse,
+  type AuthCodeFlowErrorResponse,
+} from "vue3-google-signin"
 
 definePageMeta({
   layout: "login",
@@ -27,10 +32,26 @@ const submitForm = async () => {
   if (v$.value.$pending || v$.value.$error) return
 
   // await authApi.handleOtp(formData.value.accountId)
-
-  authApi.setTempAccountId(formData.value.accountId)
+  const cookieAccountId = useCookie("tempAccountId") // get token from cookies
+  cookieAccountId.value = formData.value.accountId
   router.push("/account/login/verification")
 }
+
+// ============ GOOGLE LOGIN =============
+const handleOnSuccess = (response: AuthCodeFlowSuccessResponse) => {
+  console.log("Access Token: ", response.access_token)
+}
+
+const handleOnError = (errorResponse: AuthCodeFlowErrorResponse) => {
+  console.log("Error: ", errorResponse)
+}
+
+const { isReady, login } = useTokenClient({
+  onSuccess: handleOnSuccess,
+  onError: handleOnError,
+  // other options
+})
+// ============ GOOGLE LOGIN =============
 </script>
 
 <template>
@@ -42,12 +63,21 @@ const submitForm = async () => {
             <h1 class="text-secondary">LOGIN</h1>
             <p>Welcome to Atlas Beach Club</p>
           </div>
-          <button class="btn btn-google mb-1">
+          <button
+            :disabled="!isReady"
+            @click="() => login()"
+            class="btn btn-google mb-1"
+          >
             <img src="/img/common/img_icon-google.png" alt="google" />
             <span> Connect with Google </span>
           </button>
+          <!-- <GoogleSignInButton
+            class="login-google"
+            @success="handleLoginSuccess"
+            @error="handleLoginError"
+          ></GoogleSignInButton> -->
           <p
-            class="text-gray-500 text-uppercase text-center font-size-12px font-weight-bold"
+            class="text-gray-500 text-uppercase text-center font-size-12px font-weight-bold mb-0"
           >
             Faster, recommended
           </p>
@@ -86,8 +116,8 @@ const submitForm = async () => {
                   Continue
                 </AntiButton>
                 <div class="d-flex justify-content-center">
-                  <span
-                    >Don't have an account?
+                  <span>
+                    Don't have an account?
                     <nuxt-link
                       to="/account/register"
                       class="text-secondary font-weight-bold"

@@ -1,23 +1,8 @@
 import moment from "moment"
 
-interface RegisterFormType {
-  fullname?: string
-  email: string
-  nationality?: {
-    label?: string
-    value?: string
-    id?: number
-  }
-  mobileNumber: string
-  date?: Date
-  gender?: number
-}
-
 export const useAuth = defineStore("auth", {
   state: () => ({
     authenticated: <boolean>false,
-    tempAccountId: <string>"",
-    tempRegisterForm: <RegisterFormType>{},
   }),
   persist: {
     storage: persistedState.sessionStorage,
@@ -33,39 +18,28 @@ export const useAuth = defineStore("auth", {
 
         return response.status
       } catch (error: any) {
-        const errorMsg = error.response.data.data.message
+        // const errorMsg = error.response.data.data.message
 
-        useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
+        console.log("error", error)
+        // useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
 
         // api.handleError(error)
       }
     },
-    async setTempAccountId(email: string) {
-      this.tempAccountId = email
-    },
-    async setTempRegisterForm(formData: any) {
-      this.tempRegisterForm = formData
-    },
-    async clearTemp() {
-      this.tempAccountId = ""
-      this.tempRegisterForm = {}
-    },
-    async handleRegister(otp: string, otpType: string) {
+    async handleRegister(otp: string, otpType: string, form: RegisterFormType) {
       const api = useApi()
       try {
         const { data } = await api.post({
           url: "/api/v1/auth/register",
           params: {
-            name: this.tempRegisterForm.fullname,
-            email: this.tempRegisterForm.email,
-            phone: this.tempRegisterForm.mobileNumber,
-            date_of_birth: moment(this.tempRegisterForm.date).format(
-              "YYYY-MM-DD"
-            ),
-            nationality_id: this?.tempRegisterForm?.nationality?.id,
+            name: form.fullname,
+            email: form.email,
+            phone: form.mobileNumber,
+            date_of_birth: moment(form.date).format("YYYY-MM-DD"),
+            nationality_id: form.nationality?.id,
             confirmation_code: otp,
             otp_by: otpType,
-            gender: this.tempRegisterForm.gender,
+            gender: form.gender,
           },
         })
 
@@ -82,12 +56,12 @@ export const useAuth = defineStore("auth", {
         useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
       }
     },
-    async handleLogin(otp: string) {
+    async handleLogin(otp: string, accountId: string) {
       const api = useApi()
       try {
         const { data } = await api.post({
           url: "/api/v1/auth/login",
-          params: { email: this.tempAccountId, confirmation_code: otp },
+          params: { email: accountId, confirmation_code: otp },
         })
 
         if (data.status === 200) {

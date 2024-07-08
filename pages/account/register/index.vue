@@ -11,17 +11,32 @@ definePageMeta({
   layout: "login",
 })
 
+interface RegisterFormType {
+  fullname?: string
+  email: string
+  nationality?: {
+    label?: string
+    value?: string
+    id?: number
+  }
+  mobileNumber: string
+  date?: Date
+  gender?: number
+}
+
+const cookieRegisterForm = useCookie("tempRegisterForm")
+const isRegisterForm = cookieRegisterForm.value
+
 const router = useRouter()
 const store = useReservation()
-const authApi = useAuth()
 
 const formData = ref({
-  fullname: authApi?.tempRegisterForm?.fullname || "",
-  email: authApi?.tempRegisterForm?.email || "",
-  nationality: authApi?.tempRegisterForm?.nationality || "",
-  mobileNumber: authApi?.tempRegisterForm?.mobileNumber || "",
-  date: authApi?.tempRegisterForm?.date || "",
-  gender: authApi?.tempRegisterForm?.gender || "",
+  fullname: isRegisterForm?.fullname || "",
+  email: isRegisterForm?.email || "",
+  nationality: isRegisterForm?.nationality || "",
+  mobileNumber: isRegisterForm?.mobileNumber || "",
+  date: isRegisterForm?.date || "",
+  gender: isRegisterForm?.gender || "",
 })
 
 const rules = {
@@ -46,7 +61,7 @@ const submitForm = async () => {
   // If there are pending validations or errors, don't submit the form
   if (v$.value.$pending || v$.value.$error) return
 
-  authApi.setTempRegisterForm(formData.value)
+  cookieRegisterForm.value = JSON.stringify(formData.value)
   router.push("/account/register/verification")
 }
 

@@ -84,7 +84,7 @@
               </SwiperSlide>
               <SwiperSlide :style="{ width: 'unset' }">
                 <button
-                  class="btn nav-swiper-item logout p-0 text-danger"
+                  class="btn nav-swiper-item logout text-danger"
                   @click="openLogout()"
                 >
                   <img

@@ -93,6 +93,7 @@
           border-color: rgba(white, 0) !important;
           filter: unset !important;
           color: var(--danger) !important;
+          border: 0px solid white;
         }
       }
     }
@@ -197,6 +198,13 @@
       .reservation-info {
         @media (min-width: grid.$md) {
           display: flex;
+        }
+        .info-text {
+          p {
+            @media (max-width: grid.$sm) {
+              font-size: 12px;
+            }
+          }
         }
       }
     }
@@ -400,3 +408,13 @@
 .membership-link {
   color: var(--white);
 }
+
+// .login-google {
+//   width: 100% !important;
+//   display: block !important;
+//   margin-bottom: 0.25rem;
+//   span {
+//     font-weight: bold !important;
+//     text-transform: uppercase;
+//   }
+// }

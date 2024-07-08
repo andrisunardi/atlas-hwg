@@ -1,13 +1,13 @@
 <script setup>
 definePageMeta({
   layout: "account",
-  middleware: "auth",
+  // middleware: "auth",
 })
 </script>
 
 <template>
   <div class="account-reservation">
-    <h1 class="mb-md-5 text-uppercase text-secondary">My Reservation</h1>
+    <h1 class="mb-3 mb-md-5 text-uppercase text-secondary">My Reservation</h1>
     <ul class="reservation-list">
       <li>
         <div class="reservation-status">
@@ -56,7 +56,7 @@ definePageMeta({
                       class="img-fluid mb-2"
                     />
                   </div>
-                  <div>
+                  <div class="info-text">
                     <p class="mb-0">Sun, 14 December 2023</p>
                     <p class="mb-0 text-gray-500 font-size-14px">
                       Special Performance: R3HAB
