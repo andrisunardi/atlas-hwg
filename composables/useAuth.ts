@@ -13,6 +13,7 @@ export const useAuth = defineStore("auth", {
           url: "/api/v1/profile",
         })
 
+        console.log("data.user", data.user)
         this.accountInfo = data.user
       } catch (error: any) {
         console.log("error handle Account Info", error)
@@ -90,6 +91,31 @@ export const useAuth = defineStore("auth", {
 
       window.location.href = "/beach-club"
     },
+    async handleUploadImage(file: any) {
+      const api = useApi()
+      let formData = new FormData()
+      formData.append("image", file)
+
+      console.log("formData", formData)
+
+      try {
+        const { data } = await api.post({
+          url: "api/v1/profile/upload-image",
+          params: { image: formData },
+        })
+
+        if (data.status === 200) {
+          alert("success!!")
+          console.log("data", data)
+        }
+
+        return data
+      } catch (error: any) {
+        console.log("error", error)
+        // const errorMsg = error.response.data.data.message
+        // useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
+      }
+    },
     async handleEditProfile(formData: any) {
       const api = useApi()
       const { name, gender, email, mobileNumber, date, nationality } = formData
@@ -107,10 +133,6 @@ export const useAuth = defineStore("auth", {
             nationality_id: nationality?.id,
           },
         })
-
-        if (data.status === 200) {
-          console.log("data", data)
-        }
 
         return data
       } catch (error: any) {

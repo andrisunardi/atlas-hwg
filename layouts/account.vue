@@ -56,7 +56,6 @@ function handleScroll() {
 }
 
 onMounted(() => {
-  console.log("accountInfo", accountInfo)
   window.addEventListener("scroll", handleScroll)
 
   document.querySelector("body").classList.remove("bd-dark")

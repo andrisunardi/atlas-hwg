@@ -16,6 +16,9 @@ definePageMeta({
 const authApi = useAuth()
 const store = useReservation()
 
+const accountInfo = computed(() => authApi.accountInfo)
+const isSubmitting = ref(false)
+
 const { open, close } = useModal({
   component: ModalProfileQrcode,
   attrs: computed(() => {
@@ -28,12 +31,12 @@ const { open, close } = useModal({
 })
 
 const formData = ref({
-  name: "",
-  email: "",
-  mobileNumber: "",
+  name: accountInfo.value.name || "",
+  email: accountInfo.value.email || "",
+  mobileNumber: `+${accountInfo.value.phone_number}` || "",
   nationality: "",
-  date: "",
-  gender: "",
+  date: new Date(accountInfo.value.date_of_birth) || "",
+  gender: accountInfo.value.gender,
 })
 
 const rules = {
@@ -53,7 +56,42 @@ const submitForm = async () => {
   // If there are pending validations or errors, don't submit the form
   if (v$.value.$pending || v$.value.$error) return
 
-  await authApi.handleEditProfile(formData.value)
+  isSubmitting.value = true
+  const { status } = await authApi.handleEditProfile(formData.value)
+
+  if (status === 200) {
+    useNuxtApp().$toast["success"](`<b>EDIT PROFILE SUCCESS!</b>`)
+    isSubmitting.value = false
+    await authApi.handleAccountInfo()
+
+    // Update formData with the new accountInfo data
+    formData.value = {
+      name: accountInfo.value.name || "",
+      email: accountInfo.value.email || "",
+      mobileNumber: `+${accountInfo.value.phone_number}` || "",
+      nationality: "", // Retain the selected nationality
+      date: new Date(accountInfo.value.date_of_birth) || "",
+      gender: accountInfo.value.gender || "",
+    }
+  }
+}
+
+const onFileSelect = (e) => {
+  let file = e?.target?.files[0]
+  if (file) {
+    let { size } = file
+
+    if (size > 2000000) {
+      alert("File too big.")
+    } else {
+      let reader = new FileReader()
+      reader.readAsDataURL(file)
+      reader.onload = () => {
+        let temp = { file, base64: reader.result }
+        authApi.handleUploadImage(file)
+      }
+    }
+  }
 }
 
 onMounted(() => {
@@ -71,7 +109,15 @@ onMounted(() => {
           alt="profile"
           class="img-fluid"
         />
-        <AntiButton variant="outline-primary">Upload New Picture</AntiButton>
+        <AntiButton variant="outline-primary" @click="$refs.FileInput.click()">
+          Upload New Picture
+        </AntiButton>
+        <input
+          ref="FileInput"
+          type="file"
+          style="display: none"
+          @change="onFileSelect"
+        />
       </div>
       <AntiButton variant="" class="px-0" @click="open">
         <div class="d-flex align-items-center">
@@ -186,7 +232,7 @@ onMounted(() => {
             </div>
           </div>
         </div>
-        <div class="col-12 mb-3">
+        <die class="col-12 mb-3">
           <p class="mb-1">Gender</p>
           <div class="d-flex" :style="{ gap: '1rem' }">
             <div class="cursor-pointer">
@@ -219,9 +265,14 @@ onMounted(() => {
               {{ error.$message }}
             </span>
           </div>
-        </div>
+        </die>
         <div class="col-12">
-          <AntiButton variant="primary" class="btn-block" type="submit">
+          <AntiButton
+            variant="primary"
+            class="btn-block"
+            :class="isSubmitting ? 'loading' : ''"
+            type="submit"
+          >
             Save Changes
           </AntiButton>
         </div>
