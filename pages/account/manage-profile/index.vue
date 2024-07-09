@@ -84,12 +84,7 @@ const onFileSelect = (e) => {
     if (size > 2000000) {
       alert("File too big.")
     } else {
-      let reader = new FileReader()
-      reader.readAsDataURL(file)
-      reader.onload = () => {
-        let temp = { file, base64: reader.result }
-        authApi.handleUploadImage(file)
-      }
+      authApi.handleUploadImage(file)
     }
   }
 }
@@ -102,7 +97,7 @@ onMounted(() => {
 <template>
   <div class="account-manage-profile">
     <h1 class="mb-4 text-secondary text-uppercase">Manage Profile</h1>
-    <div class="mb-3 d-md-flex justify-content-between align-items-center">
+    <div class="mb-4 d-md-flex justify-content-between align-items-center">
       <div class="header-left d-flex mb-3 mb-md-0">
         <img
           src="/img/common/img_profile.png"
@@ -159,9 +154,43 @@ onMounted(() => {
               placeholder="E-mail"
               class="mb-1"
             />
+            <div class="input-verified">
+              <span class="text-uppercase">
+                Email Verified
+                <img src="/img/profile/check-round.svg" alt="check" />
+              </span>
+            </div>
             <div
               class="input-errors"
               v-for="error of v$.email.$errors"
+              :key="error.$uid"
+            >
+              <span class="font-size-12px text-danger">
+                {{ error.$message }}
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <div class="input-wrapper">
+            <VueTelInput
+              v-model="formData.mobileNumber"
+              :inputOptions="{
+                placeholder: 'Mobile Number',
+                showDialCode: true,
+              }"
+              :disabled="true"
+              mode="international"
+            />
+            <div class="input-verified">
+              <span class="text-uppercase">
+                Phone Number Verified
+                <img src="/img/profile/check-round.svg" alt="check" />
+              </span>
+            </div>
+            <div
+              class="input-errors"
+              v-for="error of v$.mobileNumber.$errors"
               :key="error.$uid"
             >
               <span class="font-size-12px text-danger">
@@ -184,27 +213,6 @@ onMounted(() => {
             <div
               class="input-errors"
               v-for="error of v$.nationality.$errors"
-              :key="error.$uid"
-            >
-              <span class="font-size-12px text-danger">
-                {{ error.$message }}
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-12">
-          <div class="input-wrapper">
-            <VueTelInput
-              v-model="formData.mobileNumber"
-              :inputOptions="{
-                placeholder: 'Mobile Number',
-                showDialCode: true,
-              }"
-              mode="international"
-            />
-            <div
-              class="input-errors"
-              v-for="error of v$.mobileNumber.$errors"
               :key="error.$uid"
             >
               <span class="font-size-12px text-danger">
@@ -278,5 +286,16 @@ onMounted(() => {
         </div>
       </div>
     </form>
+
+    <div class="font-size-12px mt-5">
+      <span>dev notes:</span>
+      <ul>
+        <li>nationality belum dari profile data</li>
+        <li>cek Verified email</li>
+        <li>cek Verified phone number</li>
+        <li>edit sukses tapi belum keupdate</li>
+        <li>upload image belum</li>
+      </ul>
+    </div>
   </div>
 </template>

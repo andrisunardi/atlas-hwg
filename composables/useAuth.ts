@@ -93,15 +93,13 @@ export const useAuth = defineStore("auth", {
     },
     async handleUploadImage(file: any) {
       const api = useApi()
-      let formData = new FormData()
-      formData.append("image", file)
-
-      console.log("formData", formData)
+      let form_data = new FormData()
+      form_data.append("image", file, "profile.jpg")
 
       try {
         const { data } = await api.post({
           url: "api/v1/profile/upload-image",
-          params: { image: formData },
+          params: { image: form_data },
         })
 
         if (data.status === 200) {
@@ -120,7 +118,6 @@ export const useAuth = defineStore("auth", {
       const api = useApi()
       const { name, gender, email, mobileNumber, date, nationality } = formData
 
-      console.log("formData", formData)
       try {
         const { data } = await api.post({
           url: "/api/v1/profile/edit",
