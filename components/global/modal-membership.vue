@@ -135,14 +135,14 @@ const activeTab = ref("benefits")
                   class="col-3 d-flex justify-content-center align-items-center"
                 >
                   <h6 class="mb-0">
-                    Atlantis <span class="d-none d-md-block">Package</span>
+                    Atlantis <span class="d-none d-md-inline">Package</span>
                   </h6>
                 </div>
                 <div
                   class="col-3 d-flex justify-content-center align-items-center"
                 >
                   <h6 class="mb-0">
-                    Poseidon <span class="d-none d-md-block">Package</span>
+                    Poseidon <span class="d-none d-md-inline">Package</span>
                   </h6>
                 </div>
               </div>

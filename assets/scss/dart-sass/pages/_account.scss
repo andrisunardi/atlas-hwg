@@ -42,6 +42,10 @@
       p {
         font-weight: 500;
       }
+      &.no-membership {
+        background-color: #d9ecef;
+        color: var(--dark);
+      }
     }
     .profile-nav {
       list-style: none;

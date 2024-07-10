@@ -109,7 +109,10 @@ onMounted(() => {
               />
             </div>
             <nuxt-link href="/account/membership" class="membership-link">
-              <div class="membership">
+              <div
+                class="membership"
+                :class="accountInfo.current_membership ? '' : 'no-membership'"
+              >
                 <img
                   src="/img/common/img_profile-gfx.png"
                   class="img-fluid"
@@ -117,8 +120,17 @@ onMounted(() => {
                 />
                 <div>
                   <p class="mb-2 font-size-12px">Membership</p>
-                  <h5 class="mb-2">Poseidon Package</h5>
-                  <p class="mb-0 font-size-12px">
+                  <h5 class="mb-2">
+                    {{
+                      accountInfo.current_membership
+                        ? "Poseidon Package"
+                        : "No Membership"
+                    }}
+                  </h5>
+                  <p
+                    v-if="accountInfo.current_membership"
+                    class="mb-0 font-size-12px"
+                  >
                     Valid until: <b>Sunday, 14 Dec 2024</b>
                   </p>
                 </div>

@@ -403,3 +403,25 @@
   max-width: 80px;
   aspect-ratio: 1/1;
 }
+
+.current-membership {
+  .membership-header {
+    position: relative;
+    padding: 32px;
+    color: var(--white);
+    background-color: var(--secondary);
+    .header-gfx {
+      position: absolute;
+      right: 0;
+      top: 0;
+    }
+  }
+  .membership-body {
+    padding: 24px;
+    .accordion {
+      .accordion-item {
+        border-bottom: 1px solid var(--gray-100);
+      }
+    }
+  }
+}
