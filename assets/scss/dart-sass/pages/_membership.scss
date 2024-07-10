@@ -46,6 +46,7 @@
       min-height: 600px;
     }
     .title-package {
+      max-width: 300px;
       font-size: 24px;
       @media (min-width: grid.$lg) {
         font-size: 56px;

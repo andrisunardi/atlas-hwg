@@ -13,6 +13,7 @@ import GlobalLoader from "@/components/global/loader.vue"
 import { computed, onMounted } from "vue"
 import { useGlobalStore } from "@/store/global"
 import ModalLogout from "@/components/global/modal-logout.vue"
+import ModalProfileQrcode from "@/components/global/modal-profile-qrcode.vue"
 
 const authApi = useAuth()
 const route = useRoute()
@@ -20,6 +21,17 @@ const store = useGlobalStore()
 const waScroll = ref(false)
 
 const { accountInfo } = authApi
+
+const { open: openQr, close: closeQr } = useModal({
+  component: ModalProfileQrcode,
+  attrs: computed(() => {
+    return {
+      onClose() {
+        closeQr()
+      },
+    }
+  }),
+})
 
 const { open: openLogout, close } = useModal({
   component: ModalLogout,
@@ -82,7 +94,7 @@ onMounted(() => {
             <div class="d-flex justify-content-between align-items-center mb-3">
               <div class="d-flex align-items-center">
                 <img
-                  src="/img/common/img_profile.png"
+                  :src="accountInfo?.image_url || '/img/common/img_profile.png'"
                   class="img-fluid img-profile mr-3"
                   alt="profile"
                 />
@@ -90,7 +102,11 @@ onMounted(() => {
                   {{ accountInfo.name }}
                 </h3>
               </div>
-              <i class="air ai-qrcode text-muted" />
+              <i
+                role="button"
+                @click="openQr"
+                class="air ai-qrcode text-muted cursor-pointer"
+              />
             </div>
             <nuxt-link href="/account/membership" class="membership-link">
               <div class="membership">
@@ -135,7 +151,7 @@ onMounted(() => {
             </ul>
 
             <Swiper
-              class="profile-nav-swiper"
+              class="profile-nav-swiper mb-4"
               slides-per-view="auto"
               :space-between="0"
               :freeMode="true"
