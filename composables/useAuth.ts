@@ -1,28 +1,25 @@
 import moment from "moment"
 
-interface RegisterFormType {
-  fullname?: string
-  email: string
-  nationality?: {
-    label?: string
-    value?: string
-    id?: number
-  }
-  mobileNumber: string
-  date?: Date
-  gender?: number
-}
-
 export const useAuth = defineStore("auth", {
   state: () => ({
+    accountInfo: <AccountInfoType>{},
     authenticated: <boolean>false,
-    tempAccountId: <string>"",
-    tempRegisterForm: <RegisterFormType>{},
   }),
-  persist: {
-    storage: persistedState.sessionStorage,
-  },
   actions: {
+    async handleAccountInfo() {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/profile",
+        })
+
+        console.log("data.user", data.user)
+        this.accountInfo = data.user
+      } catch (error: any) {
+        console.log("error handle Account Info", error)
+        api.handleError(error)
+      }
+    },
     async handleOtp(accountId: string) {
       const api = useApi()
       try {
@@ -33,39 +30,23 @@ export const useAuth = defineStore("auth", {
 
         return response.status
       } catch (error: any) {
-        const errorMsg = error.response.data.data.message
-
-        useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
-
-        // api.handleError(error)
+        console.log("error", error)
       }
     },
-    async setTempAccountId(email: string) {
-      this.tempAccountId = email
-    },
-    async setTempRegisterForm(formData: any) {
-      this.tempRegisterForm = formData
-    },
-    async clearTemp() {
-      this.tempAccountId = ""
-      this.tempRegisterForm = {}
-    },
-    async handleRegister(otp: string, otpType: string) {
+    async handleRegister(otp: string, otpType: string, form: RegisterFormType) {
       const api = useApi()
       try {
         const { data } = await api.post({
           url: "/api/v1/auth/register",
           params: {
-            name: this.tempRegisterForm.fullname,
-            email: this.tempRegisterForm.email,
-            phone: this.tempRegisterForm.mobileNumber,
-            date_of_birth: moment(this.tempRegisterForm.date).format(
-              "YYYY-MM-DD"
-            ),
-            nationality_id: this?.tempRegisterForm?.nationality?.id,
+            name: form.fullname,
+            email: form.email,
+            phone: form.mobileNumber,
+            date_of_birth: moment(form.date).format("YYYY-MM-DD"),
+            nationality_id: form.nationality?.id,
             confirmation_code: otp,
             otp_by: otpType,
-            gender: this.tempRegisterForm.gender,
+            gender: form.gender,
           },
         })
 
@@ -82,12 +63,12 @@ export const useAuth = defineStore("auth", {
         useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
       }
     },
-    async handleLogin(otp: string) {
+    async handleLogin(otp: string, accountId: string) {
       const api = useApi()
       try {
         const { data } = await api.post({
           url: "/api/v1/auth/login",
-          params: { email: this.tempAccountId, confirmation_code: otp },
+          params: { email: accountId, confirmation_code: otp },
         })
 
         if (data.status === 200) {
@@ -109,6 +90,53 @@ export const useAuth = defineStore("auth", {
       token.value = null
 
       window.location.href = "/beach-club"
+    },
+    async handleUploadImage(file: any) {
+      const api = useApi()
+      let form_data = new FormData()
+      form_data.append("image", file, "profile.jpg")
+
+      try {
+        const { data } = await api.post({
+          url: "api/v1/profile/upload-image",
+          params: { image: form_data },
+        })
+
+        if (data.status === 200) {
+          alert("success!!")
+          console.log("data", data)
+        }
+
+        return data
+      } catch (error: any) {
+        console.log("error", error)
+        // const errorMsg = error.response.data.data.message
+        // useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
+      }
+    },
+    async handleEditProfile(formData: any) {
+      const api = useApi()
+      const { name, gender, email, mobileNumber, date, nationality } = formData
+
+      try {
+        const { data } = await api.post({
+          url: "/api/v1/profile/edit",
+          params: {
+            name,
+            gender,
+            email,
+            date_of_birth: moment(date).format("YYYY-MM-DD"),
+            phone: mobileNumber,
+            nationality_id: nationality?.id,
+          },
+        })
+
+        return data
+      } catch (error: any) {
+        console.log("error", error)
+        const errorMsg = error.response.data.data.message
+        useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
+      }
     },
   },
 })

@@ -5,8 +5,8 @@ export const contactUsHeaderData = (data: any) => {
     contactList: [
       {
         label: "Hotline",
-        text: "+62 361 3007 222",
-        url: "tel:+623613007222",
+        text: "+62 361 3007 222 (Free of Charge)",
+        url: "https://atlasbeachfest-id.scan-jkt.miitel.app/scancall/13603905e9773bfe",
       },
       {
         label: "Email",

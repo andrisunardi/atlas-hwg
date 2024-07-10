@@ -9,19 +9,32 @@ import vSelect from "vue-select"
 
 definePageMeta({
   layout: "login",
+  middleware: "auth-protection",
 })
+
+const _page = usePage()
+const pagedata: any = await _page.getPage(undefined, "register")
+
+// ======================== SEO ===========================
+useSeoMeta({
+  title: pagedata?.meta_title,
+  description: pagedata?.meta_description,
+})
+// ======================== SEO ===========================
+
+const cookieRegisterForm = useCookie("tempRegisterForm")
+const isRegisterForm = cookieRegisterForm.value
 
 const router = useRouter()
 const store = useReservation()
-const authApi = useAuth()
 
 const formData = ref({
-  fullname: authApi?.tempRegisterForm?.fullname || "",
-  email: authApi?.tempRegisterForm?.email || "",
-  nationality: authApi?.tempRegisterForm?.nationality || "",
-  mobileNumber: authApi?.tempRegisterForm?.mobileNumber || "",
-  date: authApi?.tempRegisterForm?.date || "",
-  gender: authApi?.tempRegisterForm?.gender || "",
+  fullname: isRegisterForm?.fullname || "",
+  email: isRegisterForm?.email || "",
+  nationality: isRegisterForm?.nationality || "",
+  mobileNumber: isRegisterForm?.mobileNumber || "",
+  date: isRegisterForm?.date || "",
+  gender: isRegisterForm?.gender || "",
 })
 
 const rules = {
@@ -46,7 +59,7 @@ const submitForm = async () => {
   // If there are pending validations or errors, don't submit the form
   if (v$.value.$pending || v$.value.$error) return
 
-  authApi.setTempRegisterForm(formData.value)
+  cookieRegisterForm.value = JSON.stringify(formData.value)
   router.push("/account/register/verification")
 }
 

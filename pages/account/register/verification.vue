@@ -5,6 +5,22 @@ definePageMeta({
   layout: "login",
 })
 
+interface RegisterFormType {
+  fullname?: string
+  email: string
+  nationality?: {
+    label?: string
+    value?: string
+    id?: number
+  }
+  mobileNumber: string
+  date?: Date
+  gender?: number
+}
+
+const cookieRegisterForm = useCookie("tempRegisterForm")
+const registerFormValue = cookieRegisterForm?.value || ""
+
 const router = useRouter()
 const route = useRoute()
 const authApi = useAuth()
@@ -16,8 +32,8 @@ const inputRef = ref("")
 const otpVia = String(route?.query?.via || "email")
 const accountId =
   otpVia === "WhatsApp"
-    ? authApi?.tempRegisterForm?.mobileNumber?.replaceAll(" ", "")
-    : authApi?.tempRegisterForm?.email
+    ? registerFormValue?.mobileNumber?.replaceAll(" ", "")
+    : registerFormValue?.email
 
 const focusInput = () => {
   const getInput = document.getElementById("code")
@@ -67,11 +83,15 @@ onUnmounted(() => clearInterval(intervalId))
 watchEffect(async () => {
   if (inputRef.value.length === 6) {
     try {
-      const regisRes = await authApi.handleRegister(inputRef.value, "email")
+      const regisRes = await authApi.handleRegister(
+        inputRef.value,
+        otpVia,
+        registerFormValue
+      )
 
       if (regisRes.status === 200) {
         console.log("registered!")
-        authApi.clearTemp()
+        cookieRegisterForm.value = null
         router.push("/beach-club?loggedIn=1")
       }
     } catch (error) {}
@@ -144,8 +164,8 @@ watchEffect(async () => {
             {{
               maskAccountId(
                 otpVia === "email"
-                  ? authApi?.tempRegisterForm?.mobileNumber
-                  : authApi?.tempRegisterForm?.email,
+                  ? registerFormValue?.mobileNumber
+                  : registerFormValue?.email,
                 otpVia === "email" ? "WhatsApp" : "email"
               )
             }}

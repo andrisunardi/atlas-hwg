@@ -95,7 +95,7 @@ function filteredNavbarMenu() {
   } else if (router.currentRoute.value.path.includes("beach-club")) {
     return beachClubMenu.filter((x) => x.title !== "Home")
   }
-  return defaultMenu.filter((x) => x.title !== "Home")
+  return beachClubMenu.filter((x) => x.title !== "Home")
 }
 
 function filteredNavbarTitle() {
@@ -104,7 +104,7 @@ function filteredNavbarTitle() {
   } else if (router.currentRoute.value.path.includes("beach-club")) {
     return "Atlas Beach Club"
   }
-  return "Atlas Beach Fest"
+  return "Atlas Beach Club"
 }
 
 function handleTimeInterval() {
@@ -172,15 +172,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
           </ul>
         </div>
         <div class="col-1 col-xl-2 col-middle">
-          <nuxt-link
-            :to="
-              isSuperClub === true
-                ? '/super-club'
-                : isBeachClub
-                ? '/beach-club'
-                : '/'
-            "
-          >
+          <nuxt-link :to="isSuperClub === true ? '/super-club' : '/beach-club'">
             <img
               v-if="(navState.navbarScrolled || navbarAlt) && !isSuperClub"
               src="/img/navbar/img_navbar-primary.png"
@@ -263,7 +255,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
                       :class="[
                         'list-item',
                         filteredNavbarTitle() === item.title ? 'active' : '',
-                        item.url === '#logout' ? 'text-danger' : '',
+                        item.url === '#logout' ? 'logout-text' : '',
                       ]"
                       :href="item.url"
                       @click="item.url === '#logout' ? openLogout() : null"
@@ -311,15 +303,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
     </div>
     <div class="container navbar-container mobile">
       <div class="col-left">
-        <nuxt-link
-          :to="
-            isSuperClub === true
-              ? '/super-club'
-              : isBeachClub
-              ? '/beach-club'
-              : '/'
-          "
-        >
+        <nuxt-link :to="isSuperClub === true ? '/super-club' : '/beach-club'">
           <img
             v-if="(navState.navbarScrolled || navbarAlt) && !isSuperClub"
             src="/img/navbar/img_navbar-primary.svg"
@@ -372,9 +356,11 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
     </div>
     <GlobalMobileMenu
       :open="mobileNav"
+      :loggedInList="loggedInList"
       :dropdownList="dropdownList"
       :filteredNavbarTitle="filteredNavbarTitle"
       :toggleMobileNav="toggleMobileNav"
+      :openLogout="openLogout"
     />
   </nav>
 </template>

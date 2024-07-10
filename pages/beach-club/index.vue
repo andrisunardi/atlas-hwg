@@ -29,6 +29,7 @@ const sectionData: any = await _section.getSection(BEACH_CLUB_OUTLET_ID)
 const eventData: any = await _event.getFeatured(BEACH_CLUB_OUTLET_ID)
 const offerData: any = await _offer.getFeatured(BEACH_CLUB_OUTLET_ID)
 const menuData: any = await _menu.getMenuFeatured(BEACH_CLUB_OUTLET_ID)
+
 // ======================== FETCH DATA ===========================
 
 // ======================== SEO ===========================

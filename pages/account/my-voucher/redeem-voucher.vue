@@ -4,7 +4,7 @@ import ModalVoucher from "@/components/global/modal-voucher.vue"
 
 definePageMeta({
   layout: "account",
-  middleware: "auth",
+  middleware: "auth-protection",
 })
 
 const { open, close } = useModal({

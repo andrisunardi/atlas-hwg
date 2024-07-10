@@ -1,3 +1,75 @@
+<script setup>
+import { ModalsContainer, useModal } from "vue-final-modal"
+
+import "swiper/css"
+import "swiper/css/navigation"
+import { Swiper, SwiperSlide } from "swiper/vue"
+import { FreeMode } from "swiper/modules"
+
+import GlobalNavbar from "@/components/global/navbar.vue"
+import GlobalFooter from "@/components/global/footer.vue"
+import GlobalLoader from "@/components/global/loader.vue"
+// import initSmoothScrolling from "@/hooks/useSmoothScrolling"
+import { computed, onMounted } from "vue"
+import { useGlobalStore } from "@/store/global"
+import ModalLogout from "@/components/global/modal-logout.vue"
+
+const authApi = useAuth()
+const route = useRoute()
+const store = useGlobalStore()
+const waScroll = ref(false)
+
+const { accountInfo } = authApi
+
+const { open: openLogout, close } = useModal({
+  component: ModalLogout,
+  attrs: computed(() => {
+    return {
+      type: "reservation",
+      onClose() {
+        close()
+      },
+    }
+  }),
+})
+
+//prettier-ignore
+const listNav = [
+  { id: 0, title: "My Reservation", icon: "/img/profile/nav-note.svg", link: "/account/my-reservation" },
+  { id: 1, title: "My Voucher", icon: "/img/profile/nav-voucher.svg", link: "/account/my-voucher" },
+  { id: 2, title: "Manage Profile", icon: "/img/profile/nav-people.svg", link: "/account/manage-profile" },
+]
+const initialSlide = computed(
+  () => listNav.find((x) => route.path.includes(x.link))?.id
+)
+
+const loaderState = computed(() => {
+  return store.loader
+})
+
+function handleScroll() {
+  if (window.pageYOffset > 50) {
+    waScroll.value = true
+  } else {
+    waScroll.value = false
+  }
+}
+
+onMounted(() => {
+  window.addEventListener("scroll", handleScroll)
+
+  document.querySelector("body").classList.remove("bd-dark")
+  document.documentElement.style.setProperty("--primary", "#12C9D3")
+  document.documentElement.style.setProperty("--secondary", "#374299")
+  document.documentElement.style.setProperty("--modal-bg", "#ffffff")
+  document.documentElement.style.setProperty("--cyan-light", "#F3F9FA")
+
+  setTimeout(() => {
+    store.loader = false
+  }, 1500)
+})
+</script>
+
 <template>
   <div>
     <NuxtLoadingIndicator />
@@ -14,7 +86,9 @@
                   class="img-fluid img-profile mr-3"
                   alt="profile"
                 />
-                <h3 class="text-uppercase text-secondary mb-0">John Kaze</h3>
+                <h3 class="text-uppercase text-secondary mb-0">
+                  {{ accountInfo.name }}
+                </h3>
               </div>
               <i class="air ai-qrcode text-muted" />
             </div>
@@ -84,7 +158,7 @@
               </SwiperSlide>
               <SwiperSlide :style="{ width: 'unset' }">
                 <button
-                  class="btn nav-swiper-item logout p-0 text-danger"
+                  class="btn nav-swiper-item logout text-danger"
                   @click="openLogout()"
                 >
                   <img
@@ -107,75 +181,3 @@
     <ModalsContainer />
   </div>
 </template>
-
-<script setup>
-import { ModalsContainer, useModal } from "vue-final-modal"
-
-import "swiper/css"
-import "swiper/css/navigation"
-import { Swiper, SwiperSlide } from "swiper/vue"
-import { FreeMode } from "swiper/modules"
-
-import GlobalNavbar from "@/components/global/navbar.vue"
-import GlobalFooter from "@/components/global/footer.vue"
-import GlobalLoader from "@/components/global/loader.vue"
-// import initSmoothScrolling from "@/hooks/useSmoothScrolling"
-import { computed, onMounted } from "vue"
-import { useGlobalStore } from "@/store/global"
-import ModalLogout from "@/components/global/modal-logout.vue"
-
-const authApi = useAuth()
-const route = useRoute()
-const store = useGlobalStore()
-const waScroll = ref(false)
-const navAlt = ref(false)
-
-const { open: openLogout, close } = useModal({
-  component: ModalLogout,
-  attrs: computed(() => {
-    return {
-      type: "reservation",
-      onClose() {
-        close()
-      },
-    }
-  }),
-})
-
-//prettier-ignore
-const listNav = [
-  { id: 0, title: "My Reservation", icon: "/img/profile/nav-note.svg", link: "/account/my-reservation" },
-  { id: 1, title: "My Voucher", icon: "/img/profile/nav-voucher.svg", link: "/account/my-voucher" },
-  { id: 2, title: "Manage Profile", icon: "/img/profile/nav-people.svg", link: "/account/manage-profile" },
-]
-const initialSlide = computed(
-  () => listNav.find((x) => route.path.includes(x.link))?.id
-)
-
-const loaderState = computed(() => {
-  return store.loader
-})
-
-function handleScroll() {
-  if (window.pageYOffset > 50) {
-    waScroll.value = true
-  } else {
-    waScroll.value = false
-  }
-}
-
-onMounted(() => {
-  console.log("route", route)
-  window.addEventListener("scroll", handleScroll)
-
-  document.querySelector("body").classList.remove("bd-dark")
-  document.documentElement.style.setProperty("--primary", "#12C9D3")
-  document.documentElement.style.setProperty("--secondary", "#374299")
-  document.documentElement.style.setProperty("--modal-bg", "#ffffff")
-  document.documentElement.style.setProperty("--cyan-light", "#F3F9FA")
-
-  setTimeout(() => {
-    store.loader = false
-  }, 1500)
-})
-</script>

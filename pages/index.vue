@@ -8,6 +8,16 @@ definePageMeta({
   layout: "landing",
 })
 
+const _page = usePage()
+const pagedata: any = await _page.getPage(undefined, "welcome")
+
+// ======================== SEO ===========================
+useSeoMeta({
+  title: pagedata?.meta_title,
+  description: pagedata?.meta_description,
+})
+// ======================== SEO ===========================
+
 const swiperRef = ref()
 const currentSlide = ref(1)
 

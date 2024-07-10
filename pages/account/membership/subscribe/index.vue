@@ -6,7 +6,7 @@ import ModalPackageDuration from "@/components/global/modal-package-duration.vue
 
 definePageMeta({
   layout: "account",
-  middleware: "auth",
+  middleware: "auth-protection",
 })
 
 const { open: openPackage, close: closePacakge } = useModal({

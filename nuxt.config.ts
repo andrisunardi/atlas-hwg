@@ -11,7 +11,11 @@ export default defineNuxtConfig({
     "@nuxt/image-edge",
     "@pinia/nuxt",
     "@pinia-plugin-persistedstate/nuxt",
+    "nuxt-vue3-google-signin",
   ],
+  googleSignIn: {
+    clientId: process.env.GOOGLE_CLIENT_ID,
+  },
   runtimeConfig: {
     version: "0.9.0",
     enviroment: "DEVELOPMENT",

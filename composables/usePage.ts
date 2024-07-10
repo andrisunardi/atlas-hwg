@@ -27,7 +27,7 @@ export const usePage = defineStore("page", {
     },
   },
   actions: {
-    async getPage(outlet_id: number, slug: string) {
+    async getPage(outlet_id: number | undefined, slug: string) {
       const api = useApi()
       try {
         const { data } = await api.get({
