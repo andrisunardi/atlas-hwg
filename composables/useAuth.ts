@@ -13,7 +13,6 @@ export const useAuth = defineStore("auth", {
           url: "/api/v1/profile",
         })
 
-        console.log("data.user", data.user)
         this.accountInfo = data.user
       } catch (error: any) {
         console.log("error handle Account Info", error)
@@ -96,22 +95,26 @@ export const useAuth = defineStore("auth", {
       let form_data = new FormData()
       form_data.append("image", file, "profile.jpg")
 
+      form_data.forEach((el) => console.log("el =>>", el))
+
       try {
         const { data } = await api.post({
-          url: "api/v1/profile/upload-image",
-          params: { image: form_data },
+          url: "/api/v1/profile/upload-image",
+          params: form_data,
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
         })
 
         if (data.status === 200) {
-          alert("success!!")
-          console.log("data", data)
+          useNuxtApp().$toast["success"](`<b>${data.message}</b>`)
         }
 
         return data
       } catch (error: any) {
         console.log("error", error)
-        // const errorMsg = error.response.data.data.message
-        // useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
+        const errorMsg = error?.response?.data?.data?.message
+        useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
       }
     },
     async handleEditProfile(formData: any) {

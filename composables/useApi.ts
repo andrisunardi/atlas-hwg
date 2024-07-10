@@ -5,6 +5,7 @@ import Axios, { AxiosResponse } from "axios"
 type Request = {
   url: string
   params?: Record<string, any>
+  headers?: Record<string, any>
 }
 
 type Response = {
@@ -46,11 +47,15 @@ export const useApi = defineStore("api", () => {
     })
   }
 
-  function post({ url, params = {} }: Request): Promise<Response> {
+  function post({
+    url,
+    params = {},
+    headers = {},
+  }: Request): Promise<Response> {
     setHeader()
     return new Promise((resolve, reject) => {
       axios
-        .post(url, params)
+        .post(url, params, { headers: headers })
         .then((response) => resolve({ data: response.data.data, response }))
         .catch((error) => reject(error))
     })
