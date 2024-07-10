@@ -229,7 +229,10 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
                 @click="toggleLoggedNav"
               >
                 <img
-                  src="/img/common/img_profile.png"
+                  :src="
+                    authApi?.accountInfo?.image_url ||
+                    '/img/common/img_profile.png'
+                  "
                   class="img-fluid nav-profile-img"
                   alt="profile"
                 />

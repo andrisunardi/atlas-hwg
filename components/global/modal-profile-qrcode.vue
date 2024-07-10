@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import VueQrcode from "vue-qrcode"
 import { VueFinalModal } from "vue-final-modal"
 
 const emit = defineEmits<{
@@ -21,6 +22,7 @@ const emit = defineEmits<{
         ACCOUNT CODE
       </h2>
       <p>Show the code below to the receptionist</p>
+      <VueQrcode class="img-fluid" width="610" value="https://www.1stg.me" />
     </div>
   </VueFinalModal>
 </template>

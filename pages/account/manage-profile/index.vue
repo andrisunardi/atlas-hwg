@@ -96,17 +96,23 @@ onMounted(() => {
 
 <template>
   <div class="account-manage-profile">
-    <h1 class="mb-4 text-secondary text-uppercase">Manage Profile</h1>
+    <h1 class="mb-3 text-secondary text-uppercase">Manage Profile</h1>
     <div class="mb-4 d-md-flex justify-content-between align-items-center">
       <div class="header-left d-flex mb-3 mb-md-0">
         <img
-          src="/img/common/img_profile.png"
+          :src="accountInfo?.image_url || '/img/common/img_profile.png'"
           alt="profile"
           class="img-fluid"
         />
-        <AntiButton variant="outline-primary" @click="$refs.FileInput.click()">
-          Upload New Picture
-        </AntiButton>
+        <div>
+          <AntiButton
+            variant="outline-primary"
+            class="py-2"
+            @click="$refs.FileInput.click()"
+          >
+            Upload New Picture
+          </AntiButton>
+        </div>
         <input
           ref="FileInput"
           type="file"
@@ -114,9 +120,9 @@ onMounted(() => {
           @change="onFileSelect"
         />
       </div>
-      <AntiButton variant="" class="px-0" @click="open">
+      <AntiButton variant="" class="px-0 d-none d-md-block" @click="open">
         <div class="d-flex align-items-center">
-          <i class="air ai-qrcode text-primary mr-2" />
+          <i class="air ai-qrcode text-primary mr-md-2" />
           <h6 class="mb-0 text-primary">SHOW ACCOUNT QRCODE</h6>
         </div>
       </AntiButton>
@@ -154,12 +160,23 @@ onMounted(() => {
               placeholder="E-mail"
               class="mb-1"
             />
-            <div class="input-verified">
+            <div v-if="accountInfo.email_verified_at" class="input-verified">
               <span class="text-uppercase">
-                Email Verified
+                <b class="d-none d-md-inline">Email Verified</b>
                 <img src="/img/profile/check-round.svg" alt="check" />
               </span>
             </div>
+            <nuxt-link
+              v-else
+              href="/account/manage-profile/verify?type=email"
+              role="button"
+              class="input-verified not-verified p-0"
+            >
+              <span class="text-uppercase">
+                <i class="air ai-info-circle mr-md-2" />
+                <b class="d-none d-md-inline">Verify Email</b>
+              </span>
+            </nuxt-link>
             <div
               class="input-errors"
               v-for="error of v$.email.$errors"
@@ -179,15 +196,26 @@ onMounted(() => {
                 placeholder: 'Mobile Number',
                 showDialCode: true,
               }"
-              :disabled="true"
+              :disabled="accountInfo.phone_verified_at"
               mode="international"
             />
-            <div class="input-verified">
+            <div v-if="accountInfo.phone_verified_at" class="input-verified">
               <span class="text-uppercase">
-                Phone Number Verified
+                <b class="d-none d-md-inline">Phone Number Verified</b>
                 <img src="/img/profile/check-round.svg" alt="check" />
               </span>
             </div>
+            <nuxt-link
+              v-else
+              href="/account/manage-profile/verify?type=WhatsApp"
+              role="button"
+              class="input-verified not-verified p-0"
+            >
+              <span class="text-uppercase">
+                <i class="air ai-info-circle mr-2" />
+                <b class="d-none d-md-inline">Verify Phone Number</b>
+              </span>
+            </nuxt-link>
             <div
               class="input-errors"
               v-for="error of v$.mobileNumber.$errors"
@@ -291,8 +319,6 @@ onMounted(() => {
       <span>dev notes:</span>
       <ul>
         <li>nationality belum dari profile data</li>
-        <li>cek Verified email</li>
-        <li>cek Verified phone number</li>
         <li>edit sukses tapi belum keupdate</li>
         <li>upload image belum</li>
       </ul>
