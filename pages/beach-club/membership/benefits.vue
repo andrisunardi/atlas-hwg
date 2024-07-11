@@ -57,15 +57,15 @@
               <div class="benefit-body">
                 <CAccordion
                   always-open
-                  v-for="(item, i) in benefitsList"
+                  v-for="(item, i) in getBenefit"
                   :active-item-key="i"
                   :key="i"
                 >
                   <CAccordionItem :item-key="i">
-                    <CAccordionHeader> {{ item.title }} </CAccordionHeader>
+                    <CAccordionHeader> {{ item.name }} </CAccordionHeader>
                     <CAccordionBody>
                       <div
-                        v-for="(item2, j) in item.list"
+                        v-for="(item2, j) in item.benefits"
                         class="row row-1"
                         :class="j % 2 === 0 ? 'bg-odd' : ''"
                         :key="j"
@@ -73,38 +73,24 @@
                         <div class="col-6">
                           <div class="col-benefit">
                             <p class="mb-0">
-                              {{ item2.label }}
+                              {{ item2.name }}
                             </p>
                           </div>
                         </div>
-                        <div class="col-3">
+                        <div
+                          v-for="(item3, k) in item2.packages"
+                          class="col-3"
+                          :key="k"
+                        >
                           <div
                             class="col-benefit d-flex justify-content-center align-items-center"
                           >
                             <span
-                              v-if="typeof item2.atlantis === 'string'"
                               class="font-weight-bold text-secondary"
+                              :class="handleValueColor(item3.value)"
                             >
-                              5% OFF
+                              {{ item3.value }}
                             </span>
-                            <div v-else>
-                              <i
-                                v-if="item2.atlantis"
-                                class="air ai-check text-success"
-                              />
-                              <i v-else class="air ai-times text-danger" />
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-3">
-                          <div
-                            class="col-benefit d-flex justify-content-center align-items-center"
-                          >
-                            <i
-                              v-if="item2.poseidon"
-                              class="air ai-check text-success"
-                            />
-                            <i v-else class="air ai-times text-danger" />
                           </div>
                         </div>
                       </div>
@@ -160,7 +146,7 @@
                     class="col-3 d-flex justify-content-center align-items-center"
                   >
                     <h6 class="mb-0">
-                      Business <span class="d-none d-md-block">Owner</span>
+                      Business <span class="d-none d-md-inline">Owner</span>
                     </h6>
                   </div>
                 </div>
@@ -168,23 +154,23 @@
               <div class="benefit-body">
                 <CAccordion
                   always-open
-                  v-for="(item, i) in priceList"
+                  v-for="(item, i) in transformedPrice"
                   :active-item-key="i"
                   :key="i"
                 >
                   <CAccordionItem :item-key="i">
-                    <CAccordionHeader> {{ item.title }} </CAccordionHeader>
+                    <CAccordionHeader> {{ item.name }} </CAccordionHeader>
                     <CAccordionBody>
                       <div
-                        v-for="(item2, j) in item.list"
+                        v-for="(item2, j) in item.prices"
                         class="row row-1"
-                        :class="j % 2 === 0 ? 'bg-odd' : ''"
+                        :class="[j % 2 === 0 ? 'bg-odd' : '', hidePrice(item2)]"
                         :key="j"
                       >
                         <div class="col-3">
                           <div class="col-benefit">
                             <p class="mb-0">
-                              {{ item2.label }}
+                              {{ item2.period }}
                             </p>
                           </div>
                         </div>
@@ -193,7 +179,7 @@
                             class="col-benefit d-flex justify-content-center align-items-center"
                           >
                             <span class="font-weight-bold text-secondary">
-                              {{ item2.wni }}
+                              IDR{{ formatPrice(item2.WNI) }}
                             </span>
                           </div>
                         </div>
@@ -202,7 +188,7 @@
                             class="col-benefit d-flex justify-content-center align-items-center"
                           >
                             <span class="font-weight-bold text-secondary">
-                              {{ item2.wna }}
+                              IDR{{ formatPrice(item2.WNA) }}
                             </span>
                           </div>
                         </div>
@@ -211,7 +197,7 @@
                             class="col-benefit d-flex justify-content-center align-items-center"
                           >
                             <span class="font-weight-bold text-secondary">
-                              {{ item2.business }}
+                              IDR{{ formatPrice(item2.BusinessOwner) }}
                             </span>
                           </div>
                         </div>
@@ -228,7 +214,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import {
   CAccordion,
   CAccordionItem,
@@ -236,50 +222,38 @@ import {
   CAccordionHeader,
 } from "@coreui/vue"
 
-const benefitsList = [
-  {
-    title: "Beach Club",
-    //prettier-ignore
-    list: [
-      { label: "Sign up bonus (free selected house pour spirit)", atlantis: false, poseidon: true, },
-      { label: "General Admission", atlantis: true, poseidon: true, },
-      { label: "% Food and beverage (Pavilion & Solitare)", atlantis: "5% OFF", poseidon: "10% OFF", },
-      { label: "% On retail (HWG product only)", atlantis: "10% OFF", poseidon: "20% OFF", },
-      { label: "Single bed (no minimum charge)", atlantis: true, poseidon: true, },
-      { label: "Daybed anytime", atlantis: "30% OFF", poseidon: "50% OFF", },
-      { label: "Sofa anytime", atlantis: false, poseidon: "25% OFF", },
-      { label: "Special events member price (day pass - GA)", atlantis: true, poseidon: true, },
-      { label: "High speed WiFi", atlantis: false, poseidon: "25% OFF", },
-      { label: "Complimentary coffee til 2PM (all menu)", atlantis: true, poseidon: true, },
-    ],
-  },
-  {
-    title: "Night Club",
-    //prettier-ignore
-    list: [
-      { label: "Sign up bonus (free selected house pour spirit)", atlantis: false, poseidon: true, },
-      { label: "General Admission", atlantis: true, poseidon: true, },
-      { label: "% Food and beverage (Pavilion & Solitare)", atlantis: "5% OFF", poseidon: "10% OFF", },
-      { label: "% On retail (HWG product only)", atlantis: "10% OFF", poseidon: "20% OFF", },
-      { label: "Single bed (no minimum charge)", atlantis: true, poseidon: true, },
-      { label: "Daybed anytime", atlantis: "30% OFF", poseidon: "50% OFF", },
-      { label: "Sofa anytime", atlantis: false, poseidon: "25% OFF", },
-      { label: "Special events member price (day pass - GA)", atlantis: true, poseidon: true, },
-      { label: "High speed WiFi", atlantis: false, poseidon: "25% OFF", },
-      { label: "Complimentary coffee til 2PM (all menu)", atlantis: true, poseidon: true, },
-    ],
-  },
-  {
-    title: "Partners",
-    //prettier-ignore
-    list: [
-      { label: "Sign up bonus (free selected house pour spirit)", atlantis: false, poseidon: true, },
-      { label: "General Admission", atlantis: true, poseidon: true, },
-      { label: "% Food and beverage (Pavilion & Solitare)", atlantis: "5% OFF", poseidon: "10% OFF", },
-      { label: "% On retail (HWG product only)", atlantis: "10% OFF", poseidon: "20% OFF", },
-    ],
-  },
-]
+const _page = usePage()
+
+const getBenefit = await _page.getMembershipBenefits()
+const getPrice = await _page.getMembershipPrice()
+
+console.log("getPrice", getPrice)
+
+const handleValueColor = (val: string) => {
+  if (val === "✓") return "text-success"
+  else if (val === "✕") return "text-danger"
+  else return ""
+}
+
+const hidePrice = (price: any) => {
+  if (price.WNI <= 0 && price.WNA <= 0 && price.BusinessOwner <= 0)
+    return "d-none"
+}
+
+const transformedPrice = getPrice.map((pkg: any) => {
+  const pricesArray = Object.keys(pkg.prices).map((period) => {
+    return {
+      period: period,
+      ...pkg.prices[period],
+    }
+  })
+  return {
+    ...pkg,
+    prices: pricesArray,
+  }
+})
+
+console.log("transformedPrice", transformedPrice)
 
 const priceList = [
   {

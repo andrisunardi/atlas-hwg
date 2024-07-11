@@ -317,7 +317,6 @@ onMounted(() => {
       <ul>
         <li>nationality belum dari profile data</li>
         <li>edit sukses tapi belum keupdate</li>
-        <li>upload image belum</li>
       </ul>
     </div>
   </div>

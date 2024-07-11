@@ -1,32 +1,5 @@
 <script setup>
 const { data } = defineProps(["data"])
-
-const listPackage = [
-  {
-    img: "/img/membership/img_membership-poseidon.jpg",
-    title: "Atlantis <br /> Package",
-    startPrice: "IDR400.000",
-    benefits: [
-      "5% Off FnB",
-      "30% OFF DAYBED ANYTIME",
-      "10% OFF ON RETAIL",
-      "AMENITIES BAG",
-    ],
-  },
-  {
-    img: "/img/membership/img_membership-atlantis.jpg",
-    title: "Atlantis <br /> Package",
-    startPrice: "IDR1.100.000",
-    benefits: [
-      "10% Off FnB",
-      "30% OFF DAYBED ANYTIME",
-      "GYM",
-      "SURF SCHOOL LESSONS",
-    ],
-  },
-]
-
-console.log("data", data)
 </script>
 
 <template>
@@ -43,11 +16,7 @@ console.log("data", data)
         <div class="row row-1">
           <div v-for="(item, i) in data" class="col-6" :key="item.id">
             <div class="membership-package">
-              <img
-                :src="item.banner_url || listPackage[i].img"
-                class="img-fluid"
-                alt="banner"
-              />
+              <img :src="item.banner_url" class="img-fluid" alt="banner" />
               <div class="package-body">
                 <h2 class="title-package text-uppercase text-white">
                   {{ item.name }}
@@ -56,7 +25,7 @@ console.log("data", data)
                 <p class>IDR{{ formatPrice(item.price) }}</p>
                 <ul class="list-benefit">
                   <li v-for="(item2, j) in item.benefits" :key="j">
-                    {{ item2 }}
+                    {{ item2.name }}
                   </li>
                 </ul>
                 <div class="row">
