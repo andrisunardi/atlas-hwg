@@ -8,6 +8,7 @@ import {
 
 import { useModal } from "vue-final-modal"
 import ModalMembership from "@/components/global/modal-membership.vue"
+import moment from "moment"
 
 definePageMeta({
   layout: "account",
@@ -35,7 +36,7 @@ const listPackage = [
 
 const benefitsList = [
   {
-    title: "Beach Club",
+    title: "Beach Club (dummy)",
     //prettier-ignore
     list: [
       { label: "Sign up bonus (free selected house pour spirit)", atlantis: false, poseidon: true, },
@@ -51,7 +52,7 @@ const benefitsList = [
     ],
   },
   {
-    title: "Night Club",
+    title: "Night Club (dummy)",
     //prettier-ignore
     list: [
       { label: "Sign up bonus (free selected house pour spirit)", atlantis: false, poseidon: true, },
@@ -67,7 +68,7 @@ const benefitsList = [
     ],
   },
   {
-    title: "Partners",
+    title: "Partners (dummy)",
     //prettier-ignore
     list: [
       { label: "Sign up bonus (free selected house pour spirit)", atlantis: false, poseidon: true, },
@@ -93,11 +94,51 @@ const { open, close } = useModal({
 <template>
   <div class="sc-account-membership">
     <h1 class="text-uppercase text-secondary mb-4">My Membership</h1>
-    <div class="current-membership table-benefit">
+    <div
+      v-if="accountInfo.current_membership"
+      class="current-membership table-benefit"
+    >
+      <div
+        v-if="
+          moment(accountInfo?.current_membership?.expired_at).diff(
+            moment(),
+            'days'
+          ) <= 25
+        "
+        class="membserhip-expired"
+      >
+        <div>
+          <p class="mb-0">
+            <i class="ail ai-info-circle" />
+            Your membership is about to expired
+          </p>
+        </div>
+        <div class="d-flex align-items-center">
+          <h6 class="text-danger text-uppercase mb-0">
+            {{
+              moment(accountInfo.current_membership.expired_at).format(
+                "dddd, D MMM YYYY"
+              )
+            }}
+          </h6>
+          <span class="px-2 text-gray-200"> | </span>
+          <AntiButton variant="" class="p-0 text-secondary">
+            Extend Now
+            <i class="air ai-angle-right ml-1"></i>
+          </AntiButton>
+        </div>
+      </div>
       <div class="membership-header">
-        <h2 class="mb-0">ATLANTIS PACKAGE</h2>
+        <h2 class="mb-0 text-uppercase">
+          {{ accountInfo.current_membership.membership.package.name }}
+        </h2>
         <p class="text-uppercase font-size-14px mb-0">
-          Valid Until: <b>SUNDAY, 14 DEC 2023</b>
+          Valid Until:
+          <b>{{
+            moment(accountInfo.current_membership.expired_at).format(
+              "dddd, D MMM YYYY"
+            )
+          }}</b>
         </p>
         <img
           src="/img/profile/gfx/gfx-membership.png"
@@ -149,7 +190,7 @@ const { open, close } = useModal({
         </CAccordion>
       </div>
     </div>
-    <!-- <div v-if="!accountInfo.current_membership">
+    <div v-if="!accountInfo.current_membership">
       <div class="d-flex justify-content-between mb-4">
         <h4 class="text-uppercase mb-0">
           Elevate your experience by <br />
@@ -202,6 +243,12 @@ const { open, close } = useModal({
           </div>
         </div>
       </div>
-    </div> -->
+    </div>
+    <div class="font-size-12px mt-5">
+      <span>dev notes:</span>
+      <ul>
+        <li>benefits masih dummy</li>
+      </ul>
+    </div>
   </div>
 </template>

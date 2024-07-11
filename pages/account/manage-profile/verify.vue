@@ -43,7 +43,7 @@ const inputChange = (e: any) => {
 }
 
 onMounted(() => {
-  handleGetOtp(accountIdValue)
+  handleResend()
 
   focusInput()
   intervalId = setInterval(() => {

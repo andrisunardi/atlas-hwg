@@ -271,7 +271,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
                 </ul>
               </div>
             </li>
-            <li v-if="authApi.authenticated" class="nav-item">
+            <li class="nav-item">
               <AntiButton
                 variant="link"
                 :class="['nav-button']"

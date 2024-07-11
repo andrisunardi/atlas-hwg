@@ -46,6 +46,12 @@
         background-color: #d9ecef;
         color: var(--dark);
       }
+      &.AP {
+        background-color: var(--secondary);
+      }
+      &.PP {
+        background-color: var(--primary);
+      }
     }
     .profile-nav {
       list-style: none;
@@ -136,16 +142,20 @@
   padding: 0.5rem;
   background-color: #fff7e9;
   color: #e59e1d;
+  display: flex;
+  align-items: center;
   @media (min-width: grid.$md) {
-    display: flex;
     justify-content: space-between;
   }
   .status-pay {
     display: flex;
-    // align-items: center;
+    align-items: center;
     gap: 1rem;
     .hr-line {
       border-right: 1px solid var(--gray-400);
+    }
+    .btn-primary {
+      white-space: nowrap;
     }
   }
 }

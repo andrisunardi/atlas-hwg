@@ -72,5 +72,30 @@ export const usePage = defineStore("page", {
         api.handleError(error)
       }
     },
+    async getMembershipBenefits() {
+      // /api/v1/membership/benefit
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/membership/benefit",
+        })
+
+        return data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
+    async getMembershipPrice() {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/membership/price",
+        })
+
+        return data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
   },
 })

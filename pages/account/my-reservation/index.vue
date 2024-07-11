@@ -11,16 +11,27 @@ definePageMeta({
     <ul class="reservation-list">
       <li>
         <div class="reservation-status">
-          <p class="mb-0">
-            <span class="pr-1"><i class="ail ai-info-circle" /></span>
-            Proceed to payment to safe your spot
-          </p>
+          <div class="mr-3">
+            <div class="d-flex">
+              <span class="pr-1"><i class="ail ai-info-circle" /></span>
+              <div>
+                <p class="mb-0">Proceed to payment to safe your spot</p>
+                <span class="text-danger d-md-none font-weight-bold"
+                  >05:00</span
+                >
+              </div>
+            </div>
+          </div>
           <div class="status-pay">
-            <span class="text-danger font-weight-bold">05:00</span>
-            <span class="hr-line" />
-            <button class="btn p-0 text-secondary">
+            <span class="text-danger d-md-block d-none font-weight-bold">
+              05:00
+            </span>
+            <nuxt-link
+              href="/account/my-reservation/test"
+              class="btn p-0 text-secondary whitespace-nowrap"
+            >
               PAY NOW <i class="air ai-angle-right pl-2" />
-            </button>
+            </nuxt-link>
           </div>
         </div>
         <nuxt-link href="/account/my-reservation/test">

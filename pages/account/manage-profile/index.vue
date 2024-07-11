@@ -7,6 +7,7 @@ import { useVuelidate } from "@vuelidate/core"
 import { required, email, maxLength, minLength } from "@vuelidate/validators"
 
 import ModalProfileQrcode from "@/components/global/modal-profile-qrcode.vue"
+import axios from "axios"
 
 definePageMeta({
   layout: "account",
@@ -76,16 +77,11 @@ const submitForm = async () => {
   }
 }
 
-const onFileSelect = (e) => {
+const onFileSelect = async (e) => {
   let file = e?.target?.files[0]
-  if (file) {
-    let { size } = file
 
-    if (size > 2000000) {
-      alert("File too big.")
-    } else {
-      authApi.handleUploadImage(file)
-    }
+  if (file) {
+    await authApi.handleUploadImage(file)
   }
 }
 
@@ -116,6 +112,7 @@ onMounted(() => {
         <input
           ref="FileInput"
           type="file"
+          name="image"
           style="display: none"
           @change="onFileSelect"
         />
@@ -320,7 +317,6 @@ onMounted(() => {
       <ul>
         <li>nationality belum dari profile data</li>
         <li>edit sukses tapi belum keupdate</li>
-        <li>upload image belum</li>
       </ul>
     </div>
   </div>
