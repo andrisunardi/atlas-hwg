@@ -15,24 +15,13 @@ definePageMeta({
   middleware: "auth-protection",
 })
 
+const _page = usePage()
 const authApi = useAuth()
 const accountInfo = computed(() => authApi.accountInfo)
 
-const listPackage = [
-  {
-    bg: "/img/membership/bg_package-atlantis.jpg",
-    title: "Atlantis <br /> Package",
-    price: "IDR 400.000",
-    benefits: ["5% OFF FNB", "5% OFF FNB", "5% OFF FNB", "5% OFF FNB"],
-  },
-  {
-    bg: "/img/membership/bg_package-poseidon.jpg",
-    title: "Poseidon <br /> Package",
-    price: "IDR 1.100.000",
-    benefits: ["15% OFF FNB", "15% OFF FNB", "15% OFF FNB", "15% OFF FNB"],
-    className: "poseidon",
-  },
-]
+const membershipData = await _page.getMembershipList()
+const membershipBenefits = await _page.getMembershipBenefits()
+const membershipPrice = await _page.getMembershipPrice()
 
 const benefitsList = [
   {
@@ -83,6 +72,8 @@ const { open, close } = useModal({
   component: ModalMembership,
   attrs: computed(() => {
     return {
+      benefits: membershipBenefits,
+      prices: membershipPrice,
       onClose() {
         close()
       },
@@ -103,7 +94,7 @@ const { open, close } = useModal({
           moment(accountInfo?.current_membership?.expired_at).diff(
             moment(),
             'days'
-          ) <= 25
+          ) <= 7
         "
         class="membserhip-expired"
       >
@@ -207,22 +198,25 @@ const { open, close } = useModal({
         Beach Club Membership!
       </p>
       <div class="row">
-        <div v-for="(item, i) in listPackage" class="col-md-6" :key="i">
-          <div class="package-membership" :class="item.className">
+        <div v-for="(item, i) in membershipData" class="col-md-6" :key="i">
+          <div class="package-membership" :class="item.code">
             <img
-              :src="item.bg"
+              :src="`/img/membership/bg_package-${item.code}.jpg`"
               class="img-fluid bg-membership"
               alt="background"
             />
             <div class="position-relative">
-              <h2 v-html="item.title" class="title-package text-uppercase" />
-              <p class="text-uppercase font-size-12px text-primary mb-0">
+              <h2 v-html="item.name" class="title-package text-uppercase" />
+              <p
+                class="text-uppercase font-size-12px mb-0"
+                :class="item.code === 'AP' ? 'text-primary' : 'text-secondary'"
+              >
                 Start From
               </p>
-              <h5>{{ item.price }}</h5>
+              <h5>IDR{{ formatPrice(item.price) }}</h5>
               <ul class="package-benefit mb-3">
                 <li v-for="(item2, j) in item.benefits" :key="j">
-                  {{ item2 }}
+                  {{ item2.name }}
                 </li>
               </ul>
               <AntiButton

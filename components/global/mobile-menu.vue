@@ -50,7 +50,6 @@ function toggleDropdownNav() {
 }
 
 function toggleMobileLoginNav() {
-  console.log("wew?")
   mobileLoginNav.value = !mobileLoginNav.value
 }
 
@@ -118,6 +117,7 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
                   'list-item',
                   filteredNavbarTitle() === item.title ? 'active' : '',
                 ]"
+                @click="toggleMobileNav()"
                 :href="item.url"
               >
                 {{ item.title }}
@@ -142,19 +142,21 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
         </li>
         <hr
           class="border-white w-100"
-          :class="props.open ? `fadeInUp d${2}` : `fadeOutUp d${2}`"
+          :class="props.open ? `fadeInUp d${9}` : `fadeOutUp d${9}`"
         />
         <li
           v-if="authApi.authenticated === true"
           :class="[
             'nav-item mobile-login we',
-            props.open ? `fadeInUp d${3}` : `fadeOutUp d${3}`,
+            props.open ? `fadeInUp d${10}` : `fadeOutUp d${10}`,
           ]"
           @click="toggleMobileLoginNav"
         >
           <div class="d-flex justify-content-center align-items-center">
             <img
-              src="/img/common/img_profile.png"
+              :src="
+                authApi?.accountInfo?.image_url || '/img/common/img_profile.png'
+              "
               class="img-fluid nav-profile-img mr-2"
               alt="profile"
             />
@@ -188,49 +190,24 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
           </div>
         </li>
         <li
-          v-if="authApi.authenticated === true"
-          :class="[
-            'nav-item',
-            props.open ? `fadeInUp d${4}` : `fadeOutUp d${4}`,
-          ]"
-        >
-          <nuxt-link to="/beach-club/membership">Membership</nuxt-link>
-        </li>
-        <li
           v-if="authApi.authenticated === false"
           :class="[
             'nav-item',
-            props.open ? `fadeInUp d${3}` : `fadeOutUp d${3}`,
+            props.open ? `fadeInUp d${10}` : `fadeOutUp d${10}`,
           ]"
         >
           <nuxt-link to="/account/login">Login</nuxt-link>
         </li>
+        <li
+          :class="[
+            'nav-item',
+            props.open ? `fadeInUp d${11}` : `fadeOutUp d${11}`,
+          ]"
+        >
+          <nuxt-link to="/beach-club/membership">Membership</nuxt-link>
+        </li>
       </ul>
     </div>
-    <!-- <div :class="['bottom-menu py-main']">
-      <div class="container d-block">
-        <AntiButton
-          id="nav-link-button"
-          variant=""
-          :class="[
-            'btn-outline-white menu-button',
-            props.open ? `fadeInDown d${3}` : `fadeOutDown d${3}`,
-          ]"
-          :link="`${
-            isSuperClub === true ? '/super-club' : '/beach-club'
-          }/reservation`"
-        >
-          BOOK RESERVATION
-        </AntiButton>
-        <Social
-          theme="white"
-          :class="[
-            'social-list',
-            props.open ? `fadeInDown d${4}` : `fadeOutDown d${4}`,
-          ]"
-        />
-      </div>
-    </div> -->
   </div>
 </template>
 

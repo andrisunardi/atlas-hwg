@@ -53,7 +53,7 @@ const { open, close } = useModal({
     <div class="dotted-line" />
     <div class="row">
       <div class="col-md-6">
-        <div class="voucher-list">
+        <div class="voucher-list mb-4">
           <div class="voucher-item">
             <div class="item-wrapper">
               <div class="d-flex justify-content-between">
@@ -97,7 +97,7 @@ const { open, close } = useModal({
         </div>
       </div>
       <div class="col-md-6">
-        <div class="redeem-tnc">
+        <div class="redeem-tnc mb-4">
           <h6>Terms & Conditions</h6>
           <ol>
             <li>

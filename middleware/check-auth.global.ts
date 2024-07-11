@@ -5,6 +5,8 @@ export default defineNuxtRouteMiddleware(async () => {
 
   if (token.value) {
     authenticated.value = true
-    if (!authApi?.accountInfo?.id) await authApi.handleAccountInfo()
+    if (!authApi?.accountInfo?.id) {
+      await authApi.handleAccountInfo()
+    }
   }
 })

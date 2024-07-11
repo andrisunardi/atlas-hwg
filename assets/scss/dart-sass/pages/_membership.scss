@@ -247,7 +247,7 @@
       }
     }
   }
-  &.poseidon {
+  &.PP {
     .package-benefit {
       li {
         &::before {
@@ -265,6 +265,11 @@
 }
 
 .modal-membership {
+  &.full {
+    .modal-body-wrapper {
+      min-height: 100dvh;
+    }
+  }
   .modal-body-wrapper {
     position: relative;
     max-height: 100dvh;

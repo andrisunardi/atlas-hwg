@@ -78,6 +78,7 @@ function handleScroll() {
 }
 
 function toggleMobileNav() {
+  console.log("eaa")
   mobileNav.value = !mobileNav.value
 }
 

@@ -917,3 +917,16 @@ input[type="radio"] {
     }
   }
 }
+
+.is-loading {
+  animation: loaderSpinner 2s linear infinite;
+}
+
+@keyframes loaderSpinner {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -7,81 +7,42 @@ import {
 } from "@coreui/vue"
 import { VueFinalModal } from "vue-final-modal"
 
+const { benefits, prices } = defineProps(["benefits", "prices"])
+
 const emit = defineEmits<{
   (e: "close"): void
 }>()
 
-const benefitsList = [
-  {
-    title: "Beach Club",
-    //prettier-ignore
-    list: [
-      { label: "Sign up bonus (free selected house pour spirit)", atlantis: false, poseidon: true, },
-      { label: "General Admission", atlantis: true, poseidon: true, },
-      { label: "% Food and beverage (Pavilion & Solitare)", atlantis: "5% OFF", poseidon: "10% OFF", },
-      { label: "% On retail (HWG product only)", atlantis: "10% OFF", poseidon: "20% OFF", },
-      { label: "Single bed (no minimum charge)", atlantis: true, poseidon: true, },
-      { label: "Daybed anytime", atlantis: "30% OFF", poseidon: "50% OFF", },
-      { label: "Sofa anytime", atlantis: false, poseidon: "25% OFF", },
-      { label: "Special events member price (day pass - GA)", atlantis: true, poseidon: true, },
-      { label: "High speed WiFi", atlantis: false, poseidon: "25% OFF", },
-      { label: "Complimentary coffee til 2PM (all menu)", atlantis: true, poseidon: true, },
-    ],
-  },
-  {
-    title: "Night Club",
-    //prettier-ignore
-    list: [
-      { label: "Sign up bonus (free selected house pour spirit)", atlantis: false, poseidon: true, },
-      { label: "General Admission", atlantis: true, poseidon: true, },
-      { label: "% Food and beverage (Pavilion & Solitare)", atlantis: "5% OFF", poseidon: "10% OFF", },
-      { label: "% On retail (HWG product only)", atlantis: "10% OFF", poseidon: "20% OFF", },
-      { label: "Single bed (no minimum charge)", atlantis: true, poseidon: true, },
-      { label: "Daybed anytime", atlantis: "30% OFF", poseidon: "50% OFF", },
-      { label: "Sofa anytime", atlantis: false, poseidon: "25% OFF", },
-      { label: "Special events member price (day pass - GA)", atlantis: true, poseidon: true, },
-      { label: "High speed WiFi", atlantis: false, poseidon: "25% OFF", },
-      { label: "Complimentary coffee til 2PM (all menu)", atlantis: true, poseidon: true, },
-    ],
-  },
-  {
-    title: "Partners",
-    //prettier-ignore
-    list: [
-      { label: "Sign up bonus (free selected house pour spirit)", atlantis: false, poseidon: true, },
-      { label: "General Admission", atlantis: true, poseidon: true, },
-      { label: "% Food and beverage (Pavilion & Solitare)", atlantis: "5% OFF", poseidon: "10% OFF", },
-      { label: "% On retail (HWG product only)", atlantis: "10% OFF", poseidon: "20% OFF", },
-    ],
-  },
-]
+const transformedPrice = prices.map((pkg: any) => {
+  const pricesArray = Object.keys(pkg.prices).map((period) => {
+    return {
+      period: period,
+      ...pkg.prices[period],
+    }
+  })
+  return {
+    ...pkg,
+    prices: pricesArray,
+  }
+})
 
-const priceList = [
-  {
-    title: "Atlantis Package",
-    //prettier-ignore
-    list: [
-      { label: "Weekly", wni: "IDR 400.000", wna: 'IDR 500.000', business: "-" }
-    ],
-  },
-  {
-    title: "Poseidon Package",
-    //prettier-ignore
-    list: [
-      { label: "Weekly", wni: "IDR 400.000", wna: 'IDR 500.000', business: "-" },
-      { label: "Monthly", wni: "IDR 400.000", wna: 'IDR 500.000', business: "-" },
-      { label: "Quarterly", wni: "IDR 400.000", wna: 'IDR 500.000', business: "-" },
-      { label: "Annualy", wni: "IDR 400.000", wna: 'IDR 500.000', business: "-" },
-    ],
-  },
-]
+const handleValueColor = (val: string) => {
+  if (val === "✓") return "text-success"
+  else if (val === "✕") return "text-danger"
+  else return ""
+}
+
+const hidePrice = (price: any) => {
+  if (price.WNI <= 0 && price.WNA <= 0 && price.BusinessOwner <= 0)
+    return "d-none"
+}
 
 const activeTab = ref("benefits")
 </script>
 
 <template>
   <VueFinalModal
-    class="modal modal-membership"
+    class="modal modal-membership full"
     content-class="modal"
     overlay-transition="vfm-fade"
     content-transition="vfm-fade"
@@ -150,15 +111,15 @@ const activeTab = ref("benefits")
             <div class="benefit-body">
               <CAccordion
                 always-open
-                v-for="(item, i) in benefitsList"
+                v-for="(item, i) in benefits"
                 :active-item-key="i"
                 :key="i"
               >
                 <CAccordionItem :item-key="i">
-                  <CAccordionHeader> {{ item.title }} </CAccordionHeader>
+                  <CAccordionHeader> {{ item.name }} </CAccordionHeader>
                   <CAccordionBody>
                     <div
-                      v-for="(item2, j) in item.list"
+                      v-for="(item2, j) in item.benefits"
                       class="row row-1"
                       :class="j % 2 === 0 ? 'bg-odd' : ''"
                       :key="j"
@@ -166,38 +127,24 @@ const activeTab = ref("benefits")
                       <div class="col-6">
                         <div class="col-benefit">
                           <p class="mb-0">
-                            {{ item2.label }}
+                            {{ item2.name }}
                           </p>
                         </div>
                       </div>
-                      <div class="col-3">
+                      <div
+                        v-for="(item3, k) in item2.packages"
+                        class="col-3"
+                        :key="k"
+                      >
                         <div
                           class="col-benefit d-flex justify-content-center align-items-center"
                         >
                           <span
-                            v-if="typeof item2.atlantis === 'string'"
                             class="font-weight-bold text-secondary"
+                            :class="handleValueColor(item3.value)"
                           >
-                            5% OFF
+                            {{ item3.value }}
                           </span>
-                          <div v-else>
-                            <i
-                              v-if="item2.atlantis"
-                              class="air ai-check text-success"
-                            />
-                            <i v-else class="air ai-times text-danger" />
-                          </div>
-                        </div>
-                      </div>
-                      <div class="col-3">
-                        <div
-                          class="col-benefit d-flex justify-content-center align-items-center"
-                        >
-                          <i
-                            v-if="item2.poseidon"
-                            class="air ai-check text-success"
-                          />
-                          <i v-else class="air ai-times text-danger" />
                         </div>
                       </div>
                     </div>
@@ -207,15 +154,21 @@ const activeTab = ref("benefits")
               <div class="row row-1 mt-2">
                 <div class="col-6"></div>
                 <div class="col-3">
-                  <AntiButton variant="outline-primary" class="btn-block">
-                    <span class="d-md-none">Subs</span>
-                    <span class="d-none d-md-block">Subscribe</span>
+                  <AntiButton
+                    variant="outline-primary"
+                    class="btn-block px-0"
+                    link="/account/membership"
+                  >
+                    Subscribe
                   </AntiButton>
                 </div>
                 <div class="col-3">
-                  <AntiButton variant="outline-primary" class="btn-block">
-                    <span class="d-md-none">Subs</span>
-                    <span class="d-none d-md-block">Subscribe</span>
+                  <AntiButton
+                    variant="outline-primary"
+                    class="btn-block px-0"
+                    link="/account/membership"
+                  >
+                    Subscribe
                   </AntiButton>
                 </div>
               </div>
@@ -255,23 +208,23 @@ const activeTab = ref("benefits")
             <div class="benefit-body">
               <CAccordion
                 always-open
-                v-for="(item, i) in priceList"
+                v-for="(item, i) in transformedPrice"
                 :active-item-key="i"
                 :key="i"
               >
                 <CAccordionItem :item-key="i">
-                  <CAccordionHeader> {{ item.title }} </CAccordionHeader>
+                  <CAccordionHeader> {{ item.name }} </CAccordionHeader>
                   <CAccordionBody>
                     <div
-                      v-for="(item2, j) in item.list"
+                      v-for="(item2, j) in item.prices"
                       class="row row-1"
-                      :class="j % 2 === 0 ? 'bg-odd' : ''"
+                      :class="[j % 2 === 0 ? 'bg-odd' : '', hidePrice(item2)]"
                       :key="j"
                     >
                       <div class="col-3">
                         <div class="col-benefit">
                           <p class="mb-0">
-                            {{ item2.label }}
+                            {{ item2.period }}
                           </p>
                         </div>
                       </div>
@@ -280,7 +233,7 @@ const activeTab = ref("benefits")
                           class="col-benefit d-flex justify-content-center align-items-center"
                         >
                           <span class="font-weight-bold text-secondary">
-                            {{ item2.wni }}
+                            IDR{{ formatPrice(item2.WNI) }}
                           </span>
                         </div>
                       </div>
@@ -289,7 +242,7 @@ const activeTab = ref("benefits")
                           class="col-benefit d-flex justify-content-center align-items-center"
                         >
                           <span class="font-weight-bold text-secondary">
-                            {{ item2.wna }}
+                            IDR{{ formatPrice(item2.WNA) }}
                           </span>
                         </div>
                       </div>
@@ -298,7 +251,7 @@ const activeTab = ref("benefits")
                           class="col-benefit d-flex justify-content-center align-items-center"
                         >
                           <span class="font-weight-bold text-secondary">
-                            {{ item2.business }}
+                            IDR{{ formatPrice(item2.BusinessOwner) }}
                           </span>
                         </div>
                       </div>

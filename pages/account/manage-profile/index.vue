@@ -7,7 +7,6 @@ import { useVuelidate } from "@vuelidate/core"
 import { required, email, maxLength, minLength } from "@vuelidate/validators"
 
 import ModalProfileQrcode from "@/components/global/modal-profile-qrcode.vue"
-import axios from "axios"
 
 definePageMeta({
   layout: "account",
@@ -18,6 +17,7 @@ const authApi = useAuth()
 const store = useReservation()
 
 const accountInfo = computed(() => authApi.accountInfo)
+const imageUploading = ref(false)
 const isSubmitting = ref(false)
 
 const { open, close } = useModal({
@@ -79,9 +79,10 @@ const submitForm = async () => {
 
 const onFileSelect = async (e) => {
   let file = e?.target?.files[0]
-
+  imageUploading.value = true
   if (file) {
     await authApi.handleUploadImage(file)
+    imageUploading.value = false
   }
 }
 
@@ -95,11 +96,16 @@ onMounted(() => {
     <h1 class="mb-3 text-secondary text-uppercase">Manage Profile</h1>
     <div class="mb-4 d-md-flex justify-content-between align-items-center">
       <div class="header-left d-flex mb-3 mb-md-0">
-        <img
-          :src="accountInfo?.image_url || '/img/common/img_profile.png'"
-          alt="profile"
-          class="img-fluid"
-        />
+        <div class="img-wrapper position-relative">
+          <img
+            :src="accountInfo?.image_url || '/img/common/img_profile.png'"
+            alt="profile"
+            class="img-fluid"
+          />
+          <div v-if="imageUploading" class="uploading">
+            <i class="air ai-spinner-third text-white is-loading"></i>
+          </div>
+        </div>
         <div>
           <AntiButton
             variant="outline-primary"

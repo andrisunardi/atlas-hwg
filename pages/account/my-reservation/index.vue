@@ -26,6 +26,7 @@ definePageMeta({
             <span class="text-danger d-md-block d-none font-weight-bold">
               05:00
             </span>
+            <span class="text-gray-200">|</span>
             <nuxt-link
               href="/account/my-reservation/test"
               class="btn p-0 text-secondary whitespace-nowrap"
