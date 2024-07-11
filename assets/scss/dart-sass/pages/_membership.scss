@@ -406,11 +406,25 @@
 }
 
 .current-membership {
+  border: none;
+  .membserhip-expired {
+    padding: 0.5rem;
+    background-color: #fff7e9;
+    color: #e59e1d;
+    border-radius: 4px 4px 0 0;
+    @media (min-width: grid.$md) {
+      display: flex;
+      justify-content: space-between;
+    }
+  }
   .membership-header {
     position: relative;
-    padding: 32px;
     color: var(--white);
     background-color: var(--secondary);
+    padding: 1rem;
+    @media (min-width: grid.$md) {
+      padding: 32px;
+    }
     .header-gfx {
       position: absolute;
       right: 0;
@@ -418,6 +432,7 @@
     }
   }
   .membership-body {
+    border: 1px solid var(--gray-200);
     padding: 24px;
     .accordion {
       .accordion-item {

@@ -69,7 +69,6 @@ export default {
 
     const homeLink = breadcrumbHome()
 
-    console.log("props", props)
     return {
       homeLink,
       isObjectPath,

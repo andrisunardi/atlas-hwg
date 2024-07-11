@@ -14,6 +14,7 @@ import { computed, onMounted } from "vue"
 import { useGlobalStore } from "@/store/global"
 import ModalLogout from "@/components/global/modal-logout.vue"
 import ModalProfileQrcode from "@/components/global/modal-profile-qrcode.vue"
+import moment from "moment"
 
 const authApi = useAuth()
 const route = useRoute()
@@ -111,7 +112,10 @@ onMounted(() => {
             <nuxt-link href="/account/membership" class="membership-link">
               <div
                 class="membership"
-                :class="accountInfo.current_membership ? '' : 'no-membership'"
+                :class="[
+                  accountInfo.current_membership ? '' : 'no-membership',
+                  accountInfo.current_membership.membership.package.code,
+                ]"
               >
                 <img
                   src="/img/common/img_profile-gfx.png"
@@ -122,16 +126,20 @@ onMounted(() => {
                   <p class="mb-2 font-size-12px">Membership</p>
                   <h5 class="mb-2">
                     {{
-                      accountInfo.current_membership
-                        ? "Poseidon Package"
-                        : "No Membership"
+                      accountInfo.current_membership.membership.package.name ||
+                      "No Membership"
                     }}
                   </h5>
                   <p
                     v-if="accountInfo.current_membership"
                     class="mb-0 font-size-12px"
                   >
-                    Valid until: <b>Sunday, 14 Dec 2024</b>
+                    Valid until:
+                    <b>{{
+                      moment(accountInfo.current_membership.expired_at).format(
+                        "dddd, D MMM YYYY"
+                      )
+                    }}</b>
                   </p>
                 </div>
               </div>

@@ -15,14 +15,21 @@ const slug = router.params.slug.toString()
       :noRootUrl="true"
       :path="`/account/my-reservation/${slug}`"
     />
-    <div class="reservation-status align-items-center mb-3">
-      <p class="mb-0">
-        <span class="pr-1"><i class="ail ai-info-circle" /></span>
-        Proceed to payment to safe your spot
-      </p>
-      <div class="status-pay align-items-center">
-        <span class="text-danger font-weight-bold">05:00</span>
-        <AntiButton variant="primary"> PAY NOW </AntiButton>
+    <div class="reservation-status mb-3">
+      <div class="mr-3">
+        <div class="d-flex">
+          <span class="pr-1"><i class="ail ai-info-circle" /></span>
+          <div>
+            <p class="mb-0">Proceed to payment to safe your spot</p>
+            <span class="text-danger d-md-none font-weight-bold">05:00</span>
+          </div>
+        </div>
+      </div>
+      <div class="status-pay">
+        <span class="text-danger d-md-block d-none font-weight-bold"
+          >05:00</span
+        >
+        <AntiButton variant="primary" class=""> PAY NOW </AntiButton>
       </div>
     </div>
     <div class="detail-wrapper">

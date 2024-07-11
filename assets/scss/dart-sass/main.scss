@@ -825,6 +825,10 @@ input[type="radio"] {
   margin-bottom: 24px;
 }
 
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+
 .btn:disabled {
   background-color: var(--gray-200) !important;
   border-color: var(--gray-200) !important;
