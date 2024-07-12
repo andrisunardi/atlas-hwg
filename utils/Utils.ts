@@ -70,6 +70,12 @@ export function formatPrice(value: number | string) {
   return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
 }
 
+export const handlePriceEmpty = (value: number) => {
+  if (value > 0)
+    return `IDR${value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`
+  else return "-"
+}
+
 export function currencyConverter(value: number, currency: string) {
   const selectCurrency: any = CURRENCY_LIST.find((x) => x.currency === currency)
   const newValue = value ? value * selectCurrency.rate : 0

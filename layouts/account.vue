@@ -113,8 +113,8 @@ onMounted(() => {
               <div
                 class="membership"
                 :class="[
-                  accountInfo.current_membership ? '' : 'no-membership',
-                  accountInfo.current_membership.membership.package.code,
+                  accountInfo?.current_membership ? '' : 'no-membership',
+                  accountInfo?.current_membership?.membership?.package.code,
                 ]"
               >
                 <img
@@ -126,19 +126,19 @@ onMounted(() => {
                   <p class="mb-2 font-size-12px">Membership</p>
                   <h5 class="mb-2">
                     {{
-                      accountInfo.current_membership.membership.package.name ||
-                      "No Membership"
+                      accountInfo?.current_membership?.membership?.package
+                        .name || "No Membership"
                     }}
                   </h5>
                   <p
-                    v-if="accountInfo.current_membership"
+                    v-if="accountInfo?.current_membership"
                     class="mb-0 font-size-12px"
                   >
                     Valid until:
                     <b>{{
-                      moment(accountInfo.current_membership.expired_at).format(
-                        "dddd, D MMM YYYY"
-                      )
+                      moment(
+                        accountInfo?.current_membership?.expired_at
+                      ).format("dddd, D MMM YYYY")
                     }}</b>
                   </p>
                 </div>
@@ -151,7 +151,7 @@ onMounted(() => {
                   class="nav-item"
                   :class="item.id === initialSlide ? 'active' : ''"
                 >
-                  <img :src="item.icon" class="img-fluid mr-2" alt="icon" />
+                  <img :src="item?.icon" class="img-fluid mr-2" alt="icon" />
                   <h5 class="mb-0 text-uppercase">{{ item.title }}</h5>
                 </nuxt-link>
               </li>

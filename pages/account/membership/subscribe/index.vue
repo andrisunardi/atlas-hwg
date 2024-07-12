@@ -9,6 +9,14 @@ definePageMeta({
   middleware: "auth-protection",
 })
 
+const _membership = useMembership()
+const tempSelected = computed(() => _membership.tempSelectMembership)
+
+const route = useRoute()
+
+const selectedPackage = ref(null)
+const selectedDuration = ref(null)
+
 const { open: openPackage, close: closePacakge } = useModal({
   component: ModalPackageChange,
   attrs: computed(() => {
@@ -30,6 +38,15 @@ const { open: openDuration, close: closeDurtaion } = useModal({
     }
   }),
 })
+
+onBeforeMount(() => {
+  const getCode = route.query.code
+  if (getCode) {
+    selectedPackage.value = _membership?.membershipTypeList?.find(
+      (x) => x.code === String(getCode)
+    )
+  }
+})
 </script>
 
 <template>
@@ -40,12 +57,12 @@ const { open: openDuration, close: closeDurtaion } = useModal({
       :path="`/account/membership/subscribe`"
     />
     <h1 class="text-uppercase text-secondary">Subscribe Package</h1>
-    <div class="row">
+    <div v-if="tempSelected?.code" class="row">
       <div class="col-md-7">
-        <div class="subscribe-package active mb-3">
+        <div class="subscribe-package mb-3" :class="tempSelected?.code">
           <div class="menu-asset">
             <img
-              src="/img/reservation/img_reservation-menu.png"
+              :src="`/img/membership/gfx-${tempSelected?.code}.svg`"
               class="img-fluid menu-gfx"
               alt="gfx"
             />
@@ -54,9 +71,8 @@ const { open: openDuration, close: closeDurtaion } = useModal({
             <div class="check-wrapper mr-3">
               <i class="air ai-check" />
             </div>
-            <h2 class="text-uppercase mb-0">
-              Poseidon <br />
-              Package
+            <h2 class="text-uppercase mb-0 mr-3">
+              {{ tempSelected?.name }}
             </h2>
           </div>
           <div class="right">

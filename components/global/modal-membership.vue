@@ -157,7 +157,7 @@ const activeTab = ref("benefits")
                   <AntiButton
                     variant="outline-primary"
                     class="btn-block px-0"
-                    link="/account/membership"
+                    link="/account/membership?code=AP"
                   >
                     Subscribe
                   </AntiButton>
@@ -166,7 +166,7 @@ const activeTab = ref("benefits")
                   <AntiButton
                     variant="outline-primary"
                     class="btn-block px-0"
-                    link="/account/membership"
+                    link="/account/membership?code=PP"
                   >
                     Subscribe
                   </AntiButton>
@@ -200,7 +200,7 @@ const activeTab = ref("benefits")
                   class="col-3 d-flex justify-content-center align-items-center"
                 >
                   <h6 class="mb-0">
-                    Business <span class="d-none d-md-block">Owner</span>
+                    Business <span class="d-none d-md-inline">Owner</span>
                   </h6>
                 </div>
               </div>
@@ -233,7 +233,7 @@ const activeTab = ref("benefits")
                           class="col-benefit d-flex justify-content-center align-items-center"
                         >
                           <span class="font-weight-bold text-secondary">
-                            IDR{{ formatPrice(item2.WNI) }}
+                            {{ handlePriceEmpty(item2.WNI) }}
                           </span>
                         </div>
                       </div>
@@ -242,7 +242,7 @@ const activeTab = ref("benefits")
                           class="col-benefit d-flex justify-content-center align-items-center"
                         >
                           <span class="font-weight-bold text-secondary">
-                            IDR{{ formatPrice(item2.WNA) }}
+                            {{ handlePriceEmpty(item2.WNA) }}
                           </span>
                         </div>
                       </div>
@@ -251,7 +251,7 @@ const activeTab = ref("benefits")
                           class="col-benefit d-flex justify-content-center align-items-center"
                         >
                           <span class="font-weight-bold text-secondary">
-                            IDR{{ formatPrice(item2.BusinessOwner) }}
+                            {{ handlePriceEmpty(item2.BusinessOwner) }}
                           </span>
                         </div>
                       </div>

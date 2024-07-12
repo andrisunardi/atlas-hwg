@@ -4,6 +4,16 @@ import { VueFinalModal } from "vue-final-modal"
 const emit = defineEmits<{
   (e: "close"): void
 }>()
+
+const _membership = useMembership()
+const tempSelected = computed(() => _membership.tempSelectMembership)
+
+const unselectedMembership = _membership.unselectedMembership
+
+const handleSelect = () => {
+  _membership.handleSelectMembership(unselectedMembership)
+  emit("close")
+}
 </script>
 
 <template>
@@ -20,22 +30,28 @@ const emit = defineEmits<{
       <h2 class="font-weight-bold text-secondary text-uppercase">
         Change Package
       </h2>
-      <div class="subscribe-package active mb-3">
+      <div class="subscribe-package mb-3" :class="unselectedMembership?.code">
         <div class="menu-asset">
           <img
-            src="/img/reservation/img_reservation-menu.png"
+            :src="`/img/membership/gfx-${unselectedMembership?.code}.svg`"
             class="img-fluid menu-gfx"
             alt="gfx"
           />
         </div>
         <div class="left d-flex align-items-center">
-          <h2 class="text-uppercase mb-0">Poseidon Package</h2>
+          <h2 class="text-uppercase mb-0">{{ unselectedMembership?.name }}</h2>
         </div>
         <div class="right">
-          <AntiButton variant="outline-primary"> Change </AntiButton>
+          <AntiButton variant="outline-primary" @click="handleSelect">
+            Change
+          </AntiButton>
         </div>
       </div>
-      <AntiButton variant="outline-primary" class-name="btn-block">
+      <AntiButton
+        variant="outline-primary"
+        class-name="btn-block"
+        @click="emit('close')"
+      >
         Keep My Package
       </AntiButton>
     </div>

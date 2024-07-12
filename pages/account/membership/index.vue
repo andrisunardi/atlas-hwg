@@ -15,8 +15,12 @@ definePageMeta({
   middleware: "auth-protection",
 })
 
+const router = useRouter()
+
 const _page = usePage()
+const _membership = useMembership()
 const authApi = useAuth()
+
 const accountInfo = computed(() => authApi.accountInfo)
 
 const membershipData = await _page.getMembershipList()
@@ -80,6 +84,11 @@ const { open, close } = useModal({
     }
   }),
 })
+
+const selectMembership = async (val) => {
+  await _membership.handleSelectMembership(val)
+  router.push("/account/membership/subscribe")
+}
 </script>
 
 <template>
@@ -229,8 +238,9 @@ const { open, close } = useModal({
               <AntiButton
                 variant="outline-primary"
                 class-name="btn-block"
-                link="/account/membership/subscribe"
+                @click="selectMembership(item)"
               >
+                <!-- :link="`/account/membership/subscribe?code=${item.code}`" -->
                 Become a Member
               </AntiButton>
             </div>
