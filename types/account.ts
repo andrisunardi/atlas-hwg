@@ -1,3 +1,8 @@
+type MembershipSelectType = {
+  code: string
+  name: string
+}
+
 type AccountInfoType = {
   id: number
   name: string

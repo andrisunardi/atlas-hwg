@@ -179,7 +179,7 @@
                             class="col-benefit d-flex justify-content-center align-items-center"
                           >
                             <span class="font-weight-bold text-secondary">
-                              IDR{{ formatPrice(item2.WNI) }}
+                              {{ handlePriceEmpty(item2.WNI) }}
                             </span>
                           </div>
                         </div>
@@ -188,7 +188,7 @@
                             class="col-benefit d-flex justify-content-center align-items-center"
                           >
                             <span class="font-weight-bold text-secondary">
-                              IDR{{ formatPrice(item2.WNA) }}
+                              {{ handlePriceEmpty(item2.WNA) }}
                             </span>
                           </div>
                         </div>
@@ -197,7 +197,7 @@
                             class="col-benefit d-flex justify-content-center align-items-center"
                           >
                             <span class="font-weight-bold text-secondary">
-                              IDR{{ formatPrice(item2.BusinessOwner) }}
+                              {{ handlePriceEmpty(item2.BusinessOwner) }}
                             </span>
                           </div>
                         </div>

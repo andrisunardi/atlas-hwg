@@ -13,8 +13,6 @@ export const useAuth = defineStore("auth", {
           url: "/api/v1/profile",
         })
 
-        console.log("data user", data.user)
-
         this.accountInfo = data.user
       } catch (error: any) {
         console.log("error handle Account Info", error)

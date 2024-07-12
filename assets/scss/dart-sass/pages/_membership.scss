@@ -247,7 +247,7 @@
       }
     }
   }
-  &.poseidon {
+  &.PP {
     .package-benefit {
       li {
         &::before {
@@ -265,6 +265,11 @@
 }
 
 .modal-membership {
+  &.full {
+    .modal-body-wrapper {
+      min-height: 100dvh;
+    }
+  }
   .modal-body-wrapper {
     position: relative;
     max-height: 100dvh;
@@ -326,9 +331,6 @@
     justify-content: center;
     align-items: center;
     display: flex;
-    i {
-      color: var(--secondary);
-    }
   }
   .menu-asset {
     position: absolute;
@@ -341,11 +343,28 @@
     }
   }
 
-  &.active {
+  &.AP {
     background-color: var(--secondary);
     color: var(--white);
     .check-wrapper {
       background-color: var(--white);
+      i {
+        color: var(--secondary);
+      }
+    }
+    .menu-asset {
+      display: block;
+    }
+  }
+
+  &.PP {
+    background-color: var(--primary);
+    color: var(--white);
+    .check-wrapper {
+      background-color: var(--white);
+      i {
+        color: var(--primary);
+      }
     }
     .menu-asset {
       display: block;
