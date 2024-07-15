@@ -20,23 +20,26 @@ export const useAuth = defineStore("auth", {
       }
     },
     async handleMyReservation(
-      status: number | undefined = 2,
-      sort_by: string = "asc"
+      status: number | undefined,
+      sort_by: string,
+      page: number
     ) {
       const api = useApi()
+
+      console.log("status", status)
       try {
-        const { data } = await api.get({
+        const res = await api.get({
           url: "/api/v1/reservation",
           params: {
-            search: "andri",
             status,
             sort_by,
+            page,
           },
         })
 
-        console.log("data my reservation", data)
+        console.log("data my reservation", res.response.data)
 
-        return data
+        return res.response.data
       } catch (error: any) {
         console.log("error handle Account Info", error)
         // api.handleError(error)
