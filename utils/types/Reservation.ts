@@ -149,3 +149,16 @@ export enum TABLE_MAP_STATUS {
   Choosen = 100,
   Unknown = 120,
 }
+
+export enum RESERVATION_STATUS {
+  WaitingForPayment = 0,
+  Pending = 1,
+  Confirmed = 2,
+  Seated = 3,
+  NoShow = 4,
+  Cancelled = 5,
+  PaymentExpired = 6,
+  NoResponse = 7,
+  Walkout = 8,
+  ClosedBill = 9,
+}

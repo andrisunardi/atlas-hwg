@@ -930,3 +930,20 @@ input[type="radio"] {
     transform: rotate(360deg);
   }
 }
+
+.atlas-angle-down {
+  position: relative;
+  padding-right: 1.25rem;
+  &::after {
+    // display: block;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    content: "";
+    transform: translateY(-50%);
+    width: 12.5px;
+    height: 7.5px;
+    background-color: var(--primary);
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+  }
+}

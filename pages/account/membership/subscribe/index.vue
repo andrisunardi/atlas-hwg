@@ -11,11 +11,7 @@ definePageMeta({
 
 const _membership = useMembership()
 const tempSelected = computed(() => _membership.tempSelectMembership)
-
-const route = useRoute()
-
-const selectedPackage = ref(null)
-const selectedDuration = ref(null)
+const tempDuration = computed(() => _membership.tempSelectDuration)
 
 const { open: openPackage, close: closePacakge } = useModal({
   component: ModalPackageChange,
@@ -39,13 +35,8 @@ const { open: openDuration, close: closeDurtaion } = useModal({
   }),
 })
 
-onBeforeMount(() => {
-  const getCode = route.query.code
-  if (getCode) {
-    selectedPackage.value = _membership?.membershipTypeList?.find(
-      (x) => x.code === String(getCode)
-    )
-  }
+onMounted(() => {
+  console.log("tempDuration", tempDuration.value)
 })
 </script>
 
@@ -81,7 +72,10 @@ onBeforeMount(() => {
             </AntiButton>
           </div>
         </div>
-        <div class="subscribe-package mb-3">
+        <div
+          class="subscribe-package mb-3"
+          :class="tempDuration.price ? 'AP' : ''"
+        >
           <div class="menu-asset">
             <img
               src="/img/reservation/img_reservation-menu.png"
@@ -91,22 +85,43 @@ onBeforeMount(() => {
           </div>
           <div class="left d-flex align-items-center">
             <div class="check-wrapper mr-3">
+              <i v-if="tempDuration.price" class="air ai-check" />
               <img
+                v-else
                 src="/img/membership/icon_time.svg"
                 class="img-fluid"
                 alt="icon"
               />
             </div>
-            <div>
+            <div v-if="!tempDuration.price">
               <h4 class="text-uppercase mb-0">Duration</h4>
               <p class="font-size-14px mb-0 text-gray-400">
                 How long would you like to subscribe
               </p>
             </div>
+            <div v-if="tempDuration.price" class="text-white">
+              <p class="mb-0 text-uppercase">Duration</p>
+              <h5 class="font-weight-bold text-uppercase">
+                {{ tempDuration.type }}
+              </h5>
+              <p class="mb-0 text-uppercase">Valid Until:</p>
+              <h6 class="mb-0">27 DEC 2023</h6>
+            </div>
           </div>
           <div class="right">
-            <AntiButton variant="primary" @click="openDuration">
+            <AntiButton
+              v-if="!tempDuration.price"
+              variant="primary"
+              @click="openDuration"
+            >
               Pick Duration
+            </AntiButton>
+            <AntiButton
+              v-if="tempDuration.price"
+              variant="outline-primary"
+              @click="openDuration"
+            >
+              Change
             </AntiButton>
           </div>
         </div>

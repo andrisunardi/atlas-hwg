@@ -114,6 +114,10 @@
       padding: 3rem 0 3rem 3rem;
     }
   }
+  .border-bottom {
+    height: 1px;
+    width: 100%;
+  }
 }
 
 .account-manage-profile {
@@ -185,6 +189,7 @@
 .reservation-item {
   transition: var(--transition-base);
   border: 1px solid var(--gray-100);
+  margin-bottom: 1.25rem;
   &:hover {
     filter: brightness(98%);
   }
@@ -199,6 +204,8 @@
     }
     .item-thumbnail {
       width: 100px;
+      object-fit: cover;
+      aspect-ratio: 1/1;
     }
     .item-status {
       position: absolute;
@@ -206,12 +213,21 @@
       top: 1.25rem;
       padding: 0px 8px;
       border-radius: 70px;
-      background: var(--orange);
       span {
         color: var(--white);
         font-weight: bold;
         text-transform: uppercase;
         font-size: 12px;
+      }
+      &.WaitingForPayment,
+      &.Pending {
+        background: var(--orange);
+      }
+      &.Confirmed {
+        background: var(--success);
+      }
+      &.Cancelled {
+        background: var(--danger);
       }
     }
   }
@@ -464,6 +480,55 @@
       color: var(--primary);
       i {
         color: #e59e1d;
+      }
+    }
+  }
+}
+
+.reservation-list-loading {
+  margin-top: 15rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .atlas-loading {
+    .img-loading {
+      animation: rotateImg 2s ease-in-out infinite;
+    }
+  }
+}
+
+.account-filter {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  .filter-item {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  .filter-dropdown {
+    z-index: 100;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background-color: var(--white);
+    padding: 1rem 1rem;
+    padding-bottom: 0.5rem;
+    border: 1px solid var(--gray-100);
+    opacity: 1;
+    transition: var(--transition-base);
+    &.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+      margin-bottom: 0;
+      li {
+        white-space: nowrap;
+        margin-bottom: 0.5rem;
       }
     }
   }
