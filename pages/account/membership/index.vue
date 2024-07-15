@@ -191,24 +191,32 @@ const selectMembership = async (val) => {
       </div>
     </div>
     <div v-if="!accountInfo.current_membership">
-      <div class="d-flex justify-content-between mb-4">
-        <h4 class="text-uppercase mb-0">
+      <div class="d-md-flex justify-content-between mb-4">
+        <h4 class="text-uppercase mb-md-0">
           Elevate your experience by <br />
           atlas membership
         </h4>
+        <p class="d-md-none text-gray-300">
+          Embrace Exclusive Access with Our <br />
+          Beach Club Membership!
+        </p>
         <div>
-          <AntiButton variant="outline-primary" @click="open">
+          <AntiButton
+            variant="outline-primary"
+            class-name="btn-block"
+            @click="open"
+          >
             Membership Benefits
           </AntiButton>
         </div>
       </div>
-      <p class="text-gray-300">
+      <p class="d-md-block d-none text-gray-300">
         Embrace Exclusive Access with Our <br />
         Beach Club Membership!
       </p>
       <div class="row">
         <div v-for="(item, i) in membershipData" class="col-md-6" :key="i">
-          <div class="package-membership" :class="item.code">
+          <div class="package-membership mb-md-0 mb-3" :class="item.code">
             <img
               :src="`/img/membership/bg_package-${item.code}.jpg`"
               class="img-fluid bg-membership"

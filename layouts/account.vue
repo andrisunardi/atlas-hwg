@@ -169,7 +169,6 @@ onMounted(() => {
                 </button>
               </li>
             </ul>
-
             <Swiper
               class="profile-nav-swiper mb-4"
               slides-per-view="auto"

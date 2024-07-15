@@ -1,6 +1,7 @@
 export const useMembership = defineStore("membership", {
   state: () => ({
     tempSelectMembership: <MembershipSelectType>{},
+    tempSelectDuration: {},
     membershipTypeList: [
       { code: "AP", name: "Atlantis Package" },
       { code: "PP", name: "Poseidon Package" },
@@ -18,6 +19,9 @@ export const useMembership = defineStore("membership", {
   actions: {
     async handleSelectMembership(val: any) {
       this.tempSelectMembership = val
+    },
+    async handleSelectDuration(val: any) {
+      this.tempSelectDuration = val
     },
   },
 })
