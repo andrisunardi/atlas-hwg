@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { MembershipSelectType } from "@/utils/types/Membership"
 import { VueFinalModal } from "vue-final-modal"
 
 const { data } = defineProps(["data"])

@@ -30,7 +30,7 @@ const selectButton = (item: any) => {
         CHOOSE YOUR <br />
         SUBSCRIBE DURATION
       </h2>
-      <ul class="duration-list">
+      <ul v-if="data" class="duration-list">
         <li v-for="item in data" :key="item.id">
           <AntiButton
             variant="outline-primary"

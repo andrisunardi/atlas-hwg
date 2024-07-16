@@ -1,8 +1,10 @@
 <script setup>
+import moment from "moment"
 import { useModal } from "vue-final-modal"
 
 import ModalPackageChange from "@/components/global/modal-package-change.vue"
 import ModalPackageDuration from "@/components/global/modal-package-duration.vue"
+import { MEMBERSHIP_DURATION } from "@/utils/types/Membership"
 
 definePageMeta({
   layout: "account",
@@ -40,22 +42,27 @@ const { open: openDuration, close: closeDurtaion } = useModal({
   }),
 })
 
-// const handleValidDate = (value) => {
-
-// }
+const handleValidDate = (value) => {
+  //prettier-ignore
+  if (value === MEMBERSHIP_DURATION.Weekly) return moment().add(7, "days")
+  else if (value === MEMBERSHIP_DURATION.Monthly) return moment().add(30, "days")
+  else if (value === MEMBERSHIP_DURATION.Quarterly) return moment().add(90, "days")
+  else if (value === MEMBERSHIP_DURATION.Annualy) return moment().add(1, "years")
+}
 
 watchEffect(async () => {
   const getSelectedDuration = await _membership.getMembershipDuration(
     tempSelected.value.id
   )
 
-  console.log("getSelectedDuration", getSelectedDuration)
   if (getSelectedDuration) {
     membershipDuration.value = getSelectedDuration
     if (getSelectedDuration.length <= 1)
       _membership.handleSelectDuration(getSelectedDuration[0])
   }
 })
+
+console.log("tempDuration", tempDuration.value)
 </script>
 
 <template>
@@ -119,11 +126,18 @@ watchEffect(async () => {
             </div>
             <div v-if="tempDuration.price" class="text-white">
               <p class="mb-0 text-uppercase">Duration</p>
-              <h5 class="font-weight-bold text-uppercase">
+              <h5
+                v-if="tempDuration.duration_text"
+                class="font-weight-bold text-uppercase"
+              >
                 {{ tempDuration.duration_text }}
               </h5>
               <p class="mb-0 text-uppercase">Valid Until:</p>
-              <h6 class="mb-0">27 DEC 2023</h6>
+              <h6 v-if="tempDuration.duration" class="mb-0 text-uppercase">
+                {{
+                  handleValidDate(tempDuration.duration).format("DD MMMM YYYY")
+                }}
+              </h6>
             </div>
           </div>
           <div v-if="membershipDuration.length > 1" class="right">
@@ -145,27 +159,39 @@ watchEffect(async () => {
         </div>
       </div>
       <div class="col-md-5">
-        <div class="subscribe-summary">
+        <div
+          v-if="tempSelected.id && tempDuration?.price"
+          class="subscribe-summary"
+        >
           <h6 class="text-uppercase">Your Purchase</h6>
           <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
-              <h6 class="font-weight-normal text-uppercase mb-0">
-                Poseidon Package
+              <h6
+                v-if="tempSelected.name"
+                class="font-weight-normal text-uppercase mb-0"
+              >
+                {{ tempSelected.name }}
               </h6>
-              <p class="mb-0 font-size-14px">Weekly</p>
+              <p v-if="tempDuration.duration_text" class="mb-0 font-size-14px">
+                {{ tempDuration.duration_text }}
+              </p>
             </div>
             <div>
-              <h6 class="text-uppercase">IDR 1.600.000</h6>
+              <h6 v-if="tempDuration.price" class="text-uppercase">
+                IDR{{ formatPrice(tempDuration.price) }}
+              </h6>
             </div>
           </div>
-          <div class="d-flex justify-content-between">
+          <div v-if="tempDuration.price" class="d-flex justify-content-between">
             <h6 class="font-weight-normal text-uppercase">Total</h6>
-            <h5 class="text-secondary">IDR 1.600.000</h5>
+            <h5 class="text-secondary">
+              IDR{{ formatPrice(tempDuration.price) }}
+            </h5>
           </div>
         </div>
       </div>
     </div>
-    <div class="subscribe-checkout-wrapper">
+    <div v-if="tempDuration?.price" class="subscribe-checkout-wrapper">
       <div class="row">
         <div class="offset-md-7 col-md-5">
           <div :class="['subscribe-checkout']">
@@ -173,7 +199,9 @@ watchEffect(async () => {
               <div class="col-6">
                 <p class="mb-1">Total Payment</p>
                 <h6>
-                  {{ currencyConverter(20000000, "IDR") }}
+                  IDR{{
+                    tempDuration?.price && formatPrice(tempDuration?.price)
+                  }}
                 </h6>
               </div>
               <div class="col-6 col-right">

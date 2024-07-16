@@ -1,11 +1,12 @@
+import {
+  MemberhsipDurationType,
+  MembershipSelectType,
+} from "@/utils/types/Membership"
+
 export const useMembership = defineStore("membership", {
   state: () => ({
     tempSelectMembership: <MembershipSelectType>{},
-    tempSelectDuration: {},
-    membershipTypeList: [
-      { id: 1, code: "AP", name: "Atlantis Package" },
-      { id: 2, code: "PP", name: "Poseidon Package" },
-    ],
+    tempSelectDuration: <MemberhsipDurationType>{},
   }),
   persist: {
     storage: persistedState.sessionStorage,

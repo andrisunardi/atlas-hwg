@@ -1,4 +1,5 @@
 import moment from "moment"
+import { AccountInfoType, RegisterFormType } from "@/utils/types/Account"
 
 export const useAuth = defineStore("auth", {
   state: () => ({

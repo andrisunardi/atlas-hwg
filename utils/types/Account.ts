@@ -1,29 +1,4 @@
-type MembershipSelectType = {
-  id: number
-  code: string
-  name: string
-  description: string
-  image_url: string
-  banner_url: string
-  is_active: boolean
-  price: number
-  benefits: Benefit[]
-  prices: null
-}
-
-type Benefit = {
-  id: number
-  membership_benefit_category_id: number
-  name: string
-  position: number
-  is_promoted: boolean
-  is_active: boolean
-  created_at: Date
-  updated_at: Date
-  deleted_at: Date
-}
-
-type AccountInfoType = {
+export type AccountInfoType = {
   id: number
   name: string
   gender: number
@@ -65,7 +40,7 @@ type AccountInfoType = {
 //   current_membership: string | null
 // }
 
-type RegisterFormType = {
+export type RegisterFormType = {
   fullname?: string
   email: string
   nationality?: {
