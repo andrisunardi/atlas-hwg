@@ -22,6 +22,8 @@ useSeoMeta({
 })
 // ======================== SEO ===========================
 
+const authApi = useAuth()
+
 const cookieRegisterForm = useCookie("tempRegisterForm")
 const isRegisterForm = cookieRegisterForm.value
 
@@ -60,6 +62,10 @@ const submitForm = async () => {
   if (v$.value.$pending || v$.value.$error) return
 
   cookieRegisterForm.value = JSON.stringify(formData.value)
+
+  const registerRes = await authApi.handleRegister("email", formData.value)
+
+  console.log("registerRes", registerRes)
   router.push("/account/register/verification")
 }
 

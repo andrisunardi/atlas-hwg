@@ -17,15 +17,14 @@ definePageMeta({
 
 const router = useRouter()
 
-const _page = usePage()
 const _membership = useMembership()
 const authApi = useAuth()
 
 const accountInfo = computed(() => authApi.accountInfo)
 
-const membershipData = await _page.getMembershipList()
-const membershipBenefits = await _page.getMembershipBenefits()
-const membershipPrice = await _page.getMembershipPrice()
+const membershipData = await _membership.getMembershipList()
+const membershipBenefits = await _membership.getMembershipBenefits()
+const membershipPrice = await _membership.getMembershipPrice()
 
 const benefitsList = [
   {

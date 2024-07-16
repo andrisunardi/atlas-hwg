@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const _page = usePage()
+const _membership = useMembership()
 // const pagedata: any = await _page.getPage(BEACH_CLUB_OUTLET_ID, "membership")
 
 // console.log("pagedata", pagedata)
@@ -10,7 +11,7 @@ const _page = usePage()
 // })
 // // ======================== SEO ===========================
 
-const membershipData = await _page.getMembershipList()
+const membershipData = await _membership.getMembershipList()
 </script>
 
 <template>

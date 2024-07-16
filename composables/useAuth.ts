@@ -58,7 +58,7 @@ export const useAuth = defineStore("auth", {
         console.log("error", error)
       }
     },
-    async handleRegister(otp: string, otpType: string, form: RegisterFormType) {
+    async handleRegister(otpType: string, form: RegisterFormType) {
       const api = useApi()
       try {
         const { data } = await api.post({
@@ -69,17 +69,16 @@ export const useAuth = defineStore("auth", {
             phone: form.mobileNumber,
             date_of_birth: moment(form.date).format("YYYY-MM-DD"),
             nationality_id: form.nationality?.id,
-            confirmation_code: otp,
             otp_by: otpType,
             gender: form.gender,
           },
         })
 
-        if (data.status === 200) {
-          const token = useCookie<string | null>("authToken")
-          token.value = data.token
-          this.authenticated = true
-        }
+        // if (data.status === 200) {
+        //   const token = useCookie<string | null>("authToken")
+        //   token.value = data.token
+        //   this.authenticated = true
+        // }
 
         return data
       } catch (error: any) {

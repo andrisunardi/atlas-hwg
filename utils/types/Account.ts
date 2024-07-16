@@ -1,6 +1,26 @@
 type MembershipSelectType = {
+  id: number
   code: string
   name: string
+  description: string
+  image_url: string
+  banner_url: string
+  is_active: boolean
+  price: number
+  benefits: Benefit[]
+  prices: null
+}
+
+type Benefit = {
+  id: number
+  membership_benefit_category_id: number
+  name: string
+  position: number
+  is_promoted: boolean
+  is_active: boolean
+  created_at: Date
+  updated_at: Date
+  deleted_at: Date
 }
 
 type AccountInfoType = {

@@ -10,6 +10,9 @@ definePageMeta({
 })
 
 const _membership = useMembership()
+const membershipData = await _membership.getMembershipList()
+const membershipDuration = ref(null)
+
 const tempSelected = computed(() => _membership.tempSelectMembership)
 const tempDuration = computed(() => _membership.tempSelectDuration)
 
@@ -17,6 +20,7 @@ const { open: openPackage, close: closePacakge } = useModal({
   component: ModalPackageChange,
   attrs: computed(() => {
     return {
+      data: membershipData,
       onClose() {
         closePacakge()
       },
@@ -28,6 +32,7 @@ const { open: openDuration, close: closeDurtaion } = useModal({
   component: ModalPackageDuration,
   attrs: computed(() => {
     return {
+      data: membershipDuration.value,
       onClose() {
         closeDurtaion()
       },
@@ -35,8 +40,21 @@ const { open: openDuration, close: closeDurtaion } = useModal({
   }),
 })
 
-onMounted(() => {
-  console.log("tempDuration", tempDuration.value)
+// const handleValidDate = (value) => {
+
+// }
+
+watchEffect(async () => {
+  const getSelectedDuration = await _membership.getMembershipDuration(
+    tempSelected.value.id
+  )
+
+  console.log("getSelectedDuration", getSelectedDuration)
+  if (getSelectedDuration) {
+    membershipDuration.value = getSelectedDuration
+    if (getSelectedDuration.length <= 1)
+      _membership.handleSelectDuration(getSelectedDuration[0])
+  }
 })
 </script>
 
@@ -102,13 +120,13 @@ onMounted(() => {
             <div v-if="tempDuration.price" class="text-white">
               <p class="mb-0 text-uppercase">Duration</p>
               <h5 class="font-weight-bold text-uppercase">
-                {{ tempDuration.type }}
+                {{ tempDuration.duration_text }}
               </h5>
               <p class="mb-0 text-uppercase">Valid Until:</p>
               <h6 class="mb-0">27 DEC 2023</h6>
             </div>
           </div>
-          <div class="right">
+          <div v-if="membershipDuration.length > 1" class="right">
             <AntiButton
               v-if="!tempDuration.price"
               variant="primary"
