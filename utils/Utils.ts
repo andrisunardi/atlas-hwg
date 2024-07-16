@@ -1,5 +1,6 @@
-import { Moment } from "moment-timezone"
+import moment, { Moment } from "moment-timezone"
 import { CURRENCY_LIST } from "./Constants"
+import { MEMBERSHIP_DURATION } from "./types/Membership"
 
 export function isProduction() {
   const config = useRuntimeConfig()
@@ -165,4 +166,12 @@ export function maskAccountId(accountId: string, accountType: string) {
     // Join the masked local part with the domain
     return `${maskedLocalPart}@${domain}`
   }
+}
+
+export const handleValidMembershipDate = (value: number) => {
+  //prettier-ignore
+  if (value === MEMBERSHIP_DURATION.Weekly) return moment().add(7, "days")
+  else if (value === MEMBERSHIP_DURATION.Monthly) return moment().add(30, "days")
+  else if (value === MEMBERSHIP_DURATION.Quarterly) return moment().add(90, "days")
+  else if (value === MEMBERSHIP_DURATION.Annualy) return moment().add(1, "years")
 }

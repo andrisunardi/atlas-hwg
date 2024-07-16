@@ -4,7 +4,7 @@ import { useModal } from "vue-final-modal"
 
 import ModalPackageChange from "@/components/global/modal-package-change.vue"
 import ModalPackageDuration from "@/components/global/modal-package-duration.vue"
-import { MEMBERSHIP_DURATION } from "@/utils/types/Membership"
+import { handleValidMembershipDate } from "@/utils/Utils"
 
 definePageMeta({
   layout: "account",
@@ -42,14 +42,6 @@ const { open: openDuration, close: closeDurtaion } = useModal({
   }),
 })
 
-const handleValidDate = (value) => {
-  //prettier-ignore
-  if (value === MEMBERSHIP_DURATION.Weekly) return moment().add(7, "days")
-  else if (value === MEMBERSHIP_DURATION.Monthly) return moment().add(30, "days")
-  else if (value === MEMBERSHIP_DURATION.Quarterly) return moment().add(90, "days")
-  else if (value === MEMBERSHIP_DURATION.Annualy) return moment().add(1, "years")
-}
-
 watchEffect(async () => {
   const getSelectedDuration = await _membership.getMembershipDuration(
     tempSelected.value.id
@@ -57,12 +49,10 @@ watchEffect(async () => {
 
   if (getSelectedDuration) {
     membershipDuration.value = getSelectedDuration
-    if (getSelectedDuration.length <= 1)
+    if (getSelectedDuration && getSelectedDuration.length <= 1)
       _membership.handleSelectDuration(getSelectedDuration[0])
   }
 })
-
-console.log("tempDuration", tempDuration.value)
 </script>
 
 <template>
@@ -135,12 +125,17 @@ console.log("tempDuration", tempDuration.value)
               <p class="mb-0 text-uppercase">Valid Until:</p>
               <h6 v-if="tempDuration.duration" class="mb-0 text-uppercase">
                 {{
-                  handleValidDate(tempDuration.duration).format("DD MMMM YYYY")
+                  handleValidMembershipDate(tempDuration.duration).format(
+                    "DD MMMM YYYY"
+                  )
                 }}
               </h6>
             </div>
           </div>
-          <div v-if="membershipDuration.length > 1" class="right">
+          <div
+            v-if="membershipDuration && membershipDuration.length > 1"
+            class="right"
+          >
             <AntiButton
               v-if="!tempDuration.price"
               variant="primary"
@@ -205,7 +200,11 @@ console.log("tempDuration", tempDuration.value)
                 </h6>
               </div>
               <div class="col-6 col-right">
-                <AntiButton variant="primary" class-name="btn-block">
+                <AntiButton
+                  variant="primary"
+                  class-name="btn-block"
+                  link="/account/membership/subscribe/confirm"
+                >
                   Subscribe
                 </AntiButton>
               </div>

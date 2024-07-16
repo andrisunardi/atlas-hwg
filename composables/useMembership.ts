@@ -71,5 +71,24 @@ export const useMembership = defineStore("membership", {
         api.handleError(error)
       }
     },
+    async handleSubscribeSubmit(
+      membership_package_id: number,
+      duration: number
+    ) {
+      const api = useApi()
+      try {
+        const { data } = await api.post({
+          url: "/api/v1/membership/subscribe",
+          params: {
+            membership_package_id,
+            duration,
+          },
+        })
+
+        return data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
   },
 })

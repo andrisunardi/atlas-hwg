@@ -96,7 +96,7 @@ onMounted(() => {
               <div class="d-flex align-items-center">
                 <img
                   :src="accountInfo?.image_url || '/img/common/img_profile.png'"
-                  class="img-fluid img-profile mr-3"
+                  class="img-fluid aspect-circle img-profile mr-3"
                   alt="profile"
                 />
                 <h3 class="text-uppercase text-secondary mb-0">
