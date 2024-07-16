@@ -89,6 +89,8 @@ const onFileSelect = async (e) => {
 onMounted(() => {
   store.getNationality()
 })
+
+console.log("accountInfo", accountInfo)
 </script>
 
 <template>
@@ -100,7 +102,7 @@ onMounted(() => {
           <img
             :src="accountInfo?.image_url || '/img/common/img_profile.png'"
             alt="profile"
-            class="img-fluid"
+            class="img-fluid aspect-circle"
           />
           <div v-if="imageUploading" class="uploading">
             <i class="air ai-spinner-third text-white is-loading"></i>

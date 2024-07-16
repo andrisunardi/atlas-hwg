@@ -222,12 +222,10 @@ import {
   CAccordionHeader,
 } from "@coreui/vue"
 
-const _page = usePage()
+const _membership = useMembership()
 
-const getBenefit = await _page.getMembershipBenefits()
-const getPrice = await _page.getMembershipPrice()
-
-console.log("getPrice", getPrice)
+const getBenefit = await _membership.getMembershipBenefits()
+const getPrice = await _membership.getMembershipPrice()
 
 const handleValueColor = (val: string) => {
   if (val === "✓") return "text-success"

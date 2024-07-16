@@ -1,9 +1,4 @@
-type MembershipSelectType = {
-  code: string
-  name: string
-}
-
-type AccountInfoType = {
+export type AccountInfoType = {
   id: number
   name: string
   gender: number
@@ -45,7 +40,7 @@ type AccountInfoType = {
 //   current_membership: string | null
 // }
 
-type RegisterFormType = {
+export type RegisterFormType = {
   fullname?: string
   email: string
   nationality?: {

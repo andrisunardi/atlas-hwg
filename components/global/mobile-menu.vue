@@ -157,7 +157,7 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
               :src="
                 authApi?.accountInfo?.image_url || '/img/common/img_profile.png'
               "
-              class="img-fluid nav-profile-img mr-2"
+              class="img-fluid aspect-circle nav-profile-img mr-2"
               alt="profile"
             />
           </div>

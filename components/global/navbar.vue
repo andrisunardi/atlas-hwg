@@ -234,7 +234,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
                     authApi?.accountInfo?.image_url ||
                     '/img/common/img_profile.png'
                   "
-                  class="img-fluid nav-profile-img"
+                  class="img-fluid aspect-circle nav-profile-img"
                   alt="profile"
                 />
               </AntiButton>

@@ -1,8 +1,10 @@
 <script setup>
+import moment from "moment"
 import { useModal } from "vue-final-modal"
 
 import ModalPackageChange from "@/components/global/modal-package-change.vue"
 import ModalPackageDuration from "@/components/global/modal-package-duration.vue"
+import { handleValidMembershipDate } from "@/utils/Utils"
 
 definePageMeta({
   layout: "account",
@@ -10,6 +12,9 @@ definePageMeta({
 })
 
 const _membership = useMembership()
+const membershipData = await _membership.getMembershipList()
+const membershipDuration = ref(null)
+
 const tempSelected = computed(() => _membership.tempSelectMembership)
 const tempDuration = computed(() => _membership.tempSelectDuration)
 
@@ -17,6 +22,7 @@ const { open: openPackage, close: closePacakge } = useModal({
   component: ModalPackageChange,
   attrs: computed(() => {
     return {
+      data: membershipData,
       onClose() {
         closePacakge()
       },
@@ -28,6 +34,7 @@ const { open: openDuration, close: closeDurtaion } = useModal({
   component: ModalPackageDuration,
   attrs: computed(() => {
     return {
+      data: membershipDuration.value,
       onClose() {
         closeDurtaion()
       },
@@ -35,8 +42,16 @@ const { open: openDuration, close: closeDurtaion } = useModal({
   }),
 })
 
-onMounted(() => {
-  console.log("tempDuration", tempDuration.value)
+watchEffect(async () => {
+  const getSelectedDuration = await _membership.getMembershipDuration(
+    tempSelected.value.id
+  )
+
+  if (getSelectedDuration) {
+    membershipDuration.value = getSelectedDuration
+    if (getSelectedDuration && getSelectedDuration.length <= 1)
+      _membership.handleSelectDuration(getSelectedDuration[0])
+  }
 })
 </script>
 
@@ -101,14 +116,26 @@ onMounted(() => {
             </div>
             <div v-if="tempDuration.price" class="text-white">
               <p class="mb-0 text-uppercase">Duration</p>
-              <h5 class="font-weight-bold text-uppercase">
-                {{ tempDuration.type }}
+              <h5
+                v-if="tempDuration.duration_text"
+                class="font-weight-bold text-uppercase"
+              >
+                {{ tempDuration.duration_text }}
               </h5>
               <p class="mb-0 text-uppercase">Valid Until:</p>
-              <h6 class="mb-0">27 DEC 2023</h6>
+              <h6 v-if="tempDuration.duration" class="mb-0 text-uppercase">
+                {{
+                  handleValidMembershipDate(tempDuration.duration).format(
+                    "DD MMMM YYYY"
+                  )
+                }}
+              </h6>
             </div>
           </div>
-          <div class="right">
+          <div
+            v-if="membershipDuration && membershipDuration.length > 1"
+            class="right"
+          >
             <AntiButton
               v-if="!tempDuration.price"
               variant="primary"
@@ -127,27 +154,39 @@ onMounted(() => {
         </div>
       </div>
       <div class="col-md-5">
-        <div class="subscribe-summary">
+        <div
+          v-if="tempSelected.id && tempDuration?.price"
+          class="subscribe-summary"
+        >
           <h6 class="text-uppercase">Your Purchase</h6>
           <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
-              <h6 class="font-weight-normal text-uppercase mb-0">
-                Poseidon Package
+              <h6
+                v-if="tempSelected.name"
+                class="font-weight-normal text-uppercase mb-0"
+              >
+                {{ tempSelected.name }}
               </h6>
-              <p class="mb-0 font-size-14px">Weekly</p>
+              <p v-if="tempDuration.duration_text" class="mb-0 font-size-14px">
+                {{ tempDuration.duration_text }}
+              </p>
             </div>
             <div>
-              <h6 class="text-uppercase">IDR 1.600.000</h6>
+              <h6 v-if="tempDuration.price" class="text-uppercase">
+                IDR{{ formatPrice(tempDuration.price) }}
+              </h6>
             </div>
           </div>
-          <div class="d-flex justify-content-between">
+          <div v-if="tempDuration.price" class="d-flex justify-content-between">
             <h6 class="font-weight-normal text-uppercase">Total</h6>
-            <h5 class="text-secondary">IDR 1.600.000</h5>
+            <h5 class="text-secondary">
+              IDR{{ formatPrice(tempDuration.price) }}
+            </h5>
           </div>
         </div>
       </div>
     </div>
-    <div class="subscribe-checkout-wrapper">
+    <div v-if="tempDuration?.price" class="subscribe-checkout-wrapper">
       <div class="row">
         <div class="offset-md-7 col-md-5">
           <div :class="['subscribe-checkout']">
@@ -155,11 +194,17 @@ onMounted(() => {
               <div class="col-6">
                 <p class="mb-1">Total Payment</p>
                 <h6>
-                  {{ currencyConverter(20000000, "IDR") }}
+                  IDR{{
+                    tempDuration?.price && formatPrice(tempDuration?.price)
+                  }}
                 </h6>
               </div>
               <div class="col-6 col-right">
-                <AntiButton variant="primary" class-name="btn-block">
+                <AntiButton
+                  variant="primary"
+                  class-name="btn-block"
+                  link="/account/membership/subscribe/confirm"
+                >
                   Subscribe
                 </AntiButton>
               </div>

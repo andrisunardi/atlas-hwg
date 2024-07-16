@@ -1,4 +1,5 @@
 import moment from "moment"
+import { AccountInfoType, RegisterFormType } from "@/utils/types/Account"
 
 export const useAuth = defineStore("auth", {
   state: () => ({
@@ -8,15 +9,23 @@ export const useAuth = defineStore("auth", {
   actions: {
     async handleAccountInfo() {
       const api = useApi()
+      const token = useCookie("authToken")
+
       try {
         const { data } = await api.get({
           url: "/api/v1/profile",
         })
 
+        console.log("data", data)
+
         this.accountInfo = data.user
+        // if (data?.user?.token) token.value = data.user.token
       } catch (error: any) {
+        const token = useCookie("authToken")
+
         console.log("error handle Account Info", error)
-        api.handleError(error)
+        if (error.response.status === 401) token.value = null
+        else api.handleError(error)
       }
     },
     async handleMyReservation(
@@ -58,7 +67,7 @@ export const useAuth = defineStore("auth", {
         console.log("error", error)
       }
     },
-    async handleRegister(otp: string, otpType: string, form: RegisterFormType) {
+    async handleRegister(otpType: string, form: RegisterFormType) {
       const api = useApi()
       try {
         const { data } = await api.post({
@@ -69,17 +78,16 @@ export const useAuth = defineStore("auth", {
             phone: form.mobileNumber,
             date_of_birth: moment(form.date).format("YYYY-MM-DD"),
             nationality_id: form.nationality?.id,
-            confirmation_code: otp,
             otp_by: otpType,
             gender: form.gender,
           },
         })
 
-        if (data.status === 200) {
-          const token = useCookie<string | null>("authToken")
-          token.value = data.token
-          this.authenticated = true
-        }
+        // if (data.status === 200) {
+        //   const token = useCookie<string | null>("authToken")
+        //   token.value = data.token
+        //   this.authenticated = true
+        // }
 
         return data
       } catch (error: any) {

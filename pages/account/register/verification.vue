@@ -83,13 +83,14 @@ onUnmounted(() => clearInterval(intervalId))
 watchEffect(async () => {
   if (inputRef.value.length === 6) {
     try {
-      const regisRes = await authApi.handleRegister(
-        inputRef.value,
-        otpVia,
-        registerFormValue
-      )
+      const loginRes = await authApi.handleLogin(inputRef.value, accountId)
+      // const regisRes = await authApi.handleRegister(
+      //   inputRef.value,
+      //   otpVia,
+      //   registerFormValue
+      // )
 
-      if (regisRes.status === 200) {
+      if (loginRes.status === 200) {
         console.log("registered!")
         cookieRegisterForm.value = null
         router.push("/beach-club?loggedIn=1")

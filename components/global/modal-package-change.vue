@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import { MembershipSelectType } from "@/utils/types/Membership"
 import { VueFinalModal } from "vue-final-modal"
+
+const { data } = defineProps(["data"])
 
 const emit = defineEmits<{
   (e: "close"): void
@@ -8,10 +11,13 @@ const emit = defineEmits<{
 const _membership = useMembership()
 const tempSelected = computed(() => _membership.tempSelectMembership)
 
-const unselectedMembership = _membership.unselectedMembership
+const unselectedMembership = data.find(
+  (x: MembershipSelectType) => x.code !== tempSelected.value.code
+)
 
-const handleSelect = () => {
-  _membership.handleSelectMembership(unselectedMembership)
+const handleSelect = async () => {
+  await _membership.handleSelectMembership(unselectedMembership)
+  await _membership.handleSelectDuration({})
   emit("close")
 }
 </script>
