@@ -28,6 +28,7 @@ const cookieRegisterForm = useCookie("tempRegisterForm")
 const isRegisterForm = cookieRegisterForm.value
 
 const router = useRouter()
+const route = useRoute()
 const store = useReservation()
 
 const formData = ref({
@@ -71,6 +72,9 @@ const submitForm = async () => {
 
 onMounted(() => {
   store.getNationality()
+
+  if (route.query.status === "not-found")
+    useNuxtApp().$toast["error"](`<b>User not Found.</b>`)
 })
 </script>
 
@@ -180,6 +184,7 @@ onMounted(() => {
                     v-model="formData.date"
                     placeholder="Date of Birth (dd-mm-yyyy)"
                     format="dd-MM-yyyy"
+                    auto-apply
                     :max-date="new Date()"
                     :class="handleError(v$.date.$errors)"
                   />

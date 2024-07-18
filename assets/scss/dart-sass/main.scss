@@ -140,6 +140,9 @@ input[type="radio"] {
   @media (min-width: grid.$md) {
     align-items: center;
   }
+  &.center {
+    align-items: center !important;
+  }
 
   .modal-md {
     @media (min-width: grid.$md) {
@@ -951,4 +954,8 @@ input[type="radio"] {
 .aspect-circle {
   aspect-ratio: 1/1;
   object-fit: cover;
+}
+
+input:disabled {
+  background-color: var(--gray-100);
 }

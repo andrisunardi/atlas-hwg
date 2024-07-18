@@ -118,7 +118,7 @@ onClickOutside(filterRef, () => (filterDropdown.value = false))
 <template>
   <div class="account-reservation">
     <h1 class="mb-3 mb-md-5 text-uppercase text-secondary">My Reservation</h1>
-    <div class="account-filter">
+    <div v-if="!isLoading && reservationData.length > 0" class="account-filter">
       <div ref="filterRef" class="filter-item">
         <span class="font-size-14px text-gray-400 mr-1">Filter: </span>
         <button
@@ -168,7 +168,7 @@ onClickOutside(filterRef, () => (filterDropdown.value = false))
         </div>
       </div>
     </div>
-    <div v-if="isLoading" class="reservation-list-loading">
+    <div v-if="isLoading" class="reservation-list-loading pb-main">
       <div class="atlas-loading">
         <img
           src="/img/navbar/img_navbar-primary.svg"
@@ -305,7 +305,7 @@ onClickOutside(filterRef, () => (filterDropdown.value = false))
       </ul>
     </div>
 
-    <section class="py-main">
+    <section class="py-main" v-if="!isLoading && reservationData.length > 0">
       <div class="container">
         <Pagination
           v-model="currentPage"
@@ -319,7 +319,7 @@ onClickOutside(filterRef, () => (filterDropdown.value = false))
 
     <div
       v-if="!isLoading && reservationData.length <= 0"
-      class="d-flex justify-content-center align-items-center flex-column"
+      class="d-flex justify-content-center align-items-center flex-column py-main"
     >
       <h6 class="text-gray-200 text-uppercase text-center">
         WELL, YOU HAVE no RESERVATION YET, but...

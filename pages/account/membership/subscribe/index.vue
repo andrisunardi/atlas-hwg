@@ -62,7 +62,7 @@ watchEffect(async () => {
       class="mb-0"
       :path="`/account/membership/subscribe`"
     />
-    <h1 class="text-uppercase text-secondary">Subscribe Package</h1>
+    <h1 class="text-uppercase text-secondary mb-4">Subscribe Package</h1>
     <div v-if="tempSelected?.code" class="row">
       <div class="col-md-7">
         <div class="subscribe-package mb-3" :class="tempSelected?.code">
@@ -141,7 +141,7 @@ watchEffect(async () => {
               variant="primary"
               @click="openDuration"
             >
-              Pick Duration
+              Choose
             </AntiButton>
             <AntiButton
               v-if="tempDuration.price"

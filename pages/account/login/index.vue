@@ -23,6 +23,8 @@ useSeoMeta({
 // ======================== SEO ===========================
 
 const router = useRouter()
+const authApi = useAuth()
+const isLoading = ref(false)
 
 const formData = ref({
   accountId: "",
@@ -41,9 +43,17 @@ const submitForm = async () => {
   if (v$.value.$pending || v$.value.$error) return
 
   // await authApi.handleOtp(formData.value.accountId)
+  isLoading.value = true
   const cookieAccountId = useCookie("tempAccountId") // get token from cookies
   cookieAccountId.value = formData.value.accountId
-  router.push("/account/login/verification")
+  const res = await authApi.handleOtp(formData.value.accountId)
+  console.log("res", res)
+
+  if (res.status === 200) router.push("/account/login/verification")
+  else if (res.status === 400) router.push("/account/register?status=not-found")
+  else useNuxtApp().$toast["error"](`<b>${res.message}</b>`)
+
+  isLoading.value = false
 }
 
 // ============ GOOGLE LOGIN =============
@@ -121,6 +131,7 @@ const { isReady, login } = useTokenClient({
                   type="submit"
                   variant="primary"
                   class="btn-block mb-3"
+                  :class="isLoading ? 'loading' : ''"
                 >
                   Continue
                 </AntiButton>

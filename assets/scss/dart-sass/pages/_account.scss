@@ -123,8 +123,10 @@
 .account-manage-profile {
   .header-left {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    @media (min-width: grid.$md) {
+      justify-content: space-between;
+    }
     .img-wrapper {
       position: relative;
       width: 48px;
@@ -486,10 +488,13 @@
 }
 
 .reservation-list-loading {
-  margin-top: 15rem;
   display: flex;
   justify-content: center;
   align-items: center;
+  margin-top: 2.5rem;
+  @media (min-width: grid.$md) {
+    margin-top: 15rem;
+  }
   .atlas-loading {
     .img-loading {
       animation: rotateImg 2s ease-in-out infinite;

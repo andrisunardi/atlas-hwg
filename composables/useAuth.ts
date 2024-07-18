@@ -61,9 +61,10 @@ export const useAuth = defineStore("auth", {
           params: { email: accountId },
         })
 
-        return response.status
+        return response.data.data
       } catch (error: any) {
         console.log("error", error)
+        return error?.response?.data?.data
       }
     },
     async handleRegister(otpType: string, form: RegisterFormType) {

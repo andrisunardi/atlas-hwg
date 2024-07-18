@@ -33,7 +33,7 @@ const handleSubmit = async () => {
 <template>
   <section class="sc-reservation-landing sc-reservation-confirm" ref="target">
     <div class="container-fluid">
-      <div :class="anim(1)">
+      <div :class="[anim(1), 'mb-4']">
         <AntiButton variant="link" link="/account/membership/subscribe">
           <i class="air ai-chevron-left" />
           <span class="ml-2">Back</span>
@@ -41,7 +41,9 @@ const handleSubmit = async () => {
       </div>
       <div class="row">
         <div class="col-lg-6">
-          <h1 :class="['reservation-title', anim(1)]">CONFIRM YOUR PURCHASE</h1>
+          <h1 :class="['reservation-title mb-4', anim(1)]">
+            CONFIRM YOUR PURCHASE
+          </h1>
         </div>
       </div>
       <div class="row">
@@ -82,7 +84,7 @@ const handleSubmit = async () => {
         </div>
         <div class="col-lg-6">
           <div class="my-3" :class="anim(4)">
-            <h5 class="text-uppercase">Your Purchase</h5>
+            <h5 class="text-uppercase mb-3">Your Purchase</h5>
             <div class="d-flex mb-3">
               <img
                 v-if="tempSelected.banner_url"
