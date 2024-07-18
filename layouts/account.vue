@@ -21,12 +21,13 @@ const route = useRoute()
 const store = useGlobalStore()
 const waScroll = ref(false)
 
-const { accountInfo } = authApi
+const accountInfo = computed(() => authApi.accountInfo)
 
 const { open: openQr, close: closeQr } = useModal({
   component: ModalProfileQrcode,
   attrs: computed(() => {
     return {
+      uniqueId: accountInfo?.value?.unique_identifier,
       onClose() {
         closeQr()
       },

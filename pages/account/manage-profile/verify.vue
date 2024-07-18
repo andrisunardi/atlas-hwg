@@ -12,7 +12,7 @@ const accountType = route.query.type || "email"
 const accountIdValue =
   accountType === "email"
     ? authApi.accountInfo.email
-    : authApi.accountInfo.phone_number
+    : authApi.accountInfo.phone
 
 const count = ref(60)
 let intervalId: any = null
@@ -59,8 +59,13 @@ watchEffect(async () => {
     try {
       const loginRes = await authApi.handleLogin(inputRef.value, accountIdValue)
 
+      console.log("loginRes", loginRes)
       if (loginRes.status === 200) {
         router.push("/account/manage-profile")
+        useNuxtApp().$toast["success"](`<b>Verfication Success!</b>`)
+      } else {
+        inputRef.value = ""
+        document.getElementById("code")?.focus()
       }
     } catch (error) {
       inputRef.value = ""

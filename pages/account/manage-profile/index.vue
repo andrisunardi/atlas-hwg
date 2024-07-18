@@ -24,6 +24,7 @@ const { open, close } = useModal({
   component: ModalProfileQrcode,
   attrs: computed(() => {
     return {
+      uniqueId: accountInfo?.value?.unique_identifier,
       onClose() {
         close()
       },
@@ -34,8 +35,14 @@ const { open, close } = useModal({
 const formData = ref({
   name: accountInfo.value.name || "",
   email: accountInfo.value.email || "",
-  mobileNumber: `+${accountInfo.value.phone_number}` || "",
-  nationality: "",
+  mobileNumber: `+${accountInfo.value.phone}` || "",
+  nationality: accountInfo.value.nationality
+    ? {
+        label: accountInfo?.value?.nationality?.name,
+        value: accountInfo?.value?.nationality?.name,
+        id: accountInfo?.value?.nationality?.id,
+      }
+    : "",
   date: new Date(accountInfo.value.date_of_birth) || "",
   gender: accountInfo.value.gender,
 })
@@ -69,8 +76,8 @@ const submitForm = async () => {
     formData.value = {
       name: accountInfo.value.name || "",
       email: accountInfo.value.email || "",
-      mobileNumber: `+${accountInfo.value.phone_number}` || "",
-      nationality: "", // Retain the selected nationality
+      mobileNumber: `+${accountInfo.value.phone}` || "",
+      nationality: accountInfo.value.nationality || "",
       date: new Date(accountInfo.value.date_of_birth) || "",
       gender: accountInfo.value.gender || "",
     }
@@ -319,13 +326,5 @@ console.log("accountInfo", accountInfo)
         </div>
       </div>
     </form>
-
-    <div class="font-size-12px mt-5">
-      <span>dev notes:</span>
-      <ul>
-        <li>nationality belum dari profile data</li>
-        <li>edit sukses tapi belum keupdate</li>
-      </ul>
-    </div>
   </div>
 </template>

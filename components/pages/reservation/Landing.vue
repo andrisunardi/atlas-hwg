@@ -23,6 +23,9 @@ const renderMenu = ref(false)
 
 // ==================== DEFINE FORM ====================
 const currentForm = store.formData
+
+console.log("currentForm", currentForm)
+
 const formData = ref({
   name: currentForm.name || "",
   mobileNumber: currentForm.mobileNumber || "",

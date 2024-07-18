@@ -2,6 +2,8 @@
 import VueQrcode from "vue-qrcode"
 import { VueFinalModal } from "vue-final-modal"
 
+const { uniqueId } = defineProps(["uniqueId"])
+
 const emit = defineEmits<{
   (e: "close"): void
 }>()
@@ -22,7 +24,7 @@ const emit = defineEmits<{
         ACCOUNT CODE
       </h2>
       <p>Show the code below to the receptionist</p>
-      <VueQrcode class="img-fluid" width="610" value="https://www.1stg.me" />
+      <VueQrcode class="img-fluid" :width="610" :value="uniqueId" />
     </div>
   </VueFinalModal>
 </template>

@@ -50,12 +50,12 @@ const seconds = () => {
   return secs < 10 ? "0" + secs : secs
 }
 
-const handleGetOtp = async (accountId: string) => {
-  if (accountId) await authApi.handleOtp(accountId)
-}
+// const handleGetOtp = async (accountId: string) => {
+//   if (accountId) await authApi.handleOtp(accountId)
+// }
 
 onMounted(() => {
-  handleGetOtp(accountIdValue)
+  handleResend()
 
   focusInput()
   intervalId = setInterval(() => {
