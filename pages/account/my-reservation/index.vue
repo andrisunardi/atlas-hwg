@@ -328,7 +328,13 @@ onClickOutside(filterRef, () => (filterDropdown.value = false))
         Grab the limited <br />
         spots now
       </h2>
-      <AntiButton variant="primary" class-name="px-5">Reserve</AntiButton>
+      <AntiButton
+        variant="primary"
+        class-name="px-5"
+        link="/beach-club/reservation"
+      >
+        Reserve
+      </AntiButton>
     </div>
   </div>
 </template>
