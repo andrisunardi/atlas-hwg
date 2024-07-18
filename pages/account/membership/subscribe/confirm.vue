@@ -24,7 +24,7 @@ const handleSubmit = async () => {
     tempDuration.value.duration
   )
 
-  if (submitRes) router.push(submitRes)
+  if (submitRes) window.location.href = submitRes
 }
 
 // ==================== DEFINE FUNCTION ====================
@@ -121,8 +121,8 @@ const handleSubmit = async () => {
             </p>
             <p v-if="accountInfo.phone" class="mb-0">{{ accountInfo.phone }}</p>
             <p v-if="accountInfo.email" class="mb-0">{{ accountInfo.email }}</p>
-            <p v-if="accountInfo?.nationality" class="mb-0">
-              {{ accountInfo?.nationality }}
+            <p v-if="accountInfo?.nationality?.name" class="mb-0">
+              {{ accountInfo?.nationality?.name }}
             </p>
           </div>
           <div class="mb-3" :class="[anim(9)]">

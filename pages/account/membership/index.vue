@@ -255,11 +255,5 @@ const selectMembership = async (val) => {
         </div>
       </div>
     </div>
-    <div class="font-size-12px mt-5">
-      <span>dev notes:</span>
-      <ul>
-        <li>benefits masih dummy</li>
-      </ul>
-    </div>
   </div>
 </template>

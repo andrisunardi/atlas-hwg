@@ -17,6 +17,11 @@ export type AccountInfoType = {
     name: string
     discount: number
   }
+  nationality?: {
+    name?: string
+    is_active?: boolean
+    id?: number
+  }
   status: number
   status_text: string
   unique_identifier: string
