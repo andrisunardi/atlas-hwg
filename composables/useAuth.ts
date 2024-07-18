@@ -9,14 +9,11 @@ export const useAuth = defineStore("auth", {
   actions: {
     async handleAccountInfo() {
       const api = useApi()
-      const token = useCookie("authToken")
 
       try {
         const { data } = await api.get({
           url: "/api/v1/profile",
         })
-
-        console.log("data", data)
 
         this.accountInfo = data.user
         // if (data?.user?.token) token.value = data.user.token
@@ -24,8 +21,10 @@ export const useAuth = defineStore("auth", {
         const token = useCookie("authToken")
 
         console.log("error handle Account Info", error)
-        if (error.response.status === 401) token.value = null
-        else api.handleError(error)
+        if (error.response.status === 401) {
+          token.value = null
+          window.location.reload()
+        } else api.handleError(error)
       }
     },
     async handleMyReservation(
