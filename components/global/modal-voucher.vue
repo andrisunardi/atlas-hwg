@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { VueFinalModal } from "vue-final-modal"
 
-const { data } = defineProps(["data"])
+const { data, selectedForm } = defineProps(["data", "selectedForm"])
 
 const emit = defineEmits<{
   (e: "close"): void
+  (e: "addAmount"): void
+  (e: "minusAmount"): void
 }>()
 
 const viewMore = ref(false)
@@ -12,8 +14,6 @@ const viewMore = ref(false)
 const handleViewMore = () => {
   viewMore.value = !viewMore.value
 }
-
-console.log("data", data)
 </script>
 
 <template>
@@ -57,14 +57,30 @@ console.log("data", data)
           <p class="mb-0 text-gray-600">Amount of voucher</p>
         </div>
         <div class="d-flex gap-4">
-          <AntiButton variant="outline-primary" class="px-3"> - </AntiButton>
+          <AntiButton
+            variant="outline-primary"
+            @click="emit('minusAmount')"
+            class="px-3"
+          >
+            -
+          </AntiButton>
           <div class="value-wrapper">
-            <span>1</span>
+            <span>{{ selectedForm }}</span>
           </div>
-          <AntiButton variant="outline-primary" class="px-3"> + </AntiButton>
+          <AntiButton
+            variant="outline-primary"
+            @click="emit('addAmount')"
+            class="px-3"
+          >
+            +
+          </AntiButton>
         </div>
       </div>
-      <AntiButton variant="outline-primary" class-name="btn-block">
+      <AntiButton
+        variant="outline-primary"
+        class-name="btn-block"
+        @click="emit('close')"
+      >
         Confirm
       </AntiButton>
     </div>
