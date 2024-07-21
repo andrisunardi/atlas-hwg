@@ -59,7 +59,7 @@ watchEffect(async () => {
   <div>
     <AntiBreadcrumb
       :noRootUrl="true"
-      class="mb-0"
+      class="mb-0 breadcrumb-account"
       :path="`/account/membership/subscribe`"
     />
     <h1 class="text-uppercase text-secondary mb-4">Subscribe Package</h1>

@@ -61,6 +61,8 @@ const v$ = useVuelidate(rules, formData)
 const submitForm = async () => {
   v$.value.$touch() // Trigger validation
 
+  console.log("formData.value", formData.value)
+
   // If there are pending validations or errors, don't submit the form
   if (v$.value.$pending || v$.value.$error) return
 
@@ -69,19 +71,25 @@ const submitForm = async () => {
 
   if (status === 200) {
     useNuxtApp().$toast["success"](`<b>EDIT PROFILE SUCCESS!</b>`)
-    isSubmitting.value = false
     await authApi.handleAccountInfo()
 
     // Update formData with the new accountInfo data
     formData.value = {
       name: accountInfo.value.name || "",
-      email: accountInfo.value.email || "",
-      mobileNumber: `+${accountInfo.value.phone}` || "",
-      nationality: accountInfo.value.nationality || "",
+      email: formData.value.email || "",
+      mobileNumber: `${formData.value.mobileNumber}` || "",
+      nationality: accountInfo.value.nationality
+        ? {
+            label: accountInfo?.value?.nationality?.name,
+            value: accountInfo?.value?.nationality?.name,
+            id: accountInfo?.value?.nationality?.id,
+          }
+        : "",
       date: new Date(accountInfo.value.date_of_birth) || "",
       gender: accountInfo.value.gender || "",
     }
   }
+  isSubmitting.value = false
 }
 
 const onFileSelect = async (e) => {
@@ -109,7 +117,7 @@ console.log("accountInfo", accountInfo)
           <img
             :src="accountInfo?.image_url || '/img/common/img_profile.png'"
             alt="profile"
-            class="img-fluid aspect-circle"
+            class="img-fluid aspect-circle w-100 h-100"
           />
           <div v-if="imageUploading" class="uploading">
             <i class="air ai-spinner-third text-white is-loading"></i>

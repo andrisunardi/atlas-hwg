@@ -15,8 +15,7 @@ export const useAuth = defineStore("auth", {
           url: "/api/v1/profile",
         })
 
-        this.accountInfo = data.user
-        // if (data?.user?.token) token.value = data.user.token
+        this.accountInfo = data
       } catch (error: any) {
         const token = useCookie("authToken")
 
@@ -44,8 +43,6 @@ export const useAuth = defineStore("auth", {
             page,
           },
         })
-
-        console.log("data my reservation", res.response.data)
 
         return res.response.data
       } catch (error: any) {
@@ -83,12 +80,6 @@ export const useAuth = defineStore("auth", {
           },
         })
 
-        // if (data.status === 200) {
-        //   const token = useCookie<string | null>("authToken")
-        //   token.value = data.token
-        //   this.authenticated = true
-        // }
-
         return data
       } catch (error: any) {
         console.log("error", error)
@@ -118,11 +109,23 @@ export const useAuth = defineStore("auth", {
       }
     },
     async handleLogout() {
+      const api = useApi()
       const token = useCookie<string | null>("authToken")
       this.authenticated = false
       token.value = null
 
-      window.location.href = "/beach-club"
+      try {
+        const { data } = await api.post({
+          url: "/api/v1/auth/logout",
+        })
+
+        if (data.status === 200) {
+          window.location.href = "/beach-club"
+        }
+      } catch (error: any) {
+        console.log("error", error)
+        window.location.href = "/beach-club"
+      }
     },
     async handleUploadImage(file: any) {
       const api = useApi()
@@ -172,7 +175,22 @@ export const useAuth = defineStore("auth", {
       } catch (error: any) {
         console.log("error", error)
         const errorMsg = error.response.data.data.message
-        useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
+        useNuxtApp().$toast["error"](
+          `<b>${errorMsg}</b><br/><span>${error.response.data.data.code}</span>`
+        )
+        return error.response.data.data
+      }
+    },
+    async getVoucherPartner() {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/voucher-partner/template",
+        })
+
+        return data
+      } catch (error) {
+        api.handleError(error)
       }
     },
   },

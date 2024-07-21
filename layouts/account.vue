@@ -90,7 +90,7 @@ onMounted(() => {
     <!-- <GlobalLoader /> -->
     <div>
       <GlobalNavbar navbarAlt />
-      <div class="container account-body">
+      <div v-if="accountInfo" class="container account-body">
         <div class="row row-0">
           <div class="col-md-3 col-body body-left py-md-5">
             <div class="d-flex justify-content-between align-items-center mb-3">

@@ -527,6 +527,15 @@ input[type="radio"] {
   }
 }
 
+.breadcrumb-account {
+  .breadcrumb-item {
+    &:last-child {
+      font-weight: bold;
+      color: var(--primary);
+    }
+  }
+}
+
 // .cover {
 //   .cover-body {
 //     .btn-link-alt {
