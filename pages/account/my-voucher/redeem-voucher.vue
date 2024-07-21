@@ -11,13 +11,23 @@ const authApi = useAuth()
 
 const getVoucherList = await authApi.getVoucherPartner()
 
+const tempFormVouchers = ref({})
 const tempModalData = ref({})
+
+const totalVoucher = 4
 
 const { open, close } = useModal({
   component: ModalVoucher,
   attrs: computed(() => {
     return {
       data: tempModalData.value,
+      selectedForm: tempFormVouchers.value[tempModalData.value.code],
+      onMinusAmount() {
+        minusAmount(tempModalData.value.code)
+      },
+      onAddAmount() {
+        addAmount(tempModalData.value.code)
+      },
       onClose() {
         close()
       },
@@ -29,6 +39,30 @@ const openModalVoucher = (data) => {
   tempModalData.value = data
   open()
 }
+
+const sumAmount = (object) => {
+  return Object.values(object).reduce((sum, value) => sum + value, 0)
+}
+
+const minusAmount = (code) => {
+  if (tempFormVouchers.value[code] > 0)
+    tempFormVouchers.value[code] = tempFormVouchers.value[code] - 1
+}
+
+const addAmount = (code) => {
+  if (sumAmount(tempFormVouchers.value) < totalVoucher)
+    tempFormVouchers.value[code] = tempFormVouchers.value[code] + 1
+}
+
+onMounted(() => {
+  const result = {}
+
+  getVoucherList.forEach((item) => {
+    result[item.code] = 0
+  })
+
+  tempFormVouchers.value = result
+})
 </script>
 
 <template>
@@ -43,12 +77,20 @@ const openModalVoucher = (data) => {
     </div>
     <div>
       <div class="voucher-redeem alt">
-        <h3 class="mb-0">Please select a total of (4) vouchers</h3>
+        <h3 class="mb-0">
+          Please select a total of ({{ totalVoucher }}) vouchers
+        </h3>
         <div>
-          <h3 class="mb-0 text-gray-500">0/4</h3>
+          <h3 class="mb-0 text-gray-500">
+            {{ sumAmount(tempFormVouchers) }}/{{ totalVoucher }}
+          </h3>
         </div>
         <div>
-          <AntiButton link="/account/my-voucher" variant="primary" class="px-5">
+          <AntiButton
+            variant="primary"
+            class="px-5"
+            :disabled="sumAmount(tempFormVouchers) < totalVoucher"
+          >
             <img
               src="/img/profile/btn-voucher.svg"
               class="img-fluid mr-2"
@@ -59,7 +101,12 @@ const openModalVoucher = (data) => {
         </div>
       </div>
       <div class="voucher-progress">
-        <div class="progress-bar" />
+        <div
+          class="progress-bar"
+          :style="{
+            width: `${(sumAmount(tempFormVouchers) / totalVoucher) * 100}%`,
+          }"
+        />
       </div>
     </div>
     <div class="dotted-line" />
@@ -99,13 +146,22 @@ const openModalVoucher = (data) => {
                   <p class="mb-0 text-gray-600">Amount of voucher</p>
                 </div>
                 <div class="d-flex gap-4">
-                  <AntiButton variant="outline-primary" class="px-3">
+                  <AntiButton
+                    variant="outline-primary"
+                    @click="minusAmount(item.code)"
+                    :disabled="!tempFormVouchers[item.code]"
+                    class="px-3"
+                  >
                     -
                   </AntiButton>
                   <div class="value-wrapper">
-                    <span>1</span>
+                    <span>{{ tempFormVouchers[item.code] }}</span>
                   </div>
-                  <AntiButton variant="outline-primary" class="px-3">
+                  <AntiButton
+                    variant="outline-primary"
+                    @click="addAmount(item.code)"
+                    class="px-3"
+                  >
                     +
                   </AntiButton>
                 </div>
