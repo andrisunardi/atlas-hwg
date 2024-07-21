@@ -50,10 +50,11 @@ const activeTab = ref("benefits")
     <div class="modal-body-wrapper w-100">
       <div class="voucher-header mb-4">
         <div class="position-relative w-100">
-          <h3 class="mb-0 text-uppercase h1 text-secondary">
-            Compare Packages
+          <h3 class="mb-0 text-uppercase text-secondary membership-title">
+            Compare <br class="d-md-none" />
+            Packages
           </h3>
-          <p class="text-uppercase text-gray-400">
+          <p class="text-uppercase text-gray-400 mb-0">
             Pick the package that suits you best!
           </p>
           <button class="btn btn-close" @click="emit('close')">
@@ -64,7 +65,7 @@ const activeTab = ref("benefits")
       <hr />
       <div class="row">
         <div class="col-md-3">
-          <div class="d-flex">
+          <div class="d-flex mb-4">
             <button
               :class="[
                 'btn-list-tab mr-1',

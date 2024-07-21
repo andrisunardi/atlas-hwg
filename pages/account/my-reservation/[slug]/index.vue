@@ -11,7 +11,7 @@ const slug = router.params.slug.toString()
 <template>
   <div class="account-reservation-detail">
     <AntiBreadcrumb
-      class="pb-3"
+      class="pb-3 breadcrumb-account"
       :noRootUrl="true"
       :path="`/account/my-reservation/${slug}`"
     />

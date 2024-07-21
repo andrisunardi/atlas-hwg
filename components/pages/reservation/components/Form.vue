@@ -133,6 +133,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
               v-model="formData.date"
               placeholder="Date of Birth (dd-mm-yyyy)"
               format="dd-MM-yyyy"
+              auto-apply
               :max-date="new Date()"
             />
             <div

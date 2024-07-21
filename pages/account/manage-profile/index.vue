@@ -61,6 +61,8 @@ const v$ = useVuelidate(rules, formData)
 const submitForm = async () => {
   v$.value.$touch() // Trigger validation
 
+  console.log("formData.value", formData.value)
+
   // If there are pending validations or errors, don't submit the form
   if (v$.value.$pending || v$.value.$error) return
 
@@ -69,19 +71,25 @@ const submitForm = async () => {
 
   if (status === 200) {
     useNuxtApp().$toast["success"](`<b>EDIT PROFILE SUCCESS!</b>`)
-    isSubmitting.value = false
     await authApi.handleAccountInfo()
 
     // Update formData with the new accountInfo data
     formData.value = {
       name: accountInfo.value.name || "",
-      email: accountInfo.value.email || "",
-      mobileNumber: `+${accountInfo.value.phone}` || "",
-      nationality: accountInfo.value.nationality || "",
+      email: formData.value.email || "",
+      mobileNumber: `${formData.value.mobileNumber}` || "",
+      nationality: accountInfo.value.nationality
+        ? {
+            label: accountInfo?.value?.nationality?.name,
+            value: accountInfo?.value?.nationality?.name,
+            id: accountInfo?.value?.nationality?.id,
+          }
+        : "",
       date: new Date(accountInfo.value.date_of_birth) || "",
       gender: accountInfo.value.gender || "",
     }
   }
+  isSubmitting.value = false
 }
 
 const onFileSelect = async (e) => {
@@ -109,7 +117,7 @@ console.log("accountInfo", accountInfo)
           <img
             :src="accountInfo?.image_url || '/img/common/img_profile.png'"
             alt="profile"
-            class="img-fluid aspect-circle"
+            class="img-fluid aspect-circle w-100 h-100"
           />
           <div v-if="imageUploading" class="uploading">
             <i class="air ai-spinner-third text-white is-loading"></i>
@@ -171,8 +179,10 @@ console.log("accountInfo", accountInfo)
               name="email"
               placeholder="E-mail"
               class="mb-1"
+              disabled
             />
-            <div v-if="accountInfo.email_verified_at" class="input-verified">
+            <!-- :disabled="accountInfo.email_verified_at" -->
+            <!-- <div v-if="accountInfo.email_verified_at" class="input-verified">
               <span class="text-uppercase">
                 <b class="d-none d-md-inline">Email Verified</b>
                 <img src="/img/profile/check-round.svg" alt="check" />
@@ -188,7 +198,7 @@ console.log("accountInfo", accountInfo)
                 <i class="air ai-info-circle mr-md-2" />
                 <b class="d-none d-md-inline">Verify Email</b>
               </span>
-            </nuxt-link>
+            </nuxt-link> -->
             <div
               class="input-errors"
               v-for="error of v$.email.$errors"
@@ -208,10 +218,11 @@ console.log("accountInfo", accountInfo)
                 placeholder: 'Mobile Number',
                 showDialCode: true,
               }"
-              :disabled="accountInfo.phone_verified_at"
+              disabled
               mode="international"
             />
-            <div v-if="accountInfo.phone_verified_at" class="input-verified">
+            <!-- :disabled="accountInfo.phone_verified_at" -->
+            <!-- <div v-if="accountInfo.phone_verified_at" class="input-verified">
               <span class="text-uppercase">
                 <b class="d-none d-md-inline">Phone Number Verified</b>
                 <img src="/img/profile/check-round.svg" alt="check" />
@@ -227,7 +238,7 @@ console.log("accountInfo", accountInfo)
                 <i class="air ai-info-circle mr-2" />
                 <b class="d-none d-md-inline">Verify Phone Number</b>
               </span>
-            </nuxt-link>
+            </nuxt-link> -->
             <div
               class="input-errors"
               v-for="error of v$.mobileNumber.$errors"
@@ -267,6 +278,7 @@ console.log("accountInfo", accountInfo)
               v-model="formData.date"
               placeholder="Date of Birth (dd-mm-yyyy)"
               format="dd-MM-yyyy"
+              auto-apply
               :max-date="new Date()"
             />
             <div
@@ -317,7 +329,7 @@ console.log("accountInfo", accountInfo)
         <div class="col-12">
           <AntiButton
             variant="primary"
-            class="btn-block"
+            class="btn-block mb-5 mb-md-0"
             :class="isSubmitting ? 'loading' : ''"
             type="submit"
           >

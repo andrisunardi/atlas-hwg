@@ -23,6 +23,8 @@ const registerFormValue = cookieRegisterForm?.value || ""
 
 const router = useRouter()
 const route = useRoute()
+const falseOtpAnim = ref(false)
+
 const authApi = useAuth()
 
 const count = ref(60)
@@ -84,20 +86,19 @@ watchEffect(async () => {
   if (inputRef.value.length === 6) {
     try {
       const loginRes = await authApi.handleLogin(inputRef.value, accountId)
-      // const regisRes = await authApi.handleRegister(
-      //   inputRef.value,
-      //   otpVia,
-      //   registerFormValue
-      // )
-
       if (loginRes.status === 200) {
         console.log("registered!")
         cookieRegisterForm.value = null
         router.push("/beach-club?loggedIn=1")
+      } else {
       }
     } catch (error) {}
+    falseOtpAnim.value = true
     inputRef.value = ""
     document.getElementById("code")?.focus()
+    setTimeout(() => {
+      falseOtpAnim.value = false
+    }, 1000)
   }
 })
 </script>

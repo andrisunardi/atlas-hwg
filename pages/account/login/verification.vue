@@ -18,6 +18,7 @@ useSeoMeta({
 const router = useRouter()
 const authApi = useAuth()
 
+const falseOtpAnim = ref(false)
 const count = ref(60)
 let intervalId: any = null
 
@@ -55,7 +56,7 @@ const seconds = () => {
 // }
 
 onMounted(() => {
-  handleResend()
+  // handleResend()
 
   focusInput()
   intervalId = setInterval(() => {
@@ -74,8 +75,16 @@ watchEffect(async () => {
       if (loginRes.status === 200) {
         cookieAccountId.value = null
         router.push("/beach-club?loggedIn=1")
+      } else {
+        falseOtpAnim.value = true
+        inputRef.value = ""
+        document.getElementById("code")?.focus()
+        setTimeout(() => {
+          falseOtpAnim.value = false
+        }, 1000)
       }
     } catch (error) {
+      falseOtpAnim.value = true
       inputRef.value = ""
       document.getElementById("code")?.focus()
     }
@@ -102,7 +111,7 @@ watchEffect(async () => {
             </p>
           </div>
           <div class="form-row">
-            <div class="col-12">
+            <div class="col-12" :class="falseOtpAnim ? 'false-input' : ''">
               <div class="input-wrapper input-code-wrapper">
                 <input
                   :value="inputRef"
@@ -125,6 +134,8 @@ watchEffect(async () => {
                   </span>
                 </div>
               </button>
+            </div>
+            <div class="col-12">
               <div class="d-flex justify-content-center">
                 <button
                   class="btn btn-link px-2"

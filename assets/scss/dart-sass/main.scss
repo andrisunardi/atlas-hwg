@@ -140,6 +140,9 @@ input[type="radio"] {
   @media (min-width: grid.$md) {
     align-items: center;
   }
+  &.center {
+    align-items: center !important;
+  }
 
   .modal-md {
     @media (min-width: grid.$md) {
@@ -520,6 +523,15 @@ input[type="radio"] {
       &::before {
         color: var(--white);
       }
+    }
+  }
+}
+
+.breadcrumb-account {
+  .breadcrumb-item {
+    &:last-child {
+      font-weight: bold;
+      color: var(--primary);
     }
   }
 }
@@ -951,4 +963,8 @@ input[type="radio"] {
 .aspect-circle {
   aspect-ratio: 1/1;
   object-fit: cover;
+}
+
+input:disabled {
+  background-color: var(--gray-100);
 }

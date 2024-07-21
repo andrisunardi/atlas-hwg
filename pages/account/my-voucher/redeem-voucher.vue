@@ -7,16 +7,28 @@ definePageMeta({
   middleware: "auth-protection",
 })
 
+const authApi = useAuth()
+
+const getVoucherList = await authApi.getVoucherPartner()
+
+const tempModalData = ref({})
+
 const { open, close } = useModal({
   component: ModalVoucher,
   attrs: computed(() => {
     return {
+      data: tempModalData.value,
       onClose() {
         close()
       },
     }
   }),
 })
+
+const openModalVoucher = (data) => {
+  tempModalData.value = data
+  open()
+}
 </script>
 
 <template>
@@ -53,8 +65,12 @@ const { open, close } = useModal({
     <div class="dotted-line" />
     <div class="row">
       <div class="col-md-6">
-        <div class="voucher-list mb-4">
-          <div class="voucher-item">
+        <div class="voucher-list">
+          <div
+            v-for="item in getVoucherList"
+            class="voucher-item mb-4"
+            :key="item.id"
+          >
             <div class="item-wrapper">
               <div class="d-flex justify-content-between">
                 <h5 class="text-uppercase mb-0">
@@ -65,9 +81,11 @@ const { open, close } = useModal({
                       alt="icon"
                     />
                   </span>
-                  Birtday Cake
+                  {{ item.name }}
                 </h5>
-                <AntiButton variant="link" @click="open"> Details </AntiButton>
+                <AntiButton variant="link" @click="openModalVoucher(item)">
+                  Details
+                </AntiButton>
               </div>
             </div>
             <img

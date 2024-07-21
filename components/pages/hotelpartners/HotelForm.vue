@@ -244,6 +244,7 @@ onMounted(async () => {
                     v-model="formData.date"
                     placeholder="Arrival Date"
                     input-class-name="input-padding"
+                    auto-apply
                     format="dd-MM-yyyy"
                     :min-date="new Date()"
                     @click="() => fieldDataLayer('date', 'datepicker')"

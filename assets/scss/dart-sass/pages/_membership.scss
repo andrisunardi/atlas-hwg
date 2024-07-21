@@ -310,6 +310,9 @@
       justify-content: space-between;
       align-items: center;
     }
+    .membership-title {
+      font-size: 2.25rem;
+    }
   }
 }
 
@@ -330,8 +333,8 @@
   .check-wrapper {
     background-color: unset;
     border-radius: 50%;
-    width: 28px;
-    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
     justify-content: center;
     align-items: center;
     display: flex;
@@ -382,10 +385,13 @@
 }
 
 .subscribe-checkout-wrapper {
-  position: absolute;
-  right: 0;
-  bottom: 0;
+  margin-top: 1.25rem;
   width: 100%;
+  @media (min-width: grid.$md) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
   .subscribe-checkout {
     padding: 1rem;
     background-color: var(--bd-wrapper);
@@ -463,4 +469,15 @@
       }
     }
   }
+}
+
+// prettier-ignore
+@keyframes shake-horizontal {
+  0%, 100% {transform: translateX(0);}
+  20%, 60% {transform: translateX(-10px);}
+  40%, 80% {transform: translateX(10px);}
+}
+
+.false-input {
+  animation: shake-horizontal 0.25s ease-in-out forwards;
 }

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { VueFinalModal } from "vue-final-modal"
 
+const { data } = defineProps(["data"])
+
 const emit = defineEmits<{
   (e: "close"): void
 }>()
@@ -10,6 +12,8 @@ const viewMore = ref(false)
 const handleViewMore = () => {
   viewMore.value = !viewMore.value
 }
+
+console.log("data", data)
 </script>
 
 <template>
@@ -19,14 +23,18 @@ const handleViewMore = () => {
     overlay-transition="vfm-fade"
     content-transition="vfm-fade"
   >
-    <div class="modal-body-wrapper modal-lg w-100">
+    <div v-if="data.code" class="modal-body-wrapper modal-lg w-100">
       <div class="voucher-header mb-4">
-        <img src="/img/dummy/img_surf.jpg" class="img-fluid" alt="thumbnail" />
+        <img
+          :src="data.image_url"
+          class="img-fluid img-header"
+          alt="thumbnail"
+        />
         <div class="position-relative w-100">
           <p class="mb-0 font-size-14px text-uppercase text-gray-400">
             Activity Voucher
           </p>
-          <h2 class="text-uppercase h1 text-secondary">Surf Lessons</h2>
+          <h2 class="text-uppercase h1 text-secondary mr-5">{{ data.name }}</h2>
           <button class="btn btn-close" @click="emit('close')">
             <i class="ail ai-times" />
           </button>
@@ -34,18 +42,9 @@ const handleViewMore = () => {
       </div>
       <div class="voucher-body mb-3">
         <h6 class="text-uppercase">Voucher Details</h6>
-        <ol>
-          <li v-for="(_, i) in [...Array(viewMore ? 10 : 3)]" :key="i">
-            Validity Period:
-            <ul>
-              <li>
-                This redeemable voucher for surfing lessons is valid from the
-                date of purchase until the expiration date specified on the
-                voucher itself.
-              </li>
-            </ul>
-          </li>
-        </ol>
+        <div :class="viewMore ? '' : 'handle-view-more'">
+          <div v-html="data.description" />
+        </div>
         <div class="d-flex justify-content-center">
           <AntiButton variant="link" class="text-dark" @click="handleViewMore">
             {{ viewMore ? "View Less" : "View More" }}
