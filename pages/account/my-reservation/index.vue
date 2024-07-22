@@ -40,7 +40,7 @@ const currentSort = ref(route.query.filter ? route.query.sortby : "desc")
 
 const pageState = ref({
   perPage: 10,
-  totalPage: 69660,
+  totalPage: 10,
 })
 
 const handleFilter = (data) => {
@@ -113,12 +113,15 @@ watch(
 )
 
 onClickOutside(filterRef, () => (filterDropdown.value = false))
+onClickOutside(sortRef, () => (sortDropdown.value = false))
+
+console.log("reservationData", reservationData)
 </script>
 
 <template>
   <div class="account-reservation">
     <h1 class="mb-3 mb-md-5 text-uppercase text-secondary">My Reservation</h1>
-    <div v-if="!isLoading && reservationData.length > 0" class="account-filter">
+    <div class="account-filter">
       <div ref="filterRef" class="filter-item">
         <span class="font-size-14px text-gray-400 mr-1">Filter: </span>
         <button
@@ -211,7 +214,7 @@ onClickOutside(filterRef, () => (filterDropdown.value = false))
               </nuxt-link>
             </div>
           </div>
-          <nuxt-link href="/account/my-reservation/test">
+          <nuxt-link :href="`/account/my-reservation/${item?.id}`">
             <div class="reservation-item">
               <div class="item-body">
                 <div class="d-md-flex">
@@ -229,7 +232,7 @@ onClickOutside(filterRef, () => (filterDropdown.value = false))
                         item?.details[0]?.table?.category?.table_section?.name
                       }}
                       (Up to
-                      {{ item?.details[0]?.table?.category?.max_capacity }}
+                      {{ item?.details[0]?.table?.category?.maximum_capacity }}
                       People)
                     </p>
                     <h5 class="mb-0">
@@ -254,24 +257,30 @@ onClickOutside(filterRef, () => (filterDropdown.value = false))
                       <img
                         :src="`/img/reservation/img_reservation-calendar.svg`"
                         alt="calendar"
-                        class="img-fluid mb-2"
+                        class="img-fluid mb-2 mb-md-0"
                       />
                     </div>
                     <div class="info-text">
-                      <p class="mb-0">
+                      <p v-if="item?.datetime" class="mb-0">
                         {{ moment(item?.datetime).format("ddd, DD MMM yyyy") }}
                       </p>
-                      <p class="mb-0 text-gray-500 font-size-14px">
-                        Special Performance: R3HAB (dummy)
+                      <p
+                        v-if="item?.event?.name"
+                        class="mb-0 text-gray-500 font-size-14px"
+                      >
+                        Special Performance: {{ item?.event?.name }}
                       </p>
                     </div>
                   </div>
-                  <div class="reservation-info">
+                  <div
+                    class="reservation-info"
+                    v-if="item?.details[0]?.table_price?.group?.name"
+                  >
                     <div class="pr-2">
                       <img
                         :src="`/img/reservation/img_reservation-time.svg`"
                         alt="calendar"
-                        class="img-fluid mb-2"
+                        class="img-fluid mb-2 mb-md-0"
                       />
                     </div>
                     <div>
@@ -281,9 +290,9 @@ onClickOutside(filterRef, () => (filterDropdown.value = false))
                         -
                         {{ item?.details[0]?.table_price?.group?.end_time }})
                       </p>
-                      <p class="mb-0 text-gray-500 font-size-14px">
+                      <!-- <p class="mb-0 text-gray-500 font-size-14px">
                         Special Performance: R3HAB (dummy)
-                      </p>
+                      </p> -->
                     </div>
                   </div>
                 </div>
@@ -305,7 +314,7 @@ onClickOutside(filterRef, () => (filterDropdown.value = false))
       </ul>
     </div>
 
-    <section class="py-main" v-if="!isLoading && reservationData.length > 0">
+    <section class="pt-main" v-if="!isLoading && reservationData.length > 0">
       <div class="container">
         <Pagination
           v-model="currentPage"

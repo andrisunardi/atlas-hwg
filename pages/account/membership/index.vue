@@ -21,10 +21,20 @@ const _membership = useMembership()
 const authApi = useAuth()
 
 const accountInfo = computed(() => authApi.accountInfo)
+const hasMembership = accountInfo.value.current_membership
 
-const membershipData = await _membership.getMembershipList()
-const membershipBenefits = await _membership.getMembershipBenefits()
-const membershipPrice = await _membership.getMembershipPrice()
+console.log("accountInfo", accountInfo.value)
+
+const membershipData = !hasMembership && (await _membership.getMembershipList())
+const membershipBenefits =
+  !hasMembership && (await _membership.getMembershipBenefits())
+const membershipPrice =
+  !hasMembership && (await _membership.getMembershipPrice())
+
+const subscribedMembershipList =
+  hasMembership && (await _membership.getSubscribedMembership())
+
+console.log("subscribedMembershipList", subscribedMembershipList)
 
 const benefitsList = [
   {
@@ -93,17 +103,9 @@ const selectMembership = async (val) => {
 <template>
   <div class="sc-account-membership">
     <h1 class="text-uppercase text-secondary mb-4">My Membership</h1>
-    <div
-      v-if="accountInfo.current_membership"
-      class="current-membership table-benefit"
-    >
+    <div v-if="hasMembership" class="current-membership table-benefit">
       <div
-        v-if="
-          moment(accountInfo?.current_membership?.expired_at).diff(
-            moment(),
-            'days'
-          ) <= 7
-        "
+        v-if="moment(hasMembership?.expired_at).diff(moment(), 'days') <= 7"
         class="membserhip-expired"
       >
         <div>
@@ -114,29 +116,30 @@ const selectMembership = async (val) => {
         </div>
         <div class="d-flex align-items-center">
           <h6 class="text-danger text-uppercase mb-0">
-            {{
-              moment(accountInfo.current_membership.expired_at).format(
-                "dddd, D MMM YYYY"
-              )
-            }}
+            {{ moment(hasMembership.expired_at).format("dddd, D MMM YYYY") }}
           </h6>
           <span class="px-2 text-gray-200"> | </span>
-          <AntiButton variant="" class="p-0 text-secondary">
+          <AntiButton
+            variant=""
+            class="p-0 text-secondary"
+            link="/account/membership/subscribe"
+          >
             Extend Now
             <i class="air ai-angle-right ml-1"></i>
           </AntiButton>
         </div>
       </div>
-      <div class="membership-header">
+      <div
+        class="membership-header"
+        :class="hasMembership?.membership?.package?.code"
+      >
         <h2 class="mb-0 text-uppercase">
-          {{ accountInfo.current_membership.membership.package.name }}
+          {{ hasMembership.membership.package.name }}
         </h2>
         <p class="text-uppercase font-size-14px mb-0">
           Valid Until:
           <b>{{
-            moment(accountInfo.current_membership.expired_at).format(
-              "dddd, D MMM YYYY"
-            )
+            moment(hasMembership.expired_at).format("dddd, D MMM YYYY")
           }}</b>
         </p>
         <img
@@ -146,13 +149,19 @@ const selectMembership = async (val) => {
         />
       </div>
       <div class="membership-body">
-        <h4 class="text-uppercase">Benefits</h4>
-        <CAccordion always-open v-for="(item, i) in benefitsList" :key="i">
+        <h4 class="text-uppercase text-secondary">Benefits</h4>
+        <CAccordion
+          always-open
+          v-for="(
+            item, i
+          ) in subscribedMembershipList?.membership_benefit_categories"
+          :key="i"
+        >
           <CAccordionItem>
-            <CAccordionHeader> {{ item.title }} </CAccordionHeader>
+            <CAccordionHeader> {{ item.name }} </CAccordionHeader>
             <CAccordionBody>
               <div
-                v-for="(item2, j) in item.list"
+                v-for="(item2, j) in item.benefits"
                 class="row row-1"
                 :class="j % 2 === 0 ? 'bg-odd' : ''"
                 :key="j"
@@ -160,7 +169,7 @@ const selectMembership = async (val) => {
                 <div class="col-6">
                   <div class="col-benefit">
                     <p class="mb-0">
-                      {{ item2.label }}
+                      {{ item2.name }}
                     </p>
                   </div>
                 </div>
@@ -169,18 +178,11 @@ const selectMembership = async (val) => {
                     class="col-benefit d-flex justify-content-center align-items-center"
                   >
                     <span
-                      v-if="typeof item2.atlantis === 'string'"
                       class="font-weight-bold text-secondary"
+                      :class="handleValueColor(item2?.packages[0]?.value)"
                     >
-                      5% OFF
+                      {{ item2?.packages[0]?.value }}
                     </span>
-                    <div v-else>
-                      <i
-                        v-if="item2.atlantis"
-                        class="air ai-check text-success"
-                      />
-                      <i v-else class="air ai-times text-danger" />
-                    </div>
                   </div>
                 </div>
               </div>
@@ -189,7 +191,7 @@ const selectMembership = async (val) => {
         </CAccordion>
       </div>
     </div>
-    <div v-if="!accountInfo.current_membership">
+    <div v-if="!hasMembership">
       <div class="d-md-flex justify-content-between mb-4">
         <h4 class="text-uppercase mb-md-0">
           Elevate your experience by <br />

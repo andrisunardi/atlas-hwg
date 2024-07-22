@@ -5,6 +5,7 @@ import {
   CAccordionBody,
   CAccordionHeader,
 } from "@coreui/vue"
+import { handleValueColor } from "@/utils/Utils"
 import { VueFinalModal } from "vue-final-modal"
 
 const { benefits, prices } = defineProps(["benefits", "prices"])
@@ -25,12 +26,6 @@ const transformedPrice = prices.map((pkg: any) => {
     prices: pricesArray,
   }
 })
-
-const handleValueColor = (val: string) => {
-  if (val === "✓") return "text-success"
-  else if (val === "✕") return "text-danger"
-  else return ""
-}
 
 const hidePrice = (price: any) => {
   if (price.WNI <= 0 && price.WNA <= 0 && price.BusinessOwner <= 0)

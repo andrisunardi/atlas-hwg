@@ -459,6 +459,10 @@
       right: 0;
       top: 0;
     }
+    &.PP {
+      background-color: var(--primary);
+      color: var(--white);
+    }
   }
   .membership-body {
     border: 1px solid var(--gray-200);
@@ -466,6 +470,11 @@
     .accordion {
       .accordion-item {
         border-bottom: 1px solid var(--gray-100);
+        .accordion-header {
+          .accordion-button {
+            color: var(--dark);
+          }
+        }
       }
     }
   }

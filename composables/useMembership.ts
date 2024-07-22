@@ -18,6 +18,19 @@ export const useMembership = defineStore("membership", {
     async handleSelectDuration(val: any) {
       this.tempSelectDuration = val
     },
+    async getSubscribedMembership() {
+      // /api/v1/membership/package
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/membership",
+        })
+
+        return data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
     async getMembershipList() {
       // /api/v1/membership/package
       const api = useApi()
