@@ -175,3 +175,9 @@ export const handleValidMembershipDate = (value: number) => {
   else if (value === MEMBERSHIP_DURATION.Quarterly) return moment().add(90, "days")
   else if (value === MEMBERSHIP_DURATION.Annualy) return moment().add(1, "years")
 }
+
+export const handleValueColor = (val: string) => {
+  if (val === "✓") return "text-success"
+  else if (val === "✕") return "text-danger"
+  else return ""
+}

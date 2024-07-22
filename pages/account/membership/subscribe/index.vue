@@ -11,10 +11,12 @@ definePageMeta({
   middleware: "auth-protection",
 })
 
+const authApi = useAuth()
 const _membership = useMembership()
 const membershipData = await _membership.getMembershipList()
 const membershipDuration = ref(null)
 
+const accountInfo = computed(() => authApi.accountInfo)
 const tempSelected = computed(() => _membership.tempSelectMembership)
 const tempDuration = computed(() => _membership.tempSelectDuration)
 
@@ -53,6 +55,14 @@ watchEffect(async () => {
       _membership.handleSelectDuration(getSelectedDuration[0])
   }
 })
+
+onMounted(() => {
+  if (accountInfo?.value?.current_membership) {
+    _membership.handleSelectDuration(
+      accountInfo?.value?.current_membership?.membership
+    )
+  }
+})
 </script>
 
 <template>
@@ -62,7 +72,13 @@ watchEffect(async () => {
       class="mb-0 breadcrumb-account"
       :path="`/account/membership/subscribe`"
     />
-    <h1 class="text-uppercase text-secondary mb-4">Subscribe Package</h1>
+    <h1 class="text-uppercase text-secondary mb-4">
+      {{
+        accountInfo?.current_membership
+          ? "Extend Membership"
+          : "Subscribe Package"
+      }}
+    </h1>
     <div v-if="tempSelected?.code" class="row">
       <div class="col-md-7">
         <div class="subscribe-package mb-3" :class="tempSelected?.code">
