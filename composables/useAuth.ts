@@ -101,6 +101,7 @@ export const useAuth = defineStore("auth", {
         console.log("error", error)
         const errorMsg = error.response.data.data.message
         useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
+        return error.response.data.data
       }
     },
     async handleLogin(otp: string, accountId: string) {
