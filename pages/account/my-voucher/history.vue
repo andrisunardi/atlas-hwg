@@ -27,7 +27,7 @@ definePageMeta({
                   alt="icon"
                 />
               </span>
-              Birtday Cake
+              Birtday Cake (dummy)
             </h5>
           </div>
           <img

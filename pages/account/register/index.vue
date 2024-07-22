@@ -64,10 +64,9 @@ const submitForm = async () => {
 
   cookieRegisterForm.value = JSON.stringify(formData.value)
 
-  const registerRes = await authApi.handleRegister("email", formData.value)
+  // const registerRes = await authApi.handleRegister("email", formData.value)
 
-  console.log("registerRes", registerRes)
-  router.push("/account/register/verification")
+  router.push("/account/register/otp-method")
 }
 
 onMounted(() => {
