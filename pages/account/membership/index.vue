@@ -34,53 +34,6 @@ const membershipPrice =
 const subscribedMembershipList =
   hasMembership && (await _membership.getSubscribedMembership())
 
-console.log("subscribedMembershipList", subscribedMembershipList)
-
-const benefitsList = [
-  {
-    title: "Beach Club (dummy)",
-    //prettier-ignore
-    list: [
-      { label: "Sign up bonus (free selected house pour spirit)", atlantis: false, poseidon: true, },
-      { label: "General Admission", atlantis: true, poseidon: true, },
-      { label: "% Food and beverage (Pavilion & Solitare)", atlantis: "5% OFF", poseidon: "10% OFF", },
-      { label: "% On retail (HWG product only)", atlantis: "10% OFF", poseidon: "20% OFF", },
-      { label: "Single bed (no minimum charge)", atlantis: true, poseidon: true, },
-      { label: "Daybed anytime", atlantis: "30% OFF", poseidon: "50% OFF", },
-      { label: "Sofa anytime", atlantis: false, poseidon: "25% OFF", },
-      { label: "Special events member price (day pass - GA)", atlantis: true, poseidon: true, },
-      { label: "High speed WiFi", atlantis: false, poseidon: "25% OFF", },
-      { label: "Complimentary coffee til 2PM (all menu)", atlantis: true, poseidon: true, },
-    ],
-  },
-  {
-    title: "Night Club (dummy)",
-    //prettier-ignore
-    list: [
-      { label: "Sign up bonus (free selected house pour spirit)", atlantis: false, poseidon: true, },
-      { label: "General Admission", atlantis: true, poseidon: true, },
-      { label: "% Food and beverage (Pavilion & Solitare)", atlantis: "5% OFF", poseidon: "10% OFF", },
-      { label: "% On retail (HWG product only)", atlantis: "10% OFF", poseidon: "20% OFF", },
-      { label: "Single bed (no minimum charge)", atlantis: true, poseidon: true, },
-      { label: "Daybed anytime", atlantis: "30% OFF", poseidon: "50% OFF", },
-      { label: "Sofa anytime", atlantis: false, poseidon: "25% OFF", },
-      { label: "Special events member price (day pass - GA)", atlantis: true, poseidon: true, },
-      { label: "High speed WiFi", atlantis: false, poseidon: "25% OFF", },
-      { label: "Complimentary coffee til 2PM (all menu)", atlantis: true, poseidon: true, },
-    ],
-  },
-  {
-    title: "Partners (dummy)",
-    //prettier-ignore
-    list: [
-      { label: "Sign up bonus (free selected house pour spirit)", atlantis: false, poseidon: true, },
-      { label: "General Admission", atlantis: true, poseidon: true, },
-      { label: "% Food and beverage (Pavilion & Solitare)", atlantis: "5% OFF", poseidon: "10% OFF", },
-      { label: "% On retail (HWG product only)", atlantis: "10% OFF", poseidon: "20% OFF", },
-    ],
-  },
-]
-
 const { open, close } = useModal({
   component: ModalMembership,
   attrs: computed(() => {
@@ -96,6 +49,7 @@ const { open, close } = useModal({
 
 const selectMembership = async (val) => {
   await _membership.handleSelectMembership(val)
+  await _membership.handleSelectDuration({})
   router.push("/account/membership/subscribe")
 }
 </script>
@@ -122,7 +76,11 @@ const selectMembership = async (val) => {
           <AntiButton
             variant=""
             class="p-0 text-secondary"
-            link="/account/membership/subscribe"
+            @click="
+              selectMembership(
+                subscribedMembershipList?.user_membership?.membership?.package
+              )
+            "
           >
             Extend Now
             <i class="air ai-angle-right ml-1"></i>
@@ -138,9 +96,9 @@ const selectMembership = async (val) => {
         </h2>
         <p class="text-uppercase font-size-14px mb-0">
           Valid Until:
-          <b>{{
-            moment(hasMembership.expired_at).format("dddd, D MMM YYYY")
-          }}</b>
+          <b>
+            {{ moment(hasMembership.expired_at).format("dddd, D MMM YYYY") }}
+          </b>
         </p>
         <img
           src="/img/profile/gfx/gfx-membership.png"
