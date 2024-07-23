@@ -7,9 +7,12 @@ definePageMeta({
 })
 
 const authApi = useAuth()
+const accountInfo = computed(() => authApi.accountInfo)
 
 const MyVoucherList = await authApi.getMyVoucher()
 const MyVoucherPartnerList = await authApi.getMyVoucherPartner()
+
+console.log("accountInfo", accountInfo.value)
 </script>
 
 <template>
@@ -35,7 +38,13 @@ const MyVoucherPartnerList = await authApi.getMyVoucherPartner()
       </nuxt-link>
     </div>
     <div>
-      <div class="voucher-redeem mb-3">
+      <div
+        v-if="
+          accountInfo?.current_membership?.membership
+            ?.total_redeem_voucher_partner > 0
+        "
+        class="voucher-redeem mb-3"
+      >
         <h3 class="mb-md-0">
           YOU HAVE VOUCHERS <br />
           WAITING TO BE REDEEMED
