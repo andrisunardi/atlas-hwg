@@ -1,8 +1,15 @@
 <script setup>
+import moment from "moment-timezone"
+
 definePageMeta({
   layout: "account",
   middleware: "auth-protection",
 })
+
+const authApi = useAuth()
+
+const MyVoucherList = await authApi.getMyVoucher()
+const MyVoucherPartnerList = await authApi.getMyVoucherPartner()
 </script>
 
 <template>
@@ -27,40 +34,97 @@ definePageMeta({
         </button>
       </nuxt-link>
     </div>
-    <div class="voucher-redeem">
-      <h3 class="mb-md-0">
-        YOU HAVE VOUCHERS <br />
-        WAITING TO BE REDEEMED
-      </h3>
-      <div>
-        <AntiButton
-          link="/account/my-voucher/redeem-voucher"
-          variant="primary"
-          class="px-5"
+    <div>
+      <div class="voucher-redeem mb-3">
+        <h3 class="mb-md-0">
+          YOU HAVE VOUCHERS <br />
+          WAITING TO BE REDEEMED
+        </h3>
+        <div>
+          <AntiButton
+            link="/account/my-voucher/redeem-voucher"
+            variant="primary"
+            class="px-5"
+          >
+            <img
+              src="/img/profile/btn-voucher.svg"
+              class="img-fluid mr-2"
+              alt="voucher"
+            />
+            <span>Redeem</span>
+          </AntiButton>
+        </div>
+      </div>
+      <div class="row voucher-list">
+        <div
+          v-for="(item, i) in MyVoucherPartnerList"
+          class="col-md-6"
+          :key="i"
         >
-          <img
-            src="/img/profile/btn-voucher.svg"
-            class="img-fluid mr-2"
-            alt="voucher"
-          />
-          <span>Redeem</span>
-        </AntiButton>
+          <div class="voucher-item">
+            <div class="item-wrapper">
+              <h5 class="text-uppercase mb-0">
+                <span class="mr-2">
+                  <img
+                    :src="item?.template?.icon_url"
+                    :width="32"
+                    class="img-fluid aspect-square"
+                    alt="icon"
+                  />
+                </span>
+                {{ item?.template?.name }}
+              </h5>
+            </div>
+            <img
+              src="/img/profile/voucher-dashed.jpg"
+              class="img-fluid img-dashed"
+              alt="dashed"
+            />
+            <div class="item-wrapper">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <p
+                    class="mb-0 text-gray-600 font-size-14px text-truncate-oneline"
+                  >
+                    {{ item?.template?.description }}
+                  </p>
+                  <p
+                    class="mb-0 text-gray-600 font-weight-bold font-size-12px text-uppercase"
+                  >
+                    Valid until:
+                    {{ moment(item?.end_date).format("DD MMM YYYY") }}
+                  </p>
+                </div>
+                <div class="ml-1">
+                  <AntiButton
+                    variant="outline-primary"
+                    className="text-nowrap"
+                    :link="`/account/my-voucher/activate-voucher/partner/${item.id}`"
+                  >
+                    Use Now
+                  </AntiButton>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <div class="dotted-line" />
     <div class="row voucher-list">
-      <div class="col-md-6">
-        <div class="voucher-item">
+      <div v-for="(item, i) in MyVoucherList" class="col-md-6" :key="i">
+        <div class="voucher-item mb-3">
           <div class="item-wrapper">
             <h5 class="text-uppercase mb-0">
               <span class="mr-2">
                 <img
-                  src="/img/profile/birthday.svg"
-                  class="img-fluid"
+                  :src="item?.template?.icon_url"
+                  :width="32"
+                  class="img-fluid aspect-square"
                   alt="icon"
                 />
               </span>
-              Birtday Cake (dummy)
+              {{ item.template?.name }}
             </h5>
           </div>
           <img
@@ -72,18 +136,19 @@ definePageMeta({
             <div class="d-flex justify-content-between align-items-center">
               <div>
                 <p class="mb-0 text-gray-600 font-size-14px">
-                  Free cake on your birthday!
+                  {{ item?.template?.description }}
                 </p>
                 <p
                   class="mb-0 text-gray-600 font-weight-bold font-size-12px text-uppercase"
                 >
-                  Valid until: 14 Dec 2023
+                  Valid until:
+                  {{ moment(item?.end_date).format("DD MMM YYYY") }}
                 </p>
               </div>
               <div>
                 <AntiButton
                   variant="outline-primary"
-                  link="/account/my-voucher/activate-voucher/dummy"
+                  :link="`/account/my-voucher/activate-voucher/general/${item.id}`"
                 >
                   Use Now
                 </AntiButton>

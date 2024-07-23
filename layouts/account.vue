@@ -28,6 +28,8 @@ const { open: openQr, close: closeQr } = useModal({
   attrs: computed(() => {
     return {
       uniqueId: accountInfo?.value?.unique_identifier,
+      title: "ACCOUNT CODE",
+      description: "Show the code below to the receptionist",
       onClose() {
         closeQr()
       },

@@ -2,7 +2,11 @@
 import VueQrcode from "vue-qrcode"
 import { VueFinalModal } from "vue-final-modal"
 
-const { uniqueId } = defineProps(["uniqueId"])
+const { uniqueId, title, description } = defineProps([
+  "uniqueId",
+  "title",
+  "description",
+])
 
 const emit = defineEmits<{
   (e: "close"): void
@@ -21,9 +25,9 @@ const emit = defineEmits<{
         <i class="ail ai-times" />
       </button>
       <h2 class="font-weight-bold text-secondary text-uppercase">
-        ACCOUNT CODE
+        {{ title }}
       </h2>
-      <p>Show the code below to the receptionist</p>
+      <p>{{ description }}</p>
       <VueQrcode class="img-fluid" :width="610" :value="uniqueId" />
     </div>
   </VueFinalModal>

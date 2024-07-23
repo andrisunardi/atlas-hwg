@@ -3,7 +3,6 @@ import moment from "moment"
 import { onClickOutside } from "@vueuse/core"
 
 import { RESERVATION_STATUS } from "@/utils/types/Reservation"
-import { options } from "floating-vue"
 
 definePageMeta({
   layout: "account",

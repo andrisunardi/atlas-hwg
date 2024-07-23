@@ -198,11 +198,75 @@ export const useAuth = defineStore("auth", {
         return error.response.data.data
       }
     },
+    async getMyVoucher() {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/voucher",
+        })
+
+        return data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
+    async getMyVoucherPartner() {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/voucher-partner",
+        })
+
+        return data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
+    async getMyVoucherDetail(id: string, type: string) {
+      let url
+      if (type === "partner") url = `/api/v1/voucher-partner/view/${id}`
+      else url = `/api/v1/voucher/view/${id}`
+      const api = useApi()
+
+      try {
+        const { data } = await api.get({
+          url,
+        })
+
+        return data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
     async getVoucherPartner() {
       const api = useApi()
       try {
         const { data } = await api.get({
           url: "/api/v1/voucher-partner/template",
+        })
+
+        return data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
+    async getVoucherHistory() {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/voucher/history",
+        })
+
+        return data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
+    async getVoucherPartnerHistory() {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/voucher-partner/history",
         })
 
         return data
