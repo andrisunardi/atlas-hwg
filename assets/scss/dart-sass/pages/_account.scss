@@ -450,11 +450,16 @@
       position: absolute;
       right: 0;
       bottom: 0;
+      pointer-events: none;
     }
     .icon-wrapper {
       min-width: 32px;
     }
+    .content-wrapper {
+      position: relative;
+    }
     .remaining-voucher {
+      z-index: 10;
       background-color: var(--primary);
       border-radius: 70px;
       padding: 4px 8px;
