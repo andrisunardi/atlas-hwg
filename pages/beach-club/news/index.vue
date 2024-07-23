@@ -75,7 +75,7 @@ watch(
     />
     <PagesNewsForYou :data="newsListData(newsList.data)" />
 
-    <section class="pb-main">
+    <section v-if="newsList.total" class="pb-main">
       <div class="container">
         <Pagination
           v-model="page"
