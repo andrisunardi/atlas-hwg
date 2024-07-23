@@ -8,13 +8,17 @@ definePageMeta({
 })
 
 const authApi = useAuth()
+const accountInfo = computed(() => authApi.accountInfo)
+console.log("accountInfo", accountInfo.value)
 
 const getVoucherList = await authApi.getVoucherPartner()
 
 const tempFormVouchers = ref({})
 const tempModalData = ref({})
 
-const totalVoucher = 4
+const totalVoucher =
+  accountInfo?.value?.current_membership?.membership
+    ?.total_redeem_voucher_partner
 
 const { open, close } = useModal({
   component: ModalVoucher,
