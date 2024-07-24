@@ -6,6 +6,12 @@ export const useAuth = defineStore("auth", {
     accountInfo: <AccountInfoType>{},
     authenticated: <boolean>false,
   }),
+  getters: {
+    membershipExp: (state) => {
+      const expDate = state.accountInfo.current_membership
+      return moment(expDate?.expired_at).diff(moment(), "days")
+    },
+  },
   actions: {
     async handleAccountInfo() {
       const api = useApi()

@@ -23,8 +23,6 @@ const authApi = useAuth()
 const accountInfo = computed(() => authApi.accountInfo)
 const hasMembership = accountInfo.value.current_membership
 
-console.log("accountInfo", accountInfo.value)
-
 const membershipData = !hasMembership && (await _membership.getMembershipList())
 const membershipBenefits =
   !hasMembership && (await _membership.getMembershipBenefits())
@@ -58,17 +56,24 @@ const selectMembership = async (val) => {
   <div class="sc-account-membership">
     <h1 class="text-uppercase text-secondary mb-4">My Membership</h1>
     <div v-if="hasMembership" class="current-membership table-benefit">
-      <div
-        v-if="moment(hasMembership?.expired_at).diff(moment(), 'days') <= 7"
-        class="membserhip-expired"
-      >
+      <div v-if="authApi.membershipExp <= 7" class="membserhip-expired">
         <div>
-          <p class="mb-0">
+          <p
+            class="mb-0"
+            :class="authApi.membershipExp < 0 ? 'text-danger' : ''"
+          >
             <i class="ail ai-info-circle" />
-            Your membership is about to expired
+            {{
+              authApi.membershipExp < 0
+                ? "Your membership about to expired"
+                : "Your membership is about to expired"
+            }}
           </p>
         </div>
-        <div class="d-flex align-items-center">
+        <div
+          v-if="authApi.membershipExp >= 0"
+          class="d-flex align-items-center"
+        >
           <h6 class="text-danger text-uppercase mb-0">
             {{ moment(hasMembership.expired_at).format("dddd, D MMM YYYY") }}
           </h6>
@@ -89,22 +94,36 @@ const selectMembership = async (val) => {
       </div>
       <div
         class="membership-header"
-        :class="hasMembership?.membership?.package?.code"
+        :class="[
+          hasMembership?.membership?.package?.code,
+          authApi.membershipExp < 0 ? 'expired' : '',
+        ]"
       >
-        <h2 class="mb-0 text-uppercase">
-          {{ hasMembership.membership.package.name }}
-        </h2>
-        <p class="text-uppercase font-size-14px mb-0">
-          Valid Until:
-          <b>
-            {{ moment(hasMembership.expired_at).format("dddd, D MMM YYYY") }}
-          </b>
-        </p>
-        <img
-          src="/img/profile/gfx/gfx-membership.png"
-          class="header-gfx"
-          alt="gfx"
-        />
+        <div class="header-wrapper position-relative">
+          <h2 class="mb-0 text-uppercase">
+            {{ hasMembership.membership.package.name }}
+          </h2>
+          <p
+            v-if="authApi.membershipExp >= 0"
+            class="text-uppercase font-size-14px mb-0"
+          >
+            Valid Until:
+            <b>
+              {{ moment(hasMembership.expired_at).format("dddd, D MMM YYYY") }}
+            </b>
+          </p>
+          <p
+            v-if="authApi.membershipExp < 0"
+            class="text-uppercase font-size-14px mb-0"
+          >
+            Expired
+          </p>
+          <img
+            src="/img/profile/gfx/gfx-membership.png"
+            class="header-gfx"
+            alt="gfx"
+          />
+        </div>
       </div>
       <div class="membership-body">
         <h4 class="text-uppercase text-secondary">Benefits</h4>
