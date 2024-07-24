@@ -70,7 +70,7 @@ console.log("accountInfo", accountInfo.value)
           class="col-md-6"
           :key="i"
         >
-          <div class="voucher-item">
+          <div class="voucher-item mb-3">
             <div class="item-wrapper">
               <h5 class="text-uppercase mb-0">
                 <span class="mr-2">
@@ -120,7 +120,7 @@ console.log("accountInfo", accountInfo.value)
       </div>
     </div>
     <div class="dotted-line" />
-    <div class="row voucher-list">
+    <div class="row voucher-list pt-3">
       <div v-for="(item, i) in MyVoucherList" class="col-md-6" :key="i">
         <div class="voucher-item mb-3">
           <div class="item-wrapper">

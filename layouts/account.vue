@@ -112,38 +112,53 @@ onMounted(() => {
                 class="air ai-qrcode text-muted cursor-pointer"
               />
             </div>
-            <nuxt-link href="/account/membership" class="membership-link">
+            <nuxt-link href="/account/membership">
               <div
-                class="membership"
+                class="membership position-relative"
                 :class="[
                   accountInfo?.current_membership ? '' : 'no-membership',
                   accountInfo?.current_membership?.membership?.package.code,
+                  authApi.membershipExp < 0 ? 'expired' : '',
                 ]"
               >
-                <img
-                  src="/img/common/img_profile-gfx.png"
-                  class="img-fluid"
-                  alt="gfx"
-                />
-                <div>
-                  <p class="mb-2 font-size-12px">Membership</p>
-                  <h5 class="mb-2">
-                    {{
-                      accountInfo?.current_membership?.membership?.package
-                        .name || "No Membership"
-                    }}
-                  </h5>
-                  <p
-                    v-if="accountInfo?.current_membership"
-                    class="mb-0 font-size-12px"
-                  >
-                    Valid until:
-                    <b>{{
-                      moment(
-                        accountInfo?.current_membership?.expired_at
-                      ).format("dddd, D MMM YYYY")
-                    }}</b>
-                  </p>
+                <div class="membership-body">
+                  <img
+                    src="/img/common/img_profile-gfx.png"
+                    class="img-fluid"
+                    alt="gfx"
+                  />
+                  <div>
+                    <p class="mb-2 font-size-12px">Membership</p>
+                    <h5 class="mb-2">
+                      {{
+                        accountInfo?.current_membership?.membership?.package
+                          .name || "No Membership"
+                      }}
+                    </h5>
+                    <p
+                      v-if="
+                        accountInfo?.current_membership &&
+                        authApi.membershipExp >= 0
+                      "
+                      class="mb-0 font-size-12px"
+                    >
+                      Valid until:
+                      <b>{{
+                        moment(
+                          accountInfo?.current_membership?.expired_at
+                        ).format("dddd, D MMM YYYY")
+                      }}</b>
+                    </p>
+                    <p
+                      v-if="
+                        accountInfo?.current_membership &&
+                        authApi.membershipExp < 0
+                      "
+                      class="mb-0 font-size-12px"
+                    >
+                      Expired
+                    </p>
+                  </div>
                 </div>
               </div>
             </nuxt-link>

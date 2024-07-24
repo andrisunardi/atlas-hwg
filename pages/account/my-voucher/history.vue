@@ -27,8 +27,8 @@ console.log("listData", listData)
       <h1 class="text-uppercase text-secondary mb-0">Voucher History</h1>
     </div>
     <div v-if="listData" class="row voucher-list">
-      <div v-for="(item, i) in listData" class="col-md-6 mb-3" :key="i">
-        <div class="voucher-item disabled">
+      <div v-for="(item, i) in listData" class="col-md-6" :key="i">
+        <div class="voucher-item disabled mb-3">
           <div class="item-wrapper">
             <h5 class="text-uppercase mb-0">
               <span class="mr-2">

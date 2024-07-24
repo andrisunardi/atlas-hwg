@@ -42,7 +42,7 @@ const handleViewMore = () => {
       </div>
       <div class="voucher-body mb-3">
         <h6 class="text-uppercase">Voucher Details</h6>
-        <div :class="viewMore ? '' : 'handle-view-more'">
+        <div class="mb-3 body-text" :class="viewMore ? '' : 'handle-view-more'">
           <div v-html="data.description" />
         </div>
         <div class="d-flex justify-content-center">

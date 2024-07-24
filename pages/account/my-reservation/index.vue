@@ -113,8 +113,6 @@ watch(
 
 onClickOutside(filterRef, () => (filterDropdown.value = false))
 onClickOutside(sortRef, () => (sortDropdown.value = false))
-
-console.log("reservationData", reservationData)
 </script>
 
 <template>
@@ -218,6 +216,7 @@ console.log("reservationData", reservationData)
               <div class="item-body">
                 <div class="d-md-flex">
                   <img
+                    :width="20"
                     :src="item?.details[0]?.table?.category?.image_url"
                     class="item-thumbnail img-fluid mb-3 mb-md-0 mr-3"
                     alt="thumbnail"
@@ -254,12 +253,13 @@ console.log("reservationData", reservationData)
                   <div class="reservation-info">
                     <div class="pr-2">
                       <img
+                        :width="20"
                         :src="`/img/reservation/img_reservation-calendar.svg`"
                         alt="calendar"
                         class="img-fluid mb-2 mb-md-0"
                       />
                     </div>
-                    <div class="info-text">
+                    <div>
                       <p v-if="item?.datetime" class="mb-0">
                         {{ moment(item?.datetime).format("ddd, DD MMM yyyy") }}
                       </p>

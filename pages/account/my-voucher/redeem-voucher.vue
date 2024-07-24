@@ -9,7 +9,6 @@ definePageMeta({
 
 const authApi = useAuth()
 const accountInfo = computed(() => authApi.accountInfo)
-console.log("accountInfo", accountInfo.value)
 
 const getVoucherList = await authApi.getVoucherPartner()
 
@@ -81,13 +80,14 @@ onMounted(() => {
     </div>
     <div>
       <div class="voucher-redeem alt">
-        <h3 class="mb-0">
-          Please select a total of ({{ totalVoucher }}) vouchers
-        </h3>
-        <div>
-          <h3 class="mb-0 text-gray-500">
+        <h4 class="mb-md-0">
+          Please select a total <br class="d-md-none" />
+          of ({{ totalVoucher }}) vouchers
+        </h4>
+        <div class="selected-voucher mr-2">
+          <h4 class="mb-0 text-gray-500">
             {{ sumAmount(tempFormVouchers) }}/{{ totalVoucher }}
-          </h3>
+          </h4>
         </div>
         <div>
           <AntiButton
@@ -127,8 +127,9 @@ onMounted(() => {
                 <h5 class="text-uppercase mb-0">
                   <span class="mr-2">
                     <img
-                      src="/img/profile/birthday.svg"
-                      class="img-fluid"
+                      :src="item?.icon_url"
+                      :width="32"
+                      class="img-fluid aspect-square"
                       alt="icon"
                     />
                   </span>
