@@ -103,5 +103,17 @@ export const useMembership = defineStore("membership", {
         api.handleError(error)
       }
     },
+    async handleSuccessPayment() {
+      const api = useApi()
+      try {
+        const { data } = await api.post({
+          url: "api/v1/membership/payment",
+        })
+
+        return data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
   },
 })

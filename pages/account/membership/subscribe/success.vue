@@ -8,6 +8,12 @@ definePageMeta({
 })
 
 const [target, anim] = useScrollAnim()
+
+const _membership = useMembership()
+
+const getPaymentInfo = await _membership.handleSuccessPayment()
+
+console.log("getPaymentInfo", getPaymentInfo)
 </script>
 
 <template>

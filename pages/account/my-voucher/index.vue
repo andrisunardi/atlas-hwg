@@ -12,7 +12,7 @@ const accountInfo = computed(() => authApi.accountInfo)
 const MyVoucherList = await authApi.getMyVoucher()
 const MyVoucherPartnerList = await authApi.getMyVoucherPartner()
 
-console.log("MyVoucherPartnerList", MyVoucherPartnerList)
+console.log("accountInfo", accountInfo)
 </script>
 
 <template>

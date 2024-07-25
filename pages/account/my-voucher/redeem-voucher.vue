@@ -7,12 +7,13 @@ definePageMeta({
   middleware: "auth-protection",
 })
 
+const router = useRouter()
 const authApi = useAuth()
 const accountInfo = computed(() => authApi.accountInfo)
 
 const getVoucherList = await authApi.getVoucherPartner()
 
-const tempFormVouchers = ref({})
+const tempFormVouchers = ref([])
 const tempModalData = ref({})
 
 const totalVoucher =
@@ -24,12 +25,14 @@ const { open, close } = useModal({
   attrs: computed(() => {
     return {
       data: tempModalData.value,
-      selectedForm: tempFormVouchers.value[tempModalData.value.code],
+      selectedForm: tempFormVouchers.value.find(
+        (x) => x.voucher_partner_template_id === tempModalData.value.id
+      )?.quantity,
       onMinusAmount() {
-        minusAmount(tempModalData.value.code)
+        minusAmount(tempModalData.value)
       },
       onAddAmount() {
-        addAmount(tempModalData.value.code)
+        addAmount(tempModalData.value)
       },
       onClose() {
         close()
@@ -43,29 +46,60 @@ const openModalVoucher = (data) => {
   open()
 }
 
-const sumAmount = (object) => {
-  return Object.values(object).reduce((sum, value) => sum + value, 0)
+const sumAmount = (data) => {
+  let total = 0
+
+  if (data && data.length > 0) {
+    data.forEach((el) => {
+      if (el?.quantity) total = total + el?.quantity
+    })
+  }
+
+  return total
 }
 
-const minusAmount = (code) => {
-  if (tempFormVouchers.value[code] > 0)
-    tempFormVouchers.value[code] = tempFormVouchers.value[code] - 1
+const minusAmount = (value) => {
+  const remainingAmount = tempFormVouchers.value.find(
+    (x) => x?.voucher_partner_template_id === value.id
+  )
+  if (remainingAmount) {
+    const newTempForm = tempFormVouchers.value.map((item) => {
+      if (item.voucher_partner_template_id === value.id) {
+        if (item.quantity > 1) return { ...item, quantity: item.quantity - 1 }
+      } else return item
+    })
+    tempFormVouchers.value = newTempForm.filter((el) => el !== undefined)
+  }
 }
 
-const addAmount = (code) => {
-  if (sumAmount(tempFormVouchers.value) < totalVoucher)
-    tempFormVouchers.value[code] = tempFormVouchers.value[code] + 1
+const addAmount = (value) => {
+  if (sumAmount(tempFormVouchers.value) < totalVoucher) {
+    const remainingAmount = tempFormVouchers.value.find(
+      (x) => x?.voucher_partner_template_id === value.id
+    )
+    if (remainingAmount) {
+      const newTempForm = tempFormVouchers.value.map((item) => {
+        if (item.voucher_partner_template_id === value.id)
+          return { ...item, quantity: item.quantity + 1 }
+        else return item
+      })
+      tempFormVouchers.value = newTempForm
+    } else {
+      tempFormVouchers.value.push({
+        voucher_partner_template_id: value.id,
+        quantity: 1,
+      })
+    }
+  }
 }
 
-onMounted(() => {
-  const result = {}
+const submitRedeem = async () => {
+  const { message, status } = await authApi.handleRedeemVoucher(
+    tempFormVouchers.value
+  )
 
-  getVoucherList.forEach((item) => {
-    result[item.code] = 0
-  })
-
-  tempFormVouchers.value = result
-})
+  if (status === 200) router.push("/account/my-voucher?redeem=success")
+}
 </script>
 
 <template>
@@ -94,6 +128,7 @@ onMounted(() => {
             variant="primary"
             class="px-5"
             :disabled="sumAmount(tempFormVouchers) < totalVoucher"
+            @click="submitRedeem"
           >
             <img
               src="/img/profile/btn-voucher.svg"
@@ -153,18 +188,21 @@ onMounted(() => {
                 <div class="d-flex gap-4">
                   <AntiButton
                     variant="outline-primary"
-                    @click="minusAmount(item.code)"
-                    :disabled="!tempFormVouchers[item.code]"
+                    @click="minusAmount(item)"
                     class="px-3"
                   >
                     -
                   </AntiButton>
                   <div class="value-wrapper">
-                    <span>{{ tempFormVouchers[item.code] }}</span>
+                    <span>{{
+                      tempFormVouchers?.find(
+                        (x) => x?.voucher_partner_template_id === item?.id
+                      )?.quantity || 0
+                    }}</span>
                   </div>
                   <AntiButton
                     variant="outline-primary"
-                    @click="addAmount(item.code)"
+                    @click="addAmount(item)"
                     class="px-3"
                   >
                     +

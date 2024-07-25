@@ -20,6 +20,8 @@ const accountInfo = computed(() => authApi.accountInfo)
 const tempSelected = computed(() => _membership.tempSelectMembership)
 const tempDuration = computed(() => _membership.tempSelectDuration)
 
+const currentExp = accountInfo?.value?.current_membership?.expired_at
+
 const { open: openPackage, close: closePacakge } = useModal({
   component: ModalPackageChange,
   attrs: computed(() => {
@@ -141,9 +143,10 @@ onMounted(() => {
               <p class="mb-0 text-uppercase">Valid Until:</p>
               <h6 v-if="tempDuration.duration" class="mb-0 text-uppercase">
                 {{
-                  handleValidMembershipDate(tempDuration.duration).format(
-                    "DD MMMM YYYY"
-                  )
+                  handleValidMembershipDate(
+                    tempDuration.duration,
+                    currentExp
+                  ).format("DD MMMM YYYY")
                 }}
               </h6>
             </div>
