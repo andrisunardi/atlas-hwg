@@ -14,6 +14,8 @@ const viewMore = ref(false)
 const handleViewMore = () => {
   viewMore.value = !viewMore.value
 }
+
+console.log("selectedForm", selectedForm.value)
 </script>
 
 <template>
@@ -65,7 +67,7 @@ const handleViewMore = () => {
             -
           </AntiButton>
           <div class="value-wrapper">
-            <span>{{ selectedForm }}</span>
+            <span>{{ selectedForm || 0 }}</span>
           </div>
           <AntiButton
             variant="outline-primary"

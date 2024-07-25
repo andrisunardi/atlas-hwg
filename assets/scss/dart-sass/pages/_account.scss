@@ -498,6 +498,7 @@
       background-color: var(--primary);
       border-radius: 70px;
       padding: 4px 8px;
+      display: inline;
       span {
         color: var(--white);
         font-weight: bold;
@@ -510,11 +511,13 @@
     padding: 1.5rem;
     background-color: var(--cyan-light);
     .voucher-code-wrapper {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       padding: 1rem;
       background-color: var(--white);
+      @media (min-width: grid.$md) {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
     }
   }
 }

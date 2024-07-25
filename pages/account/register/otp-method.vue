@@ -10,16 +10,17 @@ const submitForm = async (type: string) => {
   document.querySelector(`#${type}`)?.classList.add("loading")
   const cookieRegisterForm: any = useCookie("tempRegisterForm")
   if (cookieRegisterForm?.value?.fullname) {
+    const handleType = type === "WhatsApp" ? "phone" : type
     const registerRes = await authApi.handleRegister(
-      type,
+      handleType,
       cookieRegisterForm?.value
     )
 
-    if (registerRes.status === 200) {
-      router.push("/account/register/verification")
-    } else if (registerRes.status === 400) {
-      router.push("/account/login")
-    }
+    if (registerRes.status === 200)
+      router.push(`/account/register/verification?via=${type}`)
+    else if (registerRes.status === 400) router.push("/account/login")
+    else useNuxtApp().$toast["error"](`<b>${registerRes?.message}</b>`)
+
     document.querySelector(`#${type}`)?.classList.remove("loading")
   }
 }

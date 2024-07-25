@@ -168,12 +168,22 @@ export function maskAccountId(accountId: string, accountType: string) {
   }
 }
 
-export const handleValidMembershipDate = (value: number) => {
+export const handleValidMembershipDate = (
+  value: number,
+  remaining?: string | undefined
+) => {
   //prettier-ignore
-  if (value === MEMBERSHIP_DURATION.Weekly) return moment().add(7, "days")
-  else if (value === MEMBERSHIP_DURATION.Monthly) return moment().add(30, "days")
-  else if (value === MEMBERSHIP_DURATION.Quarterly) return moment().add(90, "days")
-  else if (value === MEMBERSHIP_DURATION.Annualy) return moment().add(1, "years")
+  let result
+
+  if (remaining) result = moment(remaining)
+  else result = moment()
+
+  if (value === MEMBERSHIP_DURATION.Weekly) result.add(7, "days")
+  else if (value === MEMBERSHIP_DURATION.Monthly) result.add(30, "days")
+  else if (value === MEMBERSHIP_DURATION.Quarterly) result.add(90, "days")
+  else if (value === MEMBERSHIP_DURATION.Annualy) result.add(1, "years")
+
+  return result
 }
 
 export const handleValueColor = (val: string) => {

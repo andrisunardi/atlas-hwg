@@ -71,10 +71,18 @@ export const useApi = defineStore("api", () => {
       return true
     }
 
-    throw showError({
-      statusCode: error.response?.status,
-      statusMessage: error?.response?.data?.message,
-    })
+    if (error?.response?.status === 503) {
+      throw showError({
+        statusCode: error.response?.status,
+        statusMessage: error?.response?.data?.message,
+      })
+    } else if (error?.response?.data?.data?.message) {
+      useNuxtApp().$toast["error"](
+        `<b>${error?.response?.data?.data?.message}</b>`
+      )
+    } else {
+      useNuxtApp().$toast["error"](`<b>Failed to fetch data.</b>`)
+    }
 
     // if (error.response?.status == 422) {
     //   const errors = error?.response?.data

@@ -280,5 +280,20 @@ export const useAuth = defineStore("auth", {
         api.handleError(error)
       }
     },
+    async handleRedeemVoucher(vouchers: any) {
+      const api = useApi()
+      try {
+        const { data } = await api.post({
+          url: "/api/v1/voucher-partner/redeem",
+          params: {
+            voucher_partner_templates: vouchers,
+          },
+        })
+
+        return data
+      } catch (error: any) {
+        api.handleError(error)
+      }
+    },
   },
 })

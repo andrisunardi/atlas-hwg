@@ -113,6 +113,8 @@ watch(
 
 onClickOutside(filterRef, () => (filterDropdown.value = false))
 onClickOutside(sortRef, () => (sortDropdown.value = false))
+
+console.log("reservationData", reservationData)
 </script>
 
 <template>
