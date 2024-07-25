@@ -16,7 +16,7 @@ const emit = defineEmits<{
 <template>
   <VueFinalModal
     class="modal-membership-change"
-    content-class="modal"
+    content-class="modal center"
     overlay-transition="vfm-fade"
     content-transition="vfm-fade"
   >

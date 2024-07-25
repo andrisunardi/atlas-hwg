@@ -28,6 +28,8 @@ const { open, close } = useModal({
     }
   }),
 })
+
+console.log("data", data)
 </script>
 
 <template>
@@ -44,7 +46,7 @@ const { open, close } = useModal({
           src="/img/profile/gfx/gfx-active-voucher.png"
           alt="gfx"
         />
-        <div class="icon-wrapper">
+        <div class="icon-wrapper d-none d-md-block">
           <img
             :src="data?.template?.icon_url"
             :width="32"
@@ -53,10 +55,20 @@ const { open, close } = useModal({
           />
         </div>
         <div class="content-wrapper w-100">
-          <div class="d-flex justify-content-between">
-            <h4 class="text-uppercase text-secondary mb-1">
-              {{ data?.template?.name }}
-            </h4>
+          <div class="d-md-flex justify-content-between mb-3">
+            <div class="d-flex align-items-center mb-3 mb-md-1">
+              <div class="icon-wrapper d-md-none">
+                <img
+                  :src="data?.template?.icon_url"
+                  :width="32"
+                  class="aspect-square mr-2"
+                  alt="icon"
+                />
+              </div>
+              <h4 class="text-uppercase text-secondary mb-0">
+                {{ data?.template?.name }}
+              </h4>
+            </div>
             <div class="remaining-voucher">
               <span>Remaining Voucher: 2 Times (dummy)</span>
             </div>
@@ -67,14 +79,17 @@ const { open, close } = useModal({
             Valid until: {{ moment(data?.end_date).format("DD MMM YYYY") }}
           </p>
           <div class="row">
-            <div v-if="data?.template?.description" class="col-5">
+            <div
+              v-if="data?.template?.description"
+              class="col-md-5 mb-3 mb-md-0"
+            >
               <h6 class="text-uppercase text-gray-600">Description</h6>
               <div
                 class="mb-0 text-gray-600 font-size-14px"
                 v-html="data?.template?.description"
               />
             </div>
-            <div v-if="data?.template?.terms_and_conditions" class="col-5">
+            <div v-if="data?.template?.terms_and_conditions" class="col-md-5">
               <h6 class="text-uppercase text-gray-600">Terms & Conditions</h6>
               <div
                 class="mb-0 text-gray-600 font-size-14px"
@@ -87,14 +102,18 @@ const { open, close } = useModal({
       <div class="activate-footer">
         <p>Show the code below to the receptionist</p>
         <div class="voucher-code-wrapper">
-          <div>
+          <div class="mb-2 mb-md-0">
             <p class="font-size-12px text-primary text-uppercase mb-1">
               Voucher Code
             </p>
             <h2 class="mb-0 text-secondary">{{ data?.code }}</h2>
           </div>
           <div>
-            <AntiButton variant="outline-primary" @click="open">
+            <AntiButton
+              variant="outline-primary"
+              className="btn-block"
+              @click="open"
+            >
               Show QR
             </AntiButton>
           </div>

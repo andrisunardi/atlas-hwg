@@ -12,7 +12,7 @@ const accountInfo = computed(() => authApi.accountInfo)
 const MyVoucherList = await authApi.getMyVoucher()
 const MyVoucherPartnerList = await authApi.getMyVoucherPartner()
 
-console.log("accountInfo", accountInfo.value)
+console.log("MyVoucherPartnerList", MyVoucherPartnerList)
 </script>
 
 <template>
@@ -95,7 +95,7 @@ console.log("accountInfo", accountInfo.value)
                   <p
                     class="mb-0 text-gray-600 font-size-14px text-truncate-oneline"
                   >
-                    {{ item?.template?.description }}
+                    {{ item?.template?.short_description }}
                   </p>
                   <p
                     class="mb-0 text-gray-600 font-weight-bold font-size-12px text-uppercase"
@@ -145,7 +145,7 @@ console.log("accountInfo", accountInfo.value)
             <div class="d-flex justify-content-between align-items-center">
               <div>
                 <p class="mb-0 text-gray-600 font-size-14px">
-                  {{ item?.template?.description }}
+                  {{ item?.template?.short_description }}
                 </p>
                 <p
                   class="mb-0 text-gray-600 font-weight-bold font-size-12px text-uppercase"
