@@ -69,9 +69,9 @@ console.log("data", data)
                 {{ data?.template?.name }}
               </h4>
             </div>
-            <div class="remaining-voucher">
+            <!-- <div class="remaining-voucher">
               <span>Remaining Voucher: 2 Times (dummy)</span>
-            </div>
+            </div> -->
           </div>
           <p
             class="mb-2 text-gray-400 font-weight-bold text-uppercase font-size-12px"
