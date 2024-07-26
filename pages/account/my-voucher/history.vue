@@ -12,8 +12,6 @@ const MyVoucherHistoryList = await authApi.getVoucherHistory()
 const MyVoucherPartnerHistoryList = await authApi.getVoucherPartnerHistory()
 
 const listData = [...MyVoucherHistoryList, ...MyVoucherPartnerHistoryList]
-
-console.log("listData", listData)
 </script>
 
 <template>
@@ -58,8 +56,8 @@ console.log("listData", listData)
                 <p
                   class="mb-0 text-gray-600 font-weight-bold font-size-12px text-uppercase"
                 >
-                  Valid until:
-                  {{ moment(item?.end_date).format("DD MMM YYYY") }}
+                  Used at:
+                  {{ moment(item?.used_at).format("DD MMM YYYY") }}
                 </p>
               </div>
             </div>
