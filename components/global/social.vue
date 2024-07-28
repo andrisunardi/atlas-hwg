@@ -11,7 +11,7 @@ function listSocial() {
     return superClubSocial
   } else if (router.currentRoute.value.path.includes("beach-club")) {
     return beachClubSocial
-  }
+  } else return beachClubSocial
 }
 
 const handledDataLayer = (data: any) => {

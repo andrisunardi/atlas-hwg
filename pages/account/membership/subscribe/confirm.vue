@@ -24,7 +24,12 @@ const handleSubmit = async () => {
     tempDuration.value.duration
   )
 
-  if (submitRes) window.location.href = submitRes
+  if (submitRes) {
+    window.open(submitRes.invoice_url, "_blank")
+    router.push(`/account/membership/subscribe/payment/${submitRes.id}`)
+  }
+
+  // if (submitRes) window.location.href = submitRes
 }
 
 // ==================== DEFINE FUNCTION ====================
