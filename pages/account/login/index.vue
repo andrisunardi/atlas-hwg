@@ -47,6 +47,7 @@ const submitForm = async () => {
   const cookieAccountId = useCookie("tempAccountId") // get token from cookies
   cookieAccountId.value = formData.value.accountId
   const res = await authApi.handleOtp(formData.value.accountId)
+
   console.log("res", res)
 
   if (res.status === 200) router.push("/account/login/verification")
@@ -57,8 +58,21 @@ const submitForm = async () => {
 }
 
 // ============ GOOGLE LOGIN =============
-const handleOnSuccess = (response: AuthCodeFlowSuccessResponse) => {
-  console.log("Access Token: ", response.access_token)
+const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
+  const { access_token } = response
+  let user
+  console.log("Access Token: ", access_token)
+
+  if (access_token) {
+    user = await useFetch("/api/google-login", {
+      method: "POST",
+      body: {
+        access_token,
+      },
+    })
+  }
+
+  console.log("user", user?.data)
 }
 
 const handleOnError = (errorResponse: AuthCodeFlowErrorResponse) => {

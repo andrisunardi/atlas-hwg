@@ -23,6 +23,8 @@ const waScroll = ref(false)
 
 const accountInfo = computed(() => authApi.accountInfo)
 
+console.log("accountInfo", accountInfo.value)
+
 const { open: openQr, close: closeQr } = useModal({
   component: ModalProfileQrcode,
   attrs: computed(() => {

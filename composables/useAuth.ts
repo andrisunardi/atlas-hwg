@@ -127,7 +127,11 @@ export const useAuth = defineStore("auth", {
         return data
       } catch (error: any) {
         console.log("error", error)
-        const errorMsg = error.response.data.data.message
+        let errorMsg
+        if (error.response.status === 500)
+          errorMsg = error.response.data.message
+        else errorMsg = error.response.data.data.message
+
         useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
       }
     },

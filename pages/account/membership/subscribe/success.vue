@@ -7,13 +7,14 @@ definePageMeta({
   middleware: "auth-protection",
 })
 
+const route = useRoute()
 const [target, anim] = useScrollAnim()
 
+const authApi = useAuth()
 const _membership = useMembership()
 
-const getPaymentInfo = await _membership.handleSuccessPayment()
-
-console.log("getPaymentInfo", getPaymentInfo)
+const accountInfo = computed(() => authApi.accountInfo)
+const data = await _membership.handleSuccessPayment(String(route.query.id))
 </script>
 
 <template>
@@ -39,9 +40,9 @@ console.log("getPaymentInfo", getPaymentInfo)
             see you!
           </h1>
           <p :class="['text-white', anim(3)]">
-            We’ve sent your booking details to <b>dummy@gmail.com </b>, but you
-            can also see your booking by logging in to your Fly HWG App. See you
-            soon!
+            We’ve sent your booking details to <b>{{ accountInfo.email }} </b>,
+            but you can also see your booking by logging in to your Fly HWG App.
+            See you soon!
           </p>
           <div class="row">
             <div class="col-md-5">
@@ -66,42 +67,14 @@ console.log("getPaymentInfo", getPaymentInfo)
         </div>
         <div class="offset-md-1 col-md-5">
           <div class="booking-info">
-            <h6 class="booking-title mb-0">Your Booking</h6>
+            <h6 class="booking-title mb-3">Your Booking</h6>
             <div class="booking-detail">
-              <div class="booking-place-time py-3">
-                <div class="place-time-item">
-                  <img
-                    :src="`/img/reservation/icon/location.svg`"
-                    alt="location"
-                    class="img-fluid"
-                  />
-                  <p class="mb-0">Category Outlet Name</p>
-                </div>
-                <div class="place-time-item">
-                  <img
-                    :src="`/img/reservation/icon/calendar.svg`"
-                    alt="calendar"
-                    class="img-fluid"
-                  />
-                  <p class="mb-0">
-                    {{ moment().format("ddd, DD MMMM YYYY") }}
-                  </p>
-                </div>
-                <div class="place-time-item">
-                  <img
-                    :src="`/img/reservation/img_reservation-time.svg`"
-                    alt="calendar"
-                    class="img-fluid"
-                  />
-                  <p class="mb-0">1st (10:00 - 12:00)</p>
-                </div>
-              </div>
               <div class="booking-list mb-3">
                 <div class="booking-item">
                   <div class="col-left w-100">
                     <div class="w-100px">
                       <AntiRatioImage
-                        src="https://customer-api-files.s3.ap-southeast-3.amazonaws.com/atlas/user/YRPb9s1J67iLc4ge5oRg4wtIsza00ZzNYWrjW3Dv.webp"
+                        :src="data?.membership?.package?.banner_url"
                         class-name="img-fluid"
                         ratio="r-1-1"
                         alt="image"
@@ -109,28 +82,44 @@ console.log("getPaymentInfo", getPaymentInfo)
                     </div>
                     <div class="body-wrapper w-100">
                       <p class="font-size-14px text-uppercase mb-1">
-                        MID SECTION (FOR 4 PEOPLE)
+                        {{ data?.membership.duration_text }}
                       </p>
-                      <h5 class="mb-1">
-                        TABLE NAME
-                        <span> (Detail Name) </span>
+                      <h5 class="mb-1 text-uppercase">
+                        {{ data?.membership?.package?.name }}
                       </h5>
-                      <h5 class="mb-1">Package Name</h5>
                     </div>
                   </div>
+                </div>
+              </div>
+
+              <div class="booking-place-time">
+                <div class="place-time-item">
+                  <img
+                    :src="`/img/reservation/img_reservation-time.svg`"
+                    alt="calendar"
+                    class="img-fluid"
+                  />
+                  <p class="mb-0 text-uppercase">
+                    Valid Until:
+                    {{ moment(data?.expired_at).format("DD MMMM YYYY") }}
+                  </p>
                 </div>
               </div>
 
               <div>
                 <hr class="my-4" />
                 <div class="booking-total mb-1">
-                  <h5 class="font-weight-normal mb-0">Subtotal</h5>
-                  <h4 class="mb-0">IDR 400.000</h4>
+                  <h5 class="font-weight-normal mb-0">Total</h5>
+                  <h4 class="mb-0">
+                    IDR{{ formatPrice(data?.membership?.price) }}
+                  </h4>
                 </div>
                 <div class="d-flex justify-content-end">
                   <p class="mb-0 font-size-14px text-success">
                     Paid Via
-                    <span class="text-uppercase">Bca</span>
+                    <span class="text-uppercase">{{
+                      data?.payment?.type_text
+                    }}</span>
                   </p>
                 </div>
               </div>
