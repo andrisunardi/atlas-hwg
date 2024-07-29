@@ -10,10 +10,12 @@
 .Pending {
   background: var(--orange);
 }
-.Confirmed {
+.Confirmed,
+.Seated {
   background: var(--success);
 }
-.Cancelled {
+.Cancelled,
+.PaymentExpired {
   background: var(--danger);
 }
 
@@ -314,7 +316,6 @@
       }
       padding: 0px 8px;
       border-radius: 70px;
-      background: var(--orange);
       span {
         color: var(--white);
         font-weight: bold;

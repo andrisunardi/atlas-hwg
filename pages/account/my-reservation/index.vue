@@ -4,6 +4,8 @@ import { onClickOutside } from "@vueuse/core"
 
 import { RESERVATION_STATUS } from "@/utils/types/Reservation"
 
+import GlobalCountdown from "@/components/global/countdown.vue"
+
 definePageMeta({
   layout: "account",
   middleware: "auth-protection",
@@ -185,9 +187,7 @@ console.log("reservationData", reservationData)
         <li v-for="(item, i) in reservationData" :key="item.id">
           <div
             class="reservation-status"
-            v-if="
-              item?.payments[0].status === RESERVATION_STATUS.WaitingForPayment
-            "
+            v-if="item?.status === RESERVATION_STATUS.WaitingForPayment"
           >
             <div class="mr-3">
               <div class="d-flex">
@@ -195,18 +195,20 @@ console.log("reservationData", reservationData)
                 <div>
                   <p class="mb-0">Proceed to payment to safe your spot</p>
                   <span class="text-danger d-md-none font-weight-bold">
-                    05:00
+                    <GlobalCountdown
+                      :expired-date="item?.payment?.expired_at"
+                    />
                   </span>
                 </div>
               </div>
             </div>
             <div class="status-pay">
               <span class="text-danger d-md-block d-none font-weight-bold">
-                05:00
+                <GlobalCountdown :expired-date="item?.payment?.expired_at" />
               </span>
               <span class="text-gray-200">|</span>
               <nuxt-link
-                href="/account/my-reservation/test"
+                :href="item?.payment?.invoice_url"
                 class="btn p-0 text-secondary whitespace-nowrap"
               >
                 PAY NOW <i class="air ai-angle-right pl-2" />
@@ -241,12 +243,12 @@ console.log("reservationData", reservationData)
                     </h5>
                   </div>
                 </div>
-                <div v-if="item?.payments[0].status_text">
+                <div v-if="item?.status_text">
                   <div
                     class="item-status"
-                    :class="RESERVATION_STATUS[item?.payments[0].status]"
+                    :class="RESERVATION_STATUS[item?.status]"
                   >
-                    <span>{{ item?.payments[0].status_text }}</span>
+                    <span>{{ item?.status_text }}</span>
                   </div>
                 </div>
               </div>
