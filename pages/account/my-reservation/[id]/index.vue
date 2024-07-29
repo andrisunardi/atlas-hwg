@@ -1,6 +1,8 @@
 <script setup>
 import moment from "moment-timezone"
 import { RESERVATION_STATUS } from "@/utils/types/Reservation"
+import GlobalCountdown from "@/components/global/countdown.vue"
+import { MY_RESERVATION_PAYMENT_LABEL } from "@/utils/Constants"
 
 definePageMeta({
   layout: "account",
@@ -32,15 +34,29 @@ console.log("data", data)
           <span class="pr-1"><i class="ail ai-info-circle" /></span>
           <div>
             <p class="mb-0">Proceed to payment to safe your spot</p>
-            <span class="text-danger d-md-none font-weight-bold">05:00</span>
+            <span class="text-danger d-md-none font-weight-bold">
+              <GlobalCountdown
+                v-if="data?.payment?.expired_at"
+                :expired-date="data?.payment?.expired_at"
+              />
+            </span>
           </div>
         </div>
       </div>
       <div class="status-pay">
-        <span class="text-danger d-md-block d-none font-weight-bold"
-          >05:00</span
+        <span class="text-danger d-md-block d-none font-weight-bold">
+          <GlobalCountdown
+            v-if="data?.payment?.expired_at"
+            :expired-date="data?.payment?.expired_at"
+          />
+        </span>
+        <AntiButton
+          variant="primary"
+          class=""
+          :link="data?.payment?.invoice_url"
         >
-        <AntiButton variant="primary" class=""> PAY NOW </AntiButton>
+          PAY NOW
+        </AntiButton>
       </div>
     </div>
     <div class="detail-wrapper">
@@ -76,7 +92,7 @@ console.log("data", data)
           </p>
         </div>
       </div>
-      <div class="detail-item">
+      <div class="detail-item" v-if="data?.table_price_group?.name">
         <div class="detail-icon">
           <img
             :src="`/img/reservation/img_reservation-time.svg`"
@@ -85,7 +101,12 @@ console.log("data", data)
           />
         </div>
         <div>
-          <p class="mb-0">1st Half (10am - 4pm) (dummy)</p>
+          <p class="mb-0">
+            {{ data?.table_price_group?.name }} ({{
+              convertTo12HourFormat(data?.table_price_group?.start_time)
+            }}
+            - {{ convertTo12HourFormat(data?.table_price_group?.end_time) }})
+          </p>
         </div>
       </div>
       <div class="detail-section my-4">
@@ -95,7 +116,9 @@ console.log("data", data)
           alt="thumbnail"
         />
         <div>
-          <p class="mb-0 text-uppercase text-gray-500">Mid Section (dummy)</p>
+          <p class="mb-0 text-uppercase text-gray-500">
+            {{ data?.details[0]?.table?.category?.table_section?.name }}
+          </p>
           <h5>
             {{ data?.details[0]?.table?.category?.name }} ({{
               data?.details[0]?.table?.name
@@ -110,9 +133,22 @@ console.log("data", data)
         </h3>
       </div>
       <hr />
-      <div class="mb-4 d-flex justify-content-between align-items-center">
-        <h5 class="mb-0 font-weight-normal">Need to be paid</h5>
-        <h5 class="mb-0">IDR{{ formatPrice(data?.details[0]?.price) }}</h5>
+      <div
+        v-if="data?.status !== RESERVATION_STATUS.PaymentExpired"
+        class="mb-4 d-flex justify-content-between"
+      >
+        <h5 class="mb-0 font-weight-normal">
+          {{ MY_RESERVATION_PAYMENT_LABEL[RESERVATION_STATUS[data?.status]] }}
+        </h5>
+        <div class="float-right">
+          <h5 class="mb-0">IDR{{ formatPrice(data?.details[0]?.price) }}</h5>
+          <p
+            v-if="data?.payment?.type_text"
+            class="mb-0 text-secondary text-uppercase font-size-12px"
+          >
+            Paid with {{ data?.payment?.type_text }}
+          </p>
+        </div>
       </div>
     </div>
   </div>

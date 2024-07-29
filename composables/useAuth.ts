@@ -39,7 +39,6 @@ export const useAuth = defineStore("auth", {
     ) {
       const api = useApi()
 
-      console.log("status", status)
       try {
         const res = await api.get({
           url: "/api/v1/reservation",

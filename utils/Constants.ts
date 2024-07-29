@@ -25,3 +25,10 @@ export const CURRENCY_LIST = [
   { currency: "USD", rate: 0.000064, flag: "/img/reservation/flags/us.svg" },
   { currency: "EUR", rate: 0.000059, flag: "/img/reservation/flags/eu.svg" },
 ]
+
+export const MY_RESERVATION_PAYMENT_LABEL = {
+  WaitingForPayment: "Needs to be paid",
+  Pending: "Down Payment",
+  Confirmed: "Down Payment",
+  Seated: "Down Payment",
+}
