@@ -65,5 +65,25 @@ const listData = [...MyVoucherHistoryList, ...MyVoucherPartnerHistoryList]
         </div>
       </div>
     </div>
+    <div
+      v-if="listData.length <= 0"
+      class="d-flex justify-content-center align-items-center flex-column py-main"
+    >
+      <h6 class="text-gray-200 text-uppercase text-center">
+        YOU HAVEN’t USE ANY VOUCHER YET
+      </h6>
+      <h2 class="h1 text-gray-400 text-uppercase text-center">
+        USE YOUR VOUCHER AND <br />
+        ENJOY A Good Time at <br />
+        ATLAS BEACH CLUB
+      </h2>
+      <AntiButton
+        variant="outline-primary"
+        class-name="px-5"
+        link="/account/my-voucher"
+      >
+        My Voucher
+      </AntiButton>
+    </div>
   </div>
 </template>
