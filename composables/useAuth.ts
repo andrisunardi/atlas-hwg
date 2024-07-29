@@ -135,6 +135,33 @@ export const useAuth = defineStore("auth", {
         useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
       }
     },
+    async handleGoogleLogin(params: any) {
+      const api = useApi()
+      try {
+        const { data } = await api.post({
+          url: "/api/v1/auth/login-google",
+          params,
+        })
+
+        if (data.status === 200) {
+          const token = useCookie<string | null>("authToken")
+          token.value = data.token
+          this.authenticated = true
+        }
+
+        return data
+      } catch (error: any) {
+        console.log("error", error)
+        let errorMsg
+        if (error.response.status === 500)
+          errorMsg = error.response.data.message
+        else errorMsg = error.response.data.data.message
+
+        useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
+
+        return error.response
+      }
+    },
     async handleLogout() {
       const api = useApi()
       const token = useCookie<string | null>("authToken")

@@ -60,19 +60,31 @@ const submitForm = async () => {
 // ============ GOOGLE LOGIN =============
 const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
   const { access_token } = response
-  let user
-  console.log("Access Token: ", access_token)
 
   if (access_token) {
-    user = await useFetch("/api/google-login", {
+    const data: any = await useFetch("/api/google-login", {
       method: "POST",
       body: {
         access_token,
       },
     })
-  }
 
-  console.log("user", user?.data)
+    const sendData = {
+      name: data?.data?.value?.name,
+      gender: 1, // dummy data
+      email: data?.data?.value?.email,
+      phone: `081367674${Math.floor(Math.random() * 900) + 100}`, // dummy data
+      date_of_birth: "1998-08-01", // dummy data
+      nationality_id: 260, // dummy data
+      uuid: data?.data?.value?.sub,
+    }
+
+    const res = await authApi.handleGoogleLogin(sendData)
+
+    if (res?.status === 200) {
+      router.push("/beach-club?loggedIn=1")
+    }
+  }
 }
 
 const handleOnError = (errorResponse: AuthCodeFlowErrorResponse) => {
