@@ -15,6 +15,8 @@ const _membership = useMembership()
 
 const accountInfo = computed(() => authApi.accountInfo)
 const data = await _membership.handleSuccessPayment(String(route.query.id))
+
+console.log("data", data)
 </script>
 
 <template>

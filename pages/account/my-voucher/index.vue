@@ -37,39 +37,92 @@ console.log("accountInfo", accountInfo)
         </button>
       </nuxt-link>
     </div>
-    <div>
-      <div
-        v-if="
-          accountInfo?.current_membership?.membership
-            ?.total_redeem_voucher_partner > 0
-        "
-        class="voucher-redeem mb-3"
-      >
-        <h3 class="mb-md-0">
-          YOU HAVE VOUCHERS <br />
-          WAITING TO BE REDEEMED
-        </h3>
-        <div>
-          <AntiButton
-            link="/account/my-voucher/redeem-voucher"
-            variant="primary"
-            class="px-5"
+    <div
+      v-if="
+        accountInfo?.current_membership?.membership
+          ?.total_redeem_voucher_partner > 0
+      "
+      class="voucher-redeem mb-3"
+    >
+      <h3 class="mb-md-0">
+        YOU HAVE VOUCHERS <br />
+        WAITING TO BE REDEEMED
+      </h3>
+      <div>
+        <AntiButton
+          link="/account/my-voucher/redeem-voucher"
+          variant="primary"
+          class="px-5"
+        >
+          <img
+            src="/img/profile/btn-voucher.svg"
+            class="img-fluid mr-2"
+            alt="voucher"
+          />
+          <span>Redeem</span>
+        </AntiButton>
+      </div>
+    </div>
+    <div v-if="MyVoucherList.length > 0 && MyVoucherPartnerList.length > 0">
+      <div>
+        <div class="row voucher-list">
+          <div
+            v-for="(item, i) in MyVoucherPartnerList"
+            class="col-md-6"
+            :key="i"
           >
-            <img
-              src="/img/profile/btn-voucher.svg"
-              class="img-fluid mr-2"
-              alt="voucher"
-            />
-            <span>Redeem</span>
-          </AntiButton>
+            <div class="voucher-item mb-3">
+              <div class="item-wrapper">
+                <h5 class="text-uppercase mb-0">
+                  <span class="mr-2">
+                    <img
+                      :src="item?.template?.icon_url"
+                      :width="32"
+                      class="img-fluid aspect-square"
+                      alt="icon"
+                    />
+                  </span>
+                  {{ item?.template?.name }}
+                </h5>
+              </div>
+              <img
+                src="/img/profile/voucher-dashed.jpg"
+                class="img-fluid img-dashed"
+                alt="dashed"
+              />
+              <div class="item-wrapper">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <p
+                      class="mb-0 text-gray-600 font-size-14px text-truncate-oneline"
+                    >
+                      {{ item?.template?.short_description }}
+                    </p>
+                    <p
+                      class="mb-0 text-gray-600 font-weight-bold font-size-12px text-uppercase"
+                    >
+                      Valid until:
+                      {{ moment(item?.end_date).format("DD MMM YYYY") }}
+                    </p>
+                  </div>
+                  <div class="ml-1">
+                    <AntiButton
+                      variant="outline-primary"
+                      className="text-nowrap"
+                      :link="`/account/my-voucher/activate-voucher/partner/${item.id}`"
+                    >
+                      Use Now
+                    </AntiButton>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="row voucher-list">
-        <div
-          v-for="(item, i) in MyVoucherPartnerList"
-          class="col-md-6"
-          :key="i"
-        >
+      <div v-if="MyVoucherList.length > 0" class="dotted-line" />
+      <div class="row voucher-list pt-3">
+        <div v-for="(item, i) in MyVoucherList" class="col-md-6" :key="i">
           <div class="voucher-item mb-3">
             <div class="item-wrapper">
               <h5 class="text-uppercase mb-0">
@@ -81,7 +134,7 @@ console.log("accountInfo", accountInfo)
                     alt="icon"
                   />
                 </span>
-                {{ item?.template?.name }}
+                {{ item.template?.name }}
               </h5>
             </div>
             <img
@@ -92,9 +145,7 @@ console.log("accountInfo", accountInfo)
             <div class="item-wrapper">
               <div class="d-flex justify-content-between align-items-center">
                 <div>
-                  <p
-                    class="mb-0 text-gray-600 font-size-14px text-truncate-oneline"
-                  >
+                  <p class="mb-0 text-gray-600 font-size-14px">
                     {{ item?.template?.short_description }}
                   </p>
                   <p
@@ -104,11 +155,10 @@ console.log("accountInfo", accountInfo)
                     {{ moment(item?.end_date).format("DD MMM YYYY") }}
                   </p>
                 </div>
-                <div class="ml-1">
+                <div>
                   <AntiButton
                     variant="outline-primary"
-                    className="text-nowrap"
-                    :link="`/account/my-voucher/activate-voucher/partner/${item.id}`"
+                    :link="`/account/my-voucher/activate-voucher/general/${item.id}`"
                   >
                     Use Now
                   </AntiButton>
@@ -119,53 +169,48 @@ console.log("accountInfo", accountInfo)
         </div>
       </div>
     </div>
-    <div class="dotted-line" />
-    <div class="row voucher-list pt-3">
-      <div v-for="(item, i) in MyVoucherList" class="col-md-6" :key="i">
-        <div class="voucher-item mb-3">
-          <div class="item-wrapper">
-            <h5 class="text-uppercase mb-0">
-              <span class="mr-2">
-                <img
-                  :src="item?.template?.icon_url"
-                  :width="32"
-                  class="img-fluid aspect-square"
-                  alt="icon"
-                />
-              </span>
-              {{ item.template?.name }}
-            </h5>
-          </div>
-          <img
-            src="/img/profile/voucher-dashed.jpg"
-            class="img-fluid img-dashed"
-            alt="dashed"
-          />
-          <div class="item-wrapper">
-            <div class="d-flex justify-content-between align-items-center">
-              <div>
-                <p class="mb-0 text-gray-600 font-size-14px">
-                  {{ item?.template?.short_description }}
-                </p>
-                <p
-                  class="mb-0 text-gray-600 font-weight-bold font-size-12px text-uppercase"
-                >
-                  Valid until:
-                  {{ moment(item?.end_date).format("DD MMM YYYY") }}
-                </p>
-              </div>
-              <div>
-                <AntiButton
-                  variant="outline-primary"
-                  :link="`/account/my-voucher/activate-voucher/general/${item.id}`"
-                >
-                  Use Now
-                </AntiButton>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div
+      v-if="!accountInfo.current_membership"
+      class="d-flex justify-content-center align-items-center flex-column py-main"
+    >
+      <h6 class="text-gray-200 text-uppercase text-center">
+        YOU HAVE NO VOUCHER YET
+      </h6>
+      <h2 class="h1 text-gray-400 text-uppercase text-center">
+        WAIT NO MORE, <br />
+        SUBSCRIBE TO GET YOUR <br />
+        VOUCHERS
+      </h2>
+      <AntiButton
+        variant="outline-primary"
+        class-name="px-5"
+        link="/account/membership"
+      >
+        Subscribe
+      </AntiButton>
+    </div>
+    <div
+      v-if="
+        accountInfo.current_membership &&
+        MyVoucherPartnerList.length <= 0 &&
+        MyVoucherList.length <= 0
+      "
+      class="d-flex justify-content-center align-items-center flex-column py-main"
+    >
+      <h6 class="text-gray-200 text-uppercase text-center">
+        OH NO, YOU’VE USED ALL OF YOUR VOUCHERS
+      </h6>
+      <h2 class="h1 text-gray-400 text-uppercase text-center">
+        BUT, DONT’ WORRY YOU <br />
+        CAN PURCHASE MORE
+      </h2>
+      <AntiButton
+        variant="outline-primary"
+        class-name="px-5"
+        link="/account/membership"
+      >
+        Subscribe
+      </AntiButton>
     </div>
   </div>
 </template>

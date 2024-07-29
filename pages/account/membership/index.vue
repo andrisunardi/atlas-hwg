@@ -45,6 +45,8 @@ const { open, close } = useModal({
   }),
 })
 
+console.log("subscribedMembershipList", subscribedMembershipList)
+
 const selectMembership = async (val) => {
   await _membership.handleSelectMembership(val)
   await _membership.handleSelectDuration({})
