@@ -220,7 +220,7 @@ console.log("accountInfo", accountInfo)
                 placeholder: 'Mobile Number',
                 showDialCode: true,
               }"
-              disabled
+              :disabled="accountInfo?.phone"
               mode="international"
             />
             <!-- :disabled="accountInfo.phone_verified_at" -->
