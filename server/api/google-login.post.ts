@@ -6,16 +6,6 @@ const config = useRuntimeConfig()
 export default defineEventHandler(async (event) => {
   const { access_token } = await readBody(event)
 
-  // const client = new OAuth2Client(config.googleClientId)
-  // const ticket = await client.verifyIdToken({
-  //   idToken: access_token,
-  //   audience: config.googleClientId, // Specify the CLIENT_ID of the app that accesses the backend
-  //   // Or, if multiple clients access the backend:
-  //   //[CLIENT_ID_1, CLIENT_ID_2, CLIENT_ID_3]
-  // })
-
-  // const payload = ticket.getPayload()
-
   const userResponse = await axios.get(
     "https://www.googleapis.com/oauth2/v3/userinfo",
     {

@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { useVuelidate } from "@vuelidate/core"
 import { required, email } from "@vuelidate/validators"
+import { formatGoogleDate } from "@/utils/Utils"
 import {
   useTokenClient,
   type AuthCodeFlowSuccessResponse,
   type AuthCodeFlowErrorResponse,
 } from "vue3-google-signin"
+import axios from "axios"
 
 definePageMeta({
   layout: "login",
@@ -58,28 +60,56 @@ const submitForm = async () => {
 }
 
 // ============ GOOGLE LOGIN =============
+const fetchUserInfo = async (accessToken: any) => {
+  try {
+    const response = await fetch(
+      "https://people.googleapis.com/v1/people/me?personFields=emailAddresses,names,phoneNumbers,genders,birthdays",
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      }
+    )
+    const data = await response.json()
+    return data
+  } catch (error) {
+    console.error("Error fetching phone number:", error)
+  }
+}
+
 const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
   const { access_token } = response
 
   if (access_token) {
-    const data: any = await useFetch("/api/google-login", {
-      method: "POST",
-      body: {
-        access_token,
-      },
-    })
+    const data = await fetchUserInfo(access_token)
+
+    const { data: uuid } = await axios.get(
+      "https://www.googleapis.com/oauth2/v3/userinfo",
+      {
+        headers: {
+          Authorization: `Bearer ${access_token}`,
+        },
+      }
+    )
+
+    console.log("data", data)
+    console.log("uuid", uuid)
 
     const sendData = {
-      name: data?.data?.value?.name,
-      gender: 1, // dummy data
-      email: data?.data?.value?.email,
-      phone: `081367674${Math.floor(Math.random() * 900) + 100}`, // dummy data
-      date_of_birth: "1998-08-01", // dummy data
+      name: data?.names[0]?.displayName,
+      gender: data?.genders[0]?.value === "male" ? 1 : 2,
+      email: data?.emailAddresses[0]?.value,
+      phone: data?.phoneNumbers[0]?.value,
+      date_of_birth: formatGoogleDate(data?.birthdays[0]?.date),
       nationality_id: 260, // dummy data
-      uuid: data?.data?.value?.sub,
+      uuid: uuid?.sub,
     }
 
+    console.log("sendData", sendData)
+
     const res = await authApi.handleGoogleLogin(sendData)
+
+    console.log("res", res)
 
     if (res?.status === 200) {
       router.push("/beach-club?loggedIn=1")
@@ -94,6 +124,8 @@ const handleOnError = (errorResponse: AuthCodeFlowErrorResponse) => {
 const { isReady, login } = useTokenClient({
   onSuccess: handleOnSuccess,
   onError: handleOnError,
+  scope:
+    "https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/user.phonenumbers.read https://www.googleapis.com/auth/user.gender.read https://www.googleapis.com/auth/user.birthday.read",
   // other options
 })
 // ============ GOOGLE LOGIN =============
