@@ -60,30 +60,30 @@ const submitForm = async () => {
 }
 
 // ============ GOOGLE LOGIN =============
-const fetchUserInfo = async (accessToken: any) => {
-  try {
-    const response = await fetch(
-      "https://people.googleapis.com/v1/people/me?personFields=emailAddresses,names,phoneNumbers,genders,birthdays",
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      }
-    )
-    const data = await response.json()
-    return data
-  } catch (error) {
-    console.error("Error fetching phone number:", error)
-  }
-}
+// const fetchUserInfo = async (accessToken: any) => {
+//   try {
+//     const response = await fetch(
+//       "https://people.googleapis.com/v1/people/me?personFields=emailAddresses,names,phoneNumbers,genders,birthdays",
+//       {
+//         headers: {
+//           Authorization: `Bearer ${accessToken}`,
+//         },
+//       }
+//     )
+//     const data = await response.json()
+//     return data
+//   } catch (error) {
+//     console.error("Error fetching phone number:", error)
+//   }
+// }
 
 const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
   const { access_token } = response
 
   if (access_token) {
-    const data = await fetchUserInfo(access_token)
+    // const data = await fetchUserInfo(access_token)
 
-    const { data: uuid } = await axios.get(
+    const { data } = await axios.get(
       "https://www.googleapis.com/oauth2/v3/userinfo",
       {
         headers: {
@@ -93,19 +93,24 @@ const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
     )
 
     console.log("data", data)
-    console.log("uuid", uuid)
 
     const sendData = {
-      name: data?.names[0]?.displayName,
-      gender: data?.genders[0]?.value === "male" ? 1 : 2,
-      email: data?.emailAddresses[0]?.value,
-      phone: data?.phoneNumbers[0]?.value,
-      date_of_birth: formatGoogleDate(data?.birthdays[0]?.date),
-      nationality_id: 260, // dummy data
-      uuid: uuid?.sub,
+      name: data?.name,
+      email: data?.email,
+      google_uuid: data?.sub,
     }
 
-    console.log("sendData", sendData)
+    // const sendData = {
+    //   name: data?.names[0]?.displayName,
+    //   gender: data?.genders[0]?.value === "male" ? 1 : 2,
+    //   email: data?.emailAddresses[0]?.value,
+    //   phone: data?.phoneNumbers[0]?.value,
+    //   date_of_birth: formatGoogleDate(data?.birthdays[0]?.date),
+    //   nationality_id: 260, // dummy data
+    //   uuid: uuid?.sub,
+    // }
+
+    // console.log("sendData", sendData)
 
     const res = await authApi.handleGoogleLogin(sendData)
 
