@@ -191,3 +191,13 @@ export const handleValueColor = (val: string) => {
   else if (val === "✕") return "text-danger"
   else return ""
 }
+
+export function formatGoogleDate(dateObject: any) {
+  const { year, month, day } = dateObject
+
+  // Pad month and day with leading zeros if necessary
+  const formattedMonth = month.toString().padStart(2, "0")
+  const formattedDay = day.toString().padStart(2, "0")
+
+  return `${year}-${formattedMonth}-${formattedDay}`
+}
