@@ -6,13 +6,19 @@ definePageMeta({
   middleware: "auth-protection",
 })
 
+const route = useRoute()
 const authApi = useAuth()
 const accountInfo = computed(() => authApi.accountInfo)
 
 const MyVoucherList = await authApi.getMyVoucher()
 const MyVoucherPartnerList = await authApi.getMyVoucherPartner()
 
-console.log("accountInfo", accountInfo)
+onMounted(() => {
+  if (route?.query?.redeem === "success")
+    useNuxtApp().$toast["success"](
+      `<b>REDEEM VOUCHER SUCCESS</b>\nPLEASE ENJOY THE UNFORGETTABLE EXPERIENCE `
+    )
+})
 </script>
 
 <template>
@@ -38,10 +44,7 @@ console.log("accountInfo", accountInfo)
       </nuxt-link>
     </div>
     <div
-      v-if="
-        accountInfo?.current_membership?.membership
-          ?.total_redeem_voucher_partner > 0
-      "
+      v-if="!accountInfo?.current_membership?.is_voucher_partner_redeemed"
       class="voucher-redeem mb-3"
     >
       <h3 class="mb-md-0">
@@ -63,7 +66,7 @@ console.log("accountInfo", accountInfo)
         </AntiButton>
       </div>
     </div>
-    <div v-if="MyVoucherList.length > 0 && MyVoucherPartnerList.length > 0">
+    <div v-if="MyVoucherPartnerList.length > 0">
       <div>
         <div class="row voucher-list">
           <div
