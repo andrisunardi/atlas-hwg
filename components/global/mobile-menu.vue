@@ -5,6 +5,8 @@ import { LottieAnimation } from "lottie-web-vue"
 import { superClubMenu, beachClubMenu, defaultMenu } from "@/data/navbar-list"
 import vector from "@/assets/lottie/vector-menu.json"
 
+import { dataLayer } from "@/utils/Utils"
+
 const authApi = useAuth()
 
 const router = useRouter()
@@ -196,7 +198,16 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
             props.open ? `fadeInUp d${10}` : `fadeOutUp d${10}`,
           ]"
         >
-          <nuxt-link to="/account/login">Login</nuxt-link>
+          <nuxt-link
+            to="/account/login"
+            @click="
+              () =>
+                dataLayer({
+                  event: 'click_login_header',
+                })
+            "
+            >Login</nuxt-link
+          >
         </li>
         <li
           :class="[

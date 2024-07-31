@@ -9,6 +9,8 @@ import {
 } from "vue3-google-signin"
 import axios from "axios"
 
+import { dataLayer } from "@/utils/Utils"
+
 definePageMeta({
   layout: "login",
   middleware: "auth-protection",
@@ -45,6 +47,11 @@ const submitForm = async () => {
   if (v$.value.$pending || v$.value.$error) return
 
   // await authApi.handleOtp(formData.value.accountId)
+
+  dataLayer({
+    event: "click_submit_login",
+  })
+
   isLoading.value = true
   const cookieAccountId = useCookie("tempAccountId") // get token from cookies
   cookieAccountId.value = formData.value.accountId
@@ -53,36 +60,25 @@ const submitForm = async () => {
   console.log("res", res)
 
   if (res.status === 200) router.push("/account/login/verification")
-  else if (res.status === 400) router.push("/account/register?status=not-found")
-  else useNuxtApp().$toast["error"](`<b>${res.message}</b>`)
+  else if (res.status === 422 || res.status === 400) {
+    const cookieRegisterForm = useCookie("tempRegisterForm")
+    cookieRegisterForm.value = null
+    router.push(`/account/register?accountId=${formData.value.accountId}`)
+  } else useNuxtApp().$toast["error"](`<b>${res.message}</b>`)
 
   isLoading.value = false
 }
 
 // ============ GOOGLE LOGIN =============
-// const fetchUserInfo = async (accessToken: any) => {
-//   try {
-//     const response = await fetch(
-//       "https://people.googleapis.com/v1/people/me?personFields=emailAddresses,names,phoneNumbers,genders,birthdays",
-//       {
-//         headers: {
-//           Authorization: `Bearer ${accessToken}`,
-//         },
-//       }
-//     )
-//     const data = await response.json()
-//     return data
-//   } catch (error) {
-//     console.error("Error fetching phone number:", error)
-//   }
-// }
-
 const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
   const { access_token } = response
 
-  if (access_token) {
-    // const data = await fetchUserInfo(access_token)
+  dataLayer({
+    event: "choose_login_method",
+    button_click: "Connect With Google",
+  })
 
+  if (access_token) {
     const { data } = await axios.get(
       "https://www.googleapis.com/oauth2/v3/userinfo",
       {
@@ -91,7 +87,6 @@ const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
         },
       }
     )
-
     console.log("data", data)
 
     const sendData = {
@@ -99,18 +94,6 @@ const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
       email: data?.email,
       google_uuid: data?.sub,
     }
-
-    // const sendData = {
-    //   name: data?.names[0]?.displayName,
-    //   gender: data?.genders[0]?.value === "male" ? 1 : 2,
-    //   email: data?.emailAddresses[0]?.value,
-    //   phone: data?.phoneNumbers[0]?.value,
-    //   date_of_birth: formatGoogleDate(data?.birthdays[0]?.date),
-    //   nationality_id: 260, // dummy data
-    //   uuid: uuid?.sub,
-    // }
-
-    // console.log("sendData", sendData)
 
     const res = await authApi.handleGoogleLogin(sendData)
 
@@ -153,11 +136,6 @@ const { isReady, login } = useTokenClient({
             <img src="/img/common/img_icon-google.png" alt="google" />
             <span> Connect with Google </span>
           </button>
-          <!-- <GoogleSignInButton
-            class="login-google"
-            @success="handleLoginSuccess"
-            @error="handleLoginError"
-          ></GoogleSignInButton> -->
           <p
             class="text-gray-500 text-uppercase text-center font-size-12px font-weight-bold mb-0"
           >
@@ -177,6 +155,17 @@ const { isReady, login } = useTokenClient({
                     id="accountId"
                     name="accountId"
                     placeholder="Email / Mobile Number"
+                    @click="
+                      () => {
+                        dataLayer({
+                          event: 'field_personal_data_click',
+                          field_location: 'Login',
+                          field_name: 'Email or Phone Number',
+                          field_type: 'Text Box',
+                          field_section: 'Login',
+                        })
+                      }
+                    "
                   />
                   <div
                     class="input-errors"
@@ -204,6 +193,13 @@ const { isReady, login } = useTokenClient({
                     <nuxt-link
                       to="/account/register"
                       class="text-secondary font-weight-bold"
+                      @click="
+                        () => {
+                          dataLayer({
+                            event: 'click_register_now',
+                          })
+                        }
+                      "
                     >
                       Register Now
                     </nuxt-link>

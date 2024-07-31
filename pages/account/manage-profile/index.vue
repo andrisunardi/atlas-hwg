@@ -218,10 +218,10 @@ console.log("accountInfo", accountInfo)
               v-model="formData.mobileNumber"
               :inputOptions="{
                 placeholder: 'Mobile Number',
-                showDialCode: true,
+                showDialCode: false,
               }"
               :disabled="accountInfo?.phone"
-              mode="international"
+              mode="auto"
             />
             <!-- :disabled="accountInfo.phone_verified_at" -->
             <!-- <div v-if="accountInfo.phone_verified_at" class="input-verified">

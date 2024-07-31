@@ -181,10 +181,10 @@ onMounted(async () => {
                     v-model="formData.mobileNumber"
                     :inputOptions="{
                       placeholder: 'Mobile Number',
-                      showDialCode: true,
+                      showDialCode: false,
                     }"
                     :class="{ error: v$.mobileNumber.$errors.length }"
-                    mode="international"
+                    mode="auto"
                     @click="() => fieldDataLayer('mobileNumber')"
                   />
                   <div

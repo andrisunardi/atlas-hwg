@@ -165,10 +165,10 @@ watch(
                     v-model="formData.mobileNumber"
                     :inputOptions="{
                       placeholder: 'Mobile Number',
-                      showDialCode: true,
+                      showDialCode: false,
                     }"
                     :class="{ error: v$.mobileNumber.$errors.length }"
-                    mode="international"
+                    mode="auto"
                   />
                   <div
                     class="input-errors"

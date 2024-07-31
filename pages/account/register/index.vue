@@ -22,20 +22,33 @@ useSeoMeta({
 })
 // ======================== SEO ===========================
 
-const authApi = useAuth()
-
-const cookieRegisterForm = useCookie("tempRegisterForm")
+const cookieRegisterForm = useCookie("tempRegisterForm", {
+  maxAge: 3600,
+})
 const isRegisterForm = cookieRegisterForm.value
 
 const router = useRouter()
 const route = useRoute()
 const store = useReservation()
 
+const fromLoginAccountId = route?.query?.accountId
+const accountType = fromLoginAccountId
+  ? validateAccountId(fromLoginAccountId)
+  : null
+
+console.log("fromLoginAccountId", fromLoginAccountId)
+
 const formData = ref({
   fullname: isRegisterForm?.fullname || "",
-  email: isRegisterForm?.email || "",
+  email:
+    isRegisterForm?.email ||
+    (accountType === "email" && fromLoginAccountId) ||
+    "",
   nationality: isRegisterForm?.nationality || "",
-  mobileNumber: isRegisterForm?.mobileNumber || "",
+  mobileNumber:
+    isRegisterForm?.mobileNumber ||
+    (accountType === "WhatsApp" && fromLoginAccountId) ||
+    "",
   date: isRegisterForm?.date || "",
   gender: isRegisterForm?.gender || "",
 })
@@ -161,10 +174,10 @@ onMounted(() => {
                     v-model="formData.mobileNumber"
                     :inputOptions="{
                       placeholder: 'Mobile Number',
-                      showDialCode: true,
+                      showDialCode: false,
                     }"
                     :class="handleError(v$.mobileNumber.$errors)"
-                    mode="international"
+                    mode="auto"
                   />
                   <div
                     class="input-errors"

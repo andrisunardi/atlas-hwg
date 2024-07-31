@@ -32,6 +32,12 @@ const membershipPrice =
 const subscribedMembershipList =
   hasMembership && (await _membership.getSubscribedMembership())
 
+const selectMembership = async (val) => {
+  await _membership.handleSelectMembership(val)
+  await _membership.handleSelectDuration({})
+  router.push("/account/membership/subscribe")
+}
+
 const { open, close } = useModal({
   component: ModalMembership,
   attrs: computed(() => {
@@ -41,17 +47,12 @@ const { open, close } = useModal({
       onClose() {
         close()
       },
+      onSubscribe(e) {
+        selectMembership(membershipData[e])
+      },
     }
   }),
 })
-
-console.log("subscribedMembershipList", subscribedMembershipList)
-
-const selectMembership = async (val) => {
-  await _membership.handleSelectMembership(val)
-  await _membership.handleSelectDuration({})
-  router.push("/account/membership/subscribe")
-}
 </script>
 
 <template>

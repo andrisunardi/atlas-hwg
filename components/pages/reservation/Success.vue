@@ -11,6 +11,7 @@ const orderData: any = ref(null)
 
 const page = usePage()
 const outlet_id = page.getOutletId
+const isBeachClub = computed(() => page.isBeachClub)
 
 onMounted(async () => {
   const api = useApi()
@@ -125,7 +126,7 @@ onMounted(async () => {
           <AntiButton
             variant="primary"
             :class-name="['px-5', anim(4)]"
-            link="/"
+            :link="isBeachClub ? '/beach-club' : '/super-club'"
           >
             Back to Home
           </AntiButton>

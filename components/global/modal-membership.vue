@@ -12,6 +12,7 @@ const { benefits, prices } = defineProps(["benefits", "prices"])
 
 const emit = defineEmits<{
   (e: "close"): void
+  (e: "subscribe"): void
 }>()
 
 const transformedPrice = prices.map((pkg: any) => {
@@ -153,7 +154,7 @@ const activeTab = ref("benefits")
                   <AntiButton
                     variant="outline-primary"
                     class="btn-block px-0"
-                    link="/account/membership?code=AP"
+                    @click="emit('subscribe', 0)"
                   >
                     Subscribe
                   </AntiButton>
@@ -162,7 +163,7 @@ const activeTab = ref("benefits")
                   <AntiButton
                     variant="outline-primary"
                     class="btn-block px-0"
-                    link="/account/membership?code=PP"
+                    @click="emit('subscribe', 1)"
                   >
                     Subscribe
                   </AntiButton>

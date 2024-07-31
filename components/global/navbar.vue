@@ -243,6 +243,12 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
                 variant="link"
                 :class="['nav-button']"
                 link="/account/login"
+                @click="
+                  () =>
+                    dataLayer({
+                      event: 'click_login_header',
+                    })
+                "
               >
                 Login
               </AntiButton>

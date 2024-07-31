@@ -7,6 +7,7 @@ definePageMeta({
 })
 
 const route = useRoute()
+const router = useRouter()
 const authApi = useAuth()
 const accountInfo = computed(() => authApi.accountInfo)
 
@@ -14,11 +15,16 @@ const MyVoucherList = await authApi.getMyVoucher()
 const MyVoucherPartnerList = await authApi.getMyVoucherPartner()
 
 onMounted(() => {
-  if (route?.query?.redeem === "success")
+  if (route?.query?.redeem === "success") {
     useNuxtApp().$toast["success"](
       `<b>REDEEM VOUCHER SUCCESS</b>\nPLEASE ENJOY THE UNFORGETTABLE EXPERIENCE `
     )
+  }
 })
+
+console.log("accountInfo", accountInfo)
+console.log("MyVoucherList", MyVoucherList)
+console.log("MyVoucherPartnerList", MyVoucherPartnerList)
 </script>
 
 <template>
@@ -44,7 +50,10 @@ onMounted(() => {
       </nuxt-link>
     </div>
     <div
-      v-if="!accountInfo?.current_membership?.is_voucher_partner_redeemed"
+      v-if="
+        accountInfo?.current_membership &&
+        !accountInfo?.current_membership?.is_voucher_partner_redeemed
+      "
       class="voucher-redeem mb-3"
     >
       <h3 class="mb-md-0">
@@ -55,7 +64,7 @@ onMounted(() => {
         <AntiButton
           link="/account/my-voucher/redeem-voucher"
           variant="primary"
-          class="px-5"
+          class="px-5 btn-block"
         >
           <img
             src="/img/profile/btn-voucher.svg"

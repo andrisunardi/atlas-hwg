@@ -14,8 +14,6 @@ const viewMore = ref(false)
 const handleViewMore = () => {
   viewMore.value = !viewMore.value
 }
-
-console.log("selectedForm", selectedForm.value)
 </script>
 
 <template>
@@ -44,15 +42,16 @@ console.log("selectedForm", selectedForm.value)
       </div>
       <div class="voucher-body mb-3">
         <h6 class="text-uppercase">Voucher Details</h6>
-        <div class="mb-3 body-text" :class="viewMore ? '' : 'handle-view-more'">
+        <!-- :class="viewMore ? '' : 'handle-view-more'" -->
+        <div class="mb-3 body-text">
           <div v-html="data.description" />
         </div>
-        <div class="d-flex justify-content-center">
+        <!-- <div class="d-flex justify-content-center">
           <AntiButton variant="link" class="text-dark" @click="handleViewMore">
             {{ viewMore ? "View Less" : "View More" }}
             <i :class="`air ai-angle-${viewMore ? 'up' : 'down'}`" />
           </AntiButton>
-        </div>
+        </div> -->
       </div>
       <div class="voucher-amount mb-4">
         <div>

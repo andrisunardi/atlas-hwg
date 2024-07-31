@@ -109,9 +109,9 @@ const [target, anim] = useScrollAnim("fadeInUp")
               v-model="formData.mobileNumber"
               :inputOptions="{
                 placeholder: 'Mobile Number',
-                showDialCode: true,
+                showDialCode: false,
               }"
-              mode="international"
+              mode="auto"
             />
             <div
               class="input-errors"
