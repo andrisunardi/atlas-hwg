@@ -133,7 +133,7 @@ const { isReady, login } = useTokenClient({
             @click="() => login()"
             class="btn btn-google mb-1"
           >
-            <img src="/img/common/img_icon-google.png" alt="google" />
+            <NuxtImg src="/img/common/img_icon-google.png" alt="google" />
             <span> Connect with Google </span>
           </button>
           <p

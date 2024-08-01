@@ -95,7 +95,7 @@ const handleSubmit = async () => {
           <div class="my-3" :class="anim(4)">
             <h5 class="text-uppercase mb-3">Your Purchase</h5>
             <div class="d-flex mb-3">
-              <img
+              <NuxtImg
                 v-if="tempSelected.banner_url"
                 :src="tempSelected.banner_url"
                 class="subscribe-thumbnail aspect-circle"
@@ -109,7 +109,7 @@ const handleSubmit = async () => {
               </div>
             </div>
             <div class="d-flex">
-              <img
+              <NuxtImg
                 :src="`/img/reservation/img_reservation-time.svg`"
                 alt="calendar"
                 class="img-fluid mr-1"

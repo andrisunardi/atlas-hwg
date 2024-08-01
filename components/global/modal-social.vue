@@ -35,7 +35,7 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
       </AntiButton>
     </div>
     <div class="modal-body-wrapper">
-      <img
+      <NuxtImg
         :src="`/img/common/img_gfx-right-modal${
           isSuperClub ? '-dark' : ''
         }.png`"

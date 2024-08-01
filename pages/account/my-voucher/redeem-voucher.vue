@@ -139,7 +139,7 @@ const submitRedeem = async () => {
             :disabled="sumAmount(tempFormVouchers) < totalVoucher"
             @click="submitRedeem"
           >
-            <img
+            <NuxtImg
               src="/img/profile/btn-voucher.svg"
               class="img-fluid mr-2"
               alt="voucher"
@@ -170,7 +170,7 @@ const submitRedeem = async () => {
               <div class="d-flex justify-content-between">
                 <h5 class="text-uppercase mb-0">
                   <span class="mr-2">
-                    <img
+                    <NuxtImg
                       :src="item?.icon_url"
                       :width="32"
                       class="img-fluid aspect-square"
@@ -184,7 +184,7 @@ const submitRedeem = async () => {
                 </AntiButton>
               </div>
             </div>
-            <img
+            <NuxtImg
               src="/img/profile/voucher-dashed.jpg"
               class="img-fluid img-dashed"
               alt="dashed"

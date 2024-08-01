@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 type Props = {
-  theme: string;
-};
+  theme: string
+}
 
 const props = withDefaults(defineProps<Props>(), {
   theme: "primary",
-});
+})
 
 const social = reactive([
   {
@@ -23,14 +23,20 @@ const social = reactive([
     src: `/img/social/img_social-whatsapp-${props.theme}.svg`,
     link: "https://wa.me/+62819701919",
   },
-]);
+])
 </script>
 
 <template>
   <ul class="anti-social">
     <li v-for="(item, i) in social" :key="i" class="social-item">
       <NuxtLink :to="item.link" target="_blank">
-        <img :src="item.src" :alt="item.title" :quality="100" width="32" height="32" />
+        <NuxtImg
+          :src="item.src"
+          :alt="item.title"
+          :quality="100"
+          width="32"
+          height="32"
+        />
       </NuxtLink>
     </li>
   </ul>

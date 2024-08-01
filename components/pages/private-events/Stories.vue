@@ -30,7 +30,7 @@ const [trigger, anim] = useScrollAnim()
             } ${anim(i + 3, 'revealBlockInUp')}`"
           >
             <div class="stories-detail">
-              <img
+              <NuxtImg
                 src="/img/common/img_gfx-quation.svg"
                 class="img-fluid mb-3 img-quation"
                 alt="quation"

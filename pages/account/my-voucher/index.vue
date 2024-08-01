@@ -41,7 +41,7 @@ console.log("MyVoucherPartnerList", MyVoucherPartnerList)
           Voucher History
         </AntiButton>
         <button class="btn p-0 d-md-none">
-          <img
+          <NuxtImg
             src="/img/common/img_history.svg"
             class="img-fluid"
             alt="history"
@@ -66,7 +66,7 @@ console.log("MyVoucherPartnerList", MyVoucherPartnerList)
           variant="primary"
           class="px-5 btn-block"
         >
-          <img
+          <NuxtImg
             src="/img/profile/btn-voucher.svg"
             class="img-fluid mr-2"
             alt="voucher"
@@ -87,7 +87,7 @@ console.log("MyVoucherPartnerList", MyVoucherPartnerList)
               <div class="item-wrapper">
                 <h5 class="text-uppercase mb-0">
                   <span class="mr-2">
-                    <img
+                    <NuxtImg
                       :src="item?.template?.icon_url"
                       :width="32"
                       class="img-fluid aspect-square"
@@ -97,7 +97,7 @@ console.log("MyVoucherPartnerList", MyVoucherPartnerList)
                   {{ item?.template?.name }}
                 </h5>
               </div>
-              <img
+              <NuxtImg
                 src="/img/profile/voucher-dashed.jpg"
                 class="img-fluid img-dashed"
                 alt="dashed"
@@ -139,7 +139,7 @@ console.log("MyVoucherPartnerList", MyVoucherPartnerList)
             <div class="item-wrapper">
               <h5 class="text-uppercase mb-0">
                 <span class="mr-2">
-                  <img
+                  <NuxtImg
                     :src="item?.template?.icon_url"
                     :width="32"
                     class="img-fluid aspect-square"
@@ -149,7 +149,7 @@ console.log("MyVoucherPartnerList", MyVoucherPartnerList)
                 {{ item.template?.name }}
               </h5>
             </div>
-            <img
+            <NuxtImg
               src="/img/profile/voucher-dashed.jpg"
               class="img-fluid img-dashed"
               alt="dashed"

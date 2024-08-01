@@ -174,7 +174,7 @@ console.log("reservationData", reservationData)
     </div>
     <div v-if="isLoading" class="reservation-list-loading pb-main">
       <div class="atlas-loading">
-        <img
+        <NuxtImg
           src="/img/navbar/img_navbar-primary.svg"
           class="img-fluid img-loading"
           alt="logo"
@@ -219,7 +219,7 @@ console.log("reservationData", reservationData)
             <div class="reservation-item">
               <div class="item-body">
                 <div class="d-md-flex">
-                  <img
+                  <NuxtImg
                     :width="20"
                     :src="item?.details[0]?.table?.category?.image_url"
                     class="item-thumbnail img-fluid mb-3 mb-md-0 mr-3"
@@ -256,7 +256,7 @@ console.log("reservationData", reservationData)
                 <div class="footer-left">
                   <div class="reservation-info">
                     <div class="pr-2">
-                      <img
+                      <NuxtImg
                         :width="20"
                         :src="`/img/reservation/img_reservation-calendar.svg`"
                         alt="calendar"
@@ -280,7 +280,7 @@ console.log("reservationData", reservationData)
                     v-if="item?.details[0]?.table_price?.group?.name"
                   >
                     <div class="pr-2">
-                      <img
+                      <NuxtImg
                         :src="`/img/reservation/img_reservation-time.svg`"
                         alt="calendar"
                         class="img-fluid mb-2 mb-md-0"

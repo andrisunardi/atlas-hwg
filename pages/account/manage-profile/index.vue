@@ -121,7 +121,7 @@ console.log("accountInfo", accountInfo)
     <div class="mb-4 d-md-flex justify-content-between align-items-center">
       <div class="header-left d-flex mb-3 mb-md-0">
         <div class="img-wrapper position-relative">
-          <img
+          <NuxtImg
             :src="accountInfo?.image_url || '/img/common/img_profile.png'"
             alt="profile"
             class="img-fluid aspect-circle w-100 h-100"
@@ -197,7 +197,7 @@ console.log("accountInfo", accountInfo)
             <!-- <div v-if="accountInfo.email_verified_at" class="input-verified">
               <span class="text-uppercase">
                 <b class="d-none d-md-inline">Email Verified</b>
-                <img src="/img/profile/check-round.svg" alt="check" />
+                <NuxtImg src="/img/profile/check-round.svg" alt="check" />
               </span>
             </div>
             <nuxt-link
@@ -237,7 +237,7 @@ console.log("accountInfo", accountInfo)
             <!-- <div v-if="accountInfo.phone_verified_at" class="input-verified">
               <span class="text-uppercase">
                 <b class="d-none d-md-inline">Phone Number Verified</b>
-                <img src="/img/profile/check-round.svg" alt="check" />
+                <NuxtImg src="/img/profile/check-round.svg" alt="check" />
               </span>
             </div>
             <nuxt-link

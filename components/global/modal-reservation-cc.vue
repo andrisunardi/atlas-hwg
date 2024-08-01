@@ -79,22 +79,22 @@ const submitForm = () => {
               <div class="col-12">
                 <label for="supported">Supported Card</label>
                 <div class="supported-card mb-3">
-                  <img
+                  <NuxtImg
                     src="/img/reservation/card/visa.png"
                     alt="Visa"
                     class="img-fluid"
                   />
-                  <img
+                  <NuxtImg
                     src="/img/reservation/card/mastercard.png"
                     alt="Mastercard"
                     class="img-fluid"
                   />
-                  <img
+                  <NuxtImg
                     src="/img/reservation/card/jcb.png"
                     alt="JCB"
                     class="img-fluid"
                   />
-                  <img
+                  <NuxtImg
                     src="/img/reservation/card/american-express.png"
                     alt="American Express"
                     class="img-fluid"

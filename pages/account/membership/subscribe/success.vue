@@ -96,7 +96,7 @@ console.log("data", data)
 
               <div class="booking-place-time">
                 <div class="place-time-item">
-                  <img
+                  <NuxtImg
                     :src="`/img/reservation/img_reservation-time.svg`"
                     alt="calendar"
                     class="img-fluid"

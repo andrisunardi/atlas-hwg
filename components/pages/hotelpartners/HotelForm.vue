@@ -224,7 +224,7 @@ onMounted(async () => {
               </div>
               <div v-if="!isNoHotel" class="col-lg-12">
                 <div class="input-wrapper">
-                  <img
+                  <NuxtImg
                     src="/img/offers/icon/hotel.svg"
                     class="img-fluid input-icon"
                     alt="hotel"
@@ -260,7 +260,7 @@ onMounted(async () => {
                       {{ error.$message }}
                     </span>
                   </div>
-                  <img
+                  <NuxtImg
                     src="/img/offers/icon/calendar.svg"
                     class="img-fluid input-icon"
                     alt="calendar"
@@ -269,7 +269,7 @@ onMounted(async () => {
               </div>
               <div class="col-lg-6">
                 <div class="input-wrapper">
-                  <img
+                  <NuxtImg
                     src="/img/offers/icon/people.svg"
                     class="img-fluid input-icon"
                     alt="people"

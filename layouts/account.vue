@@ -99,7 +99,7 @@ onMounted(() => {
           <div class="col-md-3 col-body body-left py-md-5">
             <div class="d-flex justify-content-between align-items-center mb-3">
               <div class="d-flex align-items-center">
-                <img
+                <NuxtImg
                   :src="accountInfo?.image_url || '/img/common/img_profile.png'"
                   class="img-fluid aspect-circle img-profile mr-3"
                   alt="profile"
@@ -125,7 +125,7 @@ onMounted(() => {
                 ]"
               >
                 <div class="membership-body">
-                  <img
+                  <NuxtImg
                     src="/img/common/img_profile-gfx.png"
                     class="img-fluid"
                     alt="gfx"
@@ -172,7 +172,11 @@ onMounted(() => {
                   class="nav-item"
                   :class="item.id === initialSlide ? 'active' : ''"
                 >
-                  <img :src="item?.icon" class="img-fluid mr-2" alt="icon" />
+                  <NuxtImg
+                    :src="item?.icon"
+                    class="img-fluid mr-2"
+                    alt="icon"
+                  />
                   <h5 class="mb-0 text-uppercase">{{ item.title }}</h5>
                 </nuxt-link>
               </li>
@@ -181,7 +185,7 @@ onMounted(() => {
                   class="btn d-flex p-0 text-danger"
                   @click="openLogout()"
                 >
-                  <img
+                  <NuxtImg
                     src="/img/profile/nav-logout.svg"
                     class="img-fluid mr-2"
                     alt="icon"
@@ -208,7 +212,7 @@ onMounted(() => {
                   class="nav-swiper-item"
                   :class="item.id === initialSlide ? 'active' : ''"
                 >
-                  <img :src="item.icon" class="img-fluid mr-2" alt="icon" />
+                  <NuxtImg :src="item.icon" class="img-fluid mr-2" alt="icon" />
                   <h5 class="mb-0 text-uppercase">{{ item.title }}</h5>
                 </nuxt-link>
               </SwiperSlide>
@@ -217,7 +221,7 @@ onMounted(() => {
                   class="btn nav-swiper-item logout text-danger"
                   @click="openLogout()"
                 >
-                  <img
+                  <NuxtImg
                     src="/img/profile/nav-logout.svg"
                     class="img-fluid mr-2"
                     alt="icon"

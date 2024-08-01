@@ -121,7 +121,7 @@ const { open, close } = useModal({
           >
             Expired
           </p>
-          <img
+          <NuxtImg
             src="/img/profile/gfx/gfx-membership.png"
             class="header-gfx"
             alt="gfx"
@@ -198,7 +198,7 @@ const { open, close } = useModal({
       <div class="row">
         <div v-for="(item, i) in membershipData" class="col-md-6" :key="i">
           <div class="package-membership mb-md-0 mb-3" :class="item.code">
-            <img
+            <NuxtImg
               :src="`/img/membership/bg_package-${item.code}.jpg`"
               class="img-fluid bg-membership"
               alt="background"

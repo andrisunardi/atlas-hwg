@@ -155,7 +155,7 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
           @click="toggleMobileLoginNav"
         >
           <div class="d-flex justify-content-center align-items-center">
-            <img
+            <NuxtImg
               :src="
                 authApi?.accountInfo?.image_url || '/img/common/img_profile.png'
               "

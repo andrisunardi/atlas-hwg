@@ -174,13 +174,13 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
         </div>
         <div class="col-1 col-xl-2 col-middle">
           <nuxt-link :to="isSuperClub === true ? '/super-club' : '/beach-club'">
-            <img
+            <NuxtImg
               v-if="(navState.navbarScrolled || navbarAlt) && !isSuperClub"
               src="/img/navbar/img_navbar-primary.png"
               class="img-fluid navbar-img"
               alt="Navbar"
             />
-            <img
+            <NuxtImg
               v-else
               :src="
                 !isSuperClub
@@ -229,7 +229,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
                 class="dropdown-button"
                 @click="toggleLoggedNav"
               >
-                <img
+                <NuxtImg
                   :src="
                     authApi?.accountInfo?.image_url ||
                     '/img/common/img_profile.png'
@@ -314,13 +314,13 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
     <div class="container navbar-container mobile">
       <div class="col-left">
         <nuxt-link :to="isSuperClub === true ? '/super-club' : '/beach-club'">
-          <img
+          <NuxtImg
             v-if="(navState.navbarScrolled || navbarAlt) && !isSuperClub"
             src="/img/navbar/img_navbar-primary.svg"
             class="img-fluid navbar-img"
             alt="Navbar"
           />
-          <img
+          <NuxtImg
             v-else
             :src="
               !isSuperClub
