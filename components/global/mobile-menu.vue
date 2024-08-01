@@ -182,7 +182,14 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
                   ]"
                   :href="item.url"
                   @click="
-                    item.url === '#logout' ? openLogout() : toggleMobileNav()
+                    () => {
+                      if (item.dataLayer)
+                        dataLayer({
+                          event: item.dataLayer,
+                        })
+                      if (item.url === '#logout') openLogout()
+                      else toggleMobileNav()
+                    }
                   "
                 >
                   {{ item.title }}

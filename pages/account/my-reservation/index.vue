@@ -45,13 +45,28 @@ const pageState = ref({
 })
 
 const handleFilter = (data) => {
+  dataLayer({
+    event: "filter_drop_down",
+    button_click: "Filter",
+    content_title: data.name, // Waiting for Payment
+  })
+
   filterDropdown.value = false
-  router.push({ query: { page: 1, filter: data, sortby: currentSort.value } })
+  router.push({
+    query: { page: 1, filter: data.value, sortby: currentSort.value },
+  })
 }
 
 const handleSort = (data) => {
+  dataLayer.push({
+    event: "sortby_drop_down",
+    button_click: "Sort By",
+    content_title: data.name, // Oldest
+  })
   sortDropdown.value = false
-  router.push({ query: { page: 1, filter: currentFilter.value, sortby: data } })
+  router.push({
+    query: { page: 1, filter: currentFilter.value, sortby: data.value },
+  })
 }
 
 const handlePagination = (data) => {
@@ -82,6 +97,10 @@ const getMyReservation = async (page, filter, sort) => {
 }
 
 onMounted(async () => {
+  dataLayer({
+    event: "view_my_reservation",
+  })
+
   const getList = await getMyReservation(
     currentPage.value,
     currentFilter.value,
@@ -115,60 +134,78 @@ watch(
 
 onClickOutside(filterRef, () => (filterDropdown.value = false))
 onClickOutside(sortRef, () => (sortDropdown.value = false))
-
-console.log("reservationData", reservationData)
 </script>
 
 <template>
   <div class="account-reservation">
-    <h1 class="mb-3 mb-md-5 text-uppercase text-secondary">My Reservation</h1>
-    <div class="account-filter">
-      <div ref="filterRef" class="filter-item">
-        <span class="font-size-14px text-gray-400 mr-1">Filter: </span>
-        <button
-          class="btn py-0 pl-0 font-weight-bold atlas-angle-down text-capitalize"
-          @click="openFilter"
-        >
-          {{
-            filterList.find((x) => x.value === Number(route.query.filter))
-              ?.name || "Default"
-          }}
-        </button>
-        <div class="filter-dropdown" :class="filterDropdown ? '' : 'hide'">
-          <ul>
-            <li v-for="(item, i) in filterList" :key="i">
-              <button
-                class="btn p-0 font-weight-normal text-capitalize w-100 text-left"
-                @click="handleFilter(item.value)"
-              >
-                {{ item.name }}
-              </button>
-            </li>
-          </ul>
+    <div class="d-flex justify-content-between d-md-block">
+      <h1 class="mb-3 text-uppercase text-secondary">My Reservation</h1>
+      <div class="account-filter">
+        <div ref="filterRef" class="filter-item">
+          <span class="font-size-14px text-gray-400 mr-1 d-none d-md-block"
+            >Filter:
+          </span>
+          <button
+            class="btn py-0 pl-0 font-weight-bold atlas-angle-down text-capitalize"
+            @click="openFilter"
+          >
+            <span class="d-none d-md-block">
+              {{
+                filterList.find((x) => x.value === Number(route.query.filter))
+                  ?.name || "Default"
+              }}
+            </span>
+            <NuxtImg
+              src="/img/common/icon/filter.svg"
+              class="d-md-none"
+              alt="filter"
+            />
+          </button>
+          <div class="filter-dropdown" :class="filterDropdown ? '' : 'hide'">
+            <ul>
+              <li v-for="(item, i) in filterList" :key="i">
+                <button
+                  class="btn p-0 font-weight-normal text-capitalize w-100 text-left"
+                  @click="handleFilter(item)"
+                >
+                  {{ item.name }}
+                </button>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
-      <div ref="sortRef" class="filter-item">
-        <span class="font-size-14px text-gray-400 mr-1">Sort by: </span>
-        <button
-          class="btn py-0 pl-0 font-weight-bold atlas-angle-down text-capitalize"
-          @click="openSort"
-        >
-          {{
-            sortList.find((x) => x.value === route.query.sortby)?.name ||
-            "Latest"
-          }}
-        </button>
-        <div class="filter-dropdown" :class="sortDropdown ? '' : 'hide'">
-          <ul>
-            <li v-for="(item, i) in sortList" :key="i">
-              <button
-                class="btn p-0 font-weight-normal text-capitalize w-100 text-left"
-                @click="handleSort(item.value)"
-              >
-                {{ item.name }}
-              </button>
-            </li>
-          </ul>
+        <div ref="sortRef" class="filter-item">
+          <span class="font-size-14px text-gray-400 mr-1 d-none d-md-block"
+            >Sort by:
+          </span>
+          <button
+            class="btn py-0 pl-0 font-weight-bold atlas-angle-down text-capitalize"
+            @click="openSort"
+          >
+            <span class="d-none d-md-block">
+              {{
+                sortList.find((x) => x.value === route.query.sortby)?.name ||
+                "Latest"
+              }}
+            </span>
+            <NuxtImg
+              src="/img/common/icon/sort.svg"
+              class="d-md-none"
+              alt="sort"
+            />
+          </button>
+          <div class="filter-dropdown" :class="sortDropdown ? '' : 'hide'">
+            <ul>
+              <li v-for="(item, i) in sortList" :key="i">
+                <button
+                  class="btn p-0 font-weight-normal text-capitalize w-100 text-left"
+                  @click="handleSort(item)"
+                >
+                  {{ item.name }}
+                </button>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>

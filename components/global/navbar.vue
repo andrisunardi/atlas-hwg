@@ -46,7 +46,11 @@ const dropdownList = [
 ]
 
 const loggedInList = [
-  { title: "My Reservation", url: "/account/my-reservation" },
+  {
+    title: "My Reservation",
+    url: "/account/my-reservation",
+    dataLayer: "click_myreservation_header",
+  },
   { title: "My Membership", url: "/account/membership" },
   { title: "Manage Profile", url: "/account/manage-profile" },
   { title: "Logout", url: "#logout" },
@@ -268,7 +272,15 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
                         item.url === '#logout' ? 'logout-text' : '',
                       ]"
                       :href="item.url"
-                      @click="item.url === '#logout' ? openLogout() : null"
+                      @click="
+                        () => {
+                          if (item.dataLayer)
+                            dataLayer({
+                              event: item.dataLayer,
+                            })
+                          if (item.url === '#logout') openLogout()
+                        }
+                      "
                     >
                       <span>
                         {{ item.title }}

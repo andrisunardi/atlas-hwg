@@ -19,7 +19,7 @@ const submitForm = async (type: string) => {
     if (registerRes.status === 200)
       router.push(`/account/register/verification?via=${type}`)
     else if (registerRes.status === 400) router.push("/account/login")
-    else useNuxtApp().$toast["error"](`<b>${registerRes?.message}</b>`)
+    // else useNuxtApp().$toast["error"](`<b>${registerRes?.message}</b>`)
 
     document.querySelector(`#${type}`)?.classList.remove("loading")
   }
