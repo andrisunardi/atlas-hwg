@@ -84,8 +84,22 @@ const submitForm = async () => {
   router.push("/account/register/otp-method")
 }
 
+const handleFieldDataLayer = (name: string, type: string) => {
+  dataLayer({
+    event: "field_personal_data_click",
+    field_location: "Register",
+    field_name: name, // Phone Number, E-mail, Nationality
+    field_type: type, // Text Box, Text Box, Drop Down List
+    field_section: "Reservation",
+  })
+}
+
 onMounted(() => {
   store.getNationality()
+
+  dataLayer({
+    event: "landing_registration",
+  })
 
   if (route.query.status === "not-found")
     useNuxtApp().$toast["error"](`<b>User not Found.</b>`)
@@ -107,7 +121,10 @@ onMounted(() => {
           <form class="form" @submit.prevent="submitForm">
             <div class="form-row">
               <div class="col-12">
-                <div class="input-wrapper">
+                <div
+                  class="input-wrapper"
+                  @click="handleFieldDataLayer('fullname', 'Text Box')"
+                >
                   <input
                     v-model="formData.fullname"
                     type="text"
@@ -128,7 +145,10 @@ onMounted(() => {
                 </div>
               </div>
               <div class="col-12">
-                <div class="input-wrapper">
+                <div
+                  class="input-wrapper"
+                  @click="handleFieldDataLayer('email', 'Text Box')"
+                >
                   <input
                     v-model="formData.email"
                     type="text"
@@ -149,7 +169,10 @@ onMounted(() => {
                 </div>
               </div>
               <div class="col-12">
-                <div class="input-wrapper">
+                <div
+                  class="input-wrapper"
+                  @click="handleFieldDataLayer('email', 'Dropdown List')"
+                >
                   <vSelect
                     v-model="formData.nationality"
                     :options="store.nationality"
@@ -171,7 +194,10 @@ onMounted(() => {
                 </div>
               </div>
               <div class="col-12">
-                <div class="input-wrapper">
+                <div
+                  class="input-wrapper"
+                  @click="handleFieldDataLayer('mobileNumber', 'Text Box')"
+                >
                   <VueTelInput
                     v-model="formData.mobileNumber"
                     :inputOptions="{
@@ -193,7 +219,10 @@ onMounted(() => {
                 </div>
               </div>
               <div class="col-12">
-                <div class="input-wrapper">
+                <div
+                  class="input-wrapper"
+                  @click="handleFieldDataLayer('dateOfBirth', 'Date Picker')"
+                >
                   <Datepicker
                     v-model="formData.date"
                     placeholder="Date of Birth (dd-mm-yyyy)"
@@ -215,7 +244,11 @@ onMounted(() => {
               </div>
               <div class="col-12 mb-3">
                 <p class="mb-1">Gender</p>
-                <div class="d-flex" :style="{ gap: '1rem' }">
+                <div
+                  class="d-flex"
+                  :style="{ gap: '1rem' }"
+                  @click="handleFieldDataLayer('gender', 'Radio')"
+                >
                   <div class="cursor-pointer">
                     <input
                       type="radio"
@@ -254,6 +287,13 @@ onMounted(() => {
                   type="submit"
                   variant="primary"
                   class="btn-block mb-3"
+                  @click="
+                    () => {
+                      dataLayer({
+                        event: 'click_continue_register',
+                      })
+                    }
+                  "
                 >
                   Continue
                 </AntiButton>

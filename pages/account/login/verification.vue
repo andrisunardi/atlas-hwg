@@ -69,11 +69,19 @@ onUnmounted(() => clearInterval(intervalId))
 
 watchEffect(async () => {
   if (inputRef.value.length === 6) {
+    dataLayer({
+      event: "enter_otp_code",
+      content_section: `Login - ${accountType}`, // Phone Number
+      content_title: "Verification",
+    })
     try {
       const loginRes = await authApi.handleLogin(inputRef.value, accountIdValue)
 
       if (loginRes.status === 200) {
         cookieAccountId.value = null
+        dataLayer({
+          event: "login_success",
+        })
         router.push("/beach-club?loggedIn=1")
       } else {
         falseOtpAnim.value = true

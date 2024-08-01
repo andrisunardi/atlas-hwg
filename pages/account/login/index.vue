@@ -28,7 +28,7 @@ useSeoMeta({
 
 const router = useRouter()
 const authApi = useAuth()
-const isLoading = ref(false)
+const isLoading = ref<string | null>(null)
 
 const formData = ref({
   accountId: "",
@@ -52,7 +52,7 @@ const submitForm = async () => {
     event: "click_submit_login",
   })
 
-  isLoading.value = true
+  isLoading.value = "submit"
   const cookieAccountId = useCookie("tempAccountId") // get token from cookies
   cookieAccountId.value = formData.value.accountId
   const res = await authApi.handleOtp(formData.value.accountId)
@@ -66,7 +66,7 @@ const submitForm = async () => {
     router.push(`/account/register?accountId=${formData.value.accountId}`)
   } else useNuxtApp().$toast["error"](`<b>${res.message}</b>`)
 
-  isLoading.value = false
+  isLoading.value = null
 }
 
 // ============ GOOGLE LOGIN =============
@@ -77,6 +77,8 @@ const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
     event: "choose_login_method",
     button_click: "Connect With Google",
   })
+
+  isLoading.value = "google"
 
   if (access_token) {
     const { data } = await axios.get(
@@ -102,6 +104,8 @@ const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
     if (res?.status === 200) {
       router.push("/beach-club?loggedIn=1")
     }
+
+    isLoading.value = null
   }
 }
 
@@ -128,14 +132,20 @@ const { isReady, login } = useTokenClient({
             <h1 class="text-secondary">LOGIN</h1>
             <p>Welcome to Atlas Beach Club</p>
           </div>
-          <button
-            :disabled="!isReady"
+          <AntiButton
+            variant=""
+            :disabled="!isReady || isLoading === 'google'"
             @click="() => login()"
-            class="btn btn-google mb-1"
+            class="btn-google mb-1"
+            :class="isLoading === 'google' ? 'loading' : ''"
           >
-            <NuxtImg src="/img/common/img_icon-google.png" alt="google" />
+            <NuxtImg
+              src="/img/common/img_icon-google.png"
+              class="mr-2"
+              alt="google"
+            />
             <span> Connect with Google </span>
-          </button>
+          </AntiButton>
           <p
             class="text-gray-500 text-uppercase text-center font-size-12px font-weight-bold mb-0"
           >
@@ -183,7 +193,7 @@ const { isReady, login } = useTokenClient({
                   type="submit"
                   variant="primary"
                   class="btn-block mb-3"
-                  :class="isLoading ? 'loading' : ''"
+                  :class="isLoading === 'submit' ? 'loading' : ''"
                 >
                   Continue
                 </AntiButton>

@@ -109,8 +109,8 @@ const submitForm = () => {
   })
 
   console.log(formData.value)
-  // store.submitForm(formData.value)
-  // router.push(`/${outletLink(route.path)}/reservation/confirm`)
+  store.submitForm(formData.value)
+  router.push(`/${outletLink(route.path)}/reservation/confirm`)
 }
 // ==================== DEFINE FUNCTION ====================
 
