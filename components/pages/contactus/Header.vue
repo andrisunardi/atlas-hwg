@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import "vue-tel-input/vue-tel-input.css"
+import "vue-select/dist/vue-select.css"
+
 import vSelect from "vue-select"
 import { VueTelInput } from "vue-tel-input"
 
@@ -165,10 +168,10 @@ watch(
                     v-model="formData.mobileNumber"
                     :inputOptions="{
                       placeholder: 'Mobile Number',
-                      showDialCode: true,
+                      showDialCode: false,
                     }"
                     :class="{ error: v$.mobileNumber.$errors.length }"
-                    mode="international"
+                    mode="auto"
                   />
                   <div
                     class="input-errors"

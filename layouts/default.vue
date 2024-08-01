@@ -20,7 +20,7 @@
             })
         "
       >
-        <img src="/img/common/img_icon-wa.svg" class="img-fluid" alt="wa" />
+        <NuxtImg src="/img/common/img_icon-wa.svg" class="img-fluid" alt="wa" />
       </AntiButton>
     </div>
     <ModalsContainer />

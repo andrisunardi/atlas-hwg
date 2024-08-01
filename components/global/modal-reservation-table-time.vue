@@ -105,7 +105,7 @@ console.log("data session", data)
                 },
               }"
             >
-              <img
+              <NuxtImg
                 :src="`/img/common/img_icon-info-round${
                   outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
                 }.svg`"

@@ -16,7 +16,7 @@ const { data } = defineProps(["data"])
         <div class="row row-1">
           <div v-for="(item, i) in data" class="col-6" :key="item.id">
             <div class="membership-package">
-              <img :src="item.banner_url" class="img-fluid" alt="banner" />
+              <NuxtImg :src="item.banner_url" class="img-fluid" alt="banner" />
               <div class="package-body">
                 <h2 class="title-package text-uppercase text-white">
                   {{ item.name }}

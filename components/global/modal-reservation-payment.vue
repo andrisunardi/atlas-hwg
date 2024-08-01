@@ -53,7 +53,7 @@ const { open: openCC, close: closeCC } = useModal({
             <div class="default-method">
               <div class="payment-body">
                 <div class="col-left">
-                  <img
+                  <NuxtImg
                     src="/img/reservation/icon/payment.svg"
                     class="img-fluid"
                     alt="payment"
@@ -81,7 +81,7 @@ const { open: openCC, close: closeCC } = useModal({
             <h5 class="mb-3 text-uppercase">OTHER PAYMENT METHOD</h5>
             <ul class="method-list">
               <li class="method-item">
-                <img
+                <NuxtImg
                   src="/img/reservation/logo/qris.png"
                   alt="Qris"
                   class="img-fluid"
@@ -89,7 +89,7 @@ const { open: openCC, close: closeCC } = useModal({
                 <h6 class="mb-0">QRIS</h6>
               </li>
               <li class="method-item" @click="openCC">
-                <img
+                <NuxtImg
                   src="/img/reservation/logo/cc.png"
                   alt="cc"
                   class="img-fluid"
@@ -102,7 +102,7 @@ const { open: openCC, close: closeCC } = useModal({
             <h5 class="mb-3 text-uppercase">Bank Transfer</h5>
             <ul class="method-list">
               <li class="method-item">
-                <img
+                <NuxtImg
                   src="/img/reservation/logo/bni.png"
                   alt="Bni"
                   class="img-fluid"
@@ -110,7 +110,7 @@ const { open: openCC, close: closeCC } = useModal({
                 <h6 class="mb-0">BNI</h6>
               </li>
               <li class="method-item">
-                <img
+                <NuxtImg
                   src="/img/reservation/logo/bri.png"
                   alt="Bri"
                   class="img-fluid"
@@ -123,7 +123,7 @@ const { open: openCC, close: closeCC } = useModal({
             <h5 class="mb-3 text-uppercase">Bank Transfer</h5>
             <ul class="method-list">
               <li class="method-item">
-                <img
+                <NuxtImg
                   src="/img/reservation/logo/bni.png"
                   alt="Bni"
                   class="img-fluid"
@@ -131,7 +131,7 @@ const { open: openCC, close: closeCC } = useModal({
                 <h6 class="mb-0">BNI</h6>
               </li>
               <li class="method-item">
-                <img
+                <NuxtImg
                   src="/img/reservation/logo/bri.png"
                   alt="Bri"
                   class="img-fluid"

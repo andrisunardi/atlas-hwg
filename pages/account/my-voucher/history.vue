@@ -30,7 +30,7 @@ const listData = [...MyVoucherHistoryList, ...MyVoucherPartnerHistoryList]
           <div class="item-wrapper">
             <h5 class="text-uppercase mb-0">
               <span class="mr-2">
-                <img
+                <NuxtImg
                   :src="item?.template?.icon_url"
                   :width="32"
                   class="img-fluid aspect-square"
@@ -40,7 +40,7 @@ const listData = [...MyVoucherHistoryList, ...MyVoucherPartnerHistoryList]
               {{ item?.template?.name }}
             </h5>
           </div>
-          <img
+          <NuxtImg
             src="/img/profile/voucher-dashed.jpg"
             class="img-fluid img-dashed"
             alt="dashed"

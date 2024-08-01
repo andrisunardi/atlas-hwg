@@ -269,7 +269,7 @@ watch(
           </div>
           <div class="calendar-body">
             <div v-if="currentWeekList.length <= 0" class="atlas-loading">
-              <img
+              <NuxtImg
                 src="/img/navbar/img_navbar-primary.svg"
                 class="img-fluid img-loading"
                 alt="logo"

@@ -68,7 +68,7 @@ onMounted(() => {
                   <div class="row row-0">
                     <div class="col-md-6">
                       <div class="d-flex align-items-start">
-                        <img
+                        <NuxtImg
                           src="/img/reservation/img_reservation-money.svg"
                           class="img-fluid pr-2"
                           alt="money"
@@ -91,7 +91,7 @@ onMounted(() => {
                     </div>
                     <div class="col-md-6">
                       <div class="d-flex align-items-start">
-                        <img
+                        <NuxtImg
                           src="/img/reservation/img_reservation-people.svg"
                           class="img-fluid pr-2"
                           alt="people"
@@ -145,7 +145,7 @@ onMounted(() => {
                       </li>
                     </ul>
                     <!-- <div class="package-item">
-                      <img
+                      <NuxtImg
                         src="/img/common/img_icon-people.svg"
                         alt="people"
                         class="img-fluid"
@@ -153,7 +153,7 @@ onMounted(() => {
                       <p class="mb-0">Perfect for 4 people</p>
                     </div>
                     <div class="package-item">
-                      <img
+                      <NuxtImg
                         src="/img/reservation/img_reservation-drink.svg"
                         alt="drink"
                         class="img-fluid"
@@ -161,7 +161,7 @@ onMounted(() => {
                       <p class="mb-0">Welcome drink</p>
                     </div>
                     <div class="package-item">
-                      <img
+                      <NuxtImg
                         src="/img/reservation/img_reservation-bottle.svg"
                         alt="bottle"
                         class="img-fluid"

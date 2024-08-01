@@ -7,6 +7,7 @@ definePageMeta({
 })
 
 const route = useRoute()
+const router = useRouter()
 const authApi = useAuth()
 const accountInfo = computed(() => authApi.accountInfo)
 
@@ -14,11 +15,16 @@ const MyVoucherList = await authApi.getMyVoucher()
 const MyVoucherPartnerList = await authApi.getMyVoucherPartner()
 
 onMounted(() => {
-  if (route?.query?.redeem === "success")
+  if (route?.query?.redeem === "success") {
     useNuxtApp().$toast["success"](
       `<b>REDEEM VOUCHER SUCCESS</b>\nPLEASE ENJOY THE UNFORGETTABLE EXPERIENCE `
     )
+  }
 })
+
+console.log("accountInfo", accountInfo)
+console.log("MyVoucherList", MyVoucherList)
+console.log("MyVoucherPartnerList", MyVoucherPartnerList)
 </script>
 
 <template>
@@ -35,7 +41,7 @@ onMounted(() => {
           Voucher History
         </AntiButton>
         <button class="btn p-0 d-md-none">
-          <img
+          <NuxtImg
             src="/img/common/img_history.svg"
             class="img-fluid"
             alt="history"
@@ -44,7 +50,10 @@ onMounted(() => {
       </nuxt-link>
     </div>
     <div
-      v-if="!accountInfo?.current_membership?.is_voucher_partner_redeemed"
+      v-if="
+        accountInfo?.current_membership &&
+        !accountInfo?.current_membership?.is_voucher_partner_redeemed
+      "
       class="voucher-redeem mb-3"
     >
       <h3 class="mb-md-0">
@@ -55,9 +64,9 @@ onMounted(() => {
         <AntiButton
           link="/account/my-voucher/redeem-voucher"
           variant="primary"
-          class="px-5"
+          class="px-5 btn-block"
         >
-          <img
+          <NuxtImg
             src="/img/profile/btn-voucher.svg"
             class="img-fluid mr-2"
             alt="voucher"
@@ -78,7 +87,7 @@ onMounted(() => {
               <div class="item-wrapper">
                 <h5 class="text-uppercase mb-0">
                   <span class="mr-2">
-                    <img
+                    <NuxtImg
                       :src="item?.template?.icon_url"
                       :width="32"
                       class="img-fluid aspect-square"
@@ -88,7 +97,7 @@ onMounted(() => {
                   {{ item?.template?.name }}
                 </h5>
               </div>
-              <img
+              <NuxtImg
                 src="/img/profile/voucher-dashed.jpg"
                 class="img-fluid img-dashed"
                 alt="dashed"
@@ -130,7 +139,7 @@ onMounted(() => {
             <div class="item-wrapper">
               <h5 class="text-uppercase mb-0">
                 <span class="mr-2">
-                  <img
+                  <NuxtImg
                     :src="item?.template?.icon_url"
                     :width="32"
                     class="img-fluid aspect-square"
@@ -140,7 +149,7 @@ onMounted(() => {
                 {{ item.template?.name }}
               </h5>
             </div>
-            <img
+            <NuxtImg
               src="/img/profile/voucher-dashed.jpg"
               class="img-fluid img-dashed"
               alt="dashed"
@@ -173,7 +182,11 @@ onMounted(() => {
       </div>
     </div>
     <div
-      v-if="!accountInfo.current_membership"
+      v-if="
+        !accountInfo.current_membership &&
+        MyVoucherList.length <= 0 &&
+        MyVoucherPartnerList.length <= 0
+      "
       class="d-flex justify-content-center align-items-center flex-column py-main"
     >
       <h6 class="text-gray-200 text-uppercase text-center">

@@ -38,7 +38,7 @@ const handleSelect = async () => {
       </h2>
       <div class="subscribe-package mb-3" :class="unselectedMembership?.code">
         <div class="menu-asset">
-          <img
+          <NuxtImg
             :src="`/img/membership/gfx-${unselectedMembership?.code}.svg`"
             class="img-fluid menu-gfx"
             alt="gfx"

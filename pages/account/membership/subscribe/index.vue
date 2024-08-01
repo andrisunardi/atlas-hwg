@@ -85,7 +85,7 @@ onMounted(() => {
       <div class="col-md-7">
         <div class="subscribe-package mb-3" :class="tempSelected?.code">
           <div class="menu-asset">
-            <img
+            <NuxtImg
               :src="`/img/membership/gfx-${tempSelected?.code}.svg`"
               class="img-fluid menu-gfx"
               alt="gfx"
@@ -110,7 +110,7 @@ onMounted(() => {
           :class="tempDuration.price ? 'AP' : ''"
         >
           <div class="menu-asset">
-            <img
+            <NuxtImg
               src="/img/reservation/img_reservation-menu.png"
               class="img-fluid menu-gfx"
               alt="gfx"
@@ -119,7 +119,7 @@ onMounted(() => {
           <div class="left d-flex align-items-center">
             <div class="check-wrapper mr-3">
               <i v-if="tempDuration.price" class="air ai-check" />
-              <img
+              <NuxtImg
                 v-else
                 src="/img/membership/icon_time.svg"
                 class="img-fluid"

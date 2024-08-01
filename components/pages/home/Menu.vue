@@ -28,7 +28,7 @@ const clickCard = (data: any) => {
 
 <template>
   <section class="sc-home-menu py-main" ref="target">
-    <img
+    <NuxtImg
       src="/img/home/menu/img_menu-left-asset.svg"
       class="img-fluid menu-asset"
       alt="asset"

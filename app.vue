@@ -1,10 +1,7 @@
 <script setup>
-import "vue3-toastify/dist/index.css"
-import "vue-select/dist/vue-select.css"
-import "vue-tel-input/vue-tel-input.css"
-
-import "splitting/dist/splitting.css"
-import "splitting/dist/splitting-cells.css"
+// import "vue3-toastify/dist/index.css"
+// import "vue-select/dist/vue-select.css"
+// import "vue-tel-input/vue-tel-input.css"
 
 import moment from "moment-timezone"
 
@@ -33,51 +30,51 @@ nuxtApp.hook("page:finish", () => {
   window.scrollTo(0, 0)
 })
 
-const changeHeight = () => {
-  const vh = window.innerHeight * 0.01
-  document.documentElement.style.setProperty("--vh", `${vh}px`)
-}
+// const changeHeight = () => {
+//   const vh = window.innerHeight * 0.01
+//   document.documentElement.style.setProperty("--vh", `${vh}px`)
+// }
 
-const qiscusScript = () => {
-  const s = document.createElement("script")
-  s.type = "text/javascript"
-  s.src =
-    "https://s3-ap-southeast-1.amazonaws.com/qiscus-sdk/public/qismo/qismo-v4.js"
-  s.async = true
-  s.onload = s.onreadystatechange = () => {
-    // Initialize Qismo inside the onload event
-    new Qismo("inipp-07ehbiiz8ocampv", {
-      options: {
-        channel_id: 128790,
-        extra_fields: [],
-        widgetCustomCSS: ".qcw-user-status { display: none }",
-      },
-    })
-  }
+// const qiscusScript = () => {
+//   const s = document.createElement("script")
+//   s.type = "text/javascript"
+//   s.src =
+//     "https://s3-ap-southeast-1.amazonaws.com/qiscus-sdk/public/qismo/qismo-v4.js"
+//   s.async = true
+//   s.onload = s.onreadystatechange = () => {
+//     // Initialize Qismo inside the onload event
+//     new Qismo("inipp-07ehbiiz8ocampv", {
+//       options: {
+//         channel_id: 128790,
+//         extra_fields: [],
+//         widgetCustomCSS: ".qcw-user-status { display: none }",
+//       },
+//     })
+//   }
 
-  const t = document.getElementsByTagName("script")[0]
-  t.parentNode.insertBefore(s, t)
-}
+//   const t = document.getElementsByTagName("script")[0]
+//   t.parentNode.insertBefore(s, t)
+// }
 
-const megatixScript = () => {
-  let tagscript = document.createElement("script")
-  tagscript.setAttribute("src", "https://megatix.co.id/js/widgets/megatix.js")
-  tagscript.setAttribute("defer", true)
-  tagscript.setAttribute("async", true)
-  document.head.appendChild(tagscript)
-}
+// const megatixScript = () => {
+//   let tagscript = document.createElement("script")
+//   tagscript.setAttribute("src", "https://megatix.co.id/js/widgets/megatix.js")
+//   tagscript.setAttribute("defer", true)
+//   tagscript.setAttribute("async", true)
+//   document.head.appendChild(tagscript)
+// }
 
-onMounted(() => {
-  megatixScript()
-  qiscusScript()
+// onMounted(() => {
+//   // megatixScript()
+//   // qiscusScript()
 
-  changeHeight()
-  window.addEventListener("resize", changeHeight)
-})
+//   changeHeight()
+//   window.addEventListener("resize", changeHeight)
+// })
 
-onBeforeUnmount(() => {
-  window.removeEventListener("resize", changeHeight)
-})
+// onBeforeUnmount(() => {
+//   window.removeEventListener("resize", changeHeight)
+// })
 </script>
 
 <template>

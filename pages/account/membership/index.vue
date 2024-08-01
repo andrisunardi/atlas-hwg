@@ -32,6 +32,12 @@ const membershipPrice =
 const subscribedMembershipList =
   hasMembership && (await _membership.getSubscribedMembership())
 
+const selectMembership = async (val) => {
+  await _membership.handleSelectMembership(val)
+  await _membership.handleSelectDuration({})
+  router.push("/account/membership/subscribe")
+}
+
 const { open, close } = useModal({
   component: ModalMembership,
   attrs: computed(() => {
@@ -41,17 +47,12 @@ const { open, close } = useModal({
       onClose() {
         close()
       },
+      onSubscribe(e) {
+        selectMembership(membershipData[e])
+      },
     }
   }),
 })
-
-console.log("subscribedMembershipList", subscribedMembershipList)
-
-const selectMembership = async (val) => {
-  await _membership.handleSelectMembership(val)
-  await _membership.handleSelectDuration({})
-  router.push("/account/membership/subscribe")
-}
 </script>
 
 <template>
@@ -120,7 +121,7 @@ const selectMembership = async (val) => {
           >
             Expired
           </p>
-          <img
+          <NuxtImg
             src="/img/profile/gfx/gfx-membership.png"
             class="header-gfx"
             alt="gfx"
@@ -197,7 +198,7 @@ const selectMembership = async (val) => {
       <div class="row">
         <div v-for="(item, i) in membershipData" class="col-md-6" :key="i">
           <div class="package-membership mb-md-0 mb-3" :class="item.code">
-            <img
+            <NuxtImg
               :src="`/img/membership/bg_package-${item.code}.jpg`"
               class="img-fluid bg-membership"
               alt="background"

@@ -226,15 +226,14 @@ onBeforeUnmount(() => clearInterval(videoChangeLoop))
           loop
           preload="auto"
           playsinline
-          :poster="item.background"
         >
           <source :src="item.video" type="video/mp4" />
         </video>
         <div class="cover-landing">
-          <img :src="item.background" alt="background" class="img-fluid" />
+          <NuxtImg :src="item.background" alt="background" class="img-fluid" />
         </div>
         <div class="row-top">
-          <img
+          <NuxtImg
             :src="item.logo"
             class="img-fluid navbar-img fadeInUp d5"
             alt="Navbar"
@@ -280,7 +279,7 @@ onBeforeUnmount(() => clearInterval(videoChangeLoop))
               @click="() => dataLayer(item2.datalayer)"
             >
               <a :href="item2.link" target="_blank">
-                <img :src="item2.img" :alt="item2.name" class="img-fluid" />
+                <NuxtImg :src="item2.img" :alt="item2.name" class="img-fluid" />
               </a>
             </div>
           </div>
@@ -332,7 +331,7 @@ onBeforeUnmount(() => clearInterval(videoChangeLoop))
             </div>
           </AntiButton> -->
           <div class="row-top">
-            <img
+            <NuxtImg
               :src="item.logo"
               class="img-fluid navbar-img fadeInUp d5 mb-3"
               alt="Navbar"
@@ -377,7 +376,11 @@ onBeforeUnmount(() => clearInterval(videoChangeLoop))
                 :key="j"
               >
                 <a :href="item2.link" target="_blank">
-                  <img :src="item2.img" :alt="item2.name" class="img-fluid" />
+                  <NuxtImg
+                    :src="item2.img"
+                    :alt="item2.name"
+                    class="img-fluid"
+                  />
                 </a>
               </div>
             </div>

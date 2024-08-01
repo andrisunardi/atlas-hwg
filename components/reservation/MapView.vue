@@ -176,14 +176,14 @@ onMounted(() => {
           </div>
           <div v-if="isLoading" class="atlas-loading-wrapper">
             <div class="atlas-loading">
-              <img
+              <NuxtImg
                 src="/img/navbar/img_navbar-primary.svg"
                 class="img-fluid img-loading"
                 alt="logo"
               />
             </div>
           </div>
-          <img id="base" :src="areaMap" class="img-fluid" />
+          <NuxtImg id="base" :src="areaMap" class="img-fluid" />
         </div>
       </div>
     </div>

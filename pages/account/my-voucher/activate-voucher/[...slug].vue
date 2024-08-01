@@ -41,13 +41,13 @@ console.log("data", data)
     />
     <div class="activate-voucher">
       <div class="activate-body">
-        <img
+        <NuxtImg
           class="gfx-voucher"
           src="/img/profile/gfx/gfx-active-voucher.png"
           alt="gfx"
         />
         <div class="icon-wrapper d-none d-md-block">
-          <img
+          <NuxtImg
             :src="data?.template?.icon_url"
             :width="32"
             class="aspect-square"
@@ -58,7 +58,7 @@ console.log("data", data)
           <div class="d-md-flex justify-content-between mb-3">
             <div class="d-flex align-items-center mb-3 mb-md-1">
               <div class="icon-wrapper d-md-none">
-                <img
+                <NuxtImg
                   :src="data?.template?.icon_url"
                   :width="32"
                   class="aspect-square mr-2"

@@ -20,6 +20,13 @@ const totalVoucher =
   accountInfo?.value?.current_membership?.membership
     ?.total_redeem_voucher_partner
 
+if (
+  accountInfo?.value?.current_membership &&
+  accountInfo?.value?.current_membership?.is_voucher_partner_redeemed
+) {
+  await navigateTo("/account/my-voucher")
+}
+
 const { open, close } = useModal({
   component: ModalVoucher,
   attrs: computed(() => {
@@ -42,6 +49,7 @@ const { open, close } = useModal({
 })
 
 const openModalVoucher = (data) => {
+  console.log("data", data)
   tempModalData.value = data
   open()
 }
@@ -62,6 +70,7 @@ const minusAmount = (value) => {
   const remainingAmount = tempFormVouchers.value.find(
     (x) => x?.voucher_partner_template_id === value.id
   )
+
   if (remainingAmount) {
     const newTempForm = tempFormVouchers.value.map((item) => {
       if (item.voucher_partner_template_id === value.id) {
@@ -130,7 +139,7 @@ const submitRedeem = async () => {
             :disabled="sumAmount(tempFormVouchers) < totalVoucher"
             @click="submitRedeem"
           >
-            <img
+            <NuxtImg
               src="/img/profile/btn-voucher.svg"
               class="img-fluid mr-2"
               alt="voucher"
@@ -161,7 +170,7 @@ const submitRedeem = async () => {
               <div class="d-flex justify-content-between">
                 <h5 class="text-uppercase mb-0">
                   <span class="mr-2">
-                    <img
+                    <NuxtImg
                       :src="item?.icon_url"
                       :width="32"
                       class="img-fluid aspect-square"
@@ -175,7 +184,7 @@ const submitRedeem = async () => {
                 </AntiButton>
               </div>
             </div>
-            <img
+            <NuxtImg
               src="/img/profile/voucher-dashed.jpg"
               class="img-fluid img-dashed"
               alt="dashed"
@@ -190,6 +199,11 @@ const submitRedeem = async () => {
                     variant="outline-primary"
                     @click="minusAmount(item)"
                     class="px-3"
+                    :disabled="
+                      tempFormVouchers?.find(
+                        (x) => x?.voucher_partner_template_id === item?.id
+                      )?.quantity === undefined
+                    "
                   >
                     -
                   </AntiButton>
@@ -204,6 +218,7 @@ const submitRedeem = async () => {
                     variant="outline-primary"
                     @click="addAmount(item)"
                     class="px-3"
+                    :disabled="sumAmount(tempFormVouchers) >= totalVoucher"
                   >
                     +
                   </AntiButton>

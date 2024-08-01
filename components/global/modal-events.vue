@@ -90,7 +90,7 @@ const handleReserve = async (
       </AntiButton>
     </div>
     <div class="modal-body-wrapper">
-      <img
+      <NuxtImg
         :src="`/img/common/img_gfx-right-modal${
           isSuperClub === true ? '-dark' : ''
         }.png`"
@@ -151,7 +151,7 @@ const handleReserve = async (
                       })
                   "
                 >
-                  <img
+                  <NuxtImg
                     src="/img/common/img-icon-youtube.svg"
                     class="img-fluid mr-2"
                     alt="Youtube"
@@ -170,7 +170,7 @@ const handleReserve = async (
                       })
                   "
                 >
-                  <img
+                  <NuxtImg
                     src="/img/common/img-icon-spotify.svg"
                     class="img-fluid mr-2"
                     alt="Spotify"
@@ -189,7 +189,7 @@ const handleReserve = async (
                       })
                   "
                 >
-                  <img
+                  <NuxtImg
                     src="/img/common/img-icon-music.svg"
                     class="img-fluid"
                     alt="Apple Music"

@@ -46,6 +46,19 @@ export default defineNuxtConfig({
         { charset: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale-1" },
       ],
+      script: [
+        {
+          src: "https://chat.sleekflow.io/embed_iframe.js",
+          "data-id": "travischatwidget",
+          "data-companyid": "90fc5aca-a687-4ded-ada4-29b0cfc4c89d",
+          type: "text/javascript",
+        },
+        {
+          src: "https://megatix.co.id/js/widgets/megatix.js",
+          defer: true,
+          async: true,
+        },
+      ],
     },
     pageTransition: { name: "page", mode: "out-in" },
     layoutTransition: { name: "layout", mode: "out-in" },

@@ -33,7 +33,7 @@ const { selectedSection } = store
       </AntiButton>
     </div>
     <div class="modal-body-wrapper">
-      <img
+      <NuxtImg
         :src="`/img/common/img_gfx-right-modal${
           isSuperClub === true ? '-dark' : ''
         }.png`"

@@ -17,8 +17,11 @@ const tempSelected = computed(() => _membership.tempSelectMembership)
 const tempDuration = computed(() => _membership.tempSelectDuration)
 const accountInfo = computed(() => authApi.accountInfo)
 
+const currentExp = accountInfo?.value?.current_membership?.expired_at
+
 // ==================== DEFINE FUNCTION ====================
 const handleSubmit = async () => {
+  isSubmiting.value = true
   const submitRes = await _membership.handleSubscribeSubmit(
     tempSelected.value.id,
     tempDuration.value.duration
@@ -29,6 +32,7 @@ const handleSubmit = async () => {
     router.push(`/account/membership/subscribe/payment/${submitRes.id}`)
   }
 
+  isSubmiting.value = false
   // if (submitRes) window.location.href = submitRes
 }
 
@@ -91,7 +95,7 @@ const handleSubmit = async () => {
           <div class="my-3" :class="anim(4)">
             <h5 class="text-uppercase mb-3">Your Purchase</h5>
             <div class="d-flex mb-3">
-              <img
+              <NuxtImg
                 v-if="tempSelected.banner_url"
                 :src="tempSelected.banner_url"
                 class="subscribe-thumbnail aspect-circle"
@@ -105,7 +109,7 @@ const handleSubmit = async () => {
               </div>
             </div>
             <div class="d-flex">
-              <img
+              <NuxtImg
                 :src="`/img/reservation/img_reservation-time.svg`"
                 alt="calendar"
                 class="img-fluid mr-1"
@@ -113,9 +117,10 @@ const handleSubmit = async () => {
               <p class="mb-0">
                 VALID UNTIL:
                 {{
-                  handleValidMembershipDate(tempDuration.duration)?.format(
-                    "DD MMM YYYY"
-                  )
+                  handleValidMembershipDate(
+                    tempDuration.duration,
+                    currentExp
+                  ).format("DD MMMM YYYY")
                 }}
               </p>
             </div>
