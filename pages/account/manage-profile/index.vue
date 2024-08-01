@@ -1,4 +1,7 @@
 <script setup>
+import "vue-tel-input/vue-tel-input.css"
+import "vue-select/dist/vue-select.css"
+
 import { useModal } from "vue-final-modal"
 import vSelect from "vue-select"
 import Datepicker from "@vuepic/vue-datepicker"

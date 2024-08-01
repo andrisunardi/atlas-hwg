@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import "vue-tel-input/vue-tel-input.css"
 import "@vuepic/vue-datepicker/dist/main.css"
+import "vue-select/dist/vue-select.css"
 
 import vSelect from "vue-select"
 import { VueTelInput } from "vue-tel-input"
