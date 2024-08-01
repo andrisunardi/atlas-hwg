@@ -182,7 +182,11 @@ console.log("MyVoucherPartnerList", MyVoucherPartnerList)
       </div>
     </div>
     <div
-      v-if="!accountInfo.current_membership"
+      v-if="
+        !accountInfo.current_membership &&
+        MyVoucherList.length <= 0 &&
+        MyVoucherPartnerList.length <= 0
+      "
       class="d-flex justify-content-center align-items-center flex-column py-main"
     >
       <h6 class="text-gray-200 text-uppercase text-center">

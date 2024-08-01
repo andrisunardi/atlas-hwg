@@ -109,6 +109,7 @@ onMounted(() => {
                 </h3>
               </div>
               <i
+                v-if="accountInfo?.unique_identifier"
                 role="button"
                 @click="openQr"
                 class="air ai-qrcode text-muted cursor-pointer"

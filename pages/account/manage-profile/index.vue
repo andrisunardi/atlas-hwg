@@ -20,6 +20,8 @@ const accountInfo = computed(() => authApi.accountInfo)
 const imageUploading = ref(false)
 const isSubmitting = ref(false)
 
+console.log("accountInfo", accountInfo.value)
+
 const { open, close } = useModal({
   component: ModalProfileQrcode,
   attrs: computed(() => {
@@ -142,7 +144,12 @@ console.log("accountInfo", accountInfo)
           @change="onFileSelect"
         />
       </div>
-      <AntiButton variant="" class="px-0 d-none d-md-block" @click="open">
+      <AntiButton
+        v-if="accountInfo?.unique_identifier"
+        variant=""
+        class="px-0 d-none d-md-block"
+        @click="open"
+      >
         <div class="d-flex align-items-center">
           <i class="air ai-qrcode text-primary mr-md-2" />
           <h6 class="mb-0 text-primary">SHOW ACCOUNT QRCODE</h6>

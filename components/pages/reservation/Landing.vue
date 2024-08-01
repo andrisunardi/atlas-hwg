@@ -9,6 +9,8 @@ import { ecomDataLayer } from "@/utils/Utils"
 
 import { outletLink } from "~/utils/Utils"
 
+import { isEmpty } from "lodash"
+
 // ==================== DEFINE STATE ====================
 const [target, anim] = useScrollAnim("fadeInUp")
 
@@ -16,15 +18,17 @@ const router = useRouter()
 const route = useRoute()
 const store = useReservation()
 const page = usePage()
+const authApi = useAuth()
 const outlet_id = page.getOutletId
 
 const renderMenu = ref(false)
+const accountInfo = computed(() => authApi.accountInfo)
+
+console.log("accountInfo", accountInfo)
 // ==================== DEFINE STATE ====================
 
 // ==================== DEFINE FORM ====================
 const currentForm = store.formData
-
-console.log("currentForm", currentForm)
 
 const formData = ref({
   name: currentForm.name || "",
@@ -104,8 +108,9 @@ const submitForm = () => {
     tiktok_trigger_event: "add_to_cart",
   })
 
-  store.submitForm(formData.value)
-  router.push(`/${outletLink(route.path)}/reservation/confirm`)
+  console.log(formData.value)
+  // store.submitForm(formData.value)
+  // router.push(`/${outletLink(route.path)}/reservation/confirm`)
 }
 // ==================== DEFINE FUNCTION ====================
 
@@ -113,6 +118,27 @@ const submitForm = () => {
 onMounted(async () => {
   renderMenu.value = true
   store.getNationality()
+
+  if (accountInfo.value && isEmpty(currentForm)) {
+    const getFormData = {
+      name: accountInfo?.value?.name || "",
+      mobileNumber: accountInfo?.value?.phone || "",
+      date: new Date(accountInfo?.value?.date_of_birth) || "",
+      email: accountInfo?.value?.email || "",
+      nationality: accountInfo?.value?.nationality
+        ? {
+            id: accountInfo?.value?.nationality.id,
+            label: accountInfo?.value?.nationality.name,
+            value: accountInfo?.value?.nationality.name,
+          }
+        : "",
+      message: "",
+    }
+
+    formData.value = getFormData
+
+    //   store.submitForm(getFormData)
+  }
 
   // for datalayer
   const dateTracker = useCookie<boolean>("dateTracker")
