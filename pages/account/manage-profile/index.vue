@@ -63,6 +63,16 @@ const rules = {
   gender: { required },
 }
 
+const handleFieldDataLayer = (name, type) => {
+  dataLayer({
+    event: "field_personal_data_click",
+    field_location: "Manage Profile",
+    field_name: name, // Phone Number, E-mail, Nationality
+    field_type: type, // Text Box, Text Box, Drop Down List
+    field_section: "Manage Profile",
+  })
+}
+
 const v$ = useVuelidate(rules, formData)
 
 const submitForm = async () => {
@@ -151,7 +161,16 @@ console.log("accountInfo", accountInfo)
         v-if="accountInfo?.unique_identifier"
         variant=""
         class="px-0 d-none d-md-block"
-        @click="open"
+        @click="
+          () => {
+            dataLayer({
+              event: 'show_qr_profile',
+              button_click: 'Show QR',
+              content_section: 'Manage Profile Section',
+            })
+            open()
+          }
+        "
       >
         <div class="d-flex align-items-center">
           <i class="air ai-qrcode text-primary mr-md-2" />
@@ -162,7 +181,10 @@ console.log("accountInfo", accountInfo)
     <form class="form" @submit.prevent="submitForm">
       <div class="form-row">
         <div class="col-12">
-          <div class="input-wrapper">
+          <div
+            class="input-wrapper"
+            @click="handleFieldDataLayer('name', 'Text Box')"
+          >
             <input
               v-model="formData.name"
               type="text"
@@ -183,7 +205,10 @@ console.log("accountInfo", accountInfo)
           </div>
         </div>
         <div class="col-md-12">
-          <div class="input-wrapper">
+          <div
+            class="input-wrapper"
+            @click="handleFieldDataLayer('email', 'Text Box')"
+          >
             <input
               v-model="formData.email"
               type="email"
@@ -223,7 +248,10 @@ console.log("accountInfo", accountInfo)
           </div>
         </div>
         <div class="col-md-12">
-          <div class="input-wrapper">
+          <div
+            class="input-wrapper"
+            @click="handleFieldDataLayer('mobileNumber', 'Text Box')"
+          >
             <VueTelInput
               v-model="formData.mobileNumber"
               :inputOptions="{
@@ -263,7 +291,10 @@ console.log("accountInfo", accountInfo)
           </div>
         </div>
         <div class="col-12">
-          <div class="input-wrapper">
+          <div
+            class="input-wrapper"
+            @click="handleFieldDataLayer('nationality', 'Dropdown List')"
+          >
             <vSelect
               v-model="formData.nationality"
               :options="store.nationality"
@@ -285,7 +316,10 @@ console.log("accountInfo", accountInfo)
           </div>
         </div>
         <div class="col-md-12">
-          <div class="input-wrapper">
+          <div
+            class="input-wrapper"
+            @click="handleFieldDataLayer('dateOfBirth', 'Date Picker')"
+          >
             <Datepicker
               v-model="formData.date"
               placeholder="Date of Birth (dd-mm-yyyy)"
@@ -306,7 +340,11 @@ console.log("accountInfo", accountInfo)
         </div>
         <die class="col-12 mb-3">
           <p class="mb-1">Gender</p>
-          <div class="d-flex" :style="{ gap: '1rem' }">
+          <div
+            class="d-flex"
+            :style="{ gap: '1rem' }"
+            @click="handleFieldDataLayer('gender', 'Radio Box')"
+          >
             <div class="cursor-pointer">
               <input
                 type="radio"
@@ -344,6 +382,13 @@ console.log("accountInfo", accountInfo)
             class="btn-block mb-5 mb-md-0"
             :class="isSubmitting ? 'loading' : ''"
             type="submit"
+            @click="
+              () => {
+                dataLayer({
+                  event: 'click_save_changes_profile',
+                })
+              }
+            "
           >
             Save Changes
           </AntiButton>

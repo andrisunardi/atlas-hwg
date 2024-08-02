@@ -36,6 +36,42 @@ const handleSubmit = async () => {
   // if (submitRes) window.location.href = submitRes
 }
 
+const handleSubscribeDataLayer = () => {
+  dataLayer({ ecommerce: null }) // Clear the previous ecommerce object.
+  dataLayer({
+    event: "view_confirm_purchase",
+    content_title: "Confirm Your Purchase",
+    content_variant: tempSelected?.value?.name,
+    content_duration: tempDuration?.value?.duration_text,
+    button_click: "Subscribe",
+    ecommerce: {
+      currency: "IDR",
+      value: tempDuration?.value?.price, //'without quotation mark & plain number without 1000 separator',
+      items: [
+        {
+          item_id: "001",
+          item_name: tempSelected?.value?.name,
+          affiliation: "Atlas Beach Club",
+          coupon: "None",
+          currency: "IDR",
+          discount: "None", //'without quotation mark',
+          index: 1, //'increase for each item in list',
+          item_brand: "Atlas Beach Club",
+          item_list_id: "confirm_purchase_membership",
+          item_list_name: "Confirm Purchase Membership",
+          item_variant: tempSelected?.value?.name,
+          price: tempDuration?.value?.price, //'without quotation mark & plain number without 1000 separator',
+          quantity: 1, //'without quotation mark'
+        },
+      ],
+    },
+  })
+}
+
+onMounted(() => {
+  handleSubscribeDataLayer()
+})
+
 // ==================== DEFINE FUNCTION ====================
 </script>
 

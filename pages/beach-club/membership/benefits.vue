@@ -1,3 +1,38 @@
+<script setup lang="ts">
+import {
+  CAccordion,
+  CAccordionItem,
+  CAccordionBody,
+  CAccordionHeader,
+} from "@coreui/vue"
+import { handleValueColor } from "@/utils/Utils"
+
+const _membership = useMembership()
+
+const getBenefit = await _membership.getMembershipBenefits()
+const getPrice = await _membership.getMembershipPrice()
+
+const hidePrice = (price: any) => {
+  if (price.WNI <= 0 && price.WNA <= 0 && price.BusinessOwner <= 0)
+    return "d-none"
+}
+
+const transformedPrice = getPrice.map((pkg: any) => {
+  const pricesArray = Object.keys(pkg.prices).map((period) => {
+    return {
+      period: period,
+      ...pkg.prices[period],
+    }
+  })
+  return {
+    ...pkg,
+    prices: pricesArray,
+  }
+})
+
+const activeTab = ref("benefits")
+</script>
+
 <template>
   <div>
     <section class="sc-membership-benefits">
@@ -16,7 +51,16 @@
                   'btn-list-tab mr-1',
                   activeTab === 'benefits' ? 'active' : '',
                 ]"
-                @click="() => (activeTab = 'benefits')"
+                @click="
+                  () => {
+                    activeTab = 'benefits'
+                    dataLayer({
+                      event: 'compare_packages_button_membership',
+                      content_title: 'Compare Packages',
+                      button_click: 'Benefits', // Price
+                    })
+                  }
+                "
               >
                 Benefits
               </button>
@@ -25,7 +69,16 @@
                   'btn-list-tab mr-1',
                   activeTab === 'price' ? 'active' : '',
                 ]"
-                @click="() => (activeTab = 'price')"
+                @click="
+                  () => {
+                    activeTab = 'price'
+                    dataLayer({
+                      event: 'compare_packages_button_membership',
+                      content_title: 'Compare Packages',
+                      button_click: 'Price', // Price
+                    })
+                  }
+                "
               >
                 Price
               </button>
@@ -62,7 +115,19 @@
                   :key="i"
                 >
                   <CAccordionItem :item-key="i">
-                    <CAccordionHeader> {{ item.name }} </CAccordionHeader>
+                    <CAccordionHeader
+                      @click="
+                        () => {
+                          dataLayer({
+                            event: 'view_compare_packages_membership',
+                            content_title: 'Compare Packages',
+                            content_variant: 'Benefits', // Price
+                          })
+                        }
+                      "
+                    >
+                      {{ item.name }}
+                    </CAccordionHeader>
                     <CAccordionBody>
                       <div
                         v-for="(item2, j) in item.benefits"
@@ -104,6 +169,15 @@
                       variant="outline-primary"
                       class="btn-block px-0"
                       link="/account/membership"
+                      @click="
+                        () => {
+                          dataLayer({
+                            event: 'subscribe_package_membership',
+                            button_click: 'Subscribe',
+                            content_variant: 'Atlantis Package', // Poseidon Package
+                          })
+                        }
+                      "
                     >
                       Subscribe
                     </AntiButton>
@@ -113,6 +187,15 @@
                       variant="outline-primary"
                       class="btn-block px-0"
                       link="/account/membership"
+                      @click="
+                        () => {
+                          dataLayer({
+                            event: 'subscribe_package_membership',
+                            button_click: 'Subscribe',
+                            content_variant: 'Poseidon Package', // Poseidon Package
+                          })
+                        }
+                      "
                     >
                       Subscribe
                     </AntiButton>
@@ -159,7 +242,19 @@
                   :key="i"
                 >
                   <CAccordionItem :item-key="i">
-                    <CAccordionHeader> {{ item.name }} </CAccordionHeader>
+                    <CAccordionHeader
+                      @click="
+                        () => {
+                          dataLayer({
+                            event: 'view_compare_packages_membership',
+                            content_title: 'Compare Packages',
+                            content_variant: 'Price', // Price
+                          })
+                        }
+                      "
+                    >
+                      {{ item.name }}
+                    </CAccordionHeader>
                     <CAccordionBody>
                       <div
                         v-for="(item2, j) in item.prices"
@@ -179,7 +274,7 @@
                             class="col-benefit d-flex justify-content-center align-items-center"
                           >
                             <span class="font-weight-bold text-secondary">
-                              {{ handlePriceEmpty(item2.WNI) }}
+                              {{ handlePriceEmpty(item2.LocalKitas) }}
                             </span>
                           </div>
                         </div>
@@ -188,7 +283,7 @@
                             class="col-benefit d-flex justify-content-center align-items-center"
                           >
                             <span class="font-weight-bold text-secondary">
-                              {{ handlePriceEmpty(item2.WNA) }}
+                              {{ handlePriceEmpty(item2.Tourist) }}
                             </span>
                           </div>
                         </div>
@@ -197,7 +292,7 @@
                             class="col-benefit d-flex justify-content-center align-items-center"
                           >
                             <span class="font-weight-bold text-secondary">
-                              {{ handlePriceEmpty(item2.BusinessOwner) }}
+                              {{ handlePriceEmpty(item2.BusinessPartner) }}
                             </span>
                           </div>
                         </div>
@@ -213,60 +308,3 @@
     </section>
   </div>
 </template>
-
-<script setup lang="ts">
-import {
-  CAccordion,
-  CAccordionItem,
-  CAccordionBody,
-  CAccordionHeader,
-} from "@coreui/vue"
-import { handleValueColor } from "@/utils/Utils"
-
-const _membership = useMembership()
-
-const getBenefit = await _membership.getMembershipBenefits()
-const getPrice = await _membership.getMembershipPrice()
-
-const hidePrice = (price: any) => {
-  if (price.WNI <= 0 && price.WNA <= 0 && price.BusinessOwner <= 0)
-    return "d-none"
-}
-
-const transformedPrice = getPrice.map((pkg: any) => {
-  const pricesArray = Object.keys(pkg.prices).map((period) => {
-    return {
-      period: period,
-      ...pkg.prices[period],
-    }
-  })
-  return {
-    ...pkg,
-    prices: pricesArray,
-  }
-})
-
-console.log("transformedPrice", transformedPrice)
-
-const priceList = [
-  {
-    title: "Atlantis Package",
-    //prettier-ignore
-    list: [
-      { label: "Weekly", wni: "IDR 400.000", wna: 'IDR 500.000', business: "-" }
-    ],
-  },
-  {
-    title: "Poseidon Package",
-    //prettier-ignore
-    list: [
-      { label: "Weekly", wni: "IDR 400.000", wna: 'IDR 500.000', business: "-" },
-      { label: "Monthly", wni: "IDR 400.000", wna: 'IDR 500.000', business: "-" },
-      { label: "Quarterly", wni: "IDR 400.000", wna: 'IDR 500.000', business: "-" },
-      { label: "Annualy", wni: "IDR 400.000", wna: 'IDR 500.000', business: "-" },
-    ],
-  },
-]
-
-const activeTab = ref("benefits")
-</script>

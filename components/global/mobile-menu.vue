@@ -222,7 +222,18 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
             props.open ? `fadeInUp d${11}` : `fadeOutUp d${11}`,
           ]"
         >
-          <nuxt-link to="/beach-club/membership">Membership</nuxt-link>
+          <nuxt-link
+            to="/beach-club/membership"
+            @click="
+              () => {
+                dataLayer({
+                  event: 'click_membership_header',
+                })
+              }
+            "
+          >
+            Membership
+          </nuxt-link>
         </li>
       </ul>
     </div>

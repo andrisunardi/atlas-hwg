@@ -381,6 +381,13 @@ onClickOutside(sortRef, () => (sortDropdown.value = false))
         variant="primary"
         class-name="px-5"
         link="/beach-club/reservation"
+        @click="
+          () => {
+            dataLayer({
+              event: 'click_reserve_my_reservation',
+            })
+          }
+        "
       >
         Reserve
       </AntiButton>

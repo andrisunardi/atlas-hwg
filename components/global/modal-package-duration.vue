@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { VueFinalModal } from "vue-final-modal"
 
-const { data } = defineProps(["data"])
+const { data, selectedPackage } = defineProps(["data", "selectedPackage"])
 
 const emit = defineEmits<{
   (e: "close"): void
@@ -10,6 +10,12 @@ const emit = defineEmits<{
 const _membership = useMembership()
 
 const selectButton = (item: any) => {
+  dataLayer({
+    event: "choose_subscribe_duration",
+    content_variant: selectedPackage,
+    content_duration: item.duration_text,
+    value: item.price,
+  })
   _membership.handleSelectDuration(item)
   emit("close")
 }
