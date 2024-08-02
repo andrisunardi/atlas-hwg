@@ -37,22 +37,20 @@ const isFormExist = () => {
 </script>
 <template>
   <div v-if="dateActive && sectionActive" class="sticky-checkout" ref="target">
-    <div class="container-fluid px-0">
-      <div class="row">
-        <div class="offset-lg-8 col-lg-4">
-          <div :class="['checkout-wrapper', anim(1)]">
-            <div class="row">
-              <div class="col-7">
-                <p class="mb-1">Subtotal</p>
-                <h4>
-                  {{
-                    currencyConverter(
-                      selectedTime.price + parseInt(selectedPackage.price || 0),
-                      currency
-                    )
-                  }}
-                </h4>
-                <!-- <p class="font-size-12px mb-0">
+    <div class="container-fluid">
+      <div :class="['checkout-wrapper', anim(1)]">
+        <div class="row row-4">
+          <div class="col-6">
+            <p class="mb-1">Subtotal</p>
+            <h4 class="text-nowrap">
+              {{
+                currencyConverter(
+                  selectedTime.price + parseInt(selectedPackage.price || 0),
+                  currency
+                )
+              }}
+            </h4>
+            <!-- <p class="font-size-12px mb-0">
                   Subtotal
                   {{
                     currencyConverter(
@@ -62,18 +60,16 @@ const isFormExist = () => {
                     )
                   }}
                 </p> -->
-              </div>
-              <div class="col-5 col-right">
-                <AntiButton
-                  variant="primary"
-                  class-name="btn-block"
-                  :disabled="!isFormExist()"
-                  @click="submitForm"
-                >
-                  Check Out
-                </AntiButton>
-              </div>
-            </div>
+          </div>
+          <div class="col-6 col-right">
+            <AntiButton
+              variant="primary"
+              class-name="btn-block text-nowrap"
+              :disabled="!isFormExist()"
+              @click="submitForm"
+            >
+              Check Out
+            </AntiButton>
           </div>
         </div>
       </div>

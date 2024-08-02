@@ -28,6 +28,9 @@ const { open: openPackage, close: closePacakge } = useModal({
     return {
       data: membershipData,
       onClose() {
+        dataLayer({
+          event: "click_keep_my_package",
+        })
         closePacakge()
       },
     }
@@ -38,6 +41,7 @@ const { open: openDuration, close: closeDurtaion } = useModal({
   component: ModalPackageDuration,
   attrs: computed(() => {
     return {
+      selectedPackage: tempSelected?.value?.name,
       data: membershipDuration.value,
       onClose() {
         closeDurtaion()
@@ -45,6 +49,46 @@ const { open: openDuration, close: closeDurtaion } = useModal({
     }
   }),
 })
+
+const handleOpenDuration = () => {
+  dataLayer({
+    event: "click_pick_duration",
+    content_variant: tempSelected?.value?.name,
+    button_click: "Pick Duration",
+  })
+  openDuration()
+}
+
+const handleSubscribeDataLayer = () => {
+  dataLayer({ ecommerce: null }) // Clear the previous ecommerce object.
+  dataLayer({
+    event: "click_subscribe",
+    content_variant: tempSelected?.value?.name,
+    content_duration: tempDuration?.value?.duration_text,
+    button_click: "Subscribe",
+    ecommerce: {
+      currency: "IDR",
+      value: tempDuration?.value?.price, //'without quotation mark & plain number without 1000 separator',
+      items: [
+        {
+          item_id: "001",
+          item_name: tempSelected?.value?.name,
+          affiliation: "Atlas Beach Club",
+          coupon: "None",
+          currency: "IDR",
+          discount: "None", //'without quotation mark',
+          index: 1, //'increase for each item in list',
+          item_brand: "Atlas Beach Club",
+          item_list_id: "subscribe_from_membership",
+          item_list_name: "Subscribe From Membership",
+          item_variant: tempSelected?.value?.name,
+          price: tempDuration?.value?.price, //'without quotation mark & plain number without 1000 separator',
+          quantity: 1, //'without quotation mark'
+        },
+      ],
+    },
+  })
+}
 
 watchEffect(async () => {
   const getSelectedDuration = await _membership.getMembershipDuration(
@@ -100,7 +144,20 @@ onMounted(() => {
             </h2>
           </div>
           <div class="right">
-            <AntiButton variant="outline-primary" @click="openPackage">
+            <AntiButton
+              variant="outline-primary"
+              @click="
+                () => {
+                  dataLayer({
+                    event: 'change_subscribed_package_click',
+                    content_title: 'Subscribe Package',
+                    content_variant: tempSelected?.name,
+                    button_click: 'Change',
+                  })
+                  openPackage()
+                }
+              "
+            >
               Change
             </AntiButton>
           </div>
@@ -158,14 +215,14 @@ onMounted(() => {
             <AntiButton
               v-if="!tempDuration.price"
               variant="primary"
-              @click="openDuration"
+              @click="handleOpenDuration"
             >
               Choose
             </AntiButton>
             <AntiButton
               v-if="tempDuration.price"
               variant="outline-primary"
-              @click="openDuration"
+              @click="handleOpenDuration"
             >
               Change
             </AntiButton>
@@ -223,6 +280,7 @@ onMounted(() => {
                   variant="primary"
                   class-name="btn-block"
                   link="/account/membership/subscribe/confirm"
+                  @click="handleSubscribeDataLayer"
                 >
                   Subscribe
                 </AntiButton>

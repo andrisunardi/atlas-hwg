@@ -11,6 +11,12 @@ const { uniqueId, title, description } = defineProps([
 const emit = defineEmits<{
   (e: "close"): void
 }>()
+
+onMounted(() => {
+  dataLayer({
+    event: "view_qr_code_profile",
+  })
+})
 </script>
 
 <template>

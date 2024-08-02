@@ -185,7 +185,14 @@ const { open, close } = useModal({
           <AntiButton
             variant="outline-primary"
             class-name="btn-block"
-            @click="open"
+            @click="
+              () => {
+                open()
+                dataLayer({
+                  event: 'click_membership_benefits',
+                })
+              }
+            "
           >
             Membership Benefits
           </AntiButton>
@@ -220,14 +227,34 @@ const { open, close } = useModal({
               <AntiButton
                 variant="link"
                 class-name="btn-block mb-3"
-                @click="open"
+                @click="
+                  () => {
+                    open()
+                    dataLayer({
+                      event: 'click_package_membership_empty',
+                      content_title: item?.name, // Poseidon Package
+                      content_variant: 'See All Benefits', // Become A Member
+                      content_section: 'My Membership',
+                    })
+                  }
+                "
               >
                 See All Benefit
               </AntiButton>
               <AntiButton
                 variant="outline-primary"
                 class-name="btn-block"
-                @click="selectMembership(item)"
+                @click="
+                  () => {
+                    dataLayer({
+                      event: 'click_package_membership_empty',
+                      content_title: item?.name, // Poseidon Package
+                      content_variant: 'Become A Member', // Become A Member
+                      content_section: 'My Membership',
+                    })
+                    selectMembership(item)
+                  }
+                "
               >
                 <!-- :link="`/account/membership/subscribe?code=${item.code}`" -->
                 Become a Member

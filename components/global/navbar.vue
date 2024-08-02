@@ -295,6 +295,13 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
                 variant="link"
                 :class="['nav-button']"
                 link="/beach-club/membership"
+                @click="
+                  () => {
+                    dataLayer({
+                      event: 'click_membership_header',
+                    })
+                  }
+                "
               >
                 Membership
               </AntiButton>
