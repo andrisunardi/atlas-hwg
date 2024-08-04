@@ -17,6 +17,39 @@ const accountInfo = computed(() => authApi.accountInfo)
 const data = await _membership.handleSuccessPayment(String(route.query.id))
 
 console.log("data", data)
+
+onMounted(() => {
+  dataLayer({ ecommerce: null }) // Clear the previous ecommerce object.
+  dataLayer({
+    event: "purchase",
+    content_duration: data?.membership?.duration_text,
+    payment_method: data?.payment?.type_text,
+    transaction_id: data?.payment?.transaction_id,
+    ecommerce: {
+      currency: "IDR",
+      value: data?.payment.amount, //'without quotation mark & plain number without 1000 separator'
+      transaction_id: data?.payment?.transaction_id,
+      coupon: "None", //If not available set None,
+      items: [
+        {
+          item_id: "001",
+          item_name: data?.membership.package.name,
+          affiliation: "Atlas Beach Club",
+          coupon: "None",
+          currency: "IDR",
+          discount: "None", //'without quotation mark',
+          index: 1, //'increase for each item in list',
+          item_brand: "Atlas Beach Club",
+          item_list_id: "booking_form_membership",
+          item_list_name: "Booking From Membership",
+          item_variant: data?.membership.package.name,
+          price: data?.payment.amount, //'without quotation mark & plain number without 1000 separator',
+          quantity: 1, //'without quotation mark'
+        },
+      ],
+    },
+  })
+})
 </script>
 
 <template>
@@ -52,6 +85,14 @@ console.log("data", data)
                 variant="primary"
                 :class-name="['px-5 mb-3 btn-block', anim(4)]"
                 link="/account/membership"
+                @click="
+                  () => {
+                    dataLayer({
+                      event: 'after_payment_options',
+                      button_click: 'My Membership', // Show My Vouchers
+                    })
+                  }
+                "
               >
                 My Membership
               </AntiButton>
@@ -61,6 +102,14 @@ console.log("data", data)
                 variant="outline-primary"
                 :class-name="['btn-block', anim(4)]"
                 link="/account/my-voucher"
+                @click="
+                  () => {
+                    dataLayer({
+                      event: 'after_payment_options',
+                      button_click: 'Show My Vouchers', // Show My Vouchers
+                    })
+                  }
+                "
               >
                 Show My Vouchers
               </AntiButton>

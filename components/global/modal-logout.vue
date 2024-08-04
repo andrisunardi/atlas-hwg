@@ -35,7 +35,15 @@ const authApi = useAuth()
           <AntiButton
             variant="outline-primary"
             class="btn-block"
-            @click="authApi.handleLogout()"
+            @click="
+              () => {
+                dataLayer({
+                  event: 'click_logout_confirmation',
+                  button_click: 'Yes, Log Me Out', // Cancel
+                })
+                authApi.handleLogout()
+              }
+            "
           >
             Yes, Log me Out
           </AntiButton>

@@ -65,6 +65,13 @@ console.log("MyVoucherPartnerList", MyVoucherPartnerList)
           link="/account/my-voucher/redeem-voucher"
           variant="primary"
           class="px-5 btn-block"
+          @click="
+            () => {
+              dataLayer({
+                event: 'click_redeem_waiting',
+              })
+            }
+          "
         >
           <NuxtImg
             src="/img/profile/btn-voucher.svg"
@@ -122,6 +129,14 @@ console.log("MyVoucherPartnerList", MyVoucherPartnerList)
                       variant="outline-primary"
                       className="text-nowrap"
                       :link="`/account/my-voucher/activate-voucher/partner/${item.id}`"
+                      @click="
+                        () => {
+                          dataLayer({
+                            event: 'click_use_now',
+                            content_variant: item?.template?.name,
+                          })
+                        }
+                      "
                     >
                       Use Now
                     </AntiButton>
@@ -171,6 +186,14 @@ console.log("MyVoucherPartnerList", MyVoucherPartnerList)
                   <AntiButton
                     variant="outline-primary"
                     :link="`/account/my-voucher/activate-voucher/general/${item.id}`"
+                    @click="
+                      () => {
+                        dataLayer({
+                          event: 'click_use_now',
+                          content_variant: item?.template?.name,
+                        })
+                      }
+                    "
                   >
                     Use Now
                   </AntiButton>

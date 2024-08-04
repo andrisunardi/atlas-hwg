@@ -32,6 +32,7 @@ const { open: openQr, close: closeQr } = useModal({
       uniqueId: accountInfo?.value?.unique_identifier,
       title: "ACCOUNT CODE",
       description: "Show the code below to the receptionist",
+      type: "account",
       onClose() {
         closeQr()
       },

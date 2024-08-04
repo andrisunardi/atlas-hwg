@@ -32,7 +32,16 @@ const membershipPrice =
 const subscribedMembershipList =
   hasMembership && (await _membership.getSubscribedMembership())
 
+const membershipName =
+  accountInfo?.value?.current_membership?.membership?.package?.name
+
 const selectMembership = async (val) => {
+  dataLayer({
+    event: "extend_membership",
+    content_variant: membershipName,
+    button_click: "Extend Now",
+  })
+
   await _membership.handleSelectMembership(val)
   await _membership.handleSelectDuration({})
   router.push("/account/membership/subscribe")
@@ -53,13 +62,24 @@ const { open, close } = useModal({
     }
   }),
 })
+
+onMounted(() => {
+  console.log("membershipName", membershipName)
+  if (membershipName) {
+    dataLayer({
+      event: "view_membership_package",
+      content_title: "My Membership",
+      content_variant: membershipName,
+    })
+  }
+})
 </script>
 
 <template>
   <div class="sc-account-membership">
     <h1 class="text-uppercase text-secondary mb-4">My Membership</h1>
     <div v-if="hasMembership" class="current-membership table-benefit">
-      <div v-if="authApi.membershipExp <= 7" class="membserhip-expired">
+      <div v-if="authApi.membershipExp <= 3" class="membserhip-expired">
         <div>
           <p
             class="mb-0"
@@ -138,7 +158,19 @@ const { open, close } = useModal({
           :key="i"
         >
           <CAccordionItem>
-            <CAccordionHeader> {{ item.name }} </CAccordionHeader>
+            <CAccordionHeader
+              @click="
+                () => {
+                  dataLayer({
+                    event: 'view_membership_benefits',
+                    content_title: 'Benefits',
+                    content_variant: membershipName,
+                  })
+                }
+              "
+            >
+              {{ item.name }}
+            </CAccordionHeader>
             <CAccordionBody>
               <div
                 v-for="(item2, j) in item.benefits"

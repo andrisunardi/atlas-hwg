@@ -325,5 +325,20 @@ export const useAuth = defineStore("auth", {
         api.handleError(error)
       }
     },
+    async handleVoucherStatus(code: string) {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/voucher/check",
+          params: {
+            code,
+          },
+        })
+
+        return data
+      } catch (error: any) {
+        api.handleError(error)
+      }
+    },
   },
 })
