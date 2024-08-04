@@ -7,6 +7,12 @@ definePageMeta({
 })
 
 const [target, anim] = useScrollAnim()
+
+onMounted(() => {
+  dataLayer({
+    event: "failed_payment",
+  })
+})
 </script>
 
 <template>
@@ -40,6 +46,13 @@ const [target, anim] = useScrollAnim()
             variant="primary"
             :class-name="['px-5', anim(4)]"
             :link="`/account/membership/subscribe/confirm`"
+            @click="
+              () => {
+                dataLayer({
+                  event: 'click_retry_payment',
+                })
+              }
+            "
           >
             Retry Payment
           </AntiButton>

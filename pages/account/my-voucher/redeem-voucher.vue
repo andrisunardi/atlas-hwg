@@ -42,6 +42,15 @@ const { open, close } = useModal({
         addAmount(tempModalData.value)
       },
       onClose() {
+        dataLayer({
+          event: "confirm_voucher",
+          content_section: "Activity Voucher",
+          content_variant: tempModalData?.value?.name,
+          amount: tempFormVouchers.value.find(
+            (x) => x.voucher_partner_template_id === tempModalData.value.id
+          )?.quantity,
+          button_click: "Confirm",
+        })
         close()
       },
     }
@@ -49,7 +58,11 @@ const { open, close } = useModal({
 })
 
 const openModalVoucher = (data) => {
-  console.log("data", data)
+  dataLayer({
+    event: "click_details_my_vouchers",
+    content_variant: data?.name,
+  })
+
   tempModalData.value = data
   open()
 }
@@ -83,6 +96,13 @@ const minusAmount = (value) => {
 
 const addAmount = (value) => {
   if (sumAmount(tempFormVouchers.value) < totalVoucher) {
+    dataLayer({
+      event: "add_voucher",
+      content_section: "Activity Voucher",
+      content_variant: tempModalData?.value?.name,
+      amount: "1",
+      button_click: "Add",
+    })
     const remainingAmount = tempFormVouchers.value.find(
       (x) => x?.voucher_partner_template_id === value.id
     )
@@ -107,7 +127,13 @@ const submitRedeem = async () => {
     tempFormVouchers.value
   )
 
-  if (status === 200) router.push("/account/my-voucher?redeem=success")
+  if (status === 200) {
+    dataLayer({
+      event: "click_redeem_proceed",
+      button_click: "Redeem",
+    })
+    router.push("/account/my-voucher?redeem=success")
+  }
 }
 </script>
 

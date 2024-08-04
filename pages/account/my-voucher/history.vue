@@ -12,6 +12,12 @@ const MyVoucherHistoryList = await authApi.getVoucherHistory()
 const MyVoucherPartnerHistoryList = await authApi.getVoucherPartnerHistory()
 
 const listData = [...MyVoucherHistoryList, ...MyVoucherPartnerHistoryList]
+
+onMounted(() => {
+  dataLayer({
+    event: "view_voucher_history",
+  })
+})
 </script>
 
 <template>

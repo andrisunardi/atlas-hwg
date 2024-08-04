@@ -22,6 +22,7 @@ const { open, close } = useModal({
       uniqueId: data?.code,
       title: "VOUCHER QR CODE",
       description: "Show the code below to the receptionist",
+      type: "voucher",
       onClose() {
         close()
       },
@@ -112,7 +113,16 @@ console.log("data", data)
             <AntiButton
               variant="outline-primary"
               className="btn-block"
-              @click="open"
+              @click="
+                () => {
+                  open()
+                  dataLayer({
+                    event: 'show_qr_my_voucher',
+                    button_click: 'Show QR',
+                    content_section: 'My Vouchers Section',
+                  })
+                }
+              "
             >
               Show QR
             </AntiButton>

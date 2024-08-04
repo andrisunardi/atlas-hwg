@@ -53,7 +53,7 @@ const loggedInList = [
   },
   { title: "My Membership", url: "/account/membership" },
   { title: "Manage Profile", url: "/account/manage-profile" },
-  { title: "Logout", url: "#logout" },
+  { title: "Logout", url: "#logout", dataLayer: "click_logout_header" },
 ]
 
 const { open: openLogout, close } = useModal({
@@ -276,6 +276,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
                         () => {
                           if (item.dataLayer)
                             dataLayer({
+                              content_title: item.title,
                               event: item.dataLayer,
                             })
                           if (item.url === '#logout') openLogout()
