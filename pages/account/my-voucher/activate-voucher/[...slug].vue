@@ -1,7 +1,7 @@
 <script setup>
 import moment from "moment-timezone"
 import { useModal } from "vue-final-modal"
-import ModalProfileQrcode from "@/components/global/modal-profile-qrcode.vue"
+import ModalVoucherQrcode from "@/components/global/modal-voucher-qrcode.vue"
 
 definePageMeta({
   layout: "account",
@@ -15,16 +15,21 @@ const slug = route.params.slug[1]
 
 const data = await authApi.getMyVoucherDetail(slug, type)
 
+// if (data?.status === 2) {
+//   await navigateTo("/account/my-voucher")
+// }
+
 const { open, close } = useModal({
-  component: ModalProfileQrcode,
+  component: ModalVoucherQrcode,
   attrs: computed(() => {
     return {
       uniqueId: data?.code,
       title: "VOUCHER QR CODE",
       description: "Show the code below to the receptionist",
-      type: "voucher",
-      onClose() {
+      type: type,
+      onClose(isRedeem) {
         close()
+        if (isRedeem) navigateTo("/account/my-voucher")
       },
     }
   }),
