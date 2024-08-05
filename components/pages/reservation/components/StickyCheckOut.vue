@@ -24,16 +24,16 @@ const {
 
 const [target, anim] = useScrollAnim("fadeInUp")
 
-const isFormExist = () => {
-  if (
-    formData.name &&
-    formData.mobileNumber &&
-    formData.email &&
-    formData.nationality
-  )
-    return true
-  else false
-}
+// const isFormExist = () => {
+//   if (
+//     formData.name &&
+//     formData.mobileNumber &&
+//     formData.email &&
+//     formData.nationality
+//   )
+//     return true
+//   else false
+// }
 </script>
 <template>
   <div v-if="dateActive && sectionActive" class="sticky-checkout" ref="target">
@@ -65,7 +65,6 @@ const isFormExist = () => {
             <AntiButton
               variant="primary"
               class-name="btn-block text-nowrap"
-              :disabled="!isFormExist()"
               @click="submitForm"
             >
               Check Out

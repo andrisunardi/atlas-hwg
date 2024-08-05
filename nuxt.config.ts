@@ -22,6 +22,7 @@ export default defineNuxtConfig({
     public: {
       baseUrl: process.env.NUXT_PUBLIC_BASE_URL,
       // baseUrl: "https://customer.atlasbeachfest.com",
+      rootUrl: process.env.ROOT_URL,
     },
     googleClientId: process.env.GOOGLE_CLIENT_ID,
   },
