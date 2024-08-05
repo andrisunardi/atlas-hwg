@@ -88,7 +88,7 @@ onMounted(() => {
             <i class="ail ai-info-circle" />
             {{
               authApi.membershipExp < 0
-                ? "Your membership about to expired"
+                ? "Your membership expired"
                 : "Your membership is about to expired"
             }}
           </p>

@@ -1,5 +1,5 @@
 <script setup>
-const { data } = defineProps(["data"])
+const { data, pagedata } = defineProps(["data", "pagedata"])
 </script>
 
 <template>
@@ -7,9 +7,7 @@ const { data } = defineProps(["data"])
     <section class="sc-membership-list py-main">
       <div class="container">
         <h2 class="list-title mb-5">
-          Pick the best offer from Atlas Beach Fest for your perfect party &
-          holiday membership for everyone. Enjoy the Biggest Beach CLUB in the
-          world
+          {{ pagedata?.description }}
         </h2>
       </div>
       <div class="container">

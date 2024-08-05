@@ -49,9 +49,11 @@ export const useAuth = defineStore("auth", {
           },
         })
 
+        console.log("res reservations", res)
+
         return res.response.data
       } catch (error: any) {
-        console.log("error handle Account Info", error)
+        console.log("error handle my reservation", error)
         // api.handleError(error)
         return error
       }
@@ -337,7 +339,24 @@ export const useAuth = defineStore("auth", {
 
         return data
       } catch (error: any) {
-        api.handleError(error)
+        return error?.response?.data?.data
+        // api.handleError(error)
+      }
+    },
+    async handleVoucherPartnerStatus(code: string) {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/voucher-partner/check",
+          params: {
+            code,
+          },
+        })
+
+        return data
+      } catch (error: any) {
+        return error?.response?.data?.data
+        // api.handleError(error)
       }
     },
   },

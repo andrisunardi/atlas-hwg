@@ -18,6 +18,8 @@ onMounted(() => {
     event: "view_voucher_history",
   })
 })
+
+console.log("listData", listData)
 </script>
 
 <template>
@@ -60,6 +62,7 @@ onMounted(() => {
                   {{ item?.template?.short_description }}
                 </p>
                 <p
+                  v-if="item?.used_at"
                   class="mb-0 text-gray-600 font-weight-bold font-size-12px text-uppercase"
                 >
                   Used at:
