@@ -48,6 +48,15 @@ useSeoMeta({
 })
 // ======================== SEO ===========================
 
+// ======================== FETCH DATA ===========================
+
+// ======================== SEO ===========================
+useSeoMeta({
+  title: pagedata?.meta_title,
+  description: pagedata?.meta_description,
+})
+// ======================== SEO ===========================
+
 // ==================== DEFINE MODAL ====================
 const { open: openMaintenance, close: closeMaintenance } = useModal({
   component: ModalMaintenance,

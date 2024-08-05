@@ -337,11 +337,14 @@ onClickOutside(sortRef, () => (sortDropdown.value = false))
                   </div>
                 </div>
                 <div class="footer-right mt-md-0 mt-4">
-                  <h5 class="mb-0">
+                  <h5
+                    v-if="item?.payments && item?.payments[0]?.amount"
+                    class="mb-0"
+                  >
                     IDR{{ formatPrice(item?.payments[0]?.amount) }}
                   </h5>
                   <p
-                    v-if="item?.payments[0].type_text"
+                    v-if="item?.payments && item?.payments[0].type_text"
                     class="mb-0 text-secondary text-uppercase font-size-12px"
                   >
                     Paid with {{ item?.payments[0].type_text }}

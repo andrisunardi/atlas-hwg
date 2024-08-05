@@ -213,8 +213,8 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
                   event: 'click_login_header',
                 })
             "
-            >Login</nuxt-link
-          >
+            >Login
+            </nuxt-link>
         </li> -->
         <!-- <li
           :class="[

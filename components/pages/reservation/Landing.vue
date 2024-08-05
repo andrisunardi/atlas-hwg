@@ -24,7 +24,6 @@ const outlet_id = page.getOutletId
 const renderMenu = ref(false)
 const accountInfo = computed(() => authApi.accountInfo)
 
-console.log("accountInfo", accountInfo)
 // ==================== DEFINE STATE ====================
 
 // ==================== DEFINE FORM ====================

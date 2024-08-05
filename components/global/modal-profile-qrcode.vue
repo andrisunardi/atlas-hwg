@@ -13,25 +13,10 @@ const emit = defineEmits<{
   (e: "close"): void
 }>()
 
-const authApi = useAuth()
-
-const checkVoucherStatus = async () => {
-  const checkStatus = await authApi.handleVoucherStatus(uniqueId)
-
-  console.log("checkStatus", checkStatus)
-}
-
 onMounted(() => {
-  if (type === "account") {
-    dataLayer({
-      event: "view_qr_code_profile",
-    })
-  } else if (type === "voucher") {
-    dataLayer({
-      event: "view_qr_code_my_voucher",
-    })
-    checkVoucherStatus()
-  }
+  dataLayer({
+    event: "view_qr_code_profile",
+  })
 })
 </script>
 
