@@ -198,7 +198,7 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
             </ul>
           </div>
         </li>
-        <!-- <li
+        <li
           v-if="authApi.authenticated === false"
           :class="[
             'nav-item',
@@ -214,9 +214,9 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
                 })
             "
             >Login
-            </nuxt-link>
-        </li> -->
-        <!-- <li
+          </nuxt-link>
+        </li>
+        <li
           :class="[
             'nav-item',
             props.open ? `fadeInUp d${11}` : `fadeOutUp d${11}`,
@@ -234,7 +234,7 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
           >
             Membership
           </nuxt-link>
-        </li> -->
+        </li>
       </ul>
     </div>
   </div>
