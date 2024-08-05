@@ -242,7 +242,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
                   alt="profile"
                 />
               </AntiButton>
-              <AntiButton
+              <!-- <AntiButton
                 v-if="!authApi.authenticated"
                 variant="link"
                 :class="['nav-button']"
@@ -255,7 +255,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
                 "
               >
                 Login
-              </AntiButton>
+              </AntiButton> -->
               <div
                 :class="['dropdown-wrapper logged-in', loggedNav ? '' : 'hide']"
               >
@@ -291,7 +291,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
                 </ul>
               </div>
             </li>
-            <li class="nav-item">
+            <!-- <li class="nav-item">
               <AntiButton
                 variant="link"
                 :class="['nav-button']"
@@ -306,7 +306,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
               >
                 Membership
               </AntiButton>
-            </li>
+            </li> -->
             <li class="nav-item">
               <AntiButton
                 variant="outline-light"
