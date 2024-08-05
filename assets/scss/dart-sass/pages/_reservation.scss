@@ -279,8 +279,17 @@
   .sticky-checkout {
     position: fixed;
     bottom: 0;
-    left: 0;
-    width: 100%;
+    right: 0;
+    @media (max-width: grid.$md) {
+      width: 100%;
+    }
+    .container-fluid {
+      @media (max-width: grid.$md) {
+        padding-left: 0rem;
+        padding-right: 0rem;
+      }
+    }
+    // width: 100%;
   }
   .checkout-wrapper {
     margin-top: 2rem;

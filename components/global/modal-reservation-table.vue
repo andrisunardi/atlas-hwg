@@ -44,7 +44,7 @@ const statusList = [
                 <div class="row row-0">
                   <div class="col-md-12 mb-2">
                     <div class="d-flex align-items-start">
-                      <img
+                      <NuxtImg
                         src="/img/reservation/img_reservation-money.svg"
                         class="img-fluid pr-2"
                         alt="money"
@@ -59,7 +59,7 @@ const statusList = [
                   </div>
                   <div class="col-md-12">
                     <div class="d-flex align-items-start">
-                      <img
+                      <NuxtImg
                         src="/img/reservation/img_reservation-people.svg"
                         class="img-fluid pr-2"
                         alt="people"

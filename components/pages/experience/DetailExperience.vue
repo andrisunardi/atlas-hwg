@@ -1,7 +1,11 @@
 <script setup lang="ts">
-const { data } = defineProps({
+const { data, breadcrumb } = defineProps({
   data: {
     type: Object,
+    required: true,
+  },
+  breadcrumb: {
+    type: String,
     required: true,
   },
 })
@@ -72,7 +76,7 @@ onMounted(() => {
 <template>
   <section class="sc-news-detail-main py-main" ref="target">
     <div class="container">
-      <AntiBreadcrumb class="pt-5 pb-3" :path="route?.path" />
+      <AntiBreadcrumb class="pt-5 pb-3" :path="breadcrumb" />
     </div>
 
     <div class="container h-100">

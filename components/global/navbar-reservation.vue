@@ -53,7 +53,7 @@ onClickOutside(dropdownRef, () => (dropdownCurrency.value = false))
     <div class="container-fluid">
       <div class="col-left">
         <nuxt-link :to="path">
-          <img
+          <NuxtImg
             :src="
               isSuperClub
                 ? '/img/navbar/img_navbar-super.png'
@@ -87,7 +87,11 @@ onClickOutside(dropdownRef, () => (dropdownCurrency.value = false))
               @click="toggleDropdownCurrency"
             >
               <div class="col-left">
-                <img :src="currentCurrency.flag" class="img-fluid" alt="IDR" />
+                <NuxtImg
+                  :src="currentCurrency.flag"
+                  class="img-fluid"
+                  alt="IDR"
+                />
               </div>
               <span>{{ currentCurrency.currency }}</span>
               <div class="arrow-down" />
@@ -99,7 +103,11 @@ onClickOutside(dropdownRef, () => (dropdownCurrency.value = false))
                   :key="i"
                 >
                   <div class="col-left">
-                    <img :src="item.flag" class="img-fluid" :alt="item.title" />
+                    <NuxtImg
+                      :src="item.flag"
+                      class="img-fluid"
+                      :alt="item.title"
+                    />
                   </div>
                   <span>{{ item.currency }}</span>
                 </li>

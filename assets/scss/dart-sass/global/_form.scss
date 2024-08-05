@@ -133,6 +133,14 @@
       opacity: 1;
     }
   }
+  &.error {
+    input {
+      border: 1px solid var(--danger) !important;
+    }
+  }
+  .dp__clear_icon {
+    display: none;
+  }
 }
 
 .v-select {
@@ -218,5 +226,10 @@
   }
   .dp__input_icon {
     display: none;
+  }
+  input {
+    &:disabled {
+      cursor: no-drop;
+    }
   }
 }

@@ -1,6 +1,6 @@
 <template>
   <ol :id="id" :class="['breadcrumb', theme, className]">
-    <li class="breadcrumb-item" :key="'home-path'">
+    <li v-if="!noRootUrl" class="breadcrumb-item" :key="'home-path'">
       <AntiButton variant="link" :link="homeLink">Home</AntiButton>
     </li>
     <template v-if="isObjectPath">
@@ -20,12 +20,14 @@
         class="breadcrumb-item"
       >
         <template v-if="i + 1 >= defaultPathItems.length">
-          <span>{{ item.replaceAll("-", " ") }}</span>
+          <span class="last-slug">{{ item.replaceAll("-", " ") }}</span>
         </template>
         <template v-else>
           <AntiButton
             variant="link"
-            :link="`/${defaultPathItems.slice(0, i + 1).join('/')}`"
+            :link="`${noRootUrl ? '' : homeLink}/${defaultPathItems
+              .slice(0, i + 1)
+              .join('/')}`"
           >
             {{ item.replaceAll("-", " ") }}
           </AntiButton>
@@ -38,6 +40,7 @@
 <script>
 import { useRouter } from "vue-router"
 import { RouterLink } from "vue-router"
+import { boolean } from "yup"
 
 export default {
   props: {
@@ -45,6 +48,7 @@ export default {
     path: [Object, String],
     className: String,
     theme: String,
+    noRootUrl: boolean,
   },
   setup(props) {
     const router = useRouter()
@@ -69,6 +73,7 @@ export default {
       homeLink,
       isObjectPath,
       defaultPathItems,
+      noRootUrl: props.noRootUrl,
     }
   },
 }

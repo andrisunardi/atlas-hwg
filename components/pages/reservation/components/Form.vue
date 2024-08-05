@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import "vue-tel-input/vue-tel-input.css"
 import "@vuepic/vue-datepicker/dist/main.css"
+import "vue-select/dist/vue-select.css"
 
 import vSelect from "vue-select"
 import { VueTelInput } from "vue-tel-input"
@@ -8,15 +10,21 @@ import Datepicker from "@vuepic/vue-datepicker"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { dataLayer } from "@/utils/Utils"
 
-const { validate, formData, submitForm, dateActive, sectionActive } =
-  defineProps<{
-    validate?: any
-    formData?: any
-    submitForm?: any
-    nationalityList?: any
-    dateActive?: any
-    sectionActive?: any
-  }>()
+const {
+  validate,
+  formData,
+  submitForm,
+  nationalityList,
+  dateActive,
+  sectionActive,
+} = defineProps<{
+  validate?: any
+  formData?: any
+  submitForm?: any
+  nationalityList?: any
+  dateActive?: any
+  sectionActive?: any
+}>()
 
 const handleFieldDataLayer = (name: string, type: string) => {
   dataLayer({
@@ -50,6 +58,8 @@ const [target, anim] = useScrollAnim("fadeInUp")
 //     return true
 //   else false
 // }
+
+// console.log("nationalityList", nationalityList)
 </script>
 
 <template>
@@ -101,9 +111,9 @@ const [target, anim] = useScrollAnim("fadeInUp")
               v-model="formData.mobileNumber"
               :inputOptions="{
                 placeholder: 'Mobile Number',
-                showDialCode: true,
+                showDialCode: false,
               }"
-              mode="international"
+              mode="auto"
             />
             <div
               class="input-errors"
@@ -125,6 +135,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
               v-model="formData.date"
               placeholder="Date of Birth (dd-mm-yyyy)"
               format="dd-MM-yyyy"
+              auto-apply
               :max-date="new Date()"
             />
             <div

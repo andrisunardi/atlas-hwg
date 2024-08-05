@@ -105,6 +105,9 @@ $btn-hover-bg-darken-custom: $btn-hover-bg-darken; // EDIT THIS AS NEEDED (Defau
   .el-block {
     background: var(--primary);
   }
+  &:disabled {
+    color: var(--dark);
+  }
 }
 
 .bd-dark {

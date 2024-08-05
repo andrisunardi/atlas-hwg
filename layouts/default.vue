@@ -20,7 +20,7 @@
             })
         "
       >
-        <img src="/img/common/img_icon-wa.svg" class="img-fluid" alt="wa" />
+        <NuxtImg src="/img/common/img_icon-wa.svg" class="img-fluid" alt="wa" />
       </AntiButton>
     </div>
     <ModalsContainer />
@@ -41,6 +41,7 @@ import { useGlobalStore } from "@/store/global"
 
 import { dataLayer } from "@/utils/Utils"
 
+const route = useRoute()
 const store = useGlobalStore()
 const waScroll = ref(false)
 const navAlt = ref(false)
@@ -59,7 +60,15 @@ function handleScroll() {
 
 function handleNavAlt() {
   let isAlt
-  const listPage = ["contact-us", "faq", "menu", "daybed", "events/", "news/"]
+  const listPage = [
+    "contact-us",
+    "faq",
+    "menu",
+    "daybed",
+    "events/",
+    "news/",
+    "membership/benefit",
+  ]
   const route = useRoute()
   listPage.forEach((item) => {
     const validateAlt = route.fullPath.includes(item)
@@ -96,6 +105,13 @@ async function changeTheme() {
 }
 
 onMounted(() => {
+  const loggedIn = route.query?.loggedIn
+
+  if (loggedIn) {
+    useNuxtApp().$toast["success"](
+      `<b>WELCOME TO ATLAS BEACH CLUB!</b>\n<span>SEASIDE LUXURY AWAITS</span>`
+    )
+  }
   window.addEventListener("scroll", handleScroll)
   setTimeout(() => {
     store.loader = false

@@ -31,6 +31,7 @@ useSeoMeta({
 })
 
 const handlePagination = (data: any) => {
+  console.log("data", data)
   window.scrollTo({
     top: 300,
     behavior: "smooth",

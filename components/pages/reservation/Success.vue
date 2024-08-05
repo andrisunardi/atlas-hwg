@@ -11,6 +11,7 @@ const orderData: any = ref(null)
 
 const page = usePage()
 const outlet_id = page.getOutletId
+const isBeachClub = computed(() => page.isBeachClub)
 
 onMounted(async () => {
   const api = useApi()
@@ -125,7 +126,7 @@ onMounted(async () => {
           <AntiButton
             variant="primary"
             :class-name="['px-5', anim(4)]"
-            link="/"
+            :link="isBeachClub ? '/beach-club' : '/super-club'"
           >
             Back to Home
           </AntiButton>
@@ -136,7 +137,7 @@ onMounted(async () => {
             <div class="booking-detail">
               <div class="booking-place-time py-3">
                 <div class="place-time-item">
-                  <img
+                  <NuxtImg
                     :src="`/img/reservation/icon/location${
                       outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
                     }.svg`"
@@ -148,7 +149,7 @@ onMounted(async () => {
                   </p>
                 </div>
                 <div v-if="orderData.datetime" class="place-time-item">
-                  <img
+                  <NuxtImg
                     :src="`/img/reservation/icon/calendar${
                       outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
                     }.svg`"
@@ -163,7 +164,7 @@ onMounted(async () => {
                   v-if="orderData.details[0].table_price"
                   class="place-time-item"
                 >
-                  <img
+                  <NuxtImg
                     :src="`/img/reservation/img_reservation-time${
                       outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
                     }.svg`"

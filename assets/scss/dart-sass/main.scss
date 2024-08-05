@@ -20,9 +20,12 @@
 @use "pages/whatson";
 @use "pages/faq";
 @use "pages/menu";
+@use "pages/membership";
 @use "pages/super-club";
 
 @use "pages/reservation";
+@use "pages/login";
+@use "pages/account";
 
 // components override
 @use "components/buttons";
@@ -62,6 +65,21 @@ p,
   cursor: pointer;
 }
 
+.text-nowrap {
+  text-wrap: nowrap;
+}
+
+.gap-4 {
+  gap: 1rem;
+}
+.gap-5 {
+  gap: 1.25rem;
+}
+
+input[type="radio"] {
+  width: unset;
+}
+
 .section-title {
   color: var(--royal-blue);
   font-size: 42px;
@@ -74,6 +92,11 @@ p,
 
 .fullscreen {
   min-height: calc(100dvh - 126px);
+}
+
+#qismo-widget {
+  position: absolute;
+  z-index: 1;
 }
 
 .bd-landing {
@@ -120,6 +143,9 @@ p,
   align-items: flex-end;
   @media (min-width: grid.$md) {
     align-items: center;
+  }
+  &.center {
+    align-items: center !important;
   }
 
   .modal-md {
@@ -406,49 +432,6 @@ p,
   }
 }
 
-.accordion {
-  .accordion-item {
-    border-bottom: 1px solid var(--gray-200);
-    .accordion-header {
-      .accordion-button {
-        background-color: unset;
-        position: relative;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        width: 100%;
-        padding: 1rem 0;
-        font-size: 1rem;
-        text-align: left;
-        border: 0;
-        border-radius: 0;
-        overflow-anchor: none;
-        font-weight: bold;
-        font-size: 18;
-        @media (min-width: grid.$md) {
-          font-size: 24px;
-        }
-        &::after {
-          content: "";
-          transition: transform 0.2s ease-in-out;
-          width: 15px;
-          height: 7.5px;
-          background-color: var(--primary);
-          clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-        }
-        &.collapsed {
-          &::after {
-            transform: rotate(180deg);
-          }
-        }
-      }
-    }
-    .accordion-body {
-      padding-bottom: 1rem;
-    }
-  }
-}
-
 .swiper {
   .swiper-button-prev,
   .swiper-button-next {
@@ -498,14 +481,20 @@ p,
 .breadcrumb {
   background-color: unset;
   padding-left: 0;
-  @media (max-width: grid.$sm) {
-    display: none;
-  }
+  // @media (max-width: grid.$sm) {
+  //   display: none;
+  // }
   .breadcrumb-item {
     text-transform: uppercase;
     display: flex;
     align-items: center;
     font-weight: bold;
+
+    .last-slug {
+      @media (max-width: grid.$md) {
+        font-size: 12px;
+      }
+    }
 
     &::before {
       font-family: "Anti Icons Regular";
@@ -538,6 +527,15 @@ p,
       &::before {
         color: var(--white);
       }
+    }
+  }
+}
+
+.breadcrumb-account {
+  .breadcrumb-item {
+    &:last-child {
+      font-weight: bold;
+      color: var(--primary);
     }
   }
 }
@@ -843,6 +841,10 @@ p,
   margin-bottom: 24px;
 }
 
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+
 .btn:disabled {
   background-color: var(--gray-200) !important;
   border-color: var(--gray-200) !important;
@@ -922,4 +924,52 @@ p,
   width: 1rem;
   height: 1rem;
   background-color: var(--secondary);
+}
+
+.bd-dark {
+  .logged-in {
+    .list-item {
+      background-color: var(--black);
+    }
+  }
+}
+
+.is-loading {
+  animation: loaderSpinner 2s linear infinite;
+}
+
+@keyframes loaderSpinner {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.atlas-angle-down {
+  position: relative;
+  padding-right: 1.25rem;
+  &::after {
+    // display: block;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    content: "";
+    transform: translateY(-50%);
+    width: 12.5px;
+    height: 7.5px;
+    background-color: var(--primary);
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+  }
+}
+
+.aspect-circle,
+.aspect-square {
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+
+input:disabled {
+  background-color: var(--gray-100);
 }

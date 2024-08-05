@@ -161,7 +161,7 @@ watch(
         </div>
         <div v-if="isLoading" class="container position-relative h-vh-75">
           <div class="atlas-loading">
-            <img
+            <NuxtImg
               src="/img/navbar/img_navbar-primary.svg"
               class="img-fluid img-loading"
               alt="logo"

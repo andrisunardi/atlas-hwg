@@ -89,12 +89,7 @@ onMounted(() => {
 <template>
   <section class="sc-whatson-detail">
     <div class="container">
-      <AntiBreadcrumb
-        v-if="data.title"
-        :path="`/${!isSuperClub ? 'beach-club' : 'super-club'}/events/${
-          data.title
-        }`"
-      />
+      <AntiBreadcrumb v-if="data.title" :path="`/events/${data.title}`" />
       <!-- <AntiButton
         variant="link"
         :link="`/${
@@ -105,7 +100,7 @@ onMounted(() => {
         <span class="ml-2">Back</span>
       </AntiButton> -->
       <div class="modal-body-wrapper">
-        <!-- <img
+        <!-- <NuxtImg
           :src="`/img/common/img_gfx-right-modal${
             isSuperClub === true ? '-dark' : ''
           }.png`"
@@ -118,7 +113,7 @@ onMounted(() => {
               <AntiRatioImage
                 v-if="data.img"
                 :src="data.img"
-                alt="Alan Walker"
+                alt="Image Thumbnail"
                 ratio="r-1-1"
                 class="img-fluid my-3 my-md-0"
               />
@@ -164,7 +159,7 @@ onMounted(() => {
                         })
                     "
                   >
-                    <img
+                    <NuxtImg
                       src="/img/common/img-icon-youtube.svg"
                       class="img-fluid mr-2"
                       alt="Youtube"
@@ -183,7 +178,7 @@ onMounted(() => {
                         })
                     "
                   >
-                    <img
+                    <NuxtImg
                       src="/img/common/img-icon-spotify.svg"
                       class="img-fluid mr-2"
                       alt="Spotify"
@@ -202,7 +197,7 @@ onMounted(() => {
                         })
                     "
                   >
-                    <img
+                    <NuxtImg
                       src="/img/common/img-icon-music.svg"
                       class="img-fluid"
                       alt="Apple Music"
@@ -273,7 +268,7 @@ onMounted(() => {
                       :url="shareUrl"
                       :title="`${data.title} - Atlas Beach Fest`"
                     >
-                      <img
+                      <NuxtImg
                         class="img-fluid"
                         :src="!isSuperClub ? item.icon : item.iconAlt"
                         :alt="item.name"

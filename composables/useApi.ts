@@ -5,6 +5,7 @@ import Axios, { AxiosResponse } from "axios"
 type Request = {
   url: string
   params?: Record<string, any>
+  headers?: Record<string, any>
 }
 
 type Response = {
@@ -15,6 +16,8 @@ type Response = {
 export const useApi = defineStore("api", () => {
   const config = useRuntimeConfig()
   const axios = Axios
+  const userToken = useCookie("authToken")
+
   // const snackbar = useSnackbar();
   // const auth = useAuth();
   // const userData = useUserData();
@@ -27,9 +30,11 @@ export const useApi = defineStore("api", () => {
     axios.defaults.headers.common["Content-Type"] = "application/json"
     axios.defaults.headers.common["Atlas-App-Version"] = config.version
 
-    // if (userData.value.token) {
-    //   axios.defaults.headers.common["Authorization"] = `Bearer ${userData.value.token}`;
-    // }
+    if (userToken.value) {
+      axios.defaults.headers.common[
+        "Authorization"
+      ] = `Bearer ${decodeURIComponent(userToken.value)}`
+    }
   }
 
   function get({ url, params = {} }: Request): Promise<Response> {
@@ -42,11 +47,15 @@ export const useApi = defineStore("api", () => {
     })
   }
 
-  function post({ url, params = {} }: Request): Promise<Response> {
+  function post({
+    url,
+    params = {},
+    headers = {},
+  }: Request): Promise<Response> {
     setHeader()
     return new Promise((resolve, reject) => {
       axios
-        .post(url, params)
+        .post(url, params, { headers: headers })
         .then((response) => resolve({ data: response.data.data, response }))
         .catch((error) => reject(error))
     })
@@ -62,10 +71,18 @@ export const useApi = defineStore("api", () => {
       return true
     }
 
-    throw showError({
-      statusCode: error.response?.status,
-      statusMessage: error?.response?.data?.message,
-    })
+    if (error?.response?.status === 503) {
+      throw showError({
+        statusCode: error.response?.status,
+        statusMessage: error?.response?.data?.message,
+      })
+    } else if (error?.response?.data?.data?.message) {
+      useNuxtApp().$toast["error"](
+        `<b>${error?.response?.data?.data?.message}</b>`
+      )
+    } else {
+      useNuxtApp().$toast["error"](`<b>Failed to fetch data.</b>`)
+    }
 
     // if (error.response?.status == 422) {
     //   const errors = error?.response?.data

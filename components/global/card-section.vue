@@ -18,7 +18,7 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
     title-class-name="h5"
   >
     <div class="people-info">
-      <img
+      <NuxtImg
         :src="`/img/common/img_icon-people${
           isSuperClub === true ? '-super' : ''
         }.svg`"
@@ -29,7 +29,7 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
     </div>
     <ul v-if="data?.benefits" class="inclusion-list">
       <li v-for="(item, i) in data?.benefits" class="inclusion-item" :key="i">
-        <img
+        <NuxtImg
           :src="`/img/common/img_icon-check${
             isSuperClub === true ? '-2' : ''
           }.svg`"

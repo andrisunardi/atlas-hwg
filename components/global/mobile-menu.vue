@@ -5,6 +5,10 @@ import { LottieAnimation } from "lottie-web-vue"
 import { superClubMenu, beachClubMenu, defaultMenu } from "@/data/navbar-list"
 import vector from "@/assets/lottie/vector-menu.json"
 
+import { dataLayer } from "@/utils/Utils"
+
+const authApi = useAuth()
+
 const router = useRouter()
 const route = useRoute()
 
@@ -12,15 +16,20 @@ const currentPath = ref(route.path)
 const props = defineProps<{
   open: boolean
   dropdownList: any
+  loggedInList: any
   filteredNavbarTitle: Function
   toggleMobileNav: Function
+  openLogout: Function
 }>()
 const animation = ref()
 const animationData = ref(vector)
 const dropdownNav = ref(false)
 const dropdownRef = ref(null)
 
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const mobileLoginNav = ref(false)
+const mobileLoginRef = ref(null)
+
+// const isSuperClub = router.currentRoute.value.path.includes("super-club")
 
 function playAnimation() {
   if (animation) {
@@ -40,6 +49,10 @@ function playReverse() {
 
 function toggleDropdownNav() {
   dropdownNav.value = !dropdownNav.value
+}
+
+function toggleMobileLoginNav() {
+  mobileLoginNav.value = !mobileLoginNav.value
 }
 
 function filteredNavbarMenu() {
@@ -70,6 +83,7 @@ watch(
 )
 
 onClickOutside(dropdownRef, () => (dropdownNav.value = false))
+onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
 </script>
 
 <template>
@@ -105,6 +119,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
                   'list-item',
                   filteredNavbarTitle() === item.title ? 'active' : '',
                 ]"
+                @click="toggleMobileNav()"
                 :href="item.url"
               >
                 {{ item.title }}
@@ -113,7 +128,7 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
           </ul>
         </div>
       </div>
-      <ul class="nav-list">
+      <ul class="nav-list w-100">
         <li
           v-for="(item, i) in filteredNavbarMenu()"
           :key="i"
@@ -123,36 +138,105 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
             props.open ? `fadeInUp d${3 + i}` : `fadeOutUp d${3 + i}`,
           ]"
         >
-          <nuxt-link @click="toggleMobileNav" :to="item.link">
+          <nuxt-link @click="toggleMobileNav()" :to="item.link">
             {{ item.title }}
           </nuxt-link>
         </li>
+        <hr
+          class="border-white w-100"
+          :class="props.open ? `fadeInUp d${9}` : `fadeOutUp d${9}`"
+        />
+        <li
+          v-if="authApi.authenticated === true"
+          :class="[
+            'nav-item mobile-login we',
+            props.open ? `fadeInUp d${10}` : `fadeOutUp d${10}`,
+          ]"
+          @click="toggleMobileLoginNav"
+        >
+          <div class="d-flex justify-content-center align-items-center">
+            <NuxtImg
+              :src="
+                authApi?.accountInfo?.image_url || '/img/common/img_profile.png'
+              "
+              class="img-fluid aspect-circle nav-profile-img mr-2"
+              alt="profile"
+            />
+          </div>
+          <span>{{ authApi?.accountInfo?.name }}</span>
+          <div class="ml-2 angle-down" />
+          <div
+            ref="mobileLoginRef"
+            class="mobile-login-wrapper"
+            :class="mobileLoginNav ? '' : 'hide'"
+          >
+            <ul class="mobile-login-list">
+              <li
+                v-for="(item, i) in loggedInList"
+                :class="item.url === '#logout' ? 'logout-text' : ''"
+                :key="i"
+              >
+                <nuxt-link
+                  :class="[
+                    filteredNavbarTitle() === item.title ? 'active' : '',
+                  ]"
+                  :href="item.url"
+                  @click="
+                    () => {
+                      if (item.dataLayer)
+                        dataLayer({
+                          event: item.dataLayer,
+                        })
+                      if (item.url === '#logout') openLogout()
+                      else toggleMobileNav()
+                    }
+                  "
+                >
+                  {{ item.title }}
+                </nuxt-link>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <!-- <li
+          v-if="authApi.authenticated === false"
+          :class="[
+            'nav-item',
+            props.open ? `fadeInUp d${10}` : `fadeOutUp d${10}`,
+          ]"
+        >
+          <nuxt-link
+            to="/account/login"
+            @click="
+              () =>
+                dataLayer({
+                  event: 'click_login_header',
+                })
+            "
+            >Login</nuxt-link
+          >
+        </li> -->
+        <!-- <li
+          :class="[
+            'nav-item',
+            props.open ? `fadeInUp d${11}` : `fadeOutUp d${11}`,
+          ]"
+        >
+          <nuxt-link
+            to="/beach-club/membership"
+            @click="
+              () => {
+                dataLayer({
+                  event: 'click_membership_header',
+                })
+              }
+            "
+          >
+            Membership
+          </nuxt-link>
+        </li> -->
       </ul>
     </div>
-    <!-- <div :class="['bottom-menu py-main']">
-      <div class="container d-block">
-        <AntiButton
-          id="nav-link-button"
-          variant=""
-          :class="[
-            'btn-outline-white menu-button',
-            props.open ? `fadeInDown d${3}` : `fadeOutDown d${3}`,
-          ]"
-          :link="`${
-            isSuperClub === true ? '/super-club' : '/beach-club'
-          }/reservation`"
-        >
-          BOOK RESERVATION
-        </AntiButton>
-        <Social
-          theme="white"
-          :class="[
-            'social-list',
-            props.open ? `fadeInDown d${4}` : `fadeOutDown d${4}`,
-          ]"
-        />
-      </div>
-    </div> -->
   </div>
 </template>
 

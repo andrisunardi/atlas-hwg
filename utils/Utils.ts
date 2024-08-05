@@ -1,5 +1,6 @@
-import { Moment } from "moment-timezone"
+import moment, { Moment } from "moment-timezone"
 import { CURRENCY_LIST } from "./Constants"
+import { MEMBERSHIP_DURATION } from "./types/Membership"
 
 export function isProduction() {
   const config = useRuntimeConfig()
@@ -70,6 +71,12 @@ export function formatPrice(value: number | string) {
   return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
 }
 
+export const handlePriceEmpty = (value: number) => {
+  if (value > 0)
+    return `IDR${value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`
+  else return "-"
+}
+
 export function currencyConverter(value: number, currency: string) {
   const selectCurrency: any = CURRENCY_LIST.find((x) => x.currency === currency)
   const newValue = value ? value * selectCurrency.rate : 0
@@ -114,4 +121,83 @@ export const outletLink = (slug: string) => {
 
   if (getOutlet === true) return "beach-club"
   else return "super-club"
+}
+
+export function validateAccountId(input: string) {
+  // Regular expression for validating an email
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+  // Regular expression for validating a phone number
+  // This regex checks for numbers starting with "08" or other digits
+  const phoneRegex = /^(\+?\d{1,3}[-.\s]?|08)\d{7,14}$/
+
+  if (emailRegex.test(input)) {
+    return "email"
+  } else if (phoneRegex.test(input)) {
+    return "WhatsApp"
+  } else {
+    return "invalid"
+  }
+}
+
+export function maskAccountId(accountId: string, accountType: string) {
+  if (accountType === "WhatsApp") {
+    // Ensure the phone number is a string
+    accountId = accountId.toString()
+
+    // Check if the phone number length is sufficient
+    if (accountId.length < 3) {
+      throw new Error("Phone number is too short to mask properly.")
+    }
+
+    // Mask the middle digits
+    let masked =
+      accountId.slice(0, 2) +
+      "*".repeat(accountId.length - 3) +
+      accountId.slice(-1)
+    return masked
+  } else if (accountType === "email") {
+    // Split the email into local part and domain
+    const [localPart, domain] = accountId.split("@")
+
+    // Replace all characters in the local part with '*' except for the first one
+    const maskedLocalPart = localPart[0] + "*".repeat(localPart.length - 1)
+
+    // Join the masked local part with the domain
+    return `${maskedLocalPart}@${domain}`
+  }
+}
+
+export const handleValidMembershipDate = (
+  value: number,
+  remaining?: string | undefined
+) => {
+  //prettier-ignore
+  let result
+
+  if (remaining) result = moment(remaining)
+  else result = moment()
+
+  if (value === MEMBERSHIP_DURATION.Weekly) result.add(7, "days")
+  else if (value === MEMBERSHIP_DURATION.Monthly) result.add(30, "days")
+  else if (value === MEMBERSHIP_DURATION.Quarterly) result.add(90, "days")
+  else if (value === MEMBERSHIP_DURATION.Annualy) result.add(1, "years")
+
+  return result
+}
+
+export const handleValueColor = (val: string) => {
+  if (val === "✓") return "text-success"
+  else if (val === "✕") return "text-danger"
+  else return ""
+}
+
+export function formatGoogleDate(dateObject: any) {
+  const { year, month, day } = dateObject
+
+  // Pad month and day with leading zeros if necessary
+  const formattedMonth = month.toString().padStart(2, "0")
+  const formattedDay = day.toString().padStart(2, "0")
+
+  return `${year}-${formattedMonth}-${formattedDay}`
 }

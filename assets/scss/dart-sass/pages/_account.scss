@@ -1,0 +1,607 @@
+@use "../utils/grid";
+
+.btn-resend {
+  &:disabled {
+    color: var(--gray-700);
+  }
+}
+
+.WaitingForPayment,
+.Pending {
+  background: var(--orange);
+}
+.Confirmed,
+.Seated {
+  background: var(--success);
+}
+.Cancelled,
+.PaymentExpired {
+  background: var(--danger);
+}
+
+.account-body {
+  padding-top: 114px;
+  .body-left {
+    @media (min-width: grid.$md) {
+      padding-right: 1rem;
+      border-right: 1px solid var(--primary);
+    }
+    .img-profile {
+      border-radius: 50%;
+      max-width: 48px;
+    }
+    .ai-qrcode {
+      font-size: 2rem;
+    }
+    .membership {
+      position: relative;
+      background-color: var(--primary);
+      color: var(--white);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      @media (min-width: grid.$md) {
+        margin-bottom: 2.5rem;
+      }
+      &.expired {
+        &::before {
+          content: "";
+          background-color: rgba(black, 0.4);
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+        }
+      }
+
+      .membership-body {
+        padding: 1rem;
+        position: relative;
+        img {
+          position: absolute;
+          left: 0;
+          top: 0;
+          object-fit: cover;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+        }
+        p {
+          font-weight: 500;
+        }
+      }
+
+      &.no-membership {
+        background-color: #d9ecef;
+        color: var(--dark);
+      }
+      &.AP {
+        background-color: var(--secondary);
+      }
+      &.PP {
+        background-color: var(--primary);
+      }
+    }
+    .profile-nav {
+      list-style: none;
+      padding-left: 0;
+      @media (max-width: grid.$md) {
+        display: none;
+      }
+      .nav-item {
+        cursor: pointer;
+        display: flex;
+        padding: 1rem;
+        transition: var(--transition-base);
+        border-left: 2px solid rgba(white, 0);
+        filter: grayscale(1);
+        color: gray;
+        &.active,
+        &:hover {
+          border-color: var(--primary);
+          filter: unset;
+          color: var(--dark);
+        }
+        &.logout {
+          margin-top: 3rem;
+          border-color: rgba(white, 0) !important;
+          filter: unset !important;
+          color: var(--danger) !important;
+        }
+      }
+    }
+    .profile-nav-swiper {
+      overflow: visible !important;
+      margin-bottom: 1rem;
+      @media (min-width: grid.$md) {
+        display: none;
+      }
+      .nav-swiper-item {
+        display: flex;
+        filter: grayscale(1);
+        color: gray;
+        text-wrap: nowrap;
+        padding: 0.5rem;
+        border-bottom: 2px solid rgba(white, 0);
+        &.active {
+          border-color: var(--primary);
+          filter: unset;
+          color: var(--dark);
+        }
+        &.logout {
+          border-color: rgba(white, 0) !important;
+          filter: unset !important;
+          color: var(--danger) !important;
+          border: 0px solid white;
+        }
+      }
+    }
+  }
+  .body-right {
+    position: relative;
+    padding-bottom: 2.5rem;
+    @media (min-width: grid.$md) {
+      padding: 3rem 0 3rem 3rem;
+    }
+  }
+  .border-bottom {
+    height: 1px;
+    width: 100%;
+  }
+}
+
+.account-manage-profile {
+  .header-left {
+    display: flex;
+    align-items: center;
+    @media (min-width: grid.$md) {
+      justify-content: space-between;
+    }
+    .img-wrapper {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      margin-right: 0.75rem;
+      border-radius: 50%;
+      overflow: hidden;
+      .uploading {
+        position: absolute;
+        left: 0;
+        top: 0;
+        border-radius: 50%;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(black, 0.25);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    }
+  }
+  .login-wrapper {
+    max-width: 500px;
+    border: 1px solid var(--gray-200);
+    padding: 1.25rem;
+    .header {
+      text-align: center;
+    }
+  }
+}
+
+.reservation-status {
+  border-radius: 4px 4px 0 0;
+  padding: 0.5rem;
+  background-color: #fff7e9;
+  color: #e59e1d;
+  display: flex;
+  align-items: center;
+  @media (min-width: grid.$md) {
+    justify-content: space-between;
+  }
+  .status-pay {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    .hr-line {
+      border-right: 1px solid var(--gray-400);
+    }
+    .btn-primary {
+      white-space: nowrap;
+    }
+  }
+}
+
+.reservation-list {
+  list-style-type: none;
+  padding-left: 0;
+  a {
+    color: unset;
+  }
+}
+
+.reservation-item {
+  transition: var(--transition-base);
+  border: 1px solid var(--gray-100);
+  margin-bottom: 1.25rem;
+  &:hover {
+    filter: brightness(98%);
+  }
+  .item-body {
+    position: relative;
+    background-color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0.75rem;
+    @media (min-width: grid.$md) {
+      padding: 1rem 1.5rem;
+    }
+    .item-thumbnail {
+      width: 100px;
+      object-fit: cover;
+      aspect-ratio: 1/1;
+    }
+    .item-status {
+      position: absolute;
+      right: 1.25rem;
+      top: 1.25rem;
+      padding: 0px 8px;
+      border-radius: 70px;
+      span {
+        color: var(--white);
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+    }
+  }
+  .item-footer {
+    background-color: var(--cyan-light);
+    padding: 1rem 0.75rem;
+    @media (min-width: grid.$md) {
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-left {
+      display: flex;
+      gap: 1rem;
+      .reservation-info {
+        @media (min-width: grid.$md) {
+          display: flex;
+        }
+        .info-text {
+          p {
+            @media (max-width: grid.$sm) {
+              font-size: 12px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.account-reservation-detail {
+  .detail-wrapper {
+    position: relative;
+    border: 1px solid var(--gray-100);
+    padding: 1rem;
+    .detail-item {
+      margin-bottom: 0.5rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      .detail-icon {
+        min-width: 24px;
+      }
+    }
+    .detail-section {
+      display: flex;
+      gap: 1rem;
+      .section-thumbnail {
+        max-width: 80px;
+        max-height: 80px;
+        object-fit: cover;
+        aspect-ratio: 1/1;
+      }
+    }
+    .item-status {
+      text-align: center;
+      margin-bottom: 0.75rem;
+      @media (min-width: grid.$md) {
+        position: absolute;
+        right: 1.25rem;
+        top: 1.25rem;
+      }
+      padding: 0px 8px;
+      border-radius: 70px;
+      span {
+        color: var(--white);
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+.account-voucher {
+  .link-history {
+    color: var(--dark);
+    &::after {
+      background-color: var(--primary);
+    }
+  }
+}
+
+.voucher-redeem {
+  position: relative;
+  border: 2px solid var(--primary);
+  padding: 1.25rem 0.75rem;
+  text-transform: uppercase;
+  @media (min-width: grid.$md) {
+    padding: 2rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .selected-voucher {
+    @media (max-width: grid.$md) {
+      position: absolute;
+      right: 1.25rem;
+      top: 1.25rem;
+    }
+  }
+  &.alt {
+    border: 1px solid var(--gray-200);
+  }
+}
+.voucher-progress {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  background-color: var(--gray-400);
+  .progress-bar {
+    transition: var(--transition-base);
+    background-color: var(--primary);
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    // width: 25%;
+  }
+}
+
+.dotted-line {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px dashed var(--gray-100);
+}
+
+.voucher-list {
+  .voucher-item {
+    padding: 0.5rem 0;
+    background-color: #e6f6f7;
+    &.disabled {
+      filter: grayscale(100%);
+    }
+    .item-wrapper {
+      padding: 0.5rem 1.5rem;
+    }
+  }
+}
+
+.value-wrapper {
+  background-color: var(--white);
+  font-size: 1rem;
+
+  font-weight: bold;
+  border: 1px solid var(--gray-400);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.redeem-tnc {
+  padding: 1.25rem;
+  border: 1px solid var(--gray-200);
+  ol {
+    padding-left: 1.25rem;
+    li {
+      color: var(--gray-600);
+    }
+  }
+}
+
+.modal-voucher {
+  .modal-body-wrapper {
+    max-height: 95dvh;
+    overflow: auto;
+    background-color: var(--white);
+    padding: 1.5rem;
+    @media (min-width: grid.$md) {
+      padding: 2.5rem;
+    }
+    .voucher-header {
+      display: flex;
+      gap: 0.75rem;
+      @media (min-width: grid.$md) {
+        gap: 1.5rem;
+      }
+      .img-header {
+        aspect-ratio: 1/1;
+        width: 80px;
+        @media (min-width: grid.$md) {
+          width: 150px;
+        }
+      }
+    }
+    .btn-close {
+      position: absolute !important;
+      padding: 0 !important;
+      font-size: 1.75rem;
+      right: 0;
+      top: -10px;
+    }
+    .voucher-body {
+      margin-bottom: 1.25rem;
+      padding: 1.5rem;
+      border: 1px solid var(--gray-200);
+      overflow: hidden;
+      ol {
+        padding-left: 1rem;
+      }
+      .body-text {
+        @media (max-width: grid.$md) {
+          font-size: 14px;
+        }
+      }
+      .handle-view-more {
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 5;
+      }
+    }
+    .voucher-amount {
+      background-color: #e6f6f7;
+      padding: 0.5rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+}
+
+.activate-voucher {
+  .activate-body {
+    position: relative;
+    padding: 1.5rem;
+    background-color: #e6f6f7;
+    display: flex;
+    gap: 1rem;
+    .gfx-voucher {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+    }
+    .icon-wrapper {
+      min-width: 32px;
+    }
+    .content-wrapper {
+      position: relative;
+    }
+    .remaining-voucher {
+      z-index: 10;
+      background-color: var(--primary);
+      border-radius: 70px;
+      padding: 4px 8px;
+      display: inline;
+      span {
+        color: var(--white);
+        font-weight: bold;
+        font-size: 12px;
+        text-transform: uppercase;
+      }
+    }
+  }
+  .activate-footer {
+    padding: 1.5rem;
+    background-color: var(--cyan-light);
+    .voucher-code-wrapper {
+      padding: 1rem;
+      background-color: var(--white);
+      @media (min-width: grid.$md) {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+  }
+}
+
+.membership-link {
+  color: var(--white);
+}
+
+.input-verified {
+  position: absolute;
+  right: 0.75rem;
+  top: 7px;
+  span {
+    color: var(--success);
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: bold;
+    img {
+      margin-left: 0.25rem;
+      margin-bottom: 0.25rem;
+    }
+  }
+  &.not-verified {
+    span {
+      color: var(--primary);
+      i {
+        color: #e59e1d;
+      }
+    }
+  }
+}
+
+.reservation-list-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2.5rem;
+  @media (min-width: grid.$md) {
+    margin-top: 15rem;
+  }
+  .atlas-loading {
+    .img-loading {
+      animation: rotateImg 2s ease-in-out infinite;
+    }
+  }
+}
+
+.account-filter {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  .filter-item {
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  .filter-dropdown {
+    z-index: 100;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background-color: var(--white);
+    padding-bottom: 0.5rem;
+    border: 1px solid var(--gray-100);
+    opacity: 1;
+    transition: var(--transition-base);
+    padding: 0.25rem 0.5rem 0 0.5rem;
+    @media (min-width: grid.$md) {
+      padding: 1rem 1rem;
+    }
+    &.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+      margin-bottom: 0;
+      li {
+        white-space: nowrap;
+        margin-bottom: 0.5rem;
+      }
+    }
+  }
+}

@@ -1,11 +1,14 @@
 <script lang="ts" setup>
 import moment from "moment-timezone"
-
-import GlobalMobileMenu from "@/components/global/mobile-menu.vue"
-import { useGlobalStore } from "@/store/global"
-import { superClubMenu, beachClubMenu, defaultMenu } from "@/data/navbar-list"
+import { useModal } from "vue-final-modal"
 import { onClickOutside } from "@vueuse/core"
+
+import ModalLogout from "@/components/global/modal-logout.vue"
+import GlobalMobileMenu from "@/components/global/mobile-menu.vue"
+
+import { useGlobalStore } from "@/store/global"
 import { dataLayer } from "@/utils/Utils"
+import { superClubMenu, beachClubMenu, defaultMenu } from "@/data/navbar-list"
 
 const { navbarAlt } = defineProps({
   navbarAlt: {
@@ -14,12 +17,17 @@ const { navbarAlt } = defineProps({
   },
 })
 
+const authApi = useAuth()
 const page = usePage()
 const router = useRouter()
 const store = useGlobalStore()
 const mobileNav = ref(false)
+
 const dropdownNav = ref(false)
 const dropdownRef = ref(null)
+
+const loggedNav = ref(false)
+const loggedRef = ref(null)
 
 const navState = computed(() => {
   return store // Access the global state
@@ -33,15 +41,32 @@ const marqueeText = ref(
 )
 
 const dropdownList = [
-  {
-    title: "Atlas Beach Club",
-    url: "/beach-club",
-  },
-  {
-    title: "Atlas Super Club",
-    url: "/super-club",
-  },
+  { title: "Atlas Beach Club", url: "/beach-club" },
+  { title: "Atlas Super Club", url: "/super-club" },
 ]
+
+const loggedInList = [
+  {
+    title: "My Reservation",
+    url: "/account/my-reservation",
+    dataLayer: "click_myreservation_header",
+  },
+  { title: "My Membership", url: "/account/membership" },
+  { title: "Manage Profile", url: "/account/manage-profile" },
+  { title: "Logout", url: "#logout", dataLayer: "click_logout_header" },
+]
+
+const { open: openLogout, close } = useModal({
+  component: ModalLogout,
+  attrs: computed(() => {
+    return {
+      type: "reservation",
+      onClose() {
+        close()
+      },
+    }
+  }),
+})
 
 onMounted(() => {
   window.addEventListener("scroll", handleScroll)
@@ -57,11 +82,16 @@ function handleScroll() {
 }
 
 function toggleMobileNav() {
+  console.log("eaa")
   mobileNav.value = !mobileNav.value
 }
 
 function toggleDropdownNav() {
   dropdownNav.value = !dropdownNav.value
+}
+
+function toggleLoggedNav() {
+  loggedNav.value = !loggedNav.value
 }
 
 function filteredNavbarMenu() {
@@ -70,7 +100,7 @@ function filteredNavbarMenu() {
   } else if (router.currentRoute.value.path.includes("beach-club")) {
     return beachClubMenu.filter((x) => x.title !== "Home")
   }
-  return defaultMenu.filter((x) => x.title !== "Home")
+  return beachClubMenu.filter((x) => x.title !== "Home")
 }
 
 function filteredNavbarTitle() {
@@ -79,7 +109,7 @@ function filteredNavbarTitle() {
   } else if (router.currentRoute.value.path.includes("beach-club")) {
     return "Atlas Beach Club"
   }
-  return "Atlas Beach Fest"
+  return "Atlas Beach Club"
 }
 
 function handleTimeInterval() {
@@ -99,6 +129,7 @@ const setItemId = () => {
 }
 
 onClickOutside(dropdownRef, () => (dropdownNav.value = false))
+onClickOutside(loggedRef, () => (loggedNav.value = false))
 </script>
 
 <template>
@@ -146,22 +177,14 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
           </ul>
         </div>
         <div class="col-1 col-xl-2 col-middle">
-          <nuxt-link
-            :to="
-              isSuperClub === true
-                ? '/super-club'
-                : isBeachClub
-                ? '/beach-club'
-                : '/'
-            "
-          >
-            <img
+          <nuxt-link :to="isSuperClub === true ? '/super-club' : '/beach-club'">
+            <NuxtImg
               v-if="(navState.navbarScrolled || navbarAlt) && !isSuperClub"
               src="/img/navbar/img_navbar-primary.png"
               class="img-fluid navbar-img"
               alt="Navbar"
             />
-            <img
+            <NuxtImg
               v-else
               :src="
                 !isSuperClub
@@ -203,6 +226,87 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
                 </ul>
               </div>
             </li>
+            <li ref="loggedRef" class="nav-item position-relative">
+              <AntiButton
+                v-if="authApi.authenticated"
+                variant=""
+                class="dropdown-button"
+                @click="toggleLoggedNav"
+              >
+                <NuxtImg
+                  :src="
+                    authApi?.accountInfo?.image_url ||
+                    '/img/common/img_profile.png'
+                  "
+                  class="img-fluid aspect-circle nav-profile-img"
+                  alt="profile"
+                />
+              </AntiButton>
+              <!-- <AntiButton
+                v-if="!authApi.authenticated"
+                variant="link"
+                :class="['nav-button']"
+                link="/account/login"
+                @click="
+                  () =>
+                    dataLayer({
+                      event: 'click_login_header',
+                    })
+                "
+              >
+                Login
+              </AntiButton> -->
+              <div
+                :class="['dropdown-wrapper logged-in', loggedNav ? '' : 'hide']"
+              >
+                <ul class="dropdown-list">
+                  <li
+                    v-for="(item, i) in loggedInList"
+                    @click="toggleLoggedNav"
+                    :key="i"
+                  >
+                    <nuxt-link
+                      :class="[
+                        'list-item',
+                        filteredNavbarTitle() === item.title ? 'active' : '',
+                        item.url === '#logout' ? 'logout-text' : '',
+                      ]"
+                      :href="item.url"
+                      @click="
+                        () => {
+                          if (item.dataLayer)
+                            dataLayer({
+                              content_title: item.title,
+                              event: item.dataLayer,
+                            })
+                          if (item.url === '#logout') openLogout()
+                        }
+                      "
+                    >
+                      <span>
+                        {{ item.title }}
+                      </span>
+                    </nuxt-link>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <!-- <li class="nav-item">
+              <AntiButton
+                variant="link"
+                :class="['nav-button']"
+                link="/beach-club/membership"
+                @click="
+                  () => {
+                    dataLayer({
+                      event: 'click_membership_header',
+                    })
+                  }
+                "
+              >
+                Membership
+              </AntiButton>
+            </li> -->
             <li class="nav-item">
               <AntiButton
                 variant="outline-light"
@@ -229,22 +333,14 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
     </div>
     <div class="container navbar-container mobile">
       <div class="col-left">
-        <nuxt-link
-          :to="
-            isSuperClub === true
-              ? '/super-club'
-              : isBeachClub
-              ? '/beach-club'
-              : '/'
-          "
-        >
-          <img
+        <nuxt-link :to="isSuperClub === true ? '/super-club' : '/beach-club'">
+          <NuxtImg
             v-if="(navState.navbarScrolled || navbarAlt) && !isSuperClub"
             src="/img/navbar/img_navbar-primary.svg"
             class="img-fluid navbar-img"
             alt="Navbar"
           />
-          <img
+          <NuxtImg
             v-else
             :src="
               !isSuperClub
@@ -290,9 +386,11 @@ onClickOutside(dropdownRef, () => (dropdownNav.value = false))
     </div>
     <GlobalMobileMenu
       :open="mobileNav"
+      :loggedInList="loggedInList"
       :dropdownList="dropdownList"
       :filteredNavbarTitle="filteredNavbarTitle"
       :toggleMobileNav="toggleMobileNav"
+      :openLogout="openLogout"
     />
   </nav>
 </template>
