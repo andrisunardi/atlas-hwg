@@ -213,23 +213,20 @@ const activeTab = ref("benefits")
                     class="col-3 d-flex justify-content-center align-items-center"
                   >
                     <h6 class="mb-0">
-                      <span class="d-md-inline d-none">Adult</span>
-                      WNI
+                      <span class="d-md-inline d-none">Local</span>
+                      Kitas
                     </h6>
                   </div>
                   <div
                     class="col-3 d-flex justify-content-center align-items-center"
                   >
-                    <h6 class="mb-0">
-                      <span class="d-md-inline d-none">Adult</span>
-                      WNA
-                    </h6>
+                    <h6 class="mb-0">Tourist</h6>
                   </div>
                   <div
                     class="col-3 d-flex justify-content-center align-items-center"
                   >
                     <h6 class="mb-0">
-                      Business <span class="d-none d-md-inline">Owner</span>
+                      Business <span class="d-none d-md-inline">Partner</span>
                     </h6>
                   </div>
                 </div>
