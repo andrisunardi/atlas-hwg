@@ -41,6 +41,9 @@
       }
     }
   }
+  .wp-block-heading {
+    margin-bottom: 1.5rem;
+  }
   .news-detail-main__cover {
     margin-bottom: 1.5rem;
   }
@@ -69,6 +72,7 @@
       width: 100% !important;
       max-width: 100%;
       object-fit: contain;
+      height: unset !important;
     }
   }
   .events-title {

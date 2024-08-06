@@ -88,19 +88,21 @@ onMounted(() => {
             <i class="ail ai-info-circle" />
             {{
               authApi.membershipExp < 0
-                ? "Your membership expired"
+                ? "Your membership is expired"
                 : "Your membership is about to expired"
             }}
           </p>
         </div>
-        <div
-          v-if="authApi.membershipExp >= 0"
-          class="d-flex align-items-center"
-        >
-          <h6 class="text-danger text-uppercase mb-0">
-            {{ moment(hasMembership.expired_at).format("dddd, D MMM YYYY") }}
-          </h6>
-          <span class="px-2 text-gray-200"> | </span>
+        <div class="d-flex align-items-center">
+          <div
+            v-if="authApi.membershipExp >= 0"
+            class="d-flex align-items-center"
+          >
+            <h6 class="text-danger text-uppercase mb-0">
+              {{ moment(hasMembership.expired_at).format("dddd, D MMM YYYY") }}
+            </h6>
+            <span class="px-2 text-gray-200"> | </span>
+          </div>
           <AntiButton
             variant=""
             class="p-0 text-secondary"

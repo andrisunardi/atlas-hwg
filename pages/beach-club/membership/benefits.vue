@@ -207,14 +207,14 @@ const activeTab = ref("benefits")
               <div class="benefit-header">
                 <div class="row row-1">
                   <div class="col-3">
-                    <h3 class="mb-0">Durations</h3>
+                    <h6 class="mb-0">Durations</h6>
                   </div>
                   <div
                     class="col-3 d-flex justify-content-center align-items-center"
                   >
                     <h6 class="mb-0">
-                      <span class="d-md-inline d-none">Local</span>
-                      Kitas
+                      Local
+                      <span class="d-md-inline d-none">Kitas</span>
                     </h6>
                   </div>
                   <div

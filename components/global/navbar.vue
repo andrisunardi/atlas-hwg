@@ -36,9 +36,12 @@ const isSuperClub = computed(() => page.isSuperClub)
 const isBeachClub = computed(() => page.isBeachClub)
 
 const time = ref("")
-const marqueeText = ref(
-  "The Biggest Beachclub in The World & The Biggest Nightclub in Bali. A Single Journey of Multiple Wonders."
-)
+
+const marqueeData = await page.getMarquee()
+
+// const marqueeText = ref(
+//   "The Biggest Beachclub in The World & The Biggest Nightclub in Bali. A Single Journey of Multiple Wonders."
+// )
 
 const dropdownList = [
   { title: "Atlas Beach Club", url: "/beach-club" },
@@ -151,7 +154,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
           </div>
           <div class="col-md-8 col-xxl-9 col-right">
             <MarqueeText>
-              {{ marqueeText }}
+              {{ marqueeData?.name }}
             </MarqueeText>
           </div>
         </div>

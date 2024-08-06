@@ -30,51 +30,42 @@ nuxtApp.hook("page:finish", () => {
   window.scrollTo(0, 0)
 })
 
-// const changeHeight = () => {
-//   const vh = window.innerHeight * 0.01
-//   document.documentElement.style.setProperty("--vh", `${vh}px`)
-// }
+async function changeTheme() {
+  const page = usePage()
+  const outlet_id = page.getOutletId
 
-// const qiscusScript = () => {
-//   const s = document.createElement("script")
-//   s.type = "text/javascript"
-//   s.src =
-//     "https://s3-ap-southeast-1.amazonaws.com/qiscus-sdk/public/qismo/qismo-v4.js"
-//   s.async = true
-//   s.onload = s.onreadystatechange = () => {
-//     // Initialize Qismo inside the onload event
-//     new Qismo("inipp-07ehbiiz8ocampv", {
-//       options: {
-//         channel_id: 128790,
-//         extra_fields: [],
-//         widgetCustomCSS: ".qcw-user-status { display: none }",
-//       },
-//     })
-//   }
+  const beachClubTheme = () => {
+    document.querySelector("body").classList.remove("bd-dark")
+    document.documentElement.style.setProperty("--primary", "#12C9D3")
+    document.documentElement.style.setProperty("--secondary", "#374299")
+    document.documentElement.style.setProperty("--modal-bg", "#ffffff")
+    document.documentElement.style.setProperty("--cyan-light", "#F3F9FA")
+    document.documentElement.style.setProperty("--bd-wrapper", "#ffffff")
 
-//   const t = document.getElementsByTagName("script")[0]
-//   t.parentNode.insertBefore(s, t)
-// }
+    const getCookie = useCookie("outlet_id")
+    getCookie.value = BEACH_CLUB_OUTLET_ID
+  }
 
-// const megatixScript = () => {
-//   let tagscript = document.createElement("script")
-//   tagscript.setAttribute("src", "https://megatix.co.id/js/widgets/megatix.js")
-//   tagscript.setAttribute("defer", true)
-//   tagscript.setAttribute("async", true)
-//   document.head.appendChild(tagscript)
-// }
+  const superClubTheme = () => {
+    document.querySelector("body").classList.add("bd-dark")
+    document.documentElement.style.setProperty("--primary", "#EE9522")
+    document.documentElement.style.setProperty("--secondary", "#ffffff")
+    document.documentElement.style.setProperty("--modal-bg", "#000000")
+    document.documentElement.style.setProperty("--cyan-light", "#1e1e1e")
+    document.documentElement.style.setProperty("--bd-wrapper", "#121212")
 
-// onMounted(() => {
-//   // megatixScript()
-//   // qiscusScript()
+    const getCookie = useCookie("outlet_id")
+    getCookie.value = NIGHT_CLUB_OUTLET_ID
+  }
 
-//   changeHeight()
-//   window.addEventListener("resize", changeHeight)
-// })
+  if (outlet_id === BEACH_CLUB_OUTLET_ID) beachClubTheme()
+  else if (outlet_id === NIGHT_CLUB_OUTLET_ID) superClubTheme()
+  else beachClubTheme()
+}
 
-// onBeforeUnmount(() => {
-//   window.removeEventListener("resize", changeHeight)
-// })
+watchEffect(() => {
+  changeTheme()
+})
 </script>
 
 <template>
@@ -106,3 +97,50 @@ nuxtApp.hook("page:finish", () => {
   filter: blur(1rem);
 }
 </style>
+
+<!-- 
+const changeHeight = () => {
+  const vh = window.innerHeight * 0.01
+  document.documentElement.style.setProperty("--vh", `${vh}px`)
+}
+
+const qiscusScript = () => {
+  const s = document.createElement("script")
+  s.type = "text/javascript"
+  s.src =
+    "https://s3-ap-southeast-1.amazonaws.com/qiscus-sdk/public/qismo/qismo-v4.js"
+  s.async = true
+  s.onload = s.onreadystatechange = () => {
+    // Initialize Qismo inside the onload event
+    new Qismo("inipp-07ehbiiz8ocampv", {
+      options: {
+        channel_id: 128790,
+        extra_fields: [],
+        widgetCustomCSS: ".qcw-user-status { display: none }",
+      },
+    })
+  }
+
+  const t = document.getElementsByTagName("script")[0]
+  t.parentNode.insertBefore(s, t)
+}
+
+const megatixScript = () => {
+  let tagscript = document.createElement("script")
+  tagscript.setAttribute("src", "https://megatix.co.id/js/widgets/megatix.js")
+  tagscript.setAttribute("defer", true)
+  tagscript.setAttribute("async", true)
+  document.head.appendChild(tagscript)
+}
+
+onMounted(() => {
+  // megatixScript()
+  // qiscusScript()
+
+  changeHeight()
+  window.addEventListener("resize", changeHeight)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener("resize", changeHeight)
+}) -->

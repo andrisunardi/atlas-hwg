@@ -4,21 +4,31 @@ import { CURRENCY_LIST } from "@/utils/Constants"
 
 import { dataLayer } from "@/utils/Utils"
 
-const { navList, path } = defineProps({
-  navList: {
-    type: Object,
-    required: true,
-  },
+const { path } = defineProps({
   path: {
     type: String,
     required: true,
   },
 })
 
-const _controller = useReservation()
+const navListBeachClub = [
+  { title: "Main", link: "/beach-club/" },
+  { title: "FAQ", link: "/beach-club/faq" },
+  { title: "Contact Us", link: "/beach-club/contact-us" },
+]
+
+const navListSuperClub = [
+  { title: "Main", link: "/super-club/" },
+  { title: "FAQ", link: "/super-club/faq" },
+  { title: "Contact Us", link: "/super-club/contact-us" },
+]
 
 const router = useRouter()
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
+
+const navList = isSuperClub ? navListSuperClub : navListBeachClub
+
+const _controller = useReservation()
 
 const currentCurrency = computed(() =>
   CURRENCY_LIST.find((x) => x.currency === _controller.currency)
@@ -71,7 +81,12 @@ onClickOutside(dropdownRef, () => (dropdownCurrency.value = false))
             class="nav-item d-md-block d-none"
             :key="i"
           >
-            <AntiButton variant="link" class="nav-button" :link="item.link">
+            <AntiButton
+              variant="link"
+              class="nav-button"
+              :class="isSuperClub ? '' : 'text-primary'"
+              :link="item.link"
+            >
               {{ item.title }}
             </AntiButton>
           </li>
@@ -80,7 +95,12 @@ onClickOutside(dropdownRef, () => (dropdownCurrency.value = false))
             class="nav-item d-flex align-items-center"
             ref="dropdownRef"
           >
-            <span class="font-weight-bold nav-button mr-2"> Currency </span>
+            <span
+              class="font-weight-bold nav-button mr-2"
+              :class="isSuperClub ? '' : 'text-primary'"
+            >
+              Currency
+            </span>
             <button
               class="currency-wrapper"
               :class="dropdownCurrency ? '' : 'hide'"
@@ -90,7 +110,7 @@ onClickOutside(dropdownRef, () => (dropdownCurrency.value = false))
                 <NuxtImg
                   :src="currentCurrency.flag"
                   class="img-fluid"
-                  alt="IDR"
+                  :alt="currentCurrency.currency"
                 />
               </div>
               <span>{{ currentCurrency.currency }}</span>

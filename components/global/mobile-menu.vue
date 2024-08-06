@@ -214,9 +214,9 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
                 })
             "
             >Login
-            </nuxt-link>
-        </li> -->
-        <!-- <li
+          </nuxt-link>
+        </li>
+        <li
           :class="[
             'nav-item',
             props.open ? `fadeInUp d${11}` : `fadeOutUp d${11}`,
