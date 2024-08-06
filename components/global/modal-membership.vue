@@ -181,8 +181,8 @@ const activeTab = ref("benefits")
                   class="col-3 d-flex justify-content-center align-items-center"
                 >
                   <h6 class="mb-0">
-                    <span class="d-none d-md-inline">Local </span>
-                    Kitas
+                    Local
+                    <span class="d-none d-md-inline">Kitas </span>
                   </h6>
                 </div>
                 <div

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { useScrollAnim } from "@/hooks/useScrollAnim"
-
 const { data } = defineProps({
   data: {
     type: Object,
@@ -27,6 +25,12 @@ const listSEO = [
 
 const router = useRoute()
 
+function removeFirstSlug(urlPath: string) {
+  const parts = urlPath.split("/").filter(Boolean)
+  parts.shift()
+  return "/" + parts.join("/")
+}
+
 onMounted(() => {
   listSEO.forEach((el) => {
     const getElement = document.querySelector(`.wp-image-${el.id}`)
@@ -41,9 +45,12 @@ onMounted(() => {
 <template>
   <section class="sc-news-detail-main py-main">
     <div class="container">
-      <AntiBreadcrumb class="pt-5 pb-3" :path="router.path" />
+      <AntiBreadcrumb
+        class="pt-md-5 pb-md-3"
+        :path="removeFirstSlug(router.path)"
+      />
     </div>
-    <div class="container pt-sm-down-5 mw-lg">
+    <div class="container mw-lg">
       <AntiImage
         v-if="data?.thumbnail"
         :src="data?.thumbnail"

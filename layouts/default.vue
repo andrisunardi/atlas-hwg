@@ -79,31 +79,6 @@ function handleNavAlt() {
   return isAlt
 }
 
-async function changeTheme() {
-  const page = usePage()
-  const outlet_id = page.getOutletId
-
-  if (outlet_id === BEACH_CLUB_OUTLET_ID) {
-    document.querySelector("body").classList.remove("bd-dark")
-    document.documentElement.style.setProperty("--primary", "#12C9D3")
-    document.documentElement.style.setProperty("--secondary", "#374299")
-    document.documentElement.style.setProperty("--modal-bg", "#ffffff")
-    document.documentElement.style.setProperty("--cyan-light", "#F3F9FA")
-
-    const getCookie = useCookie("outlet_id")
-    getCookie.value = BEACH_CLUB_OUTLET_ID
-  } else {
-    document.querySelector("body").classList.add("bd-dark")
-    document.documentElement.style.setProperty("--primary", "#EE9522")
-    document.documentElement.style.setProperty("--secondary", "#ffffff")
-    document.documentElement.style.setProperty("--modal-bg", "#000000")
-    document.documentElement.style.setProperty("--cyan-light", "#1e1e1e")
-
-    const getCookie = useCookie("outlet_id")
-    getCookie.value = NIGHT_CLUB_OUTLET_ID
-  }
-}
-
 onMounted(() => {
   const loggedIn = route.query?.loggedIn
 
@@ -116,9 +91,5 @@ onMounted(() => {
   setTimeout(() => {
     store.loader = false
   }, 1500)
-})
-
-watchEffect(() => {
-  changeTheme()
 })
 </script>

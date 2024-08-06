@@ -3,22 +3,28 @@ const router = useRoute()
 const newsStore = useNews()
 const slug = router.params.slug.toString()
 
-// const config = useRuntimeConfig()
+const config = useRuntimeConfig()
 const data = await newsStore.getNewsDetail(slug)
 
-// useHead({
-//   link: [
-//     {
-//       rel: "alternate",
-//       hreflang: "en-au",
-//       href: `${config.public.rootUrl}/beach-club/news/${}`,
-//     },
-//   ],
-// })
+useHead({
+  link: [
+    {
+      rel: "canonical",
+      href: `${config.public.rootUrl}/beach-club/news/${slug}`,
+    },
+    {
+      rel: "alternate",
+      hreflang: "en-au",
+      href: `${config.public.rootUrl}/beach-club/news/${slug}`,
+    },
+  ],
+})
 
 useSeoMeta({
   title: data[0]?.seo?.title,
+  ogTitle: data[0]?.seo?.title,
   description: data[0]?.seo?.description,
+  ogDescription: data[0]?.seo?.description,
   ogImage: data[0]?.seo?.image,
   twitterTitle: data[0]?.seo?.title,
   twitterDescription: data[0]?.seo?.description,

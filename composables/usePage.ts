@@ -59,5 +59,18 @@ export const usePage = defineStore("page", {
         api.handleError(error)
       }
     },
+    async getMarquee() {
+      // https://dev-panelcustomer-atlas.holywings.id/api/v1/marquee
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/marquee",
+        })
+
+        return data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
   },
 })
