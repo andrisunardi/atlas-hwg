@@ -44,7 +44,16 @@ const submitForm = async () => {
   v$.value.$touch() // Trigger validation
 
   // If there are pending validations or errors, don't submit the form
-  if (v$.value.$pending || v$.value.$error) return
+  if (v$.value.$pending || v$.value.$error) {
+    v$.value.$errors.forEach((err) => {
+      dataLayer({
+        event: "error_login_personal_data",
+        field_location: "Login",
+        field_name: err.$property, // Phone Number, Date of Birth
+      })
+    })
+    return
+  }
 
   // await authApi.handleOtp(formData.value.accountId)
 
@@ -56,8 +65,6 @@ const submitForm = async () => {
   const cookieAccountId = useCookie("tempAccountId") // get token from cookies
   cookieAccountId.value = formData.value.accountId
   const res = await authApi.handleOtp(formData.value.accountId)
-
-  console.log("res", res)
 
   if (res.status === 200) router.push("/account/login/verification")
   else if (res.status === 422 || res.status === 400) {
@@ -167,6 +174,10 @@ const { isReady, login } = useTokenClient({
                     placeholder="Email / Mobile Number"
                     @click="
                       () => {
+                        dataLayer({
+                          event: 'choose_login_method',
+                          button_click: 'Email / Mobile Number',
+                        })
                         dataLayer({
                           event: 'field_personal_data_click',
                           field_location: 'Login',

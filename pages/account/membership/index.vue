@@ -35,6 +35,8 @@ const subscribedMembershipList =
 const membershipName =
   accountInfo?.value?.current_membership?.membership?.package?.name
 
+console.log("subscribedMembershipList", subscribedMembershipList)
+
 const selectMembership = async (val) => {
   dataLayer({
     event: "extend_membership",
@@ -104,12 +106,22 @@ onMounted(() => {
             <span class="px-2 text-gray-200"> | </span>
           </div>
           <AntiButton
+            v-if="
+              subscribedMembershipList.is_extend ||
+              subscribedMembershipList.payment_url
+            "
             variant=""
             class="p-0 text-secondary"
             @click="
-              selectMembership(
-                subscribedMembershipList?.user_membership?.membership?.package
-              )
+              () => {
+                if (subscribedMembershipList.payment_url)
+                  router.push(subscribedMembershipList.payment_url)
+                else
+                  selectMembership(
+                    subscribedMembershipList?.user_membership?.membership
+                      ?.package
+                  )
+              }
             "
           >
             Extend Now
@@ -221,10 +233,10 @@ onMounted(() => {
             class-name="btn-block"
             @click="
               () => {
-                open()
                 dataLayer({
                   event: 'click_membership_benefits',
                 })
+                open()
               }
             "
           >
@@ -263,13 +275,13 @@ onMounted(() => {
                 class-name="btn-block mb-3"
                 @click="
                   () => {
-                    open()
                     dataLayer({
                       event: 'click_package_membership_empty',
                       content_title: item?.name, // Poseidon Package
                       content_variant: 'See All Benefits', // Become A Member
                       content_section: 'My Membership',
                     })
+                    open()
                   }
                 "
               >

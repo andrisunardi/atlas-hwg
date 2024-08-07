@@ -17,13 +17,20 @@ const unselectedMembership = data.find(
 
 const handleSelect = async () => {
   dataLayer({
-    event: "view_change_package",
+    event: "click_change_package",
     content_variant: unselectedMembership?.name,
   })
   await _membership.handleSelectMembership(unselectedMembership)
   await _membership.handleSelectDuration({})
   emit("close")
 }
+
+onMounted(() => {
+  dataLayer({
+    event: "view_change_package",
+    content_variant: unselectedMembership?.name,
+  })
+})
 </script>
 
 <template>
@@ -60,7 +67,7 @@ const handleSelect = async () => {
       <AntiButton
         variant="outline-primary"
         class-name="btn-block"
-        @click="emit('close')"
+        @click="emit('close', 'selected')"
       >
         Keep My Package
       </AntiButton>

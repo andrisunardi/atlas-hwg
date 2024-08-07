@@ -2,11 +2,12 @@
 import VueQrcode from "vue-qrcode"
 import { VueFinalModal } from "vue-final-modal"
 
-const { uniqueId, title, description, type } = defineProps([
+const { uniqueId, title, description, type, name } = defineProps([
   "uniqueId",
   "title",
   "description",
   "type",
+  "name",
 ])
 
 const emit = defineEmits<{
@@ -26,6 +27,10 @@ const checkVoucherStatus = async () => {
 
   if (statusVoucher.status === 400) {
     voucherIsredeem.value = true
+    dataLayer({
+      event: "use_voucher_success",
+      content_variant: name,
+    })
     return clearInterval(intervalId)
   }
 }

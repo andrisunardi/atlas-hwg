@@ -27,10 +27,13 @@ const { open: openPackage, close: closePacakge } = useModal({
   attrs: computed(() => {
     return {
       data: membershipData,
-      onClose() {
-        dataLayer({
-          event: "click_keep_my_package",
-        })
+      onClose(val) {
+        console.log("val", val)
+        if (val === "selected") {
+          dataLayer({
+            event: "click_keep_my_package",
+          })
+        }
         closePacakge()
       },
     }

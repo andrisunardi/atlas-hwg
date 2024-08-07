@@ -317,16 +317,14 @@ console.log("accountInfo", accountInfo)
           </div>
         </div>
         <div class="col-md-12">
-          <div
-            class="input-wrapper"
-            @click="handleFieldDataLayer('dateOfBirth', 'Date Picker')"
-          >
+          <div class="input-wrapper">
             <Datepicker
               v-model="formData.date"
               placeholder="Date of Birth (dd-mm-yyyy)"
               format="dd-MM-yyyy"
               auto-apply
               :max-date="new Date()"
+              @open="handleFieldDataLayer('dateOfBirth', 'Date Picker')"
             />
             <div
               class="input-errors"

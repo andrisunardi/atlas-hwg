@@ -107,7 +107,6 @@ const submitForm = () => {
     tiktok_trigger_event: "add_to_cart",
   })
 
-  console.log(formData.value)
   store.submitForm(formData.value)
   router.push(`/${outletLink(route.path)}/reservation/confirm`)
 }
