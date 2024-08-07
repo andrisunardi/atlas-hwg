@@ -6,7 +6,7 @@
       <GlobalNavbar :navbarAlt="handleNavAlt()" />
       <slot />
       <GlobalFooter />
-      <AntiButton
+      <!-- <AntiButton
         variant="link"
         :class="['btn btn-whatsapp', waScroll ? 'show' : '']"
         link="https://api.whatsapp.com/send?fbclid=PAAaaSUYuChoj1zFQ38F5ZVeYebmoBh8Zf5PxCvvfGY9wGzOa0s4Ykyp22kmo_aem_Abzfd1qPBBF33tFX-jU1EZ2pvVaYTZUkIRCdp3ujEOgf68AYLOF-jTr-pYwQMnfH5cI&phone=6281119082168"
@@ -21,7 +21,7 @@
         "
       >
         <NuxtImg src="/img/common/img_icon-wa.svg" class="img-fluid" alt="wa" />
-      </AntiButton>
+      </AntiButton> -->
     </div>
     <ModalsContainer />
   </div>
@@ -87,7 +87,7 @@ onMounted(() => {
       `<b>WELCOME TO ATLAS BEACH CLUB!</b>\n<span>SEASIDE LUXURY AWAITS</span>`
     )
   }
-  window.addEventListener("scroll", handleScroll)
+  // window.addEventListener("scroll", handleScroll)
   setTimeout(() => {
     store.loader = false
   }, 1500)
