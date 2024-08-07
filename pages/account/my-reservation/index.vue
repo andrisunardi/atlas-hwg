@@ -58,7 +58,7 @@ const handleFilter = (data) => {
 }
 
 const handleSort = (data) => {
-  dataLayer.push({
+  dataLayer({
     event: "sortby_drop_down",
     button_click: "Sort By",
     content_title: data.name, // Oldest

@@ -75,7 +75,16 @@ const submitForm = async () => {
   v$.value.$touch() // Trigger validation
 
   // If there are pending validations or errors, don't submit the form
-  if (v$.value.$pending || v$.value.$error) return
+  if (v$.value.$pending || v$.value.$error) {
+    v$.value.$errors.forEach((err) => {
+      dataLayer({
+        event: "error_fill_register_detail",
+        field_location: "Register",
+        field_name: err.$property, // Phone Number, Date of Birth
+      })
+    })
+    return
+  }
 
   cookieRegisterForm.value = JSON.stringify(formData.value)
 
@@ -85,12 +94,13 @@ const submitForm = async () => {
 }
 
 const handleFieldDataLayer = (name: string, type: string) => {
+  console.log("datalayer run")
   dataLayer({
     event: "field_personal_data_click",
     field_location: "Register",
     field_name: name, // Phone Number, E-mail, Nationality
     field_type: type, // Text Box, Text Box, Drop Down List
-    field_section: "Reservation",
+    field_section: "Register",
   })
 }
 
@@ -171,7 +181,7 @@ onMounted(() => {
               <div class="col-12">
                 <div
                   class="input-wrapper"
-                  @click="handleFieldDataLayer('email', 'Dropdown List')"
+                  @click="handleFieldDataLayer('nationality', 'Dropdown List')"
                 >
                   <vSelect
                     v-model="formData.nationality"
@@ -219,10 +229,7 @@ onMounted(() => {
                 </div>
               </div>
               <div class="col-12">
-                <div
-                  class="input-wrapper"
-                  @click="handleFieldDataLayer('dateOfBirth', 'Date Picker')"
-                >
+                <div class="input-wrapper">
                   <Datepicker
                     v-model="formData.date"
                     placeholder="Date of Birth (dd-mm-yyyy)"
@@ -230,6 +237,7 @@ onMounted(() => {
                     auto-apply
                     :max-date="new Date()"
                     :class="handleError(v$.date.$errors)"
+                    @open="handleFieldDataLayer('dateOfBirth', 'Date Picker')"
                   />
                   <div
                     class="input-errors"

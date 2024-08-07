@@ -81,6 +81,7 @@ watchEffect(async () => {
         cookieAccountId.value = null
         dataLayer({
           event: "login_success",
+          field_name: accountType,
         })
         router.push("/beach-club?loggedIn=1")
       } else {

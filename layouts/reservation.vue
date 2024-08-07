@@ -41,4 +41,15 @@ const { open: openWarning, close: closeWarning } = useModal({
     }
   }),
 })
+
+onMounted(() => {
+  const page = usePage()
+  const outlet_id = page.getOutletId
+  if (outlet_id === BEACH_CLUB_OUTLET_ID)
+    document.querySelector("body").classList.add("bd-reservation")
+})
+
+onBeforeUnmount(() => {
+  document.querySelector("body").classList.remove("bd-reservation")
+})
 </script>

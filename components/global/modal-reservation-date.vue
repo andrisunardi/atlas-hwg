@@ -40,28 +40,14 @@ const { open, close } = useModal({
   }),
 })
 
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
-
 const dataTemp = ref({})
 const daysListSchedule = ref<any>([])
 
 const colorList = [
-  {
-    color: "primary",
-    text: "Event Available",
-  },
-  {
-    color: "orange",
-    text: "Running Low",
-  },
-  {
-    color: "secondary",
-    text: "Walk-In Only",
-  },
-  {
-    color: "gray",
-    text: "Unavailable",
-  },
+  { color: "primary", text: "Event Available" },
+  { color: "orange", text: "Running Low" },
+  { color: "secondary", text: "Walk-In Only" },
+  { color: "gray", text: "Unavailable" },
 ]
 
 const days = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
@@ -268,12 +254,17 @@ watch(
             </AntiButton>
           </div>
           <div class="calendar-body">
-            <div v-if="currentWeekList.length <= 0" class="atlas-loading">
-              <NuxtImg
-                src="/img/navbar/img_navbar-primary.svg"
-                class="img-fluid img-loading"
-                alt="logo"
-              />
+            <div
+              v-if="currentWeekList.length <= 0"
+              class="atlas-loading-wrapper"
+            >
+              <div class="atlas-loading">
+                <NuxtImg
+                  src="/img/navbar/img_navbar-primary.svg"
+                  class="img-fluid img-loading"
+                  alt="logo"
+                />
+              </div>
             </div>
             <table>
               <thead>

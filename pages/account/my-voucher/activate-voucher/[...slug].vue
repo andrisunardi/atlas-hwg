@@ -24,6 +24,7 @@ const { open, close } = useModal({
   attrs: computed(() => {
     return {
       uniqueId: data?.code,
+      name: data?.template?.name,
       title: "VOUCHER QR CODE",
       description: "Show the code below to the receptionist",
       type: type,
