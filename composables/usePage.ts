@@ -6,24 +6,21 @@ export const usePage = defineStore("page", {
   getters: {
     isBeachClub: () => {
       const router = useRoute()
-      const isBeachClub = router.path.includes("beach-club")
+      const isBeachClub = computed(() => router.path.includes("beach-club"))
 
-      return isBeachClub
+      return isBeachClub.value
     },
     isSuperClub: () => {
       const router = useRoute()
-      const isSuperClub = router.path.includes("super-club")
+      const isSuperClub = computed(() => router.path.includes("super-club"))
 
-      return isSuperClub
+      return isSuperClub.value
     },
     getOutletId: () => {
       const router = useRoute()
-      const isSuperClub = router.path.includes("super-club")
-      const outlet_id = isSuperClub
-        ? NIGHT_CLUB_OUTLET_ID
-        : BEACH_CLUB_OUTLET_ID
+      const isSuperClub = computed(() => router.path.includes("super-club"))
 
-      return outlet_id
+      return isSuperClub.value ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
     },
   },
   actions: {

@@ -16,7 +16,6 @@ const router = useRouter()
 const store = useReservation()
 
 const page = usePage()
-const outlet_id = page.getOutletId
 
 // ==================== DEFINE MODAL ====================
 const { open: openDate, close: closeDate } = useModal({
@@ -110,7 +109,7 @@ const menuList = computed(() => [
     active: store.dateActive,
     buttonText: store.dateActive ? "EDIT" : "CHOOSE DATE",
     icon: `/img/reservation/icon/calendar${
-      outlet_id === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
+      page.isSuperClub ? "-super" : ""
     }.svg`,
   },
   {
@@ -143,7 +142,7 @@ const menuList = computed(() => [
     active: store.sectionActive,
     buttonText: store.sectionActive ? "EDIT" : "CHOOSE SECTION",
     icon: `/img/reservation/icon/location${
-      outlet_id === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
+      page.isSuperClub ? "-super" : ""
     }.svg`,
   },
   // {
@@ -169,7 +168,7 @@ const menuList = computed(() => [
   //   active: store.packageActive,
   //   buttonText: "COMING SOON",
   //   icon: `/img/reservation/icon/bottle${
-  //     outlet_id === NIGHT_CLUB_OUTLET_ID ? "-super" : ""
+  //     page.isSuperClub ? "-super" : ""
   //   }.svg`,
   // },
 ])
@@ -177,7 +176,7 @@ const menuList = computed(() => [
 
 // ==================== DEFINE LIFECYCLE ====================
 onMounted(async () => {
-  await store.getTableSection(outlet_id)
+  await store.getTableSection(page.getOutletId)
   if (route.query.section === "selected") openSection()
 })
 

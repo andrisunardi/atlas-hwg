@@ -46,7 +46,6 @@ export const useReservation = defineStore("reservation", {
     packageActive: (state) => (state?.selectedPackage?.id ? "active" : ""),
     getLayout: (state) => {
       const router = useRoute()
-      console.log("router", router)
       const isSuperClub = router.path.includes("super-club")
 
       const layout = isSuperClub ? SUPER_CLUB_LAYOUT : BEACH_CLUB_LAYOUT

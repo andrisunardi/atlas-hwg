@@ -81,7 +81,15 @@ onMounted(() => {
   <div class="sc-account-membership">
     <h1 class="text-uppercase text-secondary mb-4">My Membership</h1>
     <div v-if="hasMembership" class="current-membership table-benefit">
-      <div v-if="authApi.membershipExp <= 3" class="membserhip-expired">
+      <!-- v-if="authApi.membershipExp <= 3" -->
+      <div
+        v-if="
+          authApi.membershipExp <= 3 &&
+          (subscribedMembershipList.is_extend ||
+            subscribedMembershipList.payment_url)
+        "
+        class="membserhip-expired"
+      >
         <div>
           <p
             class="mb-0"

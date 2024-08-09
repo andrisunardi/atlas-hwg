@@ -32,7 +32,6 @@ nuxtApp.hook("page:finish", () => {
 
 async function changeTheme() {
   const page = usePage()
-  const outlet_id = page.getOutletId
 
   const beachClubTheme = () => {
     document.querySelector("body").classList.remove("bd-dark")
@@ -58,8 +57,7 @@ async function changeTheme() {
     getCookie.value = NIGHT_CLUB_OUTLET_ID
   }
 
-  if (outlet_id === BEACH_CLUB_OUTLET_ID) beachClubTheme()
-  else if (outlet_id === NIGHT_CLUB_OUTLET_ID) superClubTheme()
+  if (page.isSuperClub) superClubTheme()
   else beachClubTheme()
 }
 

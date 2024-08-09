@@ -271,10 +271,6 @@ watch(
     }
   }
 )
-
-watchEffect(() => {
-  console.log("currentLayout.maps[0]", currentLayout.value.maps[0])
-})
 </script>
 
 <template>
