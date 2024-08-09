@@ -23,8 +23,6 @@ const accountInfo = computed(() => authApi.accountInfo)
 const imageUploading = ref(false)
 const isSubmitting = ref(false)
 
-console.log("accountInfo", accountInfo.value)
-
 const { open, close } = useModal({
   component: ModalProfileQrcode,
   attrs: computed(() => {

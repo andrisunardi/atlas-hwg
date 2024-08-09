@@ -82,7 +82,7 @@ onMounted(() => {
 
   if (loggedIn) {
     useNuxtApp().$toast["success"](
-      `<b>WELCOME TO ATLAS BEACH CLUB!</b>\n<span>SEASIDE LUXURY AWAITS</span>`
+      `<b>WELCOME TO ATLAS BEACH FEST!</b>\n<span>SEASIDE LUXURY AWAITS</span>`
     )
   }
   // window.addEventListener("scroll", handleScroll)
