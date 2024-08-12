@@ -2497,63 +2497,105 @@ export default <Layout[]>[
     maps: <Map[]>[
       {
         tableId: 24393, // POOL-1
-        coordinates: [841, 159, 873, 214, 974, 198, 936, 140],
+        coordinates: [877, 237, 862, 211, 904, 201, 921, 227],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24396, // POOL-2
-        coordinates: [674, 186, 707, 247, 804, 226, 771, 169],
+        coordinates: [779, 240, 798, 268, 843, 254, 823, 226],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24399, // POOL-3
-        coordinates: [449, 415, 471, 492, 579, 469, 550, 398],
+        coordinates: [660, 389, 645, 349, 698, 335, 714, 375],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24402, // POOL-4
-        coordinates: [478, 504, 528, 586, 639, 555, 590, 479],
+        coordinates: [699, 459, 675, 418, 731, 397, 756, 439],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24405, // POOL-5
-        coordinates: [545, 598, 614, 681, 727, 633, 657, 560],
+        coordinates: [757, 530, 720, 488, 776, 457, 814, 498],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24408, // POOL-6
-        coordinates: [648, 709, 735, 784, 844, 722, 754, 649],
+        coordinates: [857, 605, 802, 569, 850, 523, 907, 557],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24411, // POOL-7
-        coordinates: [770, 805, 877, 873, 976, 796, 872, 733],
+        coordinates: [914, 638, 950, 581, 1014, 608, 979, 668],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24414, // POOL-8
-        coordinates: [919, 898, 1040, 965, 1130, 870, 1012, 814],
+        coordinates: [1036, 693, 1063, 628, 1130, 650, 1108, 716],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24417, // POOL-9
-        coordinates: [1106, 988, 1242, 1040, 1305, 933, 1176, 886],
+        coordinates: [1175, 743, 1182, 672, 1260, 686, 1257, 759],
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Unknown,
+        table: null,
+      },
+      {
+        tableId: 24418, // POOL-10-d
+        coordinates: [1295, 730, 1355, 795, 1420, 752, 1361, 688],
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Unknown,
+        table: null,
+      },
+      {
+        tableId: 24418, // POOL-11-d
+        coordinates: [1383, 677, 1444, 737, 1506, 695, 1444, 636],
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Unknown,
+        table: null,
+      },
+      {
+        tableId: 24418, // POOL-12-d
+        coordinates: [1525, 682, 1463, 626, 1521, 589, 1586, 642],
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Unknown,
+        table: null,
+      },
+      {
+        tableId: 24418, // POOL-12-d
+        coordinates: [768, 781, 836, 822, 884, 756, 817, 716],
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Unknown,
+        table: null,
+      },
+      {
+        tableId: 24418, // POOL-12-d
+        coordinates: [872, 839, 948, 876, 985, 799, 912, 765],
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Unknown,
+        table: null,
+      },
+      {
+        tableId: 24418, // POOL-12-d
+        coordinates: [990, 895, 1075, 924, 1097, 838, 1018, 811],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
