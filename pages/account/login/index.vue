@@ -109,7 +109,8 @@ const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
     console.log("res", res)
 
     if (res?.status === 200) {
-      router.push("/beach-club?loggedIn=1")
+      if (res?.user?.phone) router.push("/beach-club?loggedIn=1")
+      else router.push("/account/register/add-profile")
     }
 
     isLoading.value = null
@@ -137,7 +138,7 @@ const { isReady, login } = useTokenClient({
         <div class="login-wrapper">
           <div class="header">
             <h1 class="text-secondary">LOGIN</h1>
-            <p>Welcome to Atlas Beach Club</p>
+            <p>Welcome to Atlas Beach Fest</p>
           </div>
           <AntiButton
             variant=""

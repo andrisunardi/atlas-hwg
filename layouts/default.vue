@@ -39,24 +39,22 @@ import GlobalLoader from "@/components/global/loader.vue"
 import { computed, onMounted } from "vue"
 import { useGlobalStore } from "@/store/global"
 
-import { dataLayer } from "@/utils/Utils"
-
 const route = useRoute()
 const store = useGlobalStore()
-const waScroll = ref(false)
-const navAlt = ref(false)
+// const waScroll = ref(false)
+// const navAlt = ref(false)
 
 const loaderState = computed(() => {
   return store.loader
 })
 
-function handleScroll() {
-  if (window.pageYOffset > 50) {
-    waScroll.value = true
-  } else {
-    waScroll.value = false
-  }
-}
+// function handleScroll() {
+//   if (window.pageYOffset > 50) {
+//     waScroll.value = true
+//   } else {
+//     waScroll.value = false
+//   }
+// }
 
 function handleNavAlt() {
   let isAlt
@@ -84,7 +82,7 @@ onMounted(() => {
 
   if (loggedIn) {
     useNuxtApp().$toast["success"](
-      `<b>WELCOME TO ATLAS BEACH CLUB!</b>\n<span>SEASIDE LUXURY AWAITS</span>`
+      `<b>WELCOME TO ATLAS BEACH FEST!</b>\n<span>SEASIDE LUXURY AWAITS</span>`
     )
   }
   // window.addEventListener("scroll", handleScroll)

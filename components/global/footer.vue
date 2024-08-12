@@ -84,6 +84,11 @@ const clickLink = (data: any) => {
             className="img-fluid footer-logo"
             alt="Atlas Logo"
           />
+          <AntiImage
+            src="/img/common/img_wonderful.png"
+            className="img-fluid footer-wonderful"
+            alt="Wonderful Indonesia"
+          />
           <p class="footer-text">
             Jalan Pantai Berawa No. 88, Desa Tibubeneng, Kec. Kuta Utara, Kab.
             Badung, Bali 80361, Indonesia
