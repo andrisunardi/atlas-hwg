@@ -951,21 +951,25 @@ export default <Layout[]>[
     maps: <Map[]>[
       {
         tableId: 23058, // VVIP-1
-        coordinates: [340, 319, 290, 440, 302, 503, 682, 509, 702, 325],
+        coordinates: [
+          529, 327, 510, 287, 527, 190, 774, 170, 779, 263, 787, 303,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23061, // VVIP-2
-        coordinates: [796, 326, 776, 448, 781, 509, 1166, 515, 1161, 329],
+        coordinates: [850, 295, 835, 164, 1070, 144, 1102, 233, 1096, 272],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23064, // VVIP-3
-        coordinates: [1254, 333, 1263, 514, 1651, 521, 1662, 461, 1619, 336],
+        coordinates: [
+          1156, 265, 1143, 231, 1128, 139, 1351, 120, 1407, 204, 1388, 243,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
