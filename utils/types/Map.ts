@@ -9,6 +9,8 @@ export type Map = {
   action: number
   area: string | null
   tableList: Map[]
+  textCoordinates?: Array<number>
+  style?: string
 }
 
 export type Layout = {

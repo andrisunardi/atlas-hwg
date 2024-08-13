@@ -12,7 +12,9 @@ export class TableMap {
     public table: Table | null = null,
     public action: number = MapAction.POPUP,
     public area?: string | null,
-    public tableList?: TableMap[]
+    public tableList?: TableMap[],
+    public textCoordinates?: Array<number>,
+    public style?: string
   ) {
     this.STATUS = TABLE_MAP_STATUS
   }
@@ -54,7 +56,9 @@ export class TableMap {
       json.table ?? null,
       json.action ?? MapAction.POPUP,
       json.area,
-      json.tableList
+      json.tableList,
+      json.textCoordinates,
+      json.style
     )
   }
 }

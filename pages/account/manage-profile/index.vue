@@ -258,7 +258,7 @@ console.log("accountInfo", accountInfo)
                 showDialCode: false,
               }"
               :disabled="accountInfo?.phone"
-              mode="auto"
+              mode="international"
             />
             <!-- :disabled="accountInfo.phone_verified_at" -->
             <!-- <div v-if="accountInfo.phone_verified_at" class="input-verified">

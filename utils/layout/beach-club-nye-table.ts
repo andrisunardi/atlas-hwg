@@ -1,5 +1,6 @@
 import liveMap from "@/assets/img/map_layouts/live-map.webp"
 import mainMap from "~/assets/img/map_layouts/atlas-new/main.webp"
+import allSection from "~/assets/img/map_layouts/nye/main.webp"
 import palmCove from "~/assets/img/map_layouts/nye/palm-cove.webp"
 import sultans from "~/assets/img/map_layouts/nye/sultan-sofa.webp"
 // import backstageSection from "~/assets/img/map_layouts/atlas-new/backstage.webp";
@@ -7,80 +8,182 @@ import nirwana from "~/assets/img/map_layouts/nye/nirwana.webp"
 import surdSide from "~/assets/img/map_layouts/nye/surf-side.webp"
 import theKidsZone from "~/assets/img/map_layouts/nye/the-kids-zone.webp"
 import poolbarSection from "~/assets/img/map_layouts/atlas-new/poolbar.webp"
+import copacabana from "~/assets/img/map_layouts/nye/copacabana.webp"
+import pavilion from "~/assets/img/map_layouts/nye/pavilion.webp"
 
 import { Layout, Map, MapAction } from "../types/Map"
 import { TABLE_MAP_STATUS } from "../types/Reservation"
 
 export default <Layout[]>[
+  // {
+  //   id: 0,
+  //   ratio: "0 0 1920 1080",
+  //   maps: <Map[]>[
+  //     {
+  //       tableId: 1, // left
+  //       coordinates: [55, 742, 130, 950, 472, 829, 375, 648],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Reservation,
+  //       action: MapAction.CHANGE_MAP,
+  //       area: "Palm Cove",
+  //     },
+  //     {
+  //       tableId: 2, // middle
+  //       coordinates: [
+  //         408, 647, 505, 823, 964, 727, 949, 706, 905, 697, 921, 660, 811, 530,
+  //       ],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Reservation,
+  //       action: MapAction.CHANGE_MAP,
+  //       area: "Nirwana",
+  //     },
+  //     {
+  //       tableId: 3, // backstage
+  //       coordinates: [922, 687, 974, 589, 1100, 618, 1058, 717],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Reservation,
+  //       action: MapAction.CHANGE_MAP,
+  //       area: "The Main Stage",
+  //     },
+  //     {
+  //       tableId: 4, // vvip
+  //       coordinates: [822, 517, 882, 594, 1033, 544, 966, 474],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Reservation,
+  //       action: MapAction.CHANGE_MAP,
+  //       area: "Sultan's",
+  //     },
+  //     {
+  //       tableId: 5, // right
+  //       coordinates: [
+  //         1040, 468, 1502, 469, 1548, 671, 1479, 670, 1143, 709, 1093, 650,
+  //         1113, 606, 1040, 591,
+  //       ],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Reservation,
+  //       action: MapAction.CHANGE_MAP,
+  //       area: "Surf Side",
+  //     },
+  //     {
+  //       tableId: 6, // sliding
+  //       coordinates: [
+  //         1365, 291, 1383, 387, 1413, 440, 1483, 466, 1580, 467, 1526, 289,
+  //       ],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Reservation,
+  //       action: MapAction.CHANGE_MAP,
+  //       area: "Kids Zone",
+  //     },
+  //     {
+  //       tableId: 7, // poolbar
+  //       coordinates: [1581, 586, 1608, 677, 1905, 678, 1864, 586],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Reservation,
+  //       action: MapAction.CHANGE_MAP,
+  //       area: "Hidden Island",
+  //     },
+  //   ],
+  //   background: mainMap,
+  //   isDefault: true,
+  // },
   {
     id: 0,
     ratio: "0 0 1920 1080",
     maps: <Map[]>[
       {
+        tableId: 11, // pavilion
+        coordinates: [36, 407, 160, 862, 325, 816, 208, 365],
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Reservation,
+        action: MapAction.CHANGE_MAP,
+        area: "Pavilion",
+        textCoordinates: [25, 640],
+        style: "transform: rotate(-14deg)",
+      },
+      {
+        tableId: 10, // copacabana
+        coordinates: [267, 433, 285, 510, 505, 454, 484, 380],
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Reservation,
+        action: MapAction.CHANGE_MAP,
+        area: "Copacabana",
+        textCoordinates: [225, 540],
+        style: "transform: rotate(-14deg)",
+      },
+      {
         tableId: 1, // left
-        coordinates: [55, 742, 130, 950, 472, 829, 375, 648],
+        coordinates: [348, 781, 298, 572, 533, 511, 590, 714],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
         area: "Palm Cove",
+        textCoordinates: [248, 740],
+        style: "transform: rotate(-16deg)",
       },
       {
         tableId: 2, // middle
-        coordinates: [
-          408, 647, 505, 823, 964, 727, 949, 706, 905, 697, 921, 660, 811, 530,
-        ],
+        coordinates: [554, 503, 573, 572, 917, 482, 898, 413],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
         area: "Nirwana",
+        textCoordinates: [585, 690],
+        style: "transform: rotate(-16deg)",
       },
       {
         tableId: 3, // backstage
-        coordinates: [922, 687, 974, 589, 1100, 618, 1058, 717],
+        coordinates: [
+          940, 681, 923, 612, 950, 571, 1116, 531, 1156, 556, 1193, 691,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
         area: "The Main Stage",
+        textCoordinates: [845, 920],
+        style: "transform: rotate(-16deg)",
       },
       {
         tableId: 4, // vvip
-        coordinates: [822, 517, 882, 594, 1033, 544, 966, 474],
+        coordinates: [937, 497, 913, 410, 1059, 372, 1081, 460],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
         area: "Sultan's",
+        textCoordinates: [835, 720],
+        style: "transform: rotate(-16deg)",
       },
       {
         tableId: 5, // right
-        coordinates: [
-          1040, 468, 1502, 469, 1548, 671, 1479, 670, 1143, 709, 1093, 650,
-          1113, 606, 1040, 591,
-        ],
+        coordinates: [1116, 383, 1517, 482, 1484, 611, 1083, 512],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
         area: "Surf Side",
+        textCoordinates: [1295, 270],
+        style: "transform: rotate(10deg)",
       },
       {
         tableId: 6, // sliding
-        coordinates: [
-          1365, 291, 1383, 387, 1413, 440, 1483, 466, 1580, 467, 1526, 289,
-        ],
+        coordinates: [1396, 423, 1588, 475, 1657, 196, 1468, 148],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
         area: "Kids Zone",
+        textCoordinates: [1556, -150],
+        style: "transform: rotate(17deg)",
       },
       {
         tableId: 7, // poolbar
-        coordinates: [1581, 586, 1608, 677, 1905, 678, 1864, 586],
+        coordinates: [1477, 728, 1496, 654, 1738, 717, 1721, 790],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
         area: "Hidden Island",
+        textCoordinates: [1725, 350],
+        style: "transform: rotate(13deg)",
       },
     ],
-    background: mainMap,
+    background: allSection,
     isDefault: true,
   },
   {
@@ -2645,4 +2748,324 @@ export default <Layout[]>[
     ],
     background: poolbarSection,
   },
+  // {
+  //   id: 7,
+  //   ratio: "0 0 1920 1080",
+  //   maps: <Map[]>[
+  //     {
+  //       tableId: 23373, // PAVILION-1
+  //       coordinates: [
+  //         1219, 104, 1345, 41, 1399, 86, 1399, 114, 1277, 175, 1278, 164, 1218,
+  //         118,
+  //       ],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23376, // PAVILION-2
+  //       coordinates: [
+  //         1452, 151, 1452, 124, 1522, 88, 1620, 169, 1554, 205, 1553, 232,
+  //       ],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23379, // PAVILION-3
+  //       coordinates: [
+  //         1554, 233, 1555, 206, 1621, 169, 1720, 251, 1720, 279, 1651, 313,
+  //       ],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23382, // PAVILION-4
+  //       coordinates: [1354, 483, 1547, 386, 1606, 435, 1411, 531],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23385, // PAVILION-5
+  //       coordinates: [
+  //         1032, 246, 1029, 218, 1102, 182, 1106, 202, 1161, 249, 1085, 292,
+  //       ],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23386, // PAVILION-6
+  //       coordinates: [
+  //         1152, 186, 1150, 152, 1217, 120, 1278, 170, 1274, 197, 1208, 231,
+  //       ],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23387, // PAVILION-7
+  //       coordinates: [1420, 436, 1526, 374, 1446, 305, 1337, 368],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23388, // PAVILION-8
+  //       coordinates: [1336, 367, 1444, 304, 1385, 254, 1274, 317],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23389, // PAVILION-9
+  //       coordinates: [1272, 316, 1383, 253, 1309, 188, 1193, 253],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23390, // PAVILION-10
+  //       coordinates: [1527, 373, 1450, 304, 1546, 254, 1620, 318],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23391, // PAVILION-11
+  //       coordinates: [1390, 252, 1447, 302, 1542, 252, 1486, 202],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23392, // PAVILION-12
+  //       coordinates: [1385, 251, 1483, 201, 1403, 136, 1310, 187],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23393, // PAVILION-13
+  //       coordinates: [652, 445, 754, 538, 860, 469, 759, 383],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23394, // PAVILION-14
+  //       coordinates: [757, 541, 862, 472, 962, 561, 853, 629],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23395, // PAVILION-15
+  //       coordinates: [855, 631, 964, 563, 1057, 645, 954, 713],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23396, // PAVILION-16
+  //       coordinates: [953, 715, 877, 764, 804, 703, 877, 651],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23397, // PAVILION-17
+  //       coordinates: [803, 702, 875, 650, 822, 604, 746, 656],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23398, // PAVILION-18
+  //       coordinates: [779, 632, 820, 602, 753, 543, 711, 572],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23390, // PAVILION-19
+  //       coordinates: [751, 542, 701, 497, 624, 551, 675, 595],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23400, // PAVILION-20
+  //       coordinates: [623, 550, 699, 496, 646, 448, 565, 502],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23401, // PAVILION-21
+  //       coordinates: [364, 666, 437, 729, 513, 689, 437, 626],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23402, // PAVILION-22
+  //       coordinates: [471, 761, 550, 828, 628, 785, 547, 719],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23403, // PAVILION-23
+  //       coordinates: [581, 846, 663, 913, 734, 874, 653, 806],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23404, // PAVILION-24
+  //       coordinates: [261, 754, 343, 822, 419, 783, 334, 713],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23405, // PAVILION-25
+  //       coordinates: [370, 844, 454, 917, 532, 875, 447, 805],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23406, // PAVILION-26
+  //       coordinates: [475, 929, 561, 1002, 639, 961, 550, 889],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //   ],
+  //   background: pavilion,
+  // },
+  // {
+  //   id: 7,
+  //   ratio: "0 0 1920 1080",
+  //   maps: <Map[]>[
+  //     {
+  //       tableId: 23373, // ISLAND-1
+  //       coordinates: [470, 409, 499, 283, 629, 284, 640, 302, 622, 411],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23376, // ISLAND-2
+  //       coordinates: [804, 408, 813, 301, 806, 282, 674, 283, 658, 410],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23379, // ISLAND-3
+  //       coordinates: [851, 408, 854, 283, 988, 283, 990, 408],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23382, // ISLAND-4
+  //       coordinates: [1039, 408, 1035, 284, 1170, 281, 1185, 390, 1178, 409],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23385, // ISLAND-5
+  //       coordinates: [
+  //         1229, 410, 1212, 301, 1222, 280, 1358, 280, 1383, 390, 1369, 410,
+  //       ],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23386, // dummy
+  //       coordinates: [
+  //         586, 604, 609, 476, 595, 460, 451, 461, 418, 591, 436, 607,
+  //       ],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23387, // dummy
+  //       coordinates: [
+  //         788, 608, 798, 477, 791, 461, 647, 463, 626, 592, 639, 609,
+  //       ],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23388, // dummy
+  //       coordinates: [838, 611, 843, 464, 993, 463, 994, 610],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23389, // dummy
+  //       coordinates: [1048, 613, 1043, 465, 1194, 463, 1212, 596, 1202, 613],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23390, // dummy
+  //       coordinates: [
+  //         1261, 615, 1240, 481, 1252, 465, 1400, 465, 1432, 598, 1416, 615,
+  //       ],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23391, // dummy
+  //       coordinates: [541, 851, 568, 691, 553, 680, 392, 682, 348, 854],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23392, // dummy
+  //       coordinates: [768, 857, 780, 693, 771, 682, 609, 685, 582, 859],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23393, // dummy
+  //       coordinates: [820, 865, 1000, 864, 996, 685, 828, 686],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23394, // dummy
+  //       coordinates: [1060, 871, 1247, 869, 1224, 688, 1052, 693],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //     {
+  //       tableId: 23395, // dummy
+  //       coordinates: [1299, 876, 1495, 872, 1454, 691, 1288, 696, 1273, 706],
+  //       shape: "polygon",
+  //       status: TABLE_MAP_STATUS.Unknown,
+  //       table: null,
+  //     },
+  //   ],
+  //   background: copacabana,
+  // },
 ]

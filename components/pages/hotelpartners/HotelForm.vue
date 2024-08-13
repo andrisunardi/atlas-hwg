@@ -182,7 +182,7 @@ onMounted(async () => {
                       showDialCode: false,
                     }"
                     :class="{ error: v$.mobileNumber.$errors.length }"
-                    mode="auto"
+                    mode="international"
                     @click="() => fieldDataLayer('mobileNumber')"
                   />
                   <div

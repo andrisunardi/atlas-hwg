@@ -202,7 +202,7 @@ onMounted(() => {
                       showDialCode: false,
                     }"
                     :class="handleError(v$.mobileNumber.$errors)"
-                    mode="auto"
+                    mode="international"
                   />
                   <div
                     class="input-errors"

@@ -127,6 +127,8 @@ const currentLayout = computed(() =>
   MapLayout.fromJson(getLayout.find((x) => x.id === selectSection.value.value))
 )
 
+console.log("currentLayout", currentLayout)
+
 const getDate = store?.selectedDate?.date
   ? moment(store.selectedDate.date).format("YYYY-MM-DD")
   : moment().format("YYYY-MM-DD")
@@ -255,7 +257,6 @@ watch(
         selectSection.value.value,
         getDate
       )
-      console.log("watch masuk???")
 
       if (selectSection.value.value !== 0) {
         await store.getTableMapList(

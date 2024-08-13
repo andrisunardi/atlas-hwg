@@ -22,8 +22,6 @@ const lockScreen = ref(false)
 const tables = computed(() => props.layout.maps)
 const areaMap = computed(() => props.layout.background)
 
-console.log("tables", tables)
-
 function setupPanzoom() {
   if (map.value) {
     panzoom.value = Panzoom(map.value, {
@@ -159,13 +157,13 @@ onMounted(() => {
 
                 <text
                   v-if="table.area"
-                  :x="setX(table)"
-                  :y="setY(table)"
+                  :x="table.textCoordinates[0]"
+                  :y="table.textCoordinates[1]"
                   class="cursor-pointer font-courgette-r"
                   font-size="22"
                   fill="rgba(24, 24, 24, 0.6)"
                   text-anchor="middle"
-                  :style="rotateText(table)"
+                  :style="table.style"
                   style="stroke: #1d1d1d; stroke-width: 0.5px"
                   @click="emit('chooseTable', table)"
                 >

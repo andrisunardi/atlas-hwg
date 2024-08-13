@@ -113,7 +113,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
                 placeholder: 'Mobile Number',
                 showDialCode: false,
               }"
-              mode="auto"
+              mode="international"
             />
             <div
               class="input-errors"

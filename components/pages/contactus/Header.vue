@@ -167,7 +167,7 @@ watch(
                       showDialCode: false,
                     }"
                     :class="{ error: v$.mobileNumber.$errors.length }"
-                    mode="auto"
+                    mode="international"
                   />
                   <div
                     class="input-errors"
