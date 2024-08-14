@@ -127,8 +127,6 @@ const currentLayout = computed(() =>
   MapLayout.fromJson(getLayout.find((x) => x.id === selectSection.value.value))
 )
 
-console.log("currentLayout", currentLayout)
-
 const getDate = store?.selectedDate?.date
   ? moment(store.selectedDate.date).format("YYYY-MM-DD")
   : moment().format("YYYY-MM-DD")
@@ -174,7 +172,9 @@ const chooseTable = async (table: any) => {
         ck: `popup-choose-${table.area.replace(" ", "-").toLowerCase()}`,
       },
     })
-    selectSection.value = store.getLayout.listTab[table.tableId]
+    selectSection.value = store.getLayout.listTab.find(
+      (x) => x.value === table.tableId
+    )
   } else if (table.status === 1) {
     const getDetail = await store.getTableView(table.tableId, getDate)
 
