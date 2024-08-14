@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { useModal } from "vue-final-modal"
 import moment from "moment-timezone"
+import { isEmpty } from "lodash"
 
 import ModalDate from "@/components/global/modal-reservation-date.vue"
 import ModalSection from "@/components/global/modal-reservation-section.vue"
-import ModalPackage from "@/components/global/modal-reservation-package.vue"
+// import ModalPackage from "@/components/global/modal-reservation-package.vue"
 
 import { dataLayer, outletLink } from "@/utils/Utils"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
@@ -26,8 +27,20 @@ const { open: openDate, close: closeDate } = useModal({
         router.push({ query: {} })
         closeDate()
       },
-      onSelect(val: any) {
-        router.push({ query: {} })
+      async onSelect(val: any) {
+        await router.push({ query: {} })
+        if (
+          store.selectedDate.date !== val.date &&
+          val.date === "2024-12-31" &&
+          store.selectedSection.id
+        ) {
+          store.clickSection({})
+          store.clickSpot({})
+          useNuxtApp().$toast["warning"](
+            `<b>The selected section has been reset due to recent date changes.</b>`
+          )
+        }
+
         store.clickDate(val)
         closeDate()
       },
@@ -53,30 +66,30 @@ const { open: openSection, close: closeSection } = useModal({
   }),
 })
 
-const { open: openPackage, close: closePackage } = useModal({
-  component: ModalPackage,
-  attrs: computed(() => {
-    return {
-      onConfirm() {
-        closePackage()
-      },
-      onSelect(val: any) {
-        store.clickPackage(val)
-        // meta
-        dataLayer({
-          event: "choose_package_477594907087579",
-          meta_event: "choose_package",
-        })
-        // tiktok
-        dataLayer({
-          event: "choose_package_7246300868616716289",
-          tiktok_trigger_event: "choose_package",
-        })
-        closePackage()
-      },
-    }
-  }),
-})
+// const { open: openPackage, close: closePackage } = useModal({
+//   component: ModalPackage,
+//   attrs: computed(() => {
+//     return {
+//       onConfirm() {
+//         closePackage()
+//       },
+//       onSelect(val: any) {
+//         store.clickPackage(val)
+//         // meta
+//         dataLayer({
+//           event: "choose_package_477594907087579",
+//           meta_event: "choose_package",
+//         })
+//         // tiktok
+//         dataLayer({
+//           event: "choose_package_7246300868616716289",
+//           tiktok_trigger_event: "choose_package",
+//         })
+//         closePackage()
+//       },
+//     }
+//   }),
+// })
 // ==================== DEFINE MODAL ====================
 
 // ==================== DEFINE STATE ====================
@@ -177,7 +190,7 @@ const menuList = computed(() => [
 // ==================== DEFINE LIFECYCLE ====================
 onMounted(async () => {
   await store.getTableSection(page.getOutletId)
-  if (route.query.section === "selected") openSection()
+  if (route.query.section === "selected") openSection() // when open from day beds sofa homepage
 })
 
 watchEffect(() => {

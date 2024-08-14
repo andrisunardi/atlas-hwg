@@ -551,7 +551,8 @@
                   height: 90px;
                   padding: 0.5rem;
                 }
-                &:hover {
+                &:hover,
+                &.selected {
                   filter: brightness(95%);
                   border-color: var(--primary);
                 }

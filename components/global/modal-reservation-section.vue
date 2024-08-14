@@ -127,6 +127,8 @@ const currentLayout = computed(() =>
   MapLayout.fromJson(getLayout.find((x) => x.id === selectSection.value.value))
 )
 
+console.log("getLayout", getLayout)
+console.log("store?.selectedSection", store?.selectedSection)
 const getDate = store?.selectedDate?.date
   ? moment(store.selectedDate.date).format("YYYY-MM-DD")
   : moment().format("YYYY-MM-DD")
@@ -213,9 +215,7 @@ const chooseTable = async (table: any) => {
 }
 
 const handleMapping = () => {
-  const layoutMapping = currentLayout.value.maps
-
-  layoutMapping.forEach((item) => {
+  currentLayout.value.maps.forEach((item) => {
     const dataMapping = store.tables.find((x) => x.id === item.tableId)
     item.status =
       store?.selectedSpot?.id === item.tableId

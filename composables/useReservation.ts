@@ -51,7 +51,11 @@ export const useReservation = defineStore("reservation", {
       const isSuperClub = router.path.includes("super-club")
 
       // const layout = isSuperClub ? SUPER_CLUB_LAYOUT : BEACH_CLUB_LAYOUT
-      const tableLayout = isSuperClub ? SUPER_CLUB_TABLE : BEACH_CLUB_NYE
+      const tableLayout = isSuperClub
+        ? SUPER_CLUB_TABLE
+        : state.selectedDate.date === "2024-12-31"
+        ? BEACH_CLUB_NYE
+        : BEACH_CLUB_TABLE
 
       return {
         // layout,
