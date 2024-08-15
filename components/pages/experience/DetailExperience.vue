@@ -110,9 +110,7 @@ onMounted(() => {
             </div>
           </div>
           <div class="body-wrapper">
-            <p v-if="data.description">
-              {{ data.description }}
-            </p>
+            <p v-if="data.description" v-html="data.description" />
 
             <h6 v-if="data.benefits" class="text-uppercase text-muted">
               Inclusions

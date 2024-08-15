@@ -5,6 +5,7 @@ export type EventDisplay = {
   id: number
   img: string
   title: string
+  name: string
   date: Moment
   event_date: string
   label: string
