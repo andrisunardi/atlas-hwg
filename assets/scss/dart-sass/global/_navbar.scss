@@ -59,7 +59,7 @@
   .navbar-container {
     display: block;
     &.desktop {
-      @media (max-width: grid.$lg) {
+      @media (max-width: grid.$xl) {
         display: none;
       }
       .col-left {
@@ -111,7 +111,7 @@
       }
     }
     &.mobile {
-      @media (min-width: grid.$lg) {
+      @media (min-width: grid.$xl) {
         display: none;
       }
       display: flex;
@@ -183,12 +183,6 @@
       }
     }
     .navbar-container {
-      .col-left {
-        .nav-list {
-          .nav-item {
-          }
-        }
-      }
       .col-right {
         .btn-navbar {
           border-color: var(--primary);
