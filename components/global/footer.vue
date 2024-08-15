@@ -78,7 +78,7 @@ const clickLink = (data: any) => {
   <footer class="footer">
     <div class="container pt-5 pb-3">
       <div class="row row-5">
-        <div class="col-lg-4 col-left">
+        <div class="col-xl-4 col-left">
           <AntiImage
             src="/img/navbar/img_navbar-primary.png"
             className="img-fluid footer-logo"
@@ -131,7 +131,7 @@ const clickLink = (data: any) => {
             <Social />
           </div>
         </div>
-        <div class="col-lg-4 order-lg-3">
+        <div class="col-xl-4 order-xl-3">
           <label class="footer-label">Stay Updated with Us</label>
           <Form
             :validation-schema="validationSchema"
@@ -153,7 +153,7 @@ const clickLink = (data: any) => {
             <Social />
           </div>
         </div>
-        <div class="col-lg-4 col-middle pt-md-down-3">
+        <div class="col-xl-4 col-middle pt-md-down-3">
           <label class="footer-label">Other Links</label>
           <ul class="footer-link">
             <li
