@@ -75,6 +75,8 @@ const handleReserve = async (
     isSubmiting.value = false
   }
 }
+
+console.log("selectedEvent", selectedEvent)
 </script>
 
 <template>
@@ -103,14 +105,17 @@ const handleReserve = async (
             <AntiRatioImage
               v-if="selectedEvent.img || selectedEvent.image_url"
               :src="selectedEvent.img || selectedEvent.image_url"
-              alt="Alan Walker"
+              alt="Thumbnail"
               ratio="r-1-1"
               class="img-fluid my-3 my-md-0"
             />
           </div>
           <div class="col-md-6 col-right">
-            <h2 v-if="selectedEvent.title" class="events-title mb-0">
-              {{ selectedEvent.title }}
+            <h2
+              v-if="selectedEvent.title || selectedEvent.name"
+              class="events-title mb-0"
+            >
+              {{ selectedEvent.title || selectedEvent.name }}
             </h2>
             <div class="date-wrapper">
               <h4 v-if="selectedEvent.label" class="date">
@@ -121,9 +126,11 @@ const handleReserve = async (
               </p>
             </div>
             <div class="body-wrapper">
-              <p v-if="selectedEvent?.description" class="mb-0">
-                {{ selectedEvent?.description }}
-              </p>
+              <p
+                v-if="selectedEvent?.description"
+                class="mb-0"
+                v-html="selectedEvent?.description"
+              />
               <div class="mb-2">
                 <AntiButton
                   v-if="selectedEvent.watch_teaser"
@@ -230,6 +237,14 @@ const handleReserve = async (
                   <div v-if="isSubmiting" class="ai-spin-anim">
                     <i class="ail ai-spinner-third" />
                   </div>
+                </AntiButton>
+                <AntiButton
+                  v-if="selectedEvent.button_name"
+                  variant="primary"
+                  class="btn-block mb-2"
+                  :link="selectedEvent.button_link"
+                >
+                  <span>{{ selectedEvent.button_name }}</span>
                 </AntiButton>
                 <AntiButton
                   v-if="selectedEvent.general_admission_url"
