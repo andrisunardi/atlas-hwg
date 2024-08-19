@@ -1926,7 +1926,7 @@ export default <Layout[]>[
         table: null,
       },
       {
-        tableId: 39149, // POOL-10-d
+        tableId: 24462, // POOL-10
         coordinates: [1295, 730, 1355, 795, 1420, 752, 1361, 688],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -2018,28 +2018,32 @@ export default <Layout[]>[
     maps: <Map[]>[
       {
         tableId: 39155, // COPA-1
-        coordinates: [470, 409, 499, 283, 629, 284, 640, 302, 622, 411],
+        coordinates: [
+          557, 431, 547, 408, 577, 324, 698, 324, 705, 344, 684, 431,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39156, // COPA-2
-        coordinates: [804, 408, 813, 301, 806, 282, 674, 283, 658, 410],
+        coordinates: [730, 435, 723, 412, 741, 326, 866, 328, 859, 435],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39157, // COPA-3
-        coordinates: [851, 408, 854, 283, 988, 283, 990, 408],
+        coordinates: [903, 440, 906, 331, 1031, 331, 1035, 441],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39158, // COPA-4
-        coordinates: [1039, 408, 1035, 284, 1170, 281, 1185, 390, 1178, 409],
+        coordinates: [
+          1079, 446, 1069, 348, 1074, 335, 1197, 335, 1215, 422, 1210, 446,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -2047,7 +2051,7 @@ export default <Layout[]>[
       {
         tableId: 39159, // COPA-5
         coordinates: [
-          1229, 410, 1212, 301, 1222, 280, 1358, 280, 1383, 390, 1369, 410,
+          1255, 450, 1233, 355, 1242, 337, 1367, 338, 1398, 426, 1388, 450,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -2056,7 +2060,7 @@ export default <Layout[]>[
       {
         tableId: 39160, // COPA-6
         coordinates: [
-          586, 604, 609, 476, 595, 460, 451, 461, 418, 591, 436, 607,
+          576, 581, 590, 604, 732, 604, 752, 488, 745, 471, 609, 470,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -2064,23 +2068,23 @@ export default <Layout[]>[
       },
       {
         tableId: 39161, // COPA-7
-        coordinates: [
-          788, 608, 798, 477, 791, 461, 647, 463, 626, 592, 639, 609,
-        ],
+        coordinates: [785, 608, 932, 607, 933, 476, 796, 476, 779, 587],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39162, // COPA-8
-        coordinates: [838, 611, 843, 464, 993, 463, 994, 610],
+        coordinates: [984, 614, 1133, 613, 1139, 592, 1123, 480, 982, 481],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39163, // COPA-9
-        coordinates: [1048, 613, 1043, 465, 1194, 463, 1212, 596, 1202, 613],
+        coordinates: [
+          1185, 619, 1167, 502, 1173, 485, 1311, 486, 1344, 599, 1333, 620,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -2088,7 +2092,7 @@ export default <Layout[]>[
       {
         tableId: 39164, // COPA-10
         coordinates: [
-          1261, 615, 1240, 481, 1252, 465, 1400, 465, 1432, 598, 1416, 615,
+          421, 828, 401, 810, 456, 659, 616, 660, 627, 679, 592, 827,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -2096,35 +2100,34 @@ export default <Layout[]>[
       },
       {
         tableId: 39165, // COPA-11
-        coordinates: [541, 851, 568, 691, 553, 680, 392, 682, 348, 854],
+        coordinates: [
+          653, 835, 639, 816, 671, 665, 831, 667, 836, 683, 823, 835,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39166, // COPA-12
-        coordinates: [768, 857, 780, 693, 771, 682, 609, 685, 582, 859],
+        coordinates: [879, 842, 886, 672, 1051, 673, 1060, 842],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39167, // COPA-13
-        coordinates: [820, 865, 1000, 864, 996, 685, 828, 686],
+        coordinates: [
+          1117, 853, 1100, 694, 1108, 678, 1268, 679, 1301, 833, 1296, 852,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39168, // COPA-14
-        coordinates: [1060, 871, 1247, 869, 1224, 688, 1052, 693],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-      },
-      {
-        tableId: 39169, // COPA-15
-        coordinates: [1299, 876, 1495, 872, 1454, 691, 1288, 696, 1273, 706],
+        coordinates: [
+          1353, 861, 1315, 700, 1329, 684, 1489, 685, 1547, 841, 1529, 861,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
