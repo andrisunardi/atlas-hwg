@@ -214,8 +214,8 @@ console.log("selectedEvent", selectedEvent)
                 included as credits for your purchases during the event -->
               </div>
               <div class="mb-5 mt-4">
+                <!-- v-if="selectedEvent.is_reserved" -->
                 <AntiButton
-                  v-if="selectedEvent.is_reserved"
                   variant="primary"
                   class="btn-block mb-2"
                   @click="

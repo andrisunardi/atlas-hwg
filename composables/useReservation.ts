@@ -157,7 +157,7 @@ export const useReservation = defineStore("reservation", {
 
       try {
         const { data } = await api.get({
-          url: "/api/v1/reservation/table",
+          url: "/api/v1/table",
           params: {
             outlet_id,
             date,

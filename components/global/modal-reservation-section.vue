@@ -127,8 +127,6 @@ const currentLayout = computed(() =>
   MapLayout.fromJson(getLayout.find((x) => x.id === selectSection.value.value))
 )
 
-console.log("getLayout", getLayout)
-console.log("store?.selectedSection", store?.selectedSection)
 const getDate = store?.selectedDate?.date
   ? moment(store.selectedDate.date).format("YYYY-MM-DD")
   : moment().format("YYYY-MM-DD")
@@ -238,7 +236,7 @@ onMounted(async () => {
       )
     }
 
-    await store.getTableCardList(outlet_id, selectSection.value.value, getDate)
+    // await store.getTableCardList(outlet_id, selectSection.value.value, getDate)
     isLoading.value = false
 
     handleMapping()
