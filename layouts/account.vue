@@ -115,7 +115,7 @@ onMounted(() => {
       <GlobalNavbar navbarAlt />
       <div v-if="accountInfo" class="container account-body">
         <div class="row row-0">
-          <div class="col-md-3 col-body body-left py-md-5">
+          <div class="col-lg-3 col-body body-left py-md-5">
             <div class="d-flex justify-content-between align-items-center mb-3">
               <div class="d-flex align-items-center">
                 <NuxtImg
@@ -253,7 +253,7 @@ onMounted(() => {
               </SwiperSlide>
             </Swiper>
           </div>
-          <div class="col-md-9 body-right">
+          <div class="col-lg-9 body-right">
             <slot />
           </div>
         </div>

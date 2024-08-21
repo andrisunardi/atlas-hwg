@@ -77,7 +77,7 @@ const clickLink = (data: any) => {
 <template>
   <footer class="footer">
     <div class="container pt-5 pb-3">
-      <div class="row row-5">
+      <div class="row row-3">
         <div class="col-xl-4 col-left">
           <AntiImage
             src="/img/navbar/img_navbar-primary.png"
