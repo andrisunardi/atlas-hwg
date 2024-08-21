@@ -119,6 +119,7 @@ export const useEvents = defineStore("events", {
           apple_music: event.apple_music,
           spotify: event.spotify,
           general_admission_url: event.generalAdmissionUrl,
+          general_admission_image_url: event.generalAdmissionImageUrl,
           youtube: event.youtube,
           credit: event.credit,
           className: "hover-anim cursor-pointer",
