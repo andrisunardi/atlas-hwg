@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import moment, { Moment } from "moment-timezone"
+import { useModal } from "vue-final-modal"
 import { dataLayer, outletLink } from "~/utils/Utils"
+
+import ModalEventLayout from "@/components/global/modal-event-layout.vue"
 
 const { data } = defineProps<{ data: any }>()
 
@@ -14,6 +17,18 @@ const page = usePage()
 const outlet_id = page.getOutletId
 
 const isSubmiting = ref(false)
+
+const { open, close } = useModal({
+  component: ModalEventLayout,
+  attrs: computed(() => {
+    return {
+      img: data?.general_admission_image_url || "",
+      onClose() {
+        close()
+      },
+    }
+  }),
+})
 
 const shareUrl = ref("")
 const socialShare = [
@@ -208,53 +223,92 @@ onMounted(() => {
                   <i class="air ai-info-circle mr-1" />
                   <span v-html="data?.credit_description" />
                 </div>
-                <div class="mb-3 mt-4">
-                  <AntiButton
-                    v-if="data.is_reserved"
-                    variant="primary"
-                    class="btn-block mb-2"
-                    @click="
-                      () => {
-                        handleReserve(
-                          data.title,
-                          data.label,
-                          data.date,
-                          data.id
-                        )
-                      }
+                <div class="row mb-3 mt-4">
+                  <div
+                    v-if="data?.general_admission_image_url"
+                    :class="
+                      data?.general_admission_image_url
+                        ? 'col-md-5 mb-2 mb-md-0'
+                        : 'col-12'
                     "
                   >
-                    <span v-if="!isSubmiting">Book a Sofa</span>
-                    <div v-if="isSubmiting" class="ai-spin-anim">
-                      <i class="ail ai-spinner-third" />
+                    <div class="position-relative bg-secondary h-100">
+                      <img
+                        src="/img/common/union.svg"
+                        class="img-venue-gfx"
+                        alt="gfx"
+                      />
+                      <div class="venue-button">
+                        <div class="d-flex align-items-center">
+                          <img
+                            src="/img/common/img_icon-map.svg"
+                            class-name="img-fluid pr-4"
+                            alt="map"
+                          />
+                          <h6 class="mb-0">VENUE LAYOUT</h6>
+                        </div>
+                        <AntiButton
+                          variant="light"
+                          class-name="text-dark"
+                          @click="open"
+                        >
+                          View
+                        </AntiButton>
+                      </div>
                     </div>
-                  </AntiButton>
-                  <AntiButton
-                    v-if="data.button_name && data.button_link"
-                    :link="data.button_link"
-                    target="_blank"
-                    variant="primary"
-                    class="btn-block mb-2"
-                  >
-                    <span>{{ data.button_name }}</span>
-                  </AntiButton>
-                  <AntiButton
-                    v-if="data.general_admission_url"
-                    variant="primary"
-                    class="btn-ga btn-block"
-                    :link="data.general_admission_url"
-                    target="_blank"
-                    @click="
-                      () =>
-                        dataLayer({
-                          event: 'click_reserve_event_general',
-                          content_title: data.title,
-                          button_click: 'General Admission',
-                        })
+                  </div>
+                  <div
+                    :class="
+                      data?.general_admission_image_url ? 'col-md-7' : 'col-12'
                     "
                   >
-                    <span>General Admission</span>
-                  </AntiButton>
+                    <AntiButton
+                      v-if="data.is_reserved"
+                      variant="primary"
+                      class="btn-block mb-2"
+                      @click="
+                        () => {
+                          handleReserve(
+                            data.title,
+                            data.label,
+                            data.date,
+                            data.id
+                          )
+                        }
+                      "
+                    >
+                      <span v-if="!isSubmiting">Book a Sofa</span>
+                      <div v-if="isSubmiting" class="ai-spin-anim">
+                        <i class="ail ai-spinner-third" />
+                      </div>
+                    </AntiButton>
+                    <AntiButton
+                      v-if="data.button_name && data.button_link"
+                      :link="data.button_link"
+                      target="_blank"
+                      variant="primary"
+                      class="btn-block mb-2"
+                    >
+                      <span>{{ data.button_name }}</span>
+                    </AntiButton>
+                    <AntiButton
+                      v-if="data.general_admission_url"
+                      variant="primary"
+                      class="btn-ga btn-block"
+                      :link="data.general_admission_url"
+                      target="_blank"
+                      @click="
+                        () =>
+                          dataLayer({
+                            event: 'click_reserve_event_general',
+                            content_title: data.title,
+                            button_click: 'General Admission',
+                          })
+                      "
+                    >
+                      <span>General Admission</span>
+                    </AntiButton>
+                  </div>
                 </div>
               </div>
               <div class="share-wrapper">
