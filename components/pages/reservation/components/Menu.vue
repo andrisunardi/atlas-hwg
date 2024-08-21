@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useModal } from "vue-final-modal"
 import moment from "moment-timezone"
-import { isEmpty } from "lodash"
 
 import ModalDate from "@/components/global/modal-reservation-date.vue"
 import ModalSection from "@/components/global/modal-reservation-section.vue"
@@ -34,11 +33,12 @@ const { open: openDate, close: closeDate } = useModal({
           val.date === "2024-12-31" &&
           store.selectedSection.id
         ) {
-          store.clickSection({})
-          store.clickSpot({})
-          useNuxtApp().$toast["warning"](
+          page.handleSendToast(
+            "warning",
             `<b>The selected section has been reset due to recent date changes.</b>`
           )
+          store.clickSection({})
+          store.clickSpot({})
         }
 
         store.clickDate(val)

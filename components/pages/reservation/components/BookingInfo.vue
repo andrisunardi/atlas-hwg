@@ -74,7 +74,8 @@ const outlet_id = page.getOutletId
               v-if="selectedDate.event"
               class="mb-0 text-muted text-uppercase font-size-14px"
             >
-              Special Performance: {{ selectedDate.event.title }}
+              Special Performance:
+              {{ selectedDate.event.title || selectedDate.event.name }}
             </p>
           </div>
         </div>

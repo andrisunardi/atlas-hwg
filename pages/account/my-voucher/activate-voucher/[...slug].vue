@@ -121,12 +121,12 @@ console.log("data", data)
               className="btn-block"
               @click="
                 () => {
-                  open()
                   dataLayer({
                     event: 'show_qr_my_voucher',
                     button_click: 'Show QR',
                     content_section: 'My Vouchers Section',
                   })
+                  open()
                 }
               "
             >

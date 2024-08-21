@@ -4,6 +4,8 @@ import { RESERVATION_STATUS } from "@/utils/types/Reservation"
 import GlobalCountdown from "@/components/global/countdown.vue"
 import { MY_RESERVATION_PAYMENT_LABEL } from "@/utils/Constants"
 
+import { dataLayer } from "@/utils/Utils"
+
 definePageMeta({
   layout: "account",
   middleware: "auth-protection",
@@ -15,39 +17,48 @@ const id = router.params.id.toString()
 
 const data = await authApi.handleMyReservationDetail(id)
 
-// const handlePayDataLayer = () => {
-//   dataLayer({ ecommerce: null }) // Clear the previous ecommerce object.
-//   dataLayer({
-//     event: "begin_reservation_checkout",
-//     date_visit: "14-12-2023",
-//     spot_visit: "Regular B (MS-14)",
-//     addon_package: "None",
-//     button_click: "Pay Now",
-//     ecommerce: {
-//       currency: "IDR",
-//       value: 4000000, //'without quotation mark & plain number without 1000 separator',
-//       items: [
-//         {
-//           item_id: "001",
-//           item_name: "Regular B (MS-14)",
-//           affiliation: "Atlas Beach Club",
-//           coupon: "{Coupon If Any}",
-//           currency: "IDR",
-//           discount: "None", //'without quotation mark',
-//           index: 1, //'increase for each item in list',
-//           item_brand: "Atlas Beach Club",
-//           item_list_id: "booking_from_my_reservation",
-//           item_list_name: "Booking From My Reservation",
-//           item_variant: "1st Half (10am - 4pm)",
-//           price: 4000000, //'without quotation mark & plain number without 1000 separator',
-//           quantity: 1, //'without quotation mark'
-//         },
-//       ],
-//     },
-//   })
-// }
-
 console.log("data", data)
+
+const handleDataLayer = () => {
+  dataLayer({ ecommerce: null }) // Clear the previous ecommerce object.
+  dataLayer({
+    event: "purchase",
+    date_visit: moment(data.datetime).format("YYYY-MM-DD"),
+    spot_visit: `${data?.details[0]?.table?.category?.name} (${data?.details[0]?.table?.name})`,
+    addon_package: "None",
+    payment_method: `Paid with ${data?.payment?.type_text}`,
+    ecommerce: {
+      currency: "IDR",
+      value: 4000000,
+      transaction_id: data?.payment?.transaction_id,
+      coupon: "None",
+      items: [
+        {
+          item_id: data?.details[0]?.table?.id,
+          item_name: `${data?.details[0]?.table?.category?.name} (${data?.details[0]?.table?.name})`,
+          affiliation: data?.outlet?.name,
+          coupon: "None",
+          currency: "IDR",
+          discount: "None", //'without quotation mark',
+          index: 1, //'increase for each item in list',
+          item_brand: data?.outlet?.name,
+          item_list_id: "booking_from_my_reservation",
+          item_list_name: "Booking From My Reservation",
+          item_variant: `${
+            data?.table_price_group?.name
+          } (${convertTo12HourFormat(data?.table_price_group?.start_time)}
+            - ${convertTo12HourFormat(data?.table_price_group?.end_time)})`,
+          price: data?.details[0]?.price, //'without quotation mark & plain number without 1000 separator',
+          quantity: 1, //'without quotation mark'
+        },
+      ],
+    },
+  })
+}
+
+onMounted(() => {
+  handleDataLayer()
+})
 </script>
 
 <template>
@@ -166,22 +177,35 @@ console.log("data", data)
         </h3>
       </div>
       <hr />
-      <div
-        v-if="data?.status !== RESERVATION_STATUS.PaymentExpired"
-        class="mb-4 d-flex justify-content-between"
-      >
-        <h5 class="mb-0 font-weight-normal">
-          {{ MY_RESERVATION_PAYMENT_LABEL[RESERVATION_STATUS[data?.status]] }}
-        </h5>
-        <div class="float-right">
-          <h5 class="mb-0">IDR{{ formatPrice(data?.details[0]?.price) }}</h5>
-          <p
-            v-if="data?.payment?.type_text"
-            class="mb-0 text-secondary text-uppercase font-size-12px"
-          >
-            Paid with {{ data?.payment?.type_text }}
-          </p>
+      <div v-if="data?.status !== RESERVATION_STATUS.PaymentExpired">
+        <div class="mb-4 d-flex justify-content-between">
+          <h5 class="mb-0 font-weight-normal">
+            {{ MY_RESERVATION_PAYMENT_LABEL[RESERVATION_STATUS[data?.status]] }}
+          </h5>
+          <div class="float-right">
+            <h5 class="mb-0">IDR{{ formatPrice(data?.details[0]?.price) }}</h5>
+            <p
+              v-if="data?.payment?.type_text"
+              class="mb-0 text-secondary text-uppercase font-size-12px"
+            >
+              Paid with {{ data?.payment?.type_text }}
+            </p>
+          </div>
         </div>
+        <AntiButton
+          variant="outline-primary"
+          :link="`https://wa.me/${data?.outlet?.contact}`"
+          @click="
+            () => {
+              dataLayer({
+                event: 'click_reschedule',
+              })
+            }
+          "
+          target="_blank"
+        >
+          Resechedule
+        </AntiButton>
       </div>
     </div>
   </div>

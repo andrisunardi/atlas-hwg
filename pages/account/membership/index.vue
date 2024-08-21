@@ -35,8 +35,6 @@ const subscribedMembershipList =
 const membershipName =
   accountInfo?.value?.current_membership?.membership?.package?.name
 
-console.log("subscribedMembershipList", subscribedMembershipList)
-
 const selectMembership = async (val) => {
   dataLayer({
     event: "extend_membership",

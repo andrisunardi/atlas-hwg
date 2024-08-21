@@ -33,6 +33,36 @@ const handleSubmit = async () => {
   )
 
   if (submitRes) {
+    dataLayer({ ecommerce: null }) // Clear the previous ecommerce object.
+    dataLayer({
+      event: "begin_package_checkout",
+      content_variant: tempSelected?.value?.name,
+      content_duration: tempDuration?.value?.duration_text,
+      button_click: "Proceed To Payment",
+      ecommerce: {
+        currency: "IDR",
+        value: tempDuration?.value?.price, //'without quotation mark & plain number without 1000 separator',
+        userEmail: accountInfo.value?.email,
+        items: [
+          {
+            item_id: "001",
+            item_name: tempSelected?.value?.name,
+            affiliation: "Atlas Beach Club",
+            coupon: "None",
+            currency: "IDR",
+            discount: "None", //'without quotation mark',
+            index: 1, //'increase for each item in list',
+            item_brand: "Atlas Beach Club",
+            item_list_id: "booking_form_membership",
+            item_list_name: "Booking From Membership",
+            item_variant: tempSelected?.value?.name,
+            price: tempDuration?.value?.price, //'without quotation mark & plain number without 1000 separator',
+            quantity: 1, //'without quotation mark'
+          },
+        ],
+      },
+    })
+
     window.open(submitRes.invoice_url, "_blank")
     router.push(`/account/membership/subscribe/payment/${submitRes.id}`)
   }
