@@ -52,6 +52,7 @@ const handleSubscribeDataLayer = () => {
     ecommerce: {
       currency: "IDR",
       value: tempDuration?.value?.price, //'without quotation mark & plain number without 1000 separator',
+      userEmail: accountInfo.value?.email,
       items: [
         {
           item_id: "001",

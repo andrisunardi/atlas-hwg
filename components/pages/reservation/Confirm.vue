@@ -118,6 +118,7 @@ const handleSubmit = async () => {
             store.selectedTime.price +
             parseInt(store.selectedPackage.price || 0),
           coupon: "None",
+          userEmail: store.formData.email,
           items: [
             {
               item_id: store.selectedTime.id,

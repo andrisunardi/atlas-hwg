@@ -16,13 +16,15 @@ const getVoucherList = await authApi.getVoucherPartner()
 const tempFormVouchers = ref([])
 const tempModalData = ref({})
 
+console.log("accountInfo", accountInfo.value)
+
 const totalVoucher =
   accountInfo?.value?.current_membership?.membership
     ?.total_redeem_voucher_partner
 
 if (
-  accountInfo?.value?.current_membership &&
-  accountInfo?.value?.current_membership?.is_voucher_partner_redeemed
+  !accountInfo?.value?.current_membership?.is_voucher_partner_redeemed ||
+  totalVoucher <= 0
 ) {
   await navigateTo("/account/my-voucher")
 }

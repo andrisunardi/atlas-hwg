@@ -30,6 +30,7 @@ onMounted(() => {
       value: data?.payment.amount, //'without quotation mark & plain number without 1000 separator'
       transaction_id: data?.payment?.transaction_id,
       coupon: "None", //If not available set None,
+      userEmail: accountInfo.value?.email,
       items: [
         {
           item_id: "001",

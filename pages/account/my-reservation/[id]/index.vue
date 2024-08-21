@@ -15,37 +15,37 @@ const id = router.params.id.toString()
 
 const data = await authApi.handleMyReservationDetail(id)
 
-const handlePayDataLayer = () => {
-  dataLayer({ ecommerce: null }) // Clear the previous ecommerce object.
-  dataLayer({
-    event: "begin_reservation_checkout",
-    date_visit: "14-12-2023",
-    spot_visit: "Regular B (MS-14)",
-    addon_package: "None",
-    button_click: "Pay Now",
-    ecommerce: {
-      currency: "IDR",
-      value: 4000000, //'without quotation mark & plain number without 1000 separator',
-      items: [
-        {
-          item_id: "001",
-          item_name: "Regular B (MS-14)",
-          affiliation: "Atlas Beach Club",
-          coupon: "{Coupon If Any}",
-          currency: "IDR",
-          discount: "None", //'without quotation mark',
-          index: 1, //'increase for each item in list',
-          item_brand: "Atlas Beach Club",
-          item_list_id: "booking_from_my_reservation",
-          item_list_name: "Booking From My Reservation",
-          item_variant: "1st Half (10am - 4pm)",
-          price: 4000000, //'without quotation mark & plain number without 1000 separator',
-          quantity: 1, //'without quotation mark'
-        },
-      ],
-    },
-  })
-}
+// const handlePayDataLayer = () => {
+//   dataLayer({ ecommerce: null }) // Clear the previous ecommerce object.
+//   dataLayer({
+//     event: "begin_reservation_checkout",
+//     date_visit: "14-12-2023",
+//     spot_visit: "Regular B (MS-14)",
+//     addon_package: "None",
+//     button_click: "Pay Now",
+//     ecommerce: {
+//       currency: "IDR",
+//       value: 4000000, //'without quotation mark & plain number without 1000 separator',
+//       items: [
+//         {
+//           item_id: "001",
+//           item_name: "Regular B (MS-14)",
+//           affiliation: "Atlas Beach Club",
+//           coupon: "{Coupon If Any}",
+//           currency: "IDR",
+//           discount: "None", //'without quotation mark',
+//           index: 1, //'increase for each item in list',
+//           item_brand: "Atlas Beach Club",
+//           item_list_id: "booking_from_my_reservation",
+//           item_list_name: "Booking From My Reservation",
+//           item_variant: "1st Half (10am - 4pm)",
+//           price: 4000000, //'without quotation mark & plain number without 1000 separator',
+//           quantity: 1, //'without quotation mark'
+//         },
+//       ],
+//     },
+//   })
+// }
 
 console.log("data", data)
 </script>
