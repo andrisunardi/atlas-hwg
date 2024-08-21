@@ -110,9 +110,6 @@ onMounted(() => {
   dataLayer({
     event: "landing_registration",
   })
-
-  if (route.query.status === "not-found")
-    useNuxtApp().$toast["error"](`<b>User not Found.</b>`)
 })
 </script>
 
@@ -212,7 +209,7 @@ onMounted(() => {
                     v-model="formData.mobileNumber"
                     :inputOptions="{
                       placeholder: 'Mobile Number',
-                      showDialCode: false,
+                      showDialCode: accountType !== 'WhatsApp',
                     }"
                     :class="handleError(v$.mobileNumber.$errors)"
                     mode="international"

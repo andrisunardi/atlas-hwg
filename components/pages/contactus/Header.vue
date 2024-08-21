@@ -164,7 +164,7 @@ watch(
                     v-model="formData.mobileNumber"
                     :inputOptions="{
                       placeholder: 'Mobile Number',
-                      showDialCode: false,
+                      showDialCode: true,
                     }"
                     :class="{ error: v$.mobileNumber.$errors.length }"
                     mode="international"

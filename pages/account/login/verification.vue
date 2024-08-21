@@ -83,7 +83,13 @@ watchEffect(async () => {
           event: "login_success",
           field_name: accountType,
         })
-        router.push("/beach-club?loggedIn=1")
+
+        _page.handleSendToast(
+          "success",
+          `<b>WELCOME TO ATLAS BEACH FEST!</b>\n<span>SEASIDE LUXURY AWAITS</span>`
+        )
+
+        router.push("/beach-club")
       } else {
         falseOtpAnim.value = true
         inputRef.value = ""

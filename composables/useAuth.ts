@@ -105,9 +105,9 @@ export const useAuth = defineStore("auth", {
 
         return data
       } catch (error: any) {
-        console.log("error", error)
+        const _page = usePage()
         const errorMsg = error.response.data.data.message
-        useNuxtApp().$toast["error"](`<b>${errorMsg || "Server Error"}</b>`)
+        _page.handleSendToast("error", `<b>${errorMsg || "Server Error"}</b>`)
         return error.response.data.data
       }
     },

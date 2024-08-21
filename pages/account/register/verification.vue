@@ -97,6 +97,11 @@ watchEffect(async () => {
         dataLayer({
           event: "register_success",
         })
+        _page.handleSendToast(
+          "success",
+          `<b>WELCOME TO ATLAS BEACH FEST!</b>\n<span>SEASIDE LUXURY AWAITS</span>`
+        )
+
         router.push("/beach-club?loggedIn=1")
       } else {
       }

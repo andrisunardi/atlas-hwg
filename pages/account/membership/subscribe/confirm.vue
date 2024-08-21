@@ -11,8 +11,13 @@ definePageMeta({
 })
 
 const router = useRouter()
+
+const _page = usePage()
 const authApi = useAuth()
 const _membership = useMembership()
+
+const document = await _page.getDocument("membership-terms-and-conditions")
+
 const tempSelected = computed(() => _membership.tempSelectMembership)
 const tempDuration = computed(() => _membership.tempSelectDuration)
 const accountInfo = computed(() => authApi.accountInfo)
@@ -176,7 +181,12 @@ onMounted(() => {
           <div class="mb-3" :class="[anim(9)]">
             <p class="mb-0">
               By proceeding to payment, I agree to
-              <AntiButton variant="link" target="_blank" class="tnc-button">
+              <AntiButton
+                variant="link"
+                target="_blank"
+                class="tnc-button"
+                :link="document?.file_url"
+              >
                 Atlas Beach Fest's Booking Terms and Conditions
               </AntiButton>
             </p>
