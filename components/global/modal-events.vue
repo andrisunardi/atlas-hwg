@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { VueFinalModal } from "vue-final-modal"
+import { useModal, VueFinalModal } from "vue-final-modal"
 import { dataLayer, outletLink } from "@/utils/Utils"
 import moment, { Moment } from "moment-timezone"
+import ModalEventLayout from "./modal-event-layout.vue"
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -25,6 +26,18 @@ const store = useEvents()
 const _reservation = useReservation()
 
 const { selectedEvent } = store
+
+const { open, close } = useModal({
+  component: ModalEventLayout,
+  attrs: computed(() => {
+    return {
+      img: selectedEvent?.general_admission_image_url || "",
+      onClose() {
+        close()
+      },
+    }
+  }),
+})
 
 const onSubmit = () => {
   dataLayer({
@@ -213,56 +226,97 @@ console.log("selectedEvent", selectedEvent)
                 <!-- {{ selectedEvent.credit || 100 }}% of your payment will be
                 included as credits for your purchases during the event -->
               </div>
-              <div class="mb-5 mt-4">
-                <AntiButton
-                  v-if="selectedEvent.is_reserved"
-                  variant="primary"
-                  class="btn-block mb-2"
-                  @click="
-                    () => {
-                      if (type === 'reservation') {
-                        onSubmit()
-                      } else {
-                        handleReserve(
-                          selectedEvent.title,
-                          selectedEvent.label,
-                          selectedEvent.date,
-                          selectedEvent.id
-                        )
-                      }
-                    }
+              <div class="row mb-3 mt-4">
+                <div
+                  v-if="selectedEvent?.general_admission_image_url"
+                  :class="
+                    selectedEvent?.general_admission_image_url
+                      ? 'col-md-5 mb-2 mb-md-0'
+                      : 'col-12'
                   "
                 >
-                  <span v-if="!isSubmiting">Book a Sofa</span>
-                  <div v-if="isSubmiting" class="ai-spin-anim">
-                    <i class="ail ai-spinner-third" />
+                  <div class="position-relative bg-secondary h-100">
+                    <img
+                      src="/img/common/union.svg"
+                      class="img-venue-gfx"
+                      alt="gfx"
+                    />
+                    <div class="venue-button">
+                      <div class="d-flex align-items-center">
+                        <img
+                          src="/img/common/img_icon-map.svg"
+                          class-name="img-fluid pr-4"
+                          alt="map"
+                        />
+                        <h6 class="mb-0">VENUE LAYOUT</h6>
+                      </div>
+                      <AntiButton
+                        variant="light"
+                        class-name="text-dark"
+                        @click="open"
+                      >
+                        View
+                      </AntiButton>
+                    </div>
                   </div>
-                </AntiButton>
-                <AntiButton
-                  v-if="selectedEvent.button_name"
-                  variant="primary"
-                  class="btn-block mb-2"
-                  :link="selectedEvent.button_link"
-                >
-                  <span>{{ selectedEvent.button_name }}</span>
-                </AntiButton>
-                <AntiButton
-                  v-if="selectedEvent.general_admission_url"
-                  variant="primary"
-                  class="btn-ga btn-block"
-                  :link="selectedEvent.general_admission_url"
-                  target="_blank"
-                  @click="
-                    () =>
-                      dataLayer({
-                        event: 'click_reserve_event_general',
-                        content_title: selectedEvent.title,
-                        button_click: 'General Admission',
-                      })
+                </div>
+                <div
+                  :class="
+                    selectedEvent?.general_admission_image_url
+                      ? 'col-md-7'
+                      : 'col-12'
                   "
                 >
-                  <span>General Admission</span>
-                </AntiButton>
+                  <AntiButton
+                    v-if="selectedEvent.is_reserved"
+                    variant="primary"
+                    class="btn-block mb-2"
+                    @click="
+                      () => {
+                        if (type === 'reservation') {
+                          onSubmit()
+                        } else {
+                          handleReserve(
+                            selectedEvent.title,
+                            selectedEvent.label,
+                            selectedEvent.date,
+                            selectedEvent.id
+                          )
+                        }
+                      }
+                    "
+                  >
+                    <span v-if="!isSubmiting">Book a Sofa</span>
+                    <div v-if="isSubmiting" class="ai-spin-anim">
+                      <i class="ail ai-spinner-third" />
+                    </div>
+                  </AntiButton>
+                  <AntiButton
+                    v-if="selectedEvent.button_name"
+                    variant="primary"
+                    class="btn-block mb-2"
+                    :link="selectedEvent.button_link"
+                  >
+                    <span>{{ selectedEvent.button_name }}</span>
+                  </AntiButton>
+                  <AntiButton
+                    v-if="selectedEvent.general_admission_url"
+                    variant="primary"
+                    class="btn-ga btn-block"
+                    :link="selectedEvent.general_admission_url"
+                    target="_blank"
+                    @click="
+                      () =>
+                        dataLayer({
+                          event: 'click_reserve_event_general',
+                          content_title: selectedEvent.title,
+                          button_click: 'General Admission',
+                        })
+                    "
+                  >
+                    <span>General Admission</span>
+                  </AntiButton>
+                </div>
               </div>
               <!-- <div
                 v-if="props.type === 'multiple-date'"
