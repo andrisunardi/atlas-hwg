@@ -56,12 +56,19 @@ export type TableSection = {
   position: number
 }
 
+export type EtaDisplay = {
+  hours: number
+  minutes: number
+  seconds: number
+}
+
 export type FormDisplay = {
   name: string
   mobileNumber: string
   date: string
   email: string
   nationality: any
+  eta: EtaDisplay | string
   message: string
 }
 

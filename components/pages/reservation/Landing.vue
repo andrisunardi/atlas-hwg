@@ -35,6 +35,7 @@ const formData = ref({
   date: currentForm.date || "",
   email: currentForm.email || "",
   nationality: currentForm.nationality || "",
+  eta: currentForm.eta || "",
   message: currentForm.message || "",
 })
 
@@ -44,6 +45,7 @@ const rules = {
   date: { required },
   email: { required, email },
   nationality: { required },
+  eta: { required },
   message: { maxLength: maxLength(300) },
 }
 
@@ -107,6 +109,8 @@ const submitForm = () => {
     tiktok_trigger_event: "add_to_cart",
   })
 
+  console.log("formData.value", formData.value)
+
   store.submitForm(formData.value)
   router.push(`/${outletLink(route.path)}/reservation/confirm`)
 }
@@ -130,6 +134,7 @@ onMounted(async () => {
             value: accountInfo?.value?.nationality.name,
           }
         : "",
+      eta: "",
       message: "",
     }
 
