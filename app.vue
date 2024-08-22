@@ -24,7 +24,6 @@ useSeoMeta({
 })
 
 const route = useRoute()
-console.log("route", route)
 
 const _page = usePage()
 const nuxtApp = useNuxtApp()

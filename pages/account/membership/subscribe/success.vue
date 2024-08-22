@@ -153,7 +153,7 @@ onMounted(() => {
                   />
                   <p class="mb-0 text-uppercase">
                     Valid Until:
-                    {{ moment(data?.expired_at).format("DD MMMM YYYY") }}
+                    {{ moment(data?.end).format("DD MMMM YYYY") }}
                   </p>
                 </div>
               </div>

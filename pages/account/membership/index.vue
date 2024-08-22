@@ -64,7 +64,6 @@ const { open, close } = useModal({
 })
 
 onMounted(() => {
-  console.log("membershipName", membershipName)
   if (membershipName) {
     dataLayer({
       event: "view_membership_package",
@@ -73,6 +72,8 @@ onMounted(() => {
     })
   }
 })
+
+console.log("hasMembership", hasMembership)
 </script>
 
 <template>
@@ -107,7 +108,7 @@ onMounted(() => {
             class="d-flex align-items-center"
           >
             <h6 class="text-danger text-uppercase mb-0">
-              {{ moment(hasMembership.expired_at).format("dddd, D MMM YYYY") }}
+              {{ moment(hasMembership.end).format("dddd, D MMM YYYY") }}
             </h6>
             <span class="px-2 text-gray-200"> | </span>
           </div>
@@ -152,7 +153,7 @@ onMounted(() => {
           >
             Valid Until:
             <b>
-              {{ moment(hasMembership.expired_at).format("dddd, D MMM YYYY") }}
+              {{ moment(hasMembership.end).format("dddd, D MMM YYYY") }}
             </b>
           </p>
           <p

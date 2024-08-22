@@ -23,8 +23,6 @@ const waScroll = ref(false)
 
 const accountInfo = computed(() => authApi.accountInfo)
 
-console.log("accountInfo", accountInfo.value)
-
 const { open: openQr, close: closeQr } = useModal({
   component: ModalProfileQrcode,
   attrs: computed(() => {
@@ -166,9 +164,9 @@ onMounted(() => {
                     >
                       Valid until:
                       <b>{{
-                        moment(
-                          accountInfo?.current_membership?.expired_at
-                        ).format("dddd, D MMM YYYY")
+                        moment(accountInfo?.current_membership?.end).format(
+                          "dddd, D MMM YYYY"
+                        )
                       }}</b>
                     </p>
                     <p

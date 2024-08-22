@@ -22,7 +22,7 @@ const tempSelected = computed(() => _membership.tempSelectMembership)
 const tempDuration = computed(() => _membership.tempSelectDuration)
 const accountInfo = computed(() => authApi.accountInfo)
 
-const currentExp = accountInfo?.value?.current_membership?.expired_at
+const currentExp = accountInfo?.value?.current_membership?.end
 
 // ==================== DEFINE FUNCTION ====================
 const handleSubmit = async () => {

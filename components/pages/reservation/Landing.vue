@@ -146,6 +146,26 @@ onMounted(async () => {
   const dateTracker = useCookie<boolean>("dateTracker")
   dateTracker.value = false
 })
+
+console.log("selectedTime", store.selectedTime?.group?.start_time)
+
+watchEffect(() => {
+  if (store.selectedTime?.group?.start_time && !formData.value.eta) {
+    const [hours, minutes] = store.selectedTime?.group?.start_time
+      .split(":")
+      .map(Number)
+
+    formData.value = {
+      ...formData.value,
+      eta: {
+        hours,
+        minutes,
+        seconds: 0,
+      },
+    }
+  }
+})
+
 // ==================== DEFINE LIFESYCLE ====================
 </script>
 
