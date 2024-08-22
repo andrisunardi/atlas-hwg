@@ -74,7 +74,7 @@ const handleReserve = async (
   localStorage.setItem("item_reserve", "click_reserve_event")
   localStorage.setItem("item_name", "Click Reserve Event")
 
-  await _reservation.clickEventTracker(id)
+  // await _reservation.clickEventTracker(id)
 
   const eventReservation = await _reservation.clickDateFromEvent(
     outlet_id,

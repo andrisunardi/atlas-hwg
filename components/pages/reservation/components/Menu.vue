@@ -117,7 +117,7 @@ const menuList = computed(() => [
         tiktok_trigger_event: "click_date",
       })
     },
-    specialPerformance: store.selectedDate.event?.title,
+    specialPerformance: store.selectedDate.event?.name,
     selected: store.selectedDate,
     active: store.dateActive,
     buttonText: store.dateActive ? "EDIT" : "CHOOSE DATE",
