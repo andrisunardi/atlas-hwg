@@ -281,12 +281,12 @@ watch(
   >
     <div class="modal-body-wrapper">
       <div class="close">
-        <AntiButton variant="" class-name="p-1" @click="emit('confirm')">
+        <AntiButton variant="" class-name="p-0" @click="emit('confirm')">
           <i class="ail ai-times" />
         </AntiButton>
       </div>
       <div class="container border-bottom pb-3 mb-3">
-        <h2 class="h1 modal-title">Choose Section</h2>
+        <h2 class="h1 modal-title mb-2">Choose Section</h2>
         <div class="d-lg-flex justify-content-between">
           <p>
             Pick your spot and entry time for when you’ll enjoy the view and

@@ -176,13 +176,15 @@ console.log("data session", data)
                   ? 'disabled'
                   : '',
                 data?.category?.announcement ? 'disabled' : '',
+                item?.group?.is_reserved ? '' : 'disabled',
               ]"
               :style="{ borderColor: item.group.color }"
               @click="
                 () => {
                   if (
                     item.status === TABLE_MAP_STATUS.Reservation &&
-                    !data?.category?.announcement
+                    !data?.category?.announcement &&
+                    item?.group?.is_reserved
                   )
                     handleSelect(item)
                 }
