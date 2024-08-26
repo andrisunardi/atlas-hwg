@@ -21,6 +21,7 @@ interface RegisterFormType {
 const cookieRegisterForm = useCookie("tempRegisterForm")
 const registerFormValue = cookieRegisterForm?.value || ""
 
+const _page = usePage()
 const router = useRouter()
 const route = useRoute()
 const falseOtpAnim = ref(false)
@@ -62,7 +63,10 @@ const seconds = () => {
 }
 
 const handleGetOtp = async () => {
-  if (accountId) await authApi.handleOtp(accountId)
+  if (accountId) {
+    const res = await authApi.handleOtp(accountId)
+    if (res.status !== 200) _page.handleToast("error", `<b>${res.message}</b>`)
+  }
 }
 
 const changeMethod = () => {

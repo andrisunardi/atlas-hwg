@@ -130,9 +130,9 @@ console.log("data session", data)
               <p class="text-muted-reservation text-uppercase mb-0">
                 {{ data?.category?.table_section?.name }}
               </p>
-              <h6 class="text-uppercase font-size-20px">
+              <h4 class="text-uppercase">
                 {{ data?.category?.name }}
-              </h6>
+              </h4>
               <ul
                 class="list-benefit-reservation"
                 :class="showMore ? 'expand' : ''"

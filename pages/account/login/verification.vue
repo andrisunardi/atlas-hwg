@@ -38,7 +38,9 @@ const inputChange = (e: any) => {
 }
 
 const handleResend = async () => {
-  await authApi.handleOtp(accountIdValue)
+  const res = await authApi.handleOtp(accountIdValue)
+  if (res.status !== 200) _page.handleToast("error", res.message)
+
   count.value = 60
 }
 

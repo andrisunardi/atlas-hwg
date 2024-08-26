@@ -147,10 +147,9 @@ onMounted(async () => {
   dateTracker.value = false
 })
 
-console.log("selectedTime", store.selectedTime?.group?.start_time)
-
 watchEffect(() => {
-  if (store.selectedTime?.group?.start_time && !formData.value.eta) {
+  console.log("")
+  if (store.selectedTime?.group?.start_time) {
     const [hours, minutes] = store.selectedTime?.group?.start_time
       .split(":")
       .map(Number)

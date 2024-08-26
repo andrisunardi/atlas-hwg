@@ -19,7 +19,20 @@ const submitForm = async (type: string) => {
 
     if (registerRes.status === 200)
       router.push(`/account/register/verification?via=${type}`)
-    else if (registerRes.status === 400) router.push("/account/login")
+    else if (registerRes.status === 400) {
+      router.push("/account/login")
+      _page.handleSendToast("error", `<b>${registerRes.message}</b>`)
+    } else {
+      const listError = [
+        ...(registerRes.email || []),
+        ...(registerRes.phone || []),
+      ]
+
+      _page.handleToast(
+        "error",
+        `<b>${registerRes.message}</b> <br/> <span>${listError[0]}</span>`
+      )
+    }
 
     document.querySelector(`#${type}`)?.classList.remove("loading")
   }

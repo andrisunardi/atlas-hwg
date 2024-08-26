@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useVuelidate } from "@vuelidate/core"
 import { required, email } from "@vuelidate/validators"
-import { formatGoogleDate } from "@/utils/Utils"
 import {
   useTokenClient,
   type AuthCodeFlowSuccessResponse,

@@ -48,11 +48,6 @@ const handleFieldDataLayer = (name: string, type: string) => {
 
 const [target, anim] = useScrollAnim("fadeInUp")
 
-const time = ref({
-  hours: new Date().getHours(),
-  minutes: new Date().getMinutes(),
-})
-
 // const isFormExist = () => {
 //   if (
 //     formData.name &&

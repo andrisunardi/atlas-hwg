@@ -84,6 +84,7 @@ export const useAuth = defineStore("auth", {
         return response.data.data
       } catch (error: any) {
         console.log("error", error)
+
         return error?.response?.data?.data
       }
     },
@@ -105,10 +106,10 @@ export const useAuth = defineStore("auth", {
 
         return data
       } catch (error: any) {
-        const _page = usePage()
-        const errorMsg = error.response.data.data.message
-        _page.handleSendToast("error", `<b>${errorMsg || "Server Error"}</b>`)
-        return error.response.data.data
+        console.log("error", error)
+
+        if (error.response.status === 422) return error.response.data
+        else return error.response.data.data
       }
     },
     async handleLogin(otp: string, accountId: string) {
