@@ -211,8 +211,6 @@ onMounted(async () => {
   handleSchedule()
 })
 
-console.log("selectedDate", selectedDate.value)
-
 watch(
   () => selectedDate.value,
   (val) => {

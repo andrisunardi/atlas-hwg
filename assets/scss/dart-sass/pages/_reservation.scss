@@ -1347,40 +1347,44 @@
       }
     }
   }
+}
 
-  &.ab-testing {
-    .card-header {
-      .header-text {
-        width: 100%;
-        position: absolute;
-        left: 0;
-        bottom: -1px;
-        background-color: var(--secondary);
-        padding: 1rem;
-        padding-bottom: 0;
-        color: var(--white);
-        display: flex;
-        justify-content: flex-end;
-        flex-direction: column;
-        background: rgb(55, 66, 153);
-        background: linear-gradient(
-          0deg,
-          rgba(55, 66, 153, 1) 40%,
-          rgba(255, 255, 255, 0) 100%
-        );
+.bd-ab-testing {
+  .card-section {
+    &.ab-testing {
+      .card-header {
+        .header-text {
+          width: 100%;
+          position: absolute;
+          left: 0;
+          bottom: -1px;
+          background-color: var(--secondary);
+          padding: 1rem;
+          padding-bottom: 0;
+          color: var(--white);
+          display: flex;
+          justify-content: flex-end;
+          flex-direction: column;
+          background: #374299;
+          background: linear-gradient(
+            0deg,
+            #374299 40%,
+            rgba(255, 255, 255, 0) 100%
+          );
+        }
+        .header-body {
+          display: block;
+          position: relative;
+          background-color: #374299;
+          padding: 1rem;
+          padding-top: 0;
+        }
       }
-      .header-body {
-        display: block;
-        position: relative;
-        background-color: var(--secondary);
-        padding: 1rem;
-        padding-top: 0;
-      }
-    }
-    .ab-body {
-      display: none;
-      @media (min-width: grid.$md) {
-        display: block;
+      .ab-body {
+        display: none;
+        @media (min-width: grid.$md) {
+          display: block;
+        }
       }
     }
   }
