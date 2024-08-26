@@ -69,7 +69,7 @@ console.log("data session", data)
           <i class="ail ai-times" />
         </AntiButton>
       </div>
-      <div class="card-section">
+      <div class="card-section ab-testing">
         <div class="card-header d-md-none">
           <div class="position-relative">
             <AntiRatioImage
