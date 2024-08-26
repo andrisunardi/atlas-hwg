@@ -148,8 +148,7 @@ onMounted(async () => {
 })
 
 watchEffect(() => {
-  console.log("")
-  if (store.selectedTime?.group?.start_time) {
+  if (store.selectedTime?.group?.start_time && !currentForm.eta) {
     const [hours, minutes] = store.selectedTime?.group?.start_time
       .split(":")
       .map(Number)
