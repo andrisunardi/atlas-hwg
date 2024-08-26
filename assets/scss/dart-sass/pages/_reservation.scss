@@ -1225,6 +1225,10 @@
     .image {
       filter: brightness(75%);
     }
+    .header-text,
+    .header-body {
+      display: none;
+    }
   }
   .card-body {
     padding: 1rem;
@@ -1296,6 +1300,9 @@
           align-items: center;
           font-size: 14px;
           font-weight: bold;
+          .icon-angle {
+            font-size: 1.5rem;
+          }
         }
       }
     }
@@ -1333,6 +1340,43 @@
       margin-bottom: 0.5rem;
       .label {
         font-size: 14px;
+      }
+    }
+  }
+
+  &.ab-testing {
+    .card-header {
+      .header-text {
+        width: 100%;
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        background-color: var(--secondary);
+        padding: 1rem;
+        padding-bottom: 0;
+        color: var(--white);
+        display: flex;
+        justify-content: flex-end;
+        flex-direction: column;
+        background: rgb(55, 66, 153);
+        background: linear-gradient(
+          0deg,
+          rgba(55, 66, 153, 1) 40%,
+          rgba(255, 255, 255, 0) 100%
+        );
+      }
+      .header-body {
+        display: block;
+        position: relative;
+        background-color: var(--secondary);
+        padding: 1rem;
+        padding-top: 0;
+      }
+    }
+    .ab-body {
+      display: none;
+      @media (min-width: grid.$md) {
+        display: block;
       }
     }
   }

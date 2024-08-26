@@ -70,17 +70,63 @@ console.log("data session", data)
         </AntiButton>
       </div>
       <div class="card-section">
-        <div class="card-header d-md-none position-relative">
-          <AntiRatioImage
-            v-if="data.category.img || data.category.image_url"
-            :src="data.category.img || data.category.image_url"
-            class-name="img-fluid"
-            alt="Image"
-            ratio="r-21-9"
-            class="img-fluid"
-          />
-          <div v-if="data?.category?.announcement" class="wrapper-flag mb-0">
-            <span> {{ data?.category?.announcement }} </span>
+        <div class="card-header d-md-none">
+          <div class="position-relative">
+            <AntiRatioImage
+              v-if="data.category.img || data.category.image_url"
+              :src="data.category.img || data.category.image_url"
+              class-name="img-fluid"
+              alt="Image"
+              ratio="r-21-9"
+              class="img-fluid"
+            />
+            <div class="header-text">
+              <div
+                v-if="data?.category?.announcement"
+                class="wrapper-flag mb-0"
+              >
+                <span> {{ data?.category?.announcement }} </span>
+              </div>
+              <p class="text-uppercase mb-0">
+                {{ data?.category?.table_section?.name }}
+              </p>
+              <div class="d-flex justify-content-between">
+                <h4 class="text-uppercase">
+                  {{ data?.category?.name }}
+                </h4>
+                <div class="title-benefit-item text-white">
+                  Up to {{ data?.category?.maximum_capacity }} People
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="header-body">
+            <ul
+              class="list-benefit-reservation my-0 pt-3"
+              :class="showMore ? '' : 'd-none'"
+            >
+              <li
+                v-for="(item, i) in data?.category?.benefits"
+                class="benefit-item text-white"
+                :key="i"
+              >
+                {{ item }}
+              </li>
+            </ul>
+            <div class="d-flex d-md-none justify-content-end">
+              <AntiButton
+                variant="link"
+                class="text-white"
+                @click="handleShowMore"
+              >
+                {{
+                  showMore
+                    ? "View Less"
+                    : `View ${data?.category?.benefits.length}+ benefits`
+                }}
+                <i :class="`air ai-angle-${showMore ? 'up' : 'down'}`" />
+              </AntiButton>
+            </div>
           </div>
         </div>
         <div class="card-body">
@@ -115,57 +161,60 @@ console.log("data session", data)
               <h6 class="mb-2 text-secondary">About Session Duration</h6>
             </button>
           </div>
-          <div class="row mb-3">
-            <div class="col-md-6 col-left d-md-block d-none">
-              <AntiRatioImage
-                v-if="data.category.img || data.category.image_url"
-                :src="data.category.img || data.category.image_url"
-                class-name="img-fluid"
-                alt="Image"
-                ratio=" r-4-3"
-                class="img-fluid mb-4 mb-md-0"
-              />
-            </div>
-            <div class="col-md-6 col-right">
-              <p class="text-muted-reservation text-uppercase mb-0">
-                {{ data?.category?.table_section?.name }}
-              </p>
-              <h6 class="text-uppercase font-size-20px">
-                {{ data?.category?.name }}
-              </h6>
-              <ul
-                class="list-benefit-reservation"
-                :class="showMore ? 'expand' : ''"
-              >
-                <li class="title-benefit-item mb-2">
-                  Up to {{ data?.category?.maximum_capacity }} People
-                </li>
 
-                <li
-                  v-for="(item, i) in data?.category?.benefits"
-                  class="benefit-item"
-                  :key="i"
+          <div class="ab-body">
+            <div class="row mb-3">
+              <div class="col-md-6 col-left d-md-block d-none">
+                <AntiRatioImage
+                  v-if="data.category.img || data.category.image_url"
+                  :src="data.category.img || data.category.image_url"
+                  class-name="img-fluid"
+                  alt="Image"
+                  ratio=" r-4-3"
+                  class="img-fluid mb-4 mb-md-0"
+                />
+              </div>
+              <div class="col-md-6 col-right">
+                <p class="text-muted-reservation text-uppercase mb-0">
+                  {{ data?.category?.table_section?.name }}
+                </p>
+                <h4 class="text-uppercase">
+                  {{ data?.category?.name }}
+                </h4>
+                <ul
+                  class="list-benefit-reservation"
+                  :class="showMore ? 'expand' : ''"
                 >
-                  {{ item }}
-                </li>
-              </ul>
-              <div
-                v-if="data?.category?.benefits.length > 3"
-                class="d-flex d-md-none justify-content-center"
-              >
-                <AntiButton
-                  variant="link"
-                  class="text-dark"
-                  @click="handleShowMore"
+                  <li class="title-benefit-item mb-2">
+                    Up to {{ data?.category?.maximum_capacity }} People
+                  </li>
+
+                  <li
+                    v-for="(item, i) in data?.category?.benefits"
+                    class="benefit-item"
+                    :key="i"
+                  >
+                    {{ item }}
+                  </li>
+                </ul>
+                <div
+                  v-if="data?.category?.benefits.length > 3"
+                  class="d-flex d-md-none justify-content-center"
                 >
-                  {{ showMore ? "View Less" : "View More" }}
-                  <i :class="`air ai-angle-${showMore ? 'up' : 'down'}`" />
-                </AntiButton>
+                  <AntiButton
+                    variant="link"
+                    class="text-dark"
+                    @click="handleShowMore"
+                  >
+                    {{ showMore ? "View Less" : "View More" }}
+                    <i :class="`air ai-angle-${showMore ? 'up' : 'down'}`" />
+                  </AntiButton>
+                </div>
               </div>
             </div>
-          </div>
 
-          <h5 class="text-secondary text-uppercase">Choose Time Slot</h5>
+            <h5 class="text-secondary text-uppercase">Choose Time Slot</h5>
+          </div>
           <ul v-if="data.prices" class="type-list">
             <li
               v-for="(item, i) in data.prices"
@@ -199,6 +248,9 @@ console.log("data session", data)
               <div class="type-col-right">
                 <span class="price" :style="{ color: item.group.color }">
                   {{ currencyConverter(item.price, store.currency) }}
+                </span>
+                <span class="pl-2">
+                  <i class="ail ai-angle-right text-dark icon-angle" />
                 </span>
               </div>
             </li>
