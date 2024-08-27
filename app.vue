@@ -13,6 +13,7 @@ const seoMeta = {
 }
 
 useSeoMeta({
+  ogSiteName: "Atlas Beach Club Bali",
   title: seoMeta.title,
   ogTitle: seoMeta.title,
   description: seoMeta.description,
