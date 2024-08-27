@@ -76,19 +76,30 @@ const clickLink = (data: any) => {
 
 <template>
   <footer class="footer">
-    <div class="container pt-5 pb-3">
-      <div class="row row-3">
+    <div class="container py-4">
+      <div class="row row-5">
         <div class="col-xl-4 col-left">
+          <!-- src="/img/navbar/img_navbar-primary.png" -->
           <AntiImage
-            src="/img/navbar/img_navbar-primary.png"
+            :src="
+              page.isSuperClub
+                ? `/img/navbar/img_navbar-super.png`
+                : '/img/navbar/img_navbar-primary.png'
+            "
             className="img-fluid footer-logo"
             alt="Atlas Logo"
           />
           <AntiImage
-            src="/img/common/img_wonderful.png"
+            :src="`/img/common/img_wonderful-indonesia${
+              page.isSuperClub ? '-white' : ''
+            }.png`"
             className="img-fluid footer-wonderful"
             alt="Wonderful Indonesia"
           />
+          <p class="text-muted font-size-12px">
+            Official Co-Branding Partner of Wonderful Indonesia by The Ministry
+            of Tourism and Creative Economy
+          </p>
           <p class="footer-text">
             Jalan Pantai Berawa No. 88, Desa Tibubeneng, Kec. Kuta Utara, Kab.
             Badung, Bali 80361, Indonesia
