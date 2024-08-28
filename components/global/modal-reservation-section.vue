@@ -176,6 +176,7 @@ const chooseTable = async (table: any) => {
       (x) => x.value === table.tableId
     )
   } else if (table.status === 1) {
+    isLoading.value = true
     const getDetail = await store.getTableView(table.tableId, getDate)
 
     dataLayer({
@@ -209,6 +210,8 @@ const chooseTable = async (table: any) => {
       })
       openAge()
     }
+
+    isLoading.value = false
   }
 }
 

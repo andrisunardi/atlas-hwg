@@ -20,8 +20,8 @@ export default <Layout[]>[
     ratio: "0 0 1920 1080",
     maps: <Map[]>[
       {
-        tableId: 1, // left
-        coordinates: [348, 781, 298, 572, 533, 511, 590, 714],
+        tableId: 1, // palm cove
+        coordinates: [325, 791, 287, 557, 542, 488, 592, 722],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
@@ -30,85 +30,88 @@ export default <Layout[]>[
         style: "transform: rotate(-16deg)",
       },
       {
-        tableId: 2, // middle
-        coordinates: [554, 503, 573, 572, 917, 482, 898, 413],
+        tableId: 2, // Nirwana
+        coordinates: [571, 482, 927, 386, 948, 457, 587, 554],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
         area: "Nirwana",
-        textCoordinates: [585, 690],
+        textCoordinates: [610, 675],
         style: "transform: rotate(-16deg)",
       },
       {
-        tableId: 3, // backstage
+        tableId: 3, // The Main Stage
         coordinates: [
-          940, 681, 923, 612, 950, 571, 1116, 531, 1156, 556, 1193, 691,
+          986, 660, 964, 578, 992, 532, 1158, 490, 1204, 513, 1259, 667,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
         area: "The Main Stage",
-        textCoordinates: [845, 920],
+        textCoordinates: [900, 900],
         style: "transform: rotate(-16deg)",
       },
       {
-        tableId: 4, // vvip
-        coordinates: [937, 497, 913, 410, 1059, 372, 1081, 460],
+        tableId: 4, // Sultan's
+        coordinates: [946, 381, 1090, 342, 1118, 429, 971, 472],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
         area: "Sultan's",
-        textCoordinates: [835, 720],
+        textCoordinates: [875, 700],
         style: "transform: rotate(-16deg)",
       },
       {
-        tableId: 5, // right
-        coordinates: [1116, 383, 1517, 482, 1484, 611, 1083, 512],
+        tableId: 5, // Surf Side
+        coordinates: [1151, 350, 1572, 437, 1554, 573, 1125, 473],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
         area: "Surf Side",
-        textCoordinates: [1365, 270],
+        textCoordinates: [1400, 220],
         style: "transform: rotate(10deg)",
       },
       {
-        tableId: 6, // sliding
-        coordinates: [1396, 423, 1588, 475, 1657, 196, 1468, 148],
+        tableId: 6, // Kids Zone
+        coordinates: [
+          1441, 387, 1647, 431, 1674, 163, 1517, 133, 1494, 155, 1492, 176,
+          1470, 169,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
         area: "Kids Zone",
-        textCoordinates: [1556, -150],
+        textCoordinates: [1600, -180],
         style: "transform: rotate(17deg)",
       },
       {
-        tableId: 7, // poolbar
-        coordinates: [1477, 728, 1496, 654, 1738, 717, 1721, 790],
+        tableId: 7, // Hidden Island
+        coordinates: [1588, 704, 1597, 624, 1848, 680, 1845, 760],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
         area: "Hidden Island",
-        textCoordinates: [1725, 350],
+        textCoordinates: [1825, 300],
         style: "transform: rotate(13deg)",
       },
       {
         tableId: 12, // copacabana
-        coordinates: [267, 433, 285, 510, 505, 454, 484, 380],
+        coordinates: [252, 417, 265, 510, 419, 470, 400, 376],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
         area: "Copacabana",
-        textCoordinates: [265, 535],
+        textCoordinates: [220, 520],
         style: "transform: rotate(-14deg)",
       },
       {
         tableId: 13, // pavilion
-        coordinates: [36, 407, 160, 862, 325, 816, 208, 365],
+        coordinates: [49, 449, 201, 414, 262, 817, 94, 864],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Reservation,
         action: MapAction.CHANGE_MAP,
         area: "Pavilion",
-        textCoordinates: [25, 640],
+        textCoordinates: [0, 640],
         style: "transform: rotate(-14deg)",
       },
     ],
