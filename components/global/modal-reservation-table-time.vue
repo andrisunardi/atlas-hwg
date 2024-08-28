@@ -59,7 +59,7 @@ console.log("data session", data)
 <template>
   <VueFinalModal
     class="modal-reservation modal-second"
-    content-class="modal"
+    content-class="modal modal-time"
     overlay-transition="vfm-fade"
     content-transition="vfm-fade"
   >
@@ -100,7 +100,7 @@ console.log("data session", data)
               </div>
             </div>
           </div>
-          <div class="header-body">
+          <!-- <div class="header-body">
             <ul
               class="list-benefit-reservation my-0 pt-3"
               :class="showMore ? '' : 'd-none'"
@@ -114,11 +114,7 @@ console.log("data session", data)
               </li>
             </ul>
             <div class="d-flex d-md-none justify-content-end">
-              <AntiButton
-                variant="link"
-                class="text-white"
-                @click="handleShowMore"
-              >
+              <AntiButton variant="link" @click="handleShowMore">
                 {{
                   showMore
                     ? "View Less"
@@ -127,136 +123,167 @@ console.log("data session", data)
                 <i :class="`air ai-angle-${showMore ? 'up' : 'down'}`" />
               </AntiButton>
             </div>
-          </div>
+          </div> -->
         </div>
         <div class="card-body">
-          <h2 class="h1 text-secondary text-uppercase">
-            CHOOSE YOUR <br class="d-md-block d-none" />
-            SESSION
-          </h2>
-          <div class="wrapper-tooltip-reservation">
-            <button
-              class="btn d-flex p-0"
-              v-tooltip="{
-                triggers: ['hover', 'click'],
-                content: `In most cases, our team may be able to <br /> honour your request to stay longer or <br /> arrive sooner, however, please keep in <br /> mind that this is not always guaranteed <br /> during peak periods. <br /><br />If you wish to have maximum flexibility<br />with arrival and departure time, please<br />select the All Day option.`,
-                placement: 'bottom',
-                html: true,
-                popperOptions: {
-                  modifiers: {
-                    arrow: {
-                      enabled: false,
+          <div class="ab-benefits mb-4">
+            <ul
+              class="list-benefit-reservation my-0"
+              :class="showMore ? '' : 'd-none'"
+            >
+              <li
+                v-for="(item, i) in data?.category?.benefits"
+                class="benefit-item"
+                :key="i"
+              >
+                {{ item }}
+              </li>
+            </ul>
+            <div class="button-show">
+              <AntiButton
+                variant="link"
+                class-name="text-center text-secondary"
+                @click="handleShowMore"
+              >
+                {{
+                  showMore
+                    ? "View Less"
+                    : `View ${data?.category?.benefits?.length}+ benefits`
+                }}
+                <i :class="`air ai-angle-${showMore ? 'up' : 'down'}`" />
+              </AntiButton>
+            </div>
+          </div>
+
+          <div class="body-content">
+            <h2 class="h1 text-secondary text-uppercase">
+              CHOOSE YOUR <br class="d-md-block d-none" />
+              SESSION
+            </h2>
+            <div class="wrapper-tooltip-reservation">
+              <button
+                class="btn d-flex p-0"
+                v-tooltip="{
+                  triggers: ['hover', 'click'],
+                  content: `In most cases, our team may be able to <br /> honour your request to stay longer or <br /> arrive sooner, however, please keep in <br /> mind that this is not always guaranteed <br /> during peak periods. <br /><br />If you wish to have maximum flexibility<br />with arrival and departure time, please<br />select the All Day option.`,
+                  placement: 'bottom',
+                  html: true,
+                  popperOptions: {
+                    modifiers: {
+                      arrow: {
+                        enabled: false,
+                      },
                     },
                   },
-                },
-              }"
-            >
-              <NuxtImg
-                :src="`/img/common/img_icon-info-round${
-                  outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
-                }.svg`"
-                class="img-fluid mr-2"
-                alt="info"
-              />
-              <h6 class="mb-2 text-secondary">About Session Duration</h6>
-            </button>
-          </div>
-
-          <div class="ab-body">
-            <div class="row mb-3">
-              <div class="col-md-6 col-left d-md-block d-none">
-                <AntiRatioImage
-                  v-if="data.category.img || data.category.image_url"
-                  :src="data.category.img || data.category.image_url"
-                  class-name="img-fluid"
-                  alt="Image"
-                  ratio=" r-4-3"
-                  class="img-fluid mb-4 mb-md-0"
+                }"
+              >
+                <NuxtImg
+                  :src="`/img/common/img_icon-info-round${
+                    outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+                  }.svg`"
+                  class="img-fluid mr-2"
+                  alt="info"
                 />
-              </div>
-              <div class="col-md-6 col-right">
-                <p class="text-muted-reservation text-uppercase mb-0">
-                  {{ data?.category?.table_section?.name }}
-                </p>
-                <h4 class="text-uppercase">
-                  {{ data?.category?.name }}
-                </h4>
-                <ul
-                  class="list-benefit-reservation"
-                  :class="showMore ? 'expand' : ''"
-                >
-                  <li class="title-benefit-item mb-2">
-                    Up to {{ data?.category?.maximum_capacity }} People
-                  </li>
-
-                  <li
-                    v-for="(item, i) in data?.category?.benefits"
-                    class="benefit-item"
-                    :key="i"
-                  >
-                    {{ item }}
-                  </li>
-                </ul>
-                <div
-                  v-if="data?.category?.benefits.length > 3"
-                  class="d-flex d-md-none justify-content-center"
-                >
-                  <AntiButton
-                    variant="link"
-                    class="text-dark"
-                    @click="handleShowMore"
-                  >
-                    {{ showMore ? "View Less" : "View More" }}
-                    <i :class="`air ai-angle-${showMore ? 'up' : 'down'}`" />
-                  </AntiButton>
-                </div>
-              </div>
+                <h6 class="mb-2 text-secondary">About Session Duration</h6>
+              </button>
             </div>
 
-            <h5 class="text-secondary text-uppercase">Choose Time Slot</h5>
+            <div class="ab-body">
+              <div class="row mb-3">
+                <div class="col-md-6 col-left d-md-block d-none">
+                  <AntiRatioImage
+                    v-if="data.category.img || data.category.image_url"
+                    :src="data.category.img || data.category.image_url"
+                    class-name="img-fluid"
+                    alt="Image"
+                    ratio=" r-4-3"
+                    class="img-fluid mb-4 mb-md-0"
+                  />
+                </div>
+                <div class="col-md-6 col-right">
+                  <p class="text-muted-reservation text-uppercase mb-0">
+                    {{ data?.category?.table_section?.name }}
+                  </p>
+                  <h4 class="text-uppercase">
+                    {{ data?.category?.name }}
+                  </h4>
+                  <ul
+                    class="list-benefit-reservation"
+                    :class="showMore ? 'expand' : ''"
+                  >
+                    <li class="title-benefit-item mb-2">
+                      Up to {{ data?.category?.maximum_capacity }} People
+                    </li>
+
+                    <li
+                      v-for="(item, i) in data?.category?.benefits"
+                      class="benefit-item"
+                      :key="i"
+                    >
+                      {{ item }}
+                    </li>
+                  </ul>
+                  <div
+                    v-if="data?.category?.benefits?.length > 3"
+                    class="d-flex d-md-none justify-content-center"
+                  >
+                    <AntiButton
+                      variant="link"
+                      class="text-dark"
+                      @click="handleShowMore"
+                    >
+                      {{ showMore ? "View Less" : "View More" }}
+                      <i :class="`air ai-angle-${showMore ? 'up' : 'down'}`" />
+                    </AntiButton>
+                  </div>
+                </div>
+              </div>
+
+              <h5 class="text-secondary text-uppercase">Choose Time Slot</h5>
+            </div>
+            <ul v-if="data.prices" class="type-list">
+              <li
+                v-for="(item, i) in data.prices"
+                class="type-item"
+                :class="[
+                  item.status !== TABLE_MAP_STATUS.Reservation ||
+                  data?.reservation_available == false
+                    ? 'disabled'
+                    : '',
+                  data?.category?.announcement ? 'disabled' : '',
+                  item?.group?.is_reserved ? '' : 'disabled',
+                ]"
+                :style="{ borderColor: item.group.color }"
+                @click="
+                  () => {
+                    if (
+                      item.status === TABLE_MAP_STATUS.Reservation &&
+                      !data?.category?.announcement &&
+                      item?.group?.is_reserved
+                    )
+                      handleSelect(item)
+                  }
+                "
+                :key="i"
+              >
+                <div class="type-col-left">
+                  <span class="label">{{ item.group.name }}</span>
+                  <span class="time">
+                    ({{ convertTo12HourFormat(item.group.start_time) }} -
+                    {{ convertTo12HourFormat(item.group.end_time) }})
+                  </span>
+                </div>
+                <div class="type-col-right">
+                  <span class="price" :style="{ color: item.group.color }">
+                    {{ currencyConverter(item.price, store.currency) }}
+                  </span>
+                  <span class="pl-2">
+                    <i class="ail ai-angle-right text-dark icon-angle" />
+                  </span>
+                </div>
+              </li>
+            </ul>
           </div>
-          <ul v-if="data.prices" class="type-list">
-            <li
-              v-for="(item, i) in data.prices"
-              class="type-item"
-              :class="[
-                item.status !== TABLE_MAP_STATUS.Reservation ||
-                data?.reservation_available == false
-                  ? 'disabled'
-                  : '',
-                data?.category?.announcement ? 'disabled' : '',
-                item?.group?.is_reserved ? '' : 'disabled',
-              ]"
-              :style="{ borderColor: item.group.color }"
-              @click="
-                () => {
-                  if (
-                    item.status === TABLE_MAP_STATUS.Reservation &&
-                    !data?.category?.announcement &&
-                    item?.group?.is_reserved
-                  )
-                    handleSelect(item)
-                }
-              "
-              :key="i"
-            >
-              <div class="type-col-left">
-                <span class="label">{{ item.group.name }}</span>
-                <span class="time">
-                  ({{ convertTo12HourFormat(item.group.start_time) }} -
-                  {{ convertTo12HourFormat(item.group.end_time) }})
-                </span>
-              </div>
-              <div class="type-col-right">
-                <span class="price" :style="{ color: item.group.color }">
-                  {{ currencyConverter(item.price, store.currency) }}
-                </span>
-                <span class="pl-2">
-                  <i class="ail ai-angle-right text-dark icon-angle" />
-                </span>
-              </div>
-            </li>
-          </ul>
         </div>
       </div>
     </div>
