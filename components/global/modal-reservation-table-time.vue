@@ -53,7 +53,8 @@ const handleSelect = (selectedTime: any) => {
 
 const handleShowMore = () => (showMore.value = !showMore.value)
 
-console.log("data session", data)
+console.log("data name", data?.name)
+console.log("data id", data?.id)
 </script>
 
 <template>
@@ -100,30 +101,6 @@ console.log("data session", data)
               </div>
             </div>
           </div>
-          <!-- <div class="header-body">
-            <ul
-              class="list-benefit-reservation my-0 pt-3"
-              :class="showMore ? '' : 'd-none'"
-            >
-              <li
-                v-for="(item, i) in data?.category?.benefits"
-                class="benefit-item text-white"
-                :key="i"
-              >
-                {{ item }}
-              </li>
-            </ul>
-            <div class="d-flex d-md-none justify-content-end">
-              <AntiButton variant="link" @click="handleShowMore">
-                {{
-                  showMore
-                    ? "View Less"
-                    : `View ${data?.category?.benefits.length}+ benefits`
-                }}
-                <i :class="`air ai-angle-${showMore ? 'up' : 'down'}`" />
-              </AntiButton>
-            </div>
-          </div> -->
         </div>
         <div class="card-body">
           <div class="ab-benefits mb-4">
@@ -132,6 +109,7 @@ console.log("data session", data)
               :class="showMore ? '' : 'd-none'"
             >
               <li
+                v-if="data?.category?.benefits?.length > 0"
                 v-for="(item, i) in data?.category?.benefits"
                 class="benefit-item"
                 :key="i"
@@ -139,7 +117,10 @@ console.log("data session", data)
                 {{ item }}
               </li>
             </ul>
-            <div class="button-show">
+            <div
+              v-if="data?.category?.benefits?.length > 0"
+              class="button-show"
+            >
               <AntiButton
                 variant="link"
                 class-name="text-center text-secondary"
@@ -216,6 +197,7 @@ console.log("data session", data)
                     </li>
 
                     <li
+                      v-if="data?.category?.benefits?.length > 0"
                       v-for="(item, i) in data?.category?.benefits"
                       class="benefit-item"
                       :key="i"
