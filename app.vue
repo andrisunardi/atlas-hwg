@@ -64,6 +64,14 @@ async function changeTheme() {
 watchEffect(() => {
   changeTheme()
 })
+
+// watch(
+//   () => route.fullPath,
+//   async () => {
+//     await useNuxtApp().$toast[_page?.toast?.status](_page?.toast?.message)
+//     _page.$reset()
+//   }
+// )
 </script>
 
 <template>
