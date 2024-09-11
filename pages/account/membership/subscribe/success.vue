@@ -30,6 +30,7 @@ onMounted(() => {
       value: data?.payment.amount, //'without quotation mark & plain number without 1000 separator'
       transaction_id: data?.payment?.transaction_id,
       coupon: "None", //If not available set None,
+      userEmail: accountInfo.value?.email,
       items: [
         {
           item_id: "001",
@@ -152,7 +153,7 @@ onMounted(() => {
                   />
                   <p class="mb-0 text-uppercase">
                     Valid Until:
-                    {{ moment(data?.expired_at).format("DD MMMM YYYY") }}
+                    {{ moment(data?.end).format("DD MMMM YYYY") }}
                   </p>
                 </div>
               </div>

@@ -35,6 +35,7 @@ const formData = ref({
   date: currentForm.date || "",
   email: currentForm.email || "",
   nationality: currentForm.nationality || "",
+  eta: currentForm.eta || "",
   message: currentForm.message || "",
 })
 
@@ -44,6 +45,7 @@ const rules = {
   date: { required },
   email: { required, email },
   nationality: { required },
+  eta: { required },
   message: { maxLength: maxLength(300) },
 }
 
@@ -69,6 +71,7 @@ const submitForm = () => {
       value:
         store.selectedTime.price + parseInt(store.selectedPackage.price || 0),
       coupon: "None",
+      userEmail: store.formData.email,
       items: [
         {
           item_id: store.selectedTime.id,
@@ -130,6 +133,7 @@ onMounted(async () => {
             value: accountInfo?.value?.nationality.name,
           }
         : "",
+      eta: "",
       message: "",
     }
 
@@ -141,6 +145,23 @@ onMounted(async () => {
   // for datalayer
   const dateTracker = useCookie<boolean>("dateTracker")
   dateTracker.value = false
+})
+
+watchEffect(() => {
+  if (store.selectedTime?.group?.start_time && !currentForm.eta) {
+    const [hours, minutes] = store.selectedTime?.group?.start_time
+      .split(":")
+      .map(Number)
+
+    formData.value = {
+      ...formData.value,
+      eta: {
+        hours,
+        minutes,
+        seconds: 0,
+      },
+    }
+  }
 })
 
 // ==================== DEFINE LIFESYCLE ====================

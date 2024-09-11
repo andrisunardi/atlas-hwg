@@ -7,7 +7,6 @@ definePageMeta({
 })
 
 const route = useRoute()
-const router = useRouter()
 const authApi = useAuth()
 const accountInfo = computed(() => authApi.accountInfo)
 
@@ -82,8 +81,8 @@ console.log("MyVoucherPartnerList", MyVoucherPartnerList)
         </AntiButton>
       </div>
     </div>
-    <div v-if="MyVoucherPartnerList.length > 0">
-      <div>
+    <div>
+      <div v-if="MyVoucherPartnerList.length > 0">
         <div class="row voucher-list">
           <div
             v-for="(item, i) in MyVoucherPartnerList"
@@ -147,8 +146,11 @@ console.log("MyVoucherPartnerList", MyVoucherPartnerList)
           </div>
         </div>
       </div>
-      <div v-if="MyVoucherList.length > 0" class="dotted-line" />
-      <div class="row voucher-list pt-3">
+      <div
+        v-if="MyVoucherList.length > 0 && MyVoucherPartnerList.length > 0"
+        class="dotted-line"
+      />
+      <div class="row voucher-list pt-3" v-if="MyVoucherList.length > 0">
         <div v-for="(item, i) in MyVoucherList" class="col-md-6" :key="i">
           <div class="voucher-item mb-3">
             <div class="item-wrapper">

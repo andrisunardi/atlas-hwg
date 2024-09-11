@@ -13,14 +13,20 @@ definePageMeta({
 
 const authApi = useAuth()
 const _membership = useMembership()
-const membershipData = await _membership.getMembershipList()
-const membershipDuration = ref(null)
 
+const membershipData = await _membership.getMembershipList()
+const membershipStatus = await _membership.getSubscribedMembership()
+
+if (membershipStatus.staus === 200 && !membershipStatus.is_extend) {
+  await navigateTo("/account/membership")
+}
+
+const membershipDuration = ref(null)
 const accountInfo = computed(() => authApi.accountInfo)
 const tempSelected = computed(() => _membership.tempSelectMembership)
 const tempDuration = computed(() => _membership.tempSelectDuration)
 
-const currentExp = accountInfo?.value?.current_membership?.expired_at
+const currentExp = accountInfo?.value?.current_membership?.end
 
 const { open: openPackage, close: closePacakge } = useModal({
   component: ModalPackageChange,
@@ -28,7 +34,6 @@ const { open: openPackage, close: closePacakge } = useModal({
     return {
       data: membershipData,
       onClose(val) {
-        console.log("val", val)
         if (val === "selected") {
           dataLayer({
             event: "click_keep_my_package",
@@ -72,6 +77,7 @@ const handleSubscribeDataLayer = () => {
     ecommerce: {
       currency: "IDR",
       value: tempDuration?.value?.price, //'without quotation mark & plain number without 1000 separator',
+      userEmail: accountInfo.value?.email,
       items: [
         {
           item_id: "001",
@@ -94,18 +100,24 @@ const handleSubscribeDataLayer = () => {
 }
 
 watchEffect(async () => {
-  const getSelectedDuration = await _membership.getMembershipDuration(
-    tempSelected.value.id
-  )
+  if (tempSelected.value.id) {
+    const getSelectedDuration = await _membership.getMembershipDuration(
+      tempSelected.value.id
+    )
 
-  if (getSelectedDuration) {
-    membershipDuration.value = getSelectedDuration
-    if (getSelectedDuration && getSelectedDuration.length <= 1)
-      _membership.handleSelectDuration(getSelectedDuration[0])
+    if (getSelectedDuration) {
+      membershipDuration.value = getSelectedDuration
+      if (getSelectedDuration && getSelectedDuration.length <= 1)
+        _membership.handleSelectDuration(getSelectedDuration[0])
+    }
   }
 })
 
-onMounted(() => {
+onMounted(async () => {
+  if (!tempSelected.value.code) {
+    _membership.handleSelectMembership(membershipData[0])
+  }
+
   if (accountInfo?.value?.current_membership) {
     _membership.handleSelectDuration(
       accountInfo?.value?.current_membership?.membership

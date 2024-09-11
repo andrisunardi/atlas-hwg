@@ -59,9 +59,12 @@ export const useContact = defineStore("contact", {
           ...(contact_subject_id || []),
         ]
 
-        useNuxtApp().$toast["error"](
-          `<b>OOPS! SOMETHING WENT WRONG.</b>\n${listError[0]}`
-        )
+        if (listError.length > 0) {
+          useNuxtApp().$toast["error"](
+            `<b>OOPS! SOMETHING WENT WRONG.</b>\n${listError[0]}`
+          )
+          return
+        }
         api.handleError(error)
       }
     },
@@ -80,9 +83,12 @@ export const useContact = defineStore("contact", {
         const listError = [...(email || []), ...(outlet_id || [])]
         const getError = listError[0] || data?.message
 
-        useNuxtApp().$toast["error"](
-          `<b>OOPS! SOMETHING WENT WRONG.</b>\n${getError}`
-        )
+        if (listError.length > 0) {
+          useNuxtApp().$toast["error"](
+            `<b>OOPS! SOMETHING WENT WRONG.</b>\n${listError[0]}`
+          )
+          return
+        }
         api.handleError(error)
       }
     },

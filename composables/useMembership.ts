@@ -27,8 +27,9 @@ export const useMembership = defineStore("membership", {
         })
 
         return data
-      } catch (error) {
-        api.handleError(error)
+      } catch (error: any) {
+        return error.response.data.data
+        // api.handleError(error)
       }
     },
     async getMembershipList() {

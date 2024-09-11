@@ -77,6 +77,7 @@ export const useHotel = defineStore("hotel", {
 
         return data
       } catch (error: any) {
+        console.log("error", error)
         const { name, phone, email, arrival_date } = error.response.data
 
         const listError = [
@@ -86,9 +87,13 @@ export const useHotel = defineStore("hotel", {
           ...(arrival_date || []),
         ]
 
-        useNuxtApp().$toast["error"](
-          `<b>OOPS! SOMETHING WENT WRONG.</b>\n${listError[0]}`
-        )
+        if (listError.length > 0) {
+          useNuxtApp().$toast["error"](
+            `<b>OOPS! SOMETHING WENT WRONG.</b>\n${listError[0]}`
+          )
+
+          return
+        }
         api.handleError(error)
       }
     },

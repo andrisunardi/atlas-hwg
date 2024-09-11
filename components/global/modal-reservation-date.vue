@@ -52,7 +52,7 @@ const colorList = [
 
 const days = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
 
-const selectedDate = ref(dayjs())
+const selectedDate = ref(dayjs(store.selectedDate.date || undefined))
 
 const month = computed(() => Number(selectedDate.value.format("M")))
 const year = computed(() => Number(selectedDate.value.format("YYYY")))
@@ -162,11 +162,13 @@ const handleSchedule = () => {
 }
 
 const scheduleStatus = (data: any) => {
-  const { reservation_available, walkin_available, is_on_event } = data
+  const { reservation_available, walkin_available, is_on_event, date } = data
 
   if (is_on_event) return "available"
   else if (!reservation_available && walkin_available) return "walk-in"
   else if (!reservation_available && !walkin_available) return "unavailable"
+  else if (!reservation_available && !walkin_available) return "unavailable"
+  else if (date === store?.selectedDate?.date) return "selected"
   else return ""
 }
 

@@ -22,8 +22,6 @@ const lockScreen = ref(false)
 const tables = computed(() => props.layout.maps)
 const areaMap = computed(() => props.layout.background)
 
-console.log("tables", tables)
-
 function setupPanzoom() {
   if (map.value) {
     panzoom.value = Panzoom(map.value, {
@@ -40,45 +38,45 @@ function setupPanzoom() {
   }
 }
 
-function setX(area: TableMap) {
-  const tableId = area.tableId
-  const coordinateX = parseInt(area.coordinates[0])
+// function setX(area: TableMap) {
+//   const tableId = area.tableId
+//   const coordinateX = parseInt(area.coordinates[0])
 
-  const mappedCoordinates: any = {
-    1: coordinateX,
-    2: coordinateX + 80,
-    3: coordinateX - 120,
-    4: coordinateX - 80,
-    5: coordinateX + 240,
-    6: coordinateX + 160,
-    7: coordinateX + 160,
-  }
+//   const mappedCoordinates: any = {
+//     1: coordinateX,
+//     2: coordinateX + 80,
+//     3: coordinateX - 120,
+//     4: coordinateX - 80,
+//     5: coordinateX + 240,
+//     6: coordinateX + 160,
+//     7: coordinateX + 160,
+//   }
 
-  return mappedCoordinates?.[tableId] ?? coordinateX
-}
+//   return mappedCoordinates?.[tableId] ?? coordinateX
+// }
 
-function setY(area: TableMap) {
-  const tableId = area.tableId
-  const coordinateY = parseInt(area.coordinates[1])
+// function setY(area: TableMap) {
+//   const tableId = area.tableId
+//   const coordinateY = parseInt(area.coordinates[1])
 
-  const mappedCoordinates: any = {
-    1: coordinateY + 170,
-    2: coordinateY + 275,
-    3: coordinateY + 240,
-    4: coordinateY + 270,
-    5: coordinateY + 190,
-    6: coordinateY - 350,
-    7: coordinateY + 85,
-  }
+//   const mappedCoordinates: any = {
+//     1: coordinateY + 170,
+//     2: coordinateY + 275,
+//     3: coordinateY + 240,
+//     4: coordinateY + 270,
+//     5: coordinateY + 190,
+//     6: coordinateY - 350,
+//     7: coordinateY + 85,
+//   }
 
-  return mappedCoordinates?.[tableId] ?? coordinateY
-}
+//   return mappedCoordinates?.[tableId] ?? coordinateY
+// }
 
-function rotateText(area: TableMap) {
-  if (area.tableId == 5 || area.tableId == 7) return ""
-  if (area.tableId == 6) return "transform: rotate(17deg)"
-  return "transform: rotate(-16deg)"
-}
+// function rotateText(area: TableMap) {
+//   if (area.tableId == 5 || area.tableId == 7) return ""
+//   if (area.tableId == 6) return "transform: rotate(17deg)"
+//   return "transform: rotate(-16deg)"
+// }
 
 function setStrokeWidth(area: TableMap): number {
   if (area.tableId == 24492 || area.tableId == 24495)
@@ -159,13 +157,13 @@ onMounted(() => {
 
                 <text
                   v-if="table.area"
-                  :x="setX(table)"
-                  :y="setY(table)"
+                  :x="table?.textCoordinates[0]"
+                  :y="table?.textCoordinates[1]"
                   class="cursor-pointer font-courgette-r"
                   font-size="22"
                   fill="rgba(24, 24, 24, 0.6)"
                   text-anchor="middle"
-                  :style="rotateText(table)"
+                  :style="table.style"
                   style="stroke: #1d1d1d; stroke-width: 0.5px"
                   @click="emit('chooseTable', table)"
                 >

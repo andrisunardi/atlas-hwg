@@ -14,7 +14,14 @@ definePageMeta({
 const [target, anim] = useScrollAnim()
 
 const route = useRoute()
+
+const authApi = useAuth()
 const _membership = useMembership()
+
+const tempSelected = computed(() => _membership.tempSelectMembership)
+const tempDuration = computed(() => _membership.tempSelectDuration)
+const accountInfo = computed(() => authApi.accountInfo)
+
 const { payment } = await _membership.handleStatusPayment(route.params.id)
 
 if ((await payment.status) === RESERVATION_STATUS.Confirmed) {
@@ -22,7 +29,37 @@ if ((await payment.status) === RESERVATION_STATUS.Confirmed) {
 }
 
 const payNow = () => {
-  window.location.href = payment.invoice_url
+  dataLayer({ ecommerce: null }) // Clear the previous ecommerce object.
+  dataLayer({
+    event: "begin_package_checkout",
+    content_variant: tempSelected?.value?.name,
+    content_duration: tempDuration?.value?.duration_text,
+    button_click: "Proceed To Payment",
+    ecommerce: {
+      currency: "IDR",
+      value: tempDuration?.value?.price, //'without quotation mark & plain number without 1000 separator',
+      userEmail: accountInfo.value?.email,
+      items: [
+        {
+          item_id: "001",
+          item_name: tempSelected?.value?.name,
+          affiliation: "Atlas Beach Club",
+          coupon: "None",
+          currency: "IDR",
+          discount: "None", //'without quotation mark',
+          index: 1, //'increase for each item in list',
+          item_brand: "Atlas Beach Club",
+          item_list_id: "payment_gateaway",
+          item_list_name: "Payment Gateaway",
+          item_variant: tempSelected?.value?.name,
+          price: tempDuration?.value?.price, //'without quotation mark & plain number without 1000 separator',
+          quantity: 1, //'without quotation mark'
+        },
+      ],
+    },
+  })
+
+  // window.location.href = payment.invoice_url
 }
 </script>
 
@@ -67,6 +104,7 @@ const payNow = () => {
               variant="primary"
               class-name="btn-block mb-3"
               @click="payNow"
+              :link="payment.invoice_url"
             >
               Pay Now
             </AntiButton>

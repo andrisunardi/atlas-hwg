@@ -40,6 +40,7 @@ onMounted(async () => {
         currency: "IDR",
         value: getOrder?.payment?.amount,
         coupon: "None",
+        userEmail: orderData?.email,
         items: [
           {
             item_id: getOrder?.details[0]?.table?.id,

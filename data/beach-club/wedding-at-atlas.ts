@@ -1,4 +1,4 @@
-export const weddingAtAtlasBannerData = () => {
+export const weddingAtAtlasBannerData = (file: string) => {
   return {
     section_component: "SectionCover",
     type: "fullscreen",
@@ -31,7 +31,7 @@ export const weddingAtAtlasBannerData = () => {
               variant: "link",
               link: {
                 target: "_blank",
-                url: "https://atlasbeachfest.s3.ap-southeast-3.amazonaws.com/web-assets/AtlasWeddingPackage.pdf",
+                url: file,
               },
               dataLayer: {
                 event: "download_brochure_wedding",

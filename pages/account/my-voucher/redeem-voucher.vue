@@ -21,8 +21,8 @@ const totalVoucher =
     ?.total_redeem_voucher_partner
 
 if (
-  accountInfo?.value?.current_membership &&
-  accountInfo?.value?.current_membership?.is_voucher_partner_redeemed
+  accountInfo?.value?.current_membership?.is_voucher_partner_redeemed ||
+  totalVoucher <= 0
 ) {
   await navigateTo("/account/my-voucher")
 }
@@ -85,6 +85,13 @@ const minusAmount = (value) => {
   )
 
   if (remainingAmount) {
+    dataLayer({
+      event: "deduct_voucher",
+      content_section: "Activity Voucher",
+      content_variant: tempModalData?.value?.name,
+      amount: "1",
+      button_click: "Minus",
+    })
     const newTempForm = tempFormVouchers.value.map((item) => {
       if (item.voucher_partner_template_id === value.id) {
         if (item.quantity > 1) return { ...item, quantity: item.quantity - 1 }
@@ -115,6 +122,7 @@ const addAmount = (value) => {
       tempFormVouchers.value = newTempForm
     } else {
       tempFormVouchers.value.push({
+        name: value.name,
         voucher_partner_template_id: value.id,
         quantity: 1,
       })
@@ -123,14 +131,20 @@ const addAmount = (value) => {
 }
 
 const submitRedeem = async () => {
+  dataLayer({
+    event: "click_redeem_proceed",
+    button_click: "Redeem",
+  })
   const { message, status } = await authApi.handleRedeemVoucher(
     tempFormVouchers.value
   )
 
   if (status === 200) {
     dataLayer({
-      event: "click_redeem_proceed",
-      button_click: "Redeem",
+      event: "voucher_redeem_success",
+      content_variant: tempFormVouchers.value
+        .map((voucher) => `${voucher.name} (${voucher.quantity})`)
+        .join(", "),
     })
     router.push("/account/my-voucher?redeem=success")
   }

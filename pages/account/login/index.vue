@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useVuelidate } from "@vuelidate/core"
 import { required, email } from "@vuelidate/validators"
-import { formatGoogleDate } from "@/utils/Utils"
 import {
   useTokenClient,
   type AuthCodeFlowSuccessResponse,
@@ -70,6 +69,7 @@ const submitForm = async () => {
   else if (res.status === 422 || res.status === 400) {
     const cookieRegisterForm = useCookie("tempRegisterForm")
     cookieRegisterForm.value = null
+    _page.handleSendToast("error", `<b>${res.message}</b>`)
     router.push(`/account/register?accountId=${formData.value.accountId}`)
   } else useNuxtApp().$toast["error"](`<b>${res.message}</b>`)
 
@@ -109,8 +109,13 @@ const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
     console.log("res", res)
 
     if (res?.status === 200) {
-      if (res?.user?.phone) router.push("/beach-club?loggedIn=1")
-      else router.push("/account/register/add-profile")
+      if (res?.user?.phone) {
+        _page.handleSendToast(
+          "success",
+          `<b>WELCOME TO ATLAS BEACH FEST!</b>\n<span>SEASIDE LUXURY AWAITS</span>`
+        )
+        router.push("/beach-club")
+      } else router.push("/account/register/add-profile")
     }
 
     isLoading.value = null
