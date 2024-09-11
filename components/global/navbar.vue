@@ -310,7 +310,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
               >
                 Membership
               </AntiButton>
-            </li> -->
+            </li>
             <li class="nav-item">
               <AntiButton
                 variant="outline-light"
