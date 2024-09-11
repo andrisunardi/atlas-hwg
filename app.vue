@@ -67,6 +67,7 @@ watchEffect(() => {
   changeTheme()
 })
 
+
 watch(
   () => route.fullPath,
   async () => {
@@ -74,6 +75,7 @@ watch(
     _page.$reset()
   }
 )
+
 </script>
 
 <template>

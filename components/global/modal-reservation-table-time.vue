@@ -101,6 +101,30 @@ console.log("data id", data?.id)
               </div>
             </div>
           </div>
+          <!-- <div class="header-body">
+            <ul
+              class="list-benefit-reservation my-0 pt-3"
+              :class="showMore ? '' : 'd-none'"
+            >
+              <li
+                v-for="(item, i) in data?.category?.benefits"
+                class="benefit-item text-white"
+                :key="i"
+              >
+                {{ item }}
+              </li>
+            </ul>
+            <div class="d-flex d-md-none justify-content-end">
+              <AntiButton variant="link" @click="handleShowMore">
+                {{
+                  showMore
+                    ? "View Less"
+                    : `View ${data?.category?.benefits.length}+ benefits`
+                }}
+                <i :class="`air ai-angle-${showMore ? 'up' : 'down'}`" />
+              </AntiButton>
+            </div>
+          </div> -->
         </div>
         <div class="card-body">
           <div class="ab-benefits mb-4">
