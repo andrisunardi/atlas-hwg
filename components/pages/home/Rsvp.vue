@@ -109,7 +109,7 @@ const handledatalayer = (data: any) => {
           <UtilsTrackVisibility
             :callback="() => handledatalayer(item)"
             :class="anim(1 + i)"
-            key="i"
+            :key="i"
           >
             <AntiCard
               :className="['card-rsvp hover-anim cursor-pointer']"

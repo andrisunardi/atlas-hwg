@@ -11,13 +11,18 @@ definePageMeta({
 })
 
 const router = useRouter()
+
+const _page = usePage()
 const authApi = useAuth()
 const _membership = useMembership()
+
+const document = await _page.getDocument("membership-terms-and-conditions")
+
 const tempSelected = computed(() => _membership.tempSelectMembership)
 const tempDuration = computed(() => _membership.tempSelectDuration)
 const accountInfo = computed(() => authApi.accountInfo)
 
-const currentExp = accountInfo?.value?.current_membership?.expired_at
+const currentExp = accountInfo?.value?.current_membership?.end
 
 // ==================== DEFINE FUNCTION ====================
 const handleSubmit = async () => {
@@ -28,6 +33,36 @@ const handleSubmit = async () => {
   )
 
   if (submitRes) {
+    dataLayer({ ecommerce: null }) // Clear the previous ecommerce object.
+    dataLayer({
+      event: "begin_package_checkout",
+      content_variant: tempSelected?.value?.name,
+      content_duration: tempDuration?.value?.duration_text,
+      button_click: "Proceed To Payment",
+      ecommerce: {
+        currency: "IDR",
+        value: tempDuration?.value?.price, //'without quotation mark & plain number without 1000 separator',
+        userEmail: accountInfo.value?.email,
+        items: [
+          {
+            item_id: "001",
+            item_name: tempSelected?.value?.name,
+            affiliation: "Atlas Beach Club",
+            coupon: "None",
+            currency: "IDR",
+            discount: "None", //'without quotation mark',
+            index: 1, //'increase for each item in list',
+            item_brand: "Atlas Beach Club",
+            item_list_id: "booking_form_membership",
+            item_list_name: "Booking From Membership",
+            item_variant: tempSelected?.value?.name,
+            price: tempDuration?.value?.price, //'without quotation mark & plain number without 1000 separator',
+            quantity: 1, //'without quotation mark'
+          },
+        ],
+      },
+    })
+
     window.open(submitRes.invoice_url, "_blank")
     router.push(`/account/membership/subscribe/payment/${submitRes.id}`)
   }
@@ -47,6 +82,7 @@ const handleSubscribeDataLayer = () => {
     ecommerce: {
       currency: "IDR",
       value: tempDuration?.value?.price, //'without quotation mark & plain number without 1000 separator',
+      userEmail: accountInfo.value?.email,
       items: [
         {
           item_id: "001",
@@ -176,7 +212,12 @@ onMounted(() => {
           <div class="mb-3" :class="[anim(9)]">
             <p class="mb-0">
               By proceeding to payment, I agree to
-              <AntiButton variant="link" target="_blank" class="tnc-button">
+              <AntiButton
+                variant="link"
+                target="_blank"
+                class="tnc-button"
+                :link="document?.file_url"
+              >
                 Atlas Beach Fest's Booking Terms and Conditions
               </AntiButton>
             </p>

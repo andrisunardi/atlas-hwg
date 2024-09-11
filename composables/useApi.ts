@@ -63,7 +63,7 @@ export const useApi = defineStore("api", () => {
 
   async function handleError(error: any): Promise<boolean> {
     let handled = false
-    console.error(error)
+    console.error("error => ", error)
     if (!error.response) {
       // snackbar.error({ title: "Failed to fetch data." });
       // alert("Failed to fetch data.")
@@ -80,6 +80,8 @@ export const useApi = defineStore("api", () => {
       useNuxtApp().$toast["error"](
         `<b>${error?.response?.data?.data?.message}</b>`
       )
+    } else if (error?.response?.data?.message) {
+      useNuxtApp().$toast["error"](`<b>${error?.response?.data?.message}</b>`)
     } else {
       useNuxtApp().$toast["error"](`<b>Failed to fetch data.</b>`)
     }

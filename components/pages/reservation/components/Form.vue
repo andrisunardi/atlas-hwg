@@ -111,9 +111,9 @@ const [target, anim] = useScrollAnim("fadeInUp")
               v-model="formData.mobileNumber"
               :inputOptions="{
                 placeholder: 'Mobile Number',
-                showDialCode: false,
+                showDialCode: true,
               }"
-              mode="auto"
+              mode="international"
             />
             <div
               class="input-errors"
@@ -136,6 +136,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
               placeholder="Date of Birth (dd-mm-yyyy)"
               format="dd-MM-yyyy"
               auto-apply
+              :enable-time-picker="false"
               :max-date="new Date()"
             />
             <div
@@ -190,11 +191,29 @@ const [target, anim] = useScrollAnim("fadeInUp")
               placeholder="Nationality"
               :searchable="true"
               :clearable="false"
-              onselect="(val) => console.log('val', val)"
             />
             <div
               class="input-errors"
               v-for="error of validate.nationality.$errors"
+              :key="error.$uid"
+            >
+              <span class="font-size-12px text-danger">
+                {{ error.$message }}
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <div class="input-wrapper">
+            <Datepicker
+              v-model="formData.eta"
+              placeholder="Estimated Time Arrival"
+              :is24="false"
+              time-picker
+            />
+            <div
+              class="input-errors"
+              v-for="error of validate.eta.$errors"
               :key="error.$uid"
             >
               <span class="font-size-12px text-danger">

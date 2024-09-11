@@ -78,7 +78,6 @@ onMounted(() => {
     document.querySelector("body").classList.add("bd-reservation")
   }
 
-
   const isNotEmpty = store.isNotEmpty
 
   if (isNotEmpty && store.reservation_id !== page.getOutletId) {
@@ -87,7 +86,6 @@ onMounted(() => {
       openWarning()
     }, 500)
   }
-
 })
 
 onBeforeUnmount(() => {

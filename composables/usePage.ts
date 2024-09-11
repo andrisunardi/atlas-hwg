@@ -1,7 +1,7 @@
 export const usePage = defineStore("page", {
   state: () => ({
     outlet_id: <number>BEACH_CLUB_OUTLET_ID,
-    page: {},
+    toast: {},
   }),
   getters: {
     isBeachClub: () => {
@@ -24,6 +24,14 @@ export const usePage = defineStore("page", {
     },
   },
   actions: {
+    async handleToast(status: string, message: string) {
+      // normal show toast
+      useNuxtApp().$toast[status](message)
+    },
+    async handleSendToast(status: string, message: string) {
+      // this function when you want to show toast after redirect to another page. example after success login
+      this.toast = { status, message }
+    },
     async getPage(outlet_id: number | undefined, slug: string) {
       const api = useApi()
       try {
@@ -31,6 +39,21 @@ export const usePage = defineStore("page", {
           url: "/api/v1/page",
           params: {
             outlet_id: outlet_id,
+            slug: slug,
+          },
+        })
+
+        return data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
+    async getDocument(slug: string) {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/document",
+          params: {
             slug: slug,
           },
         })

@@ -100,6 +100,7 @@ const handleSubmit = async () => {
       phone: store.formData.mobileNumber,
       email: store.formData.email,
       nationality_id: store.formData.nationality.id,
+      eta: `${store.formData.eta?.hours}:${store.formData.eta?.minutes}`,
       notes: store.formData.message,
     }
 
@@ -117,6 +118,7 @@ const handleSubmit = async () => {
             store.selectedTime.price +
             parseInt(store.selectedPackage.price || 0),
           coupon: "None",
+          userEmail: store.formData.email,
           items: [
             {
               item_id: store.selectedTime.id,
@@ -404,6 +406,14 @@ onMounted(() => {
             </p>
             <p class="mb-0">{{ store.formData.email }}</p>
             <p>{{ store?.formData?.nationality?.label }}</p>
+            <p class="mb-0" v-if="store.formData.eta">
+              ETA:
+              {{
+                convertTo12HourFormat(
+                  ` ${store.formData.eta.hours}:${store.formData.eta.minutes}`
+                )
+              }}
+            </p>
             <p v-if="store.formData.message">
               Notes: {{ store.formData.message }}
             </p>

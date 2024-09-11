@@ -172,8 +172,11 @@ const chooseTable = async (table: any) => {
         ck: `popup-choose-${table.area.replace(" ", "-").toLowerCase()}`,
       },
     })
-    selectSection.value = store.getLayout.listTab[table.tableId]
+    selectSection.value = store.getLayout.listTab.find(
+      (x) => x.value === table.tableId
+    )
   } else if (table.status === 1) {
+    isLoading.value = true
     const getDetail = await store.getTableView(table.tableId, getDate)
 
     dataLayer({
@@ -207,13 +210,13 @@ const chooseTable = async (table: any) => {
       })
       openAge()
     }
+
+    isLoading.value = false
   }
 }
 
 const handleMapping = () => {
-  const layoutMapping = currentLayout.value.maps
-
-  layoutMapping.forEach((item) => {
+  currentLayout.value.maps.forEach((item) => {
     const dataMapping = store.tables.find((x) => x.id === item.tableId)
     item.status =
       store?.selectedSpot?.id === item.tableId
@@ -236,7 +239,7 @@ onMounted(async () => {
       )
     }
 
-    await store.getTableCardList(outlet_id, selectSection.value.value, getDate)
+    // await store.getTableCardList(outlet_id, selectSection.value.value, getDate)
     isLoading.value = false
 
     handleMapping()
@@ -255,7 +258,6 @@ watch(
         selectSection.value.value,
         getDate
       )
-      console.log("watch masuk???")
 
       if (selectSection.value.value !== 0) {
         await store.getTableMapList(
@@ -282,12 +284,12 @@ watch(
   >
     <div class="modal-body-wrapper">
       <div class="close">
-        <AntiButton variant="" class-name="p-1" @click="emit('confirm')">
+        <AntiButton variant="" class-name="p-0" @click="emit('confirm')">
           <i class="ail ai-times" />
         </AntiButton>
       </div>
       <div class="container border-bottom pb-3 mb-3">
-        <h2 class="h1 modal-title">Choose Section</h2>
+        <h2 class="h1 modal-title mb-2">Choose Section</h2>
         <div class="d-lg-flex justify-content-between">
           <p>
             Pick your spot and entry time for when you’ll enjoy the view and

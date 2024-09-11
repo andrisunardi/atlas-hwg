@@ -12,10 +12,12 @@ import {
   SectionPrice,
 } from "~~/utils/types/Reservation"
 
-import BEACH_CLUB_LAYOUT from "@/utils/layout/beach-club-section"
-import SUPER_CLUB_LAYOUT from "@/utils/layout/super-club-section"
+// import BEACH_CLUB_LAYOUT from "@/utils/layout/beach-club-unused"
+// import SUPER_CLUB_LAYOUT from "@/utils/layout/super-club-unused"
 import BEACH_CLUB_TABLE from "@/utils/layout/beach-club-table"
 import SUPER_CLUB_TABLE from "@/utils/layout/super-club-table"
+
+import BEACH_CLUB_NYE from "@/utils/layout/beach-club-nye-table"
 
 export const useReservation = defineStore("reservation", {
   state: () => ({
@@ -48,11 +50,15 @@ export const useReservation = defineStore("reservation", {
       const router = useRoute()
       const isSuperClub = router.path.includes("super-club")
 
-      const layout = isSuperClub ? SUPER_CLUB_LAYOUT : BEACH_CLUB_LAYOUT
-      const tableLayout = isSuperClub ? SUPER_CLUB_TABLE : BEACH_CLUB_TABLE
+      // const layout = isSuperClub ? SUPER_CLUB_LAYOUT : BEACH_CLUB_LAYOUT
+      const tableLayout = isSuperClub
+        ? SUPER_CLUB_TABLE
+        : state.selectedDate.date === "2024-12-31"
+        ? BEACH_CLUB_NYE
+        : BEACH_CLUB_TABLE
 
       return {
-        layout,
+        // layout,
         tableLayout,
         listTab: state.tableSection,
       }
@@ -151,7 +157,7 @@ export const useReservation = defineStore("reservation", {
 
       try {
         const { data } = await api.get({
-          url: "/api/v1/reservation/table",
+          url: "/api/v1/table",
           params: {
             outlet_id,
             date,

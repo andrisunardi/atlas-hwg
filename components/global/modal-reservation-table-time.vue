@@ -53,7 +53,8 @@ const handleSelect = (selectedTime: any) => {
 
 const handleShowMore = () => (showMore.value = !showMore.value)
 
-console.log("data session", data)
+console.log("data name", data?.name)
+console.log("data id", data?.id)
 </script>
 
 <template>
@@ -132,6 +133,7 @@ console.log("data session", data)
               :class="showMore ? '' : 'd-none'"
             >
               <li
+                v-if="data?.category?.benefits?.length > 0"
                 v-for="(item, i) in data?.category?.benefits"
                 class="benefit-item"
                 :key="i"
@@ -139,7 +141,10 @@ console.log("data session", data)
                 {{ item }}
               </li>
             </ul>
-            <div class="button-show">
+            <div
+              v-if="data?.category?.benefits?.length > 0"
+              class="button-show"
+            >
               <AntiButton
                 variant="link"
                 class-name="text-center text-secondary"
@@ -216,6 +221,7 @@ console.log("data session", data)
                     </li>
 
                     <li
+                      v-if="data?.category?.benefits?.length > 0"
                       v-for="(item, i) in data?.category?.benefits"
                       class="benefit-item"
                       :key="i"

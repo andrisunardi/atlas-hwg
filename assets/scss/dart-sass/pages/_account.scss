@@ -22,7 +22,7 @@
 .account-body {
   padding-top: 114px;
   .body-left {
-    @media (min-width: grid.$md) {
+    @media (min-width: grid.$lg) {
       padding-right: 1rem;
       border-right: 1px solid var(--primary);
     }
@@ -39,7 +39,7 @@
       color: var(--white);
       text-transform: uppercase;
       margin-bottom: 1.5rem;
-      @media (min-width: grid.$md) {
+      @media (min-width: grid.$lg) {
         margin-bottom: 2.5rem;
       }
       &.expired {
@@ -85,7 +85,7 @@
     .profile-nav {
       list-style: none;
       padding-left: 0;
-      @media (max-width: grid.$md) {
+      @media (max-width: grid.$lg) {
         display: none;
       }
       .nav-item {
@@ -113,7 +113,7 @@
     .profile-nav-swiper {
       overflow: visible !important;
       margin-bottom: 1rem;
-      @media (min-width: grid.$md) {
+      @media (min-width: grid.$lg) {
         display: none;
       }
       .nav-swiper-item {
@@ -140,7 +140,7 @@
   .body-right {
     position: relative;
     padding-bottom: 2.5rem;
-    @media (min-width: grid.$md) {
+    @media (min-width: grid.$lg) {
       padding: 3rem 0 3rem 3rem;
     }
   }

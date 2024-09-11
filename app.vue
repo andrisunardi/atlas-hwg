@@ -13,6 +13,7 @@ const seoMeta = {
 }
 
 useSeoMeta({
+  ogSiteName: "Atlas Beach Club Bali",
   title: seoMeta.title,
   ogTitle: seoMeta.title,
   description: seoMeta.description,
@@ -23,6 +24,9 @@ useSeoMeta({
   twitterCard: "summary_large_image",
 })
 
+const route = useRoute()
+
+const _page = usePage()
 const nuxtApp = useNuxtApp()
 moment.tz.setDefault("Asia/Makassar")
 
@@ -31,8 +35,6 @@ nuxtApp.hook("page:finish", () => {
 })
 
 async function changeTheme() {
-  const page = usePage()
-
   const beachClubTheme = () => {
     document.querySelector("body").classList.remove("bd-dark")
     document.documentElement.style.setProperty("--primary", "#12C9D3")
@@ -57,7 +59,7 @@ async function changeTheme() {
     getCookie.value = NIGHT_CLUB_OUTLET_ID
   }
 
-  if (page.isSuperClub) superClubTheme()
+  if (_page.isSuperClub) superClubTheme()
   else beachClubTheme()
 }
 
@@ -65,13 +67,15 @@ watchEffect(() => {
   changeTheme()
 })
 
-// watch(
-//   () => route.fullPath,
-//   async () => {
-//     await useNuxtApp().$toast[_page?.toast?.status](_page?.toast?.message)
-//     _page.$reset()
-//   }
-// )
+
+watch(
+  () => route.fullPath,
+  async () => {
+    await useNuxtApp().$toast[_page?.toast?.status](_page?.toast?.message)
+    _page.$reset()
+  }
+)
+
 </script>
 
 <template>
