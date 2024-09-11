@@ -198,7 +198,7 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
             </ul>
           </div>
         </li>
-        <li
+        <!-- <li
           v-if="authApi.authenticated === false"
           :class="[
             'nav-item',
@@ -234,7 +234,7 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
           >
             Membership
           </nuxt-link>
-        </li>
+        </li> -->
       </ul>
     </div>
   </div>
