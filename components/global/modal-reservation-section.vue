@@ -227,8 +227,28 @@ const handleMapping = () => {
 }
 
 onMounted(async () => {
-  if (fromOuterPage !== "selected") {
+  isLoading.value = true
+
+  if (selectSection.value.value !== 0) {
+    await store.getTableMapList(
+      outlet_id,
+      getDate,
+      undefined,
+      selectSection.value.value
+    )
+  }
+
+  // await store.getTableCardList(outlet_id, selectSection.value.value, getDate)
+  isLoading.value = false
+
+  handleMapping()
+})
+
+watch(
+  () => selectSection.value.value,
+  async () => {
     isLoading.value = true
+    await store.getTableCardList(outlet_id, selectSection.value.value, getDate)
 
     if (selectSection.value.value !== 0) {
       await store.getTableMapList(
@@ -239,38 +259,8 @@ onMounted(async () => {
       )
     }
 
-    // await store.getTableCardList(outlet_id, selectSection.value.value, getDate)
-    isLoading.value = false
-
     handleMapping()
-  } else {
-    handleSelectSection(store.tablesCard[0])
-  }
-})
-
-watch(
-  () => selectSection.value.value,
-  async () => {
-    if (fromOuterPage !== "selected") {
-      isLoading.value = true
-      await store.getTableCardList(
-        outlet_id,
-        selectSection.value.value,
-        getDate
-      )
-
-      if (selectSection.value.value !== 0) {
-        await store.getTableMapList(
-          outlet_id,
-          getDate,
-          undefined,
-          selectSection.value.value
-        )
-      }
-
-      handleMapping()
-      isLoading.value = false
-    }
+    isLoading.value = false
   }
 )
 </script>

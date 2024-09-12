@@ -43,7 +43,7 @@ const handleReserve = (data: any) => {
   }
 
   reserve_store.$reset()
-  reserve_store.tablesCardFromLanding([data])
+  // reserve_store.tablesCardFromLanding([data])
   dataLayer({
     event: "click_reserve_experience",
     content_title: data.name,
@@ -56,7 +56,7 @@ const handleReserve = (data: any) => {
   router.push(
     `/${
       isSuperClub === true ? "super-club" : "beach-club"
-    }/reservation?section=selected`
+    }/reservation?section=${data?.table_section?.id}`
   )
 }
 
