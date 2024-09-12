@@ -190,7 +190,7 @@ const menuList = computed(() => [
 // ==================== DEFINE LIFECYCLE ====================
 onMounted(async () => {
   await store.getTableSection(page.getOutletId)
-  if (route.query.section === "selected") openSection() // when open from day beds sofa homepage
+  if (route.query.section) openSection() // when open from day beds sofa homepage
 })
 
 watchEffect(() => {

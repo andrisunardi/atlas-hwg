@@ -63,7 +63,7 @@ export const useExperience = defineStore("experience", {
 
       try {
         const { data } = await api.get({
-          url: `api/v1/table/category/view/${id}?date=${moment().format(
+          url: `/api/v1/table/category/view/${id}?date=${moment().format(
             "YYYY-MM-DD"
           )}`,
         })
