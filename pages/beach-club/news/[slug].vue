@@ -3,6 +3,10 @@ const router = useRoute()
 const newsStore = useNews()
 const slug = router.params.slug.toString()
 
+// ================= Auto navigate to new url =================
+await navigateTo(`/news/${slug}`)
+// ================= Auto navigate to new url =================
+
 const config = useRuntimeConfig()
 const data = await newsStore.getNewsDetail(slug)
 

@@ -1,4 +1,4 @@
-import { BEACH_CLUB_OUTLET_ID, NEWS_PRESS_RELEASE_ID } from "~/utils/Constants"
+// import { BEACH_CLUB_OUTLET_ID, NEWS_PRESS_RELEASE_ID } from "~/utils/Constants"
 import moment from "moment-timezone"
 
 interface DisplayNews {
@@ -37,8 +37,8 @@ export const useNews = defineStore("news", {
 
       let response = await fetch(apiUrl)
       const json = await response?.json()
-      const outlet =
-        outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
+      // const outlet =
+      //   outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
 
       const totalDataHeader = response.headers.get("X-WP-Total")
       const totalData =
@@ -54,7 +54,7 @@ export const useNews = defineStore("news", {
           id: item.id,
           title: item.title.rendered,
           img: item.yoast_head_json.og_image[0].url,
-          link: `/${outlet}/news/${item.slug}`,
+          link: `/news/${item.slug}`,
           text: item.yoast_head_json.description,
           date: moment(item.date).format("ddd DD MMMM YYYY"),
         }

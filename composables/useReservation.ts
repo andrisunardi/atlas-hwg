@@ -98,7 +98,7 @@ export const useReservation = defineStore("reservation", {
         api.handleError(error)
       }
     },
-    async getTableSection(outlet_id: number) {
+    async getTableSection(outlet_id: number, date: string) {
       const api = useApi()
 
       try {
@@ -106,6 +106,7 @@ export const useReservation = defineStore("reservation", {
           url: "/api/v1/table/section",
           params: {
             outlet_id,
+            date,
           },
         })
 
