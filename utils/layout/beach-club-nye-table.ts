@@ -298,35 +298,41 @@ export default <Layout[]>[
       },
       {
         tableId: 23025, // LS-19
-        coordinates: [549, 349, 618, 348, 625, 359, 615, 416, 539, 417],
+        coordinates: [
+          654, 776, 663, 692, 749, 690, 754, 695, 748, 780, 660, 782,
+        ], // LS-19
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23028, // LS-20
-        coordinates: [529, 438, 601, 436, 609, 446, 596, 511, 515, 511],
+        coordinates: [
+          776, 775, 780, 690, 866, 688, 870, 693, 869, 778, 781, 781,
+        ], // LS-20
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23031, // LS-21
-        coordinates: [501, 553, 579, 552, 587, 562, 573, 634, 488, 633],
+        coordinates: [899, 777, 898, 689, 985, 686, 988, 777, 899, 780], // LS-21
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 35272, // LS-22
-        coordinates: [474, 664, 557, 664, 567, 672, 551, 754, 457, 753],
+        coordinates: [1021, 778, 1016, 687, 1104, 684, 1114, 768, 1110, 776], // LS-22
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 35275, // LS-23
-        coordinates: [449, 789, 535, 790, 542, 795, 524, 889, 426, 887],
+        coordinates: [
+          1143, 776, 1133, 691, 1137, 685, 1223, 682, 1238, 767, 1233, 774,
+        ], // LS-23
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -334,8 +340,8 @@ export default <Layout[]>[
       {
         tableId: 39134, // LS-24
         coordinates: [
-          654, 776, 663, 692, 749, 690, 754, 695, 748, 780, 660, 782,
-        ],
+          1266, 775, 1250, 690, 1257, 683, 1343, 680, 1364, 765, 1356, 773,
+        ], // LS-24
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -343,114 +349,109 @@ export default <Layout[]>[
       {
         tableId: 39135, // LS-25
         coordinates: [
-          776, 775, 780, 690, 866, 688, 870, 693, 869, 778, 781, 781,
-        ],
+          1390, 773, 1369, 688, 1379, 680, 1464, 678, 1489, 763, 1480, 771,
+        ], // LS-25
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39136, // LS-26
-        coordinates: [899, 777, 898, 689, 985, 686, 988, 777, 899, 780],
+        coordinates: [
+          1515, 773, 1489, 686, 1501, 679, 1587, 677, 1617, 762, 1606, 770,
+        ], // LS-26
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39137, // LS-27
-        coordinates: [1021, 778, 1016, 687, 1104, 684, 1114, 768, 1110, 776],
+        coordinates: [628, 947, 639, 844, 731, 841, 738, 846, 731, 945], // LS-27
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39138, // LS-28
-        coordinates: [
-          1143, 776, 1133, 691, 1137, 685, 1223, 682, 1238, 767, 1233, 774,
-        ],
+        coordinates: [760, 946, 765, 843, 860, 840, 860, 944], // LS-28
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39139, // LS-29
-        coordinates: [
-          1266, 775, 1250, 690, 1257, 683, 1343, 680, 1364, 765, 1356, 773,
-        ],
+        coordinates: [891, 944, 891, 842, 986, 838, 990, 941], // LS-29
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39140, // LS-30
-        coordinates: [
-          1390, 773, 1369, 688, 1379, 680, 1464, 678, 1489, 763, 1480, 771,
-        ],
+        coordinates: [1023, 943, 1018, 840, 1114, 837, 1124, 940], // LS-30
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39141, // LS-31
-        coordinates: [
-          1515, 773, 1489, 686, 1501, 679, 1587, 677, 1617, 762, 1606, 770,
-        ],
+        coordinates: [1156, 942, 1144, 842, 1150, 838, 1242, 835, 1258, 940], // LS-31
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39142, // LS-32
-        coordinates: [628, 947, 639, 844, 731, 841, 738, 846, 731, 945],
+        coordinates: [1289, 941, 1271, 842, 1278, 837, 1371, 833, 1393, 938], // LS-32
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39143, // LS-33
-        coordinates: [760, 946, 765, 843, 860, 840, 860, 944],
+        coordinates: [1422, 940, 1399, 841, 1409, 836, 1502, 833, 1531, 936], // LS-33
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39144, // LS-34
-        coordinates: [891, 944, 891, 842, 986, 838, 990, 941],
+        coordinates: [1558, 938, 1528, 839, 1541, 835, 1634, 831, 1667, 934], // LS-34
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
+
       {
         tableId: 39145, // LS-35
-        coordinates: [1023, 943, 1018, 840, 1114, 837, 1124, 940],
+        coordinates: [549, 349, 618, 348, 625, 359, 615, 416, 539, 417],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39146, // LS-36
-        coordinates: [1156, 942, 1144, 842, 1150, 838, 1242, 835, 1258, 940],
+        coordinates: [529, 438, 601, 436, 609, 446, 596, 511, 515, 511],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39147, // LS-37
-        coordinates: [1289, 941, 1271, 842, 1278, 837, 1371, 833, 1393, 938],
+        coordinates: [501, 553, 579, 552, 587, 562, 573, 634, 488, 633],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39148, // LS-38
-        coordinates: [1422, 940, 1399, 841, 1409, 836, 1502, 833, 1531, 936],
+        coordinates: [474, 664, 557, 664, 567, 672, 551, 754, 457, 753],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39149, // LS-39
-        coordinates: [1558, 938, 1528, 839, 1541, 835, 1634, 831, 1667, 934],
+        coordinates: [449, 789, 535, 790, 542, 795, 524, 889, 426, 887],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,

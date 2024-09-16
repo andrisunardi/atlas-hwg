@@ -52,9 +52,6 @@ const handleSelect = (selectedTime: any) => {
 }
 
 const handleShowMore = () => (showMore.value = !showMore.value)
-
-console.log("data name", data?.name)
-console.log("data id", data?.id)
 </script>
 
 <template>
@@ -93,7 +90,7 @@ console.log("data id", data?.id)
               </p>
               <div class="d-flex justify-content-between">
                 <h4 class="text-uppercase">
-                  {{ data?.category?.name }}
+                  {{ data?.name }}
                 </h4>
                 <div class="title-benefit-item text-white">
                   Up to {{ data?.category?.maximum_capacity }} People
@@ -210,7 +207,7 @@ console.log("data id", data?.id)
                     {{ data?.category?.table_section?.name }}
                   </p>
                   <h4 class="text-uppercase">
-                    {{ data?.category?.name }}
+                    {{ data?.name }}
                   </h4>
                   <ul
                     class="list-benefit-reservation"
