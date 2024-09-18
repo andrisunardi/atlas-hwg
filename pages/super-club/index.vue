@@ -27,7 +27,7 @@ const pagedata: any = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "home")
 
 const dayPassData: any = await _home.getDayPass(NIGHT_CLUB_OUTLET_ID)
 const announcementData: any = await _home.getAnnoncement(NIGHT_CLUB_OUTLET_ID)
-const sectionData: any = await _section.getSection(NIGHT_CLUB_OUTLET_ID)
+const sectionData: any = await _section.getSection(NIGHT_CLUB_OUTLET_ID, true)
 const eventData: any = await _event.getFeatured(NIGHT_CLUB_OUTLET_ID)
 const offerData: any = await _offer.getFeatured(NIGHT_CLUB_OUTLET_ID)
 const menuData: any = await _menu.getMenuFeatured(NIGHT_CLUB_OUTLET_ID)

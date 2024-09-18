@@ -18,7 +18,7 @@ export const useSection = defineStore("section", {
     selectedSection: <TableDisplay>{},
   }),
   actions: {
-    async getSection(outlet_id: number) {
+    async getSection(outlet_id: number, is_promoted: boolean = false) {
       const api = useApi()
 
       try {
@@ -26,6 +26,7 @@ export const useSection = defineStore("section", {
           url: "/api/v1/table/category",
           params: {
             outlet_id,
+            is_promoted: is_promoted ? 1 : 0,
             date: moment().format("YYYY-MM-DD"),
           },
         })
