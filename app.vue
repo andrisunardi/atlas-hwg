@@ -64,7 +64,9 @@ async function changeTheme() {
 }
 
 watchEffect(() => {
-  changeTheme()
+  if (typeof document !== "undefined") {
+    changeTheme()
+  }
 })
 
 

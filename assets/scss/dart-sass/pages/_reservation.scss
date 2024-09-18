@@ -1442,6 +1442,12 @@
     }
   }
 
+  .dp__time_input {
+    button {
+      color: var(--dark) !important;
+    }
+  }
+
   .text-secondary {
     color: var(--secondary) !important;
   }

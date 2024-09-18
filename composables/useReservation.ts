@@ -18,6 +18,7 @@ import BEACH_CLUB_TABLE from "@/utils/layout/beach-club-table"
 import SUPER_CLUB_TABLE from "@/utils/layout/super-club-table"
 
 import BEACH_CLUB_NYE from "@/utils/layout/beach-club-nye-table"
+import BEACH_CLUB_JORJA from "@/utils/layout/beach-club-jorja-table"
 
 export const useReservation = defineStore("reservation", {
   state: () => ({
@@ -50,12 +51,21 @@ export const useReservation = defineStore("reservation", {
       const router = useRoute()
       const isSuperClub = router.path.includes("super-club")
 
-      // const layout = isSuperClub ? SUPER_CLUB_LAYOUT : BEACH_CLUB_LAYOUT
+      const specialEventAbc = [
+        { date: "2024-12-31", table: BEACH_CLUB_NYE, outlet: "beach-club" },
+        { date: "2024-10-18", table: BEACH_CLUB_JORJA, outlet: "beach-club" },
+      ]
+
       const tableLayout = isSuperClub
         ? SUPER_CLUB_TABLE
-        : state.selectedDate.date === "2024-12-31"
-        ? BEACH_CLUB_NYE
-        : BEACH_CLUB_TABLE
+        : specialEventAbc.find((x) => x.date === state.selectedDate.date)
+            ?.table || BEACH_CLUB_TABLE
+
+      // const tableLayout = isSuperClub
+      //   ? SUPER_CLUB_TABLE
+      //   : state.selectedDate.date === "2024-12-31"
+      //   ? BEACH_CLUB_NYE
+      //   : BEACH_CLUB_TABLE
 
       return {
         // layout,

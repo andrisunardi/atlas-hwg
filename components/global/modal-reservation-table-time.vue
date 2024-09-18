@@ -242,7 +242,12 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                 </div>
               </div>
 
-              <h5 class="text-secondary text-uppercase">Choose Time Slot</h5>
+              <h5
+                v-if="data.prices.length > 0"
+                class="text-secondary text-uppercase"
+              >
+                Choose Time Slot
+              </h5>
             </div>
             <ul v-if="data.prices" class="type-list">
               <li
