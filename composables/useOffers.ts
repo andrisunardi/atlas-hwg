@@ -38,6 +38,7 @@ export const useOffers = defineStore("offers", {
           id: item.id,
           title: item.title,
           img: item.image_url,
+          slug: item.slug,
           button: {
             label: item.button_name,
             link: item.link,
@@ -66,6 +67,7 @@ export const useOffers = defineStore("offers", {
           id: item.id,
           title: item.title,
           img: item.image_url,
+          slug: item.slug,
           button: {
             label: item.button_name,
             link: item.link,
@@ -79,6 +81,38 @@ export const useOffers = defineStore("offers", {
         return sendData
       } catch (error) {
         api.handleError(error)
+      }
+    },
+    async getDetail(slug: string, outlet_id: number) {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: `/api/v1/special-offer/${slug}`,
+          params: { outlet_id },
+        })
+
+        const sendData = {
+          id: data.id,
+          title: data.title,
+          img: data.image_url,
+          slug: data.slug,
+          button: {
+            label: data.button_name,
+            link: data.link,
+          },
+          content: {
+            description: data.description,
+            tnc: data.terms_and_conditions,
+          },
+        }
+
+        return sendData
+      } catch (error: any) {
+        if (error.response.status === 403)
+          throw showError({
+            statusCode: 404,
+          })
+        else api.handleError(error)
       }
     },
   },

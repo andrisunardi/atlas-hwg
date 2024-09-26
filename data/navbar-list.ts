@@ -62,6 +62,11 @@ export const defaultFooter = [
     title: "Partnership",
     link: "/partnership",
   },
+  {
+    title: "HW Store",
+    link: "https://www.instagram.com/holywings_store",
+    target: "_blank",
+  },
 ]
 
 export const beachClubFooter = [
@@ -85,6 +90,11 @@ export const beachClubFooter = [
     title: "Partnership",
     link: "/beach-club/partnership",
   },
+  {
+    title: "HW Store",
+    link: "https://www.instagram.com/holywings_store",
+    target: "_blank",
+  },
 ]
 
 export const superClubFooter = [
@@ -107,6 +117,11 @@ export const superClubFooter = [
   {
     title: "Partnership",
     link: "/super-club/partnership",
+  },
+  {
+    title: "HW Store",
+    link: "https://www.instagram.com/holywings_store",
+    target: "_blank",
   },
 ]
 

@@ -10,10 +10,25 @@ const { data } = defineProps({
 })
 
 const [target, anim] = useScrollAnim()
+
+const handleVideoHover = (id: string) => {
+  const vid = document.getElementById(id)
+  if (vid && width.value >= 768) vid.play()
+}
+
+const handleVideoUnhover = (id: string) => {
+  const vid = document.getElementById(id)
+
+  if (vid && width.value >= 768) vid.pause()
+}
 </script>
 
 <template>
-  <section v-if="data?.list.length > 0" class="sc-menu-list py-5" ref="target">
+  <section
+    v-if="data?.list.length > 0"
+    class="sc-menu-list pt-3 pb-5 pt-md-5"
+    ref="target"
+  >
     <div class="container">
       <small class="text-muted text-uppercase">{{ data.subtitle }}</small>
       <h2 :class="['section-title mb-5', anim(1)]">
@@ -35,7 +50,7 @@ const [target, anim] = useScrollAnim()
       <div class="row">
         <div
           v-for="(item, i) in data?.list"
-          :class="`col-lg-${data?.list?.length >= 3 ? '4' : '6'}`"
+          :class="`col-lg-${data?.list?.length >= 3 ? '4' : '6'} mb-md-3`"
           :key="i"
         >
           <UtilsTrackVisibility
@@ -43,24 +58,34 @@ const [target, anim] = useScrollAnim()
               () => dataLayer({ event: 'view_menus', content_title: item.name })
             "
           >
-            <AntiCard
-              variant="overlay"
-              :class-name="[
-                'menu-card text-uppercase mb-md-4',
-                anim(2 + i, 'revealBlockInUp'),
-              ]"
-              :img="item.image_url"
-              :img-ratio="data?.list?.length >= 3 ? 'r-4-3' : 'r-16-9'"
-              img-overlay="10"
-              :title="item.name"
-              :text="item.description"
-              :link="item.link"
-              @click="
-                () =>
-                  dataLayer({ event: 'click_menus', content_title: item.name })
-              "
+            <nuxt-link
+              class="menu-card-new"
+              :class="[!item.video_url ? 'no-video' : '']"
+              :to="item.link"
               target="_blank"
-            />
+              @mouseenter="handleVideoHover(`menu-video-${i}`)"
+              @mouseleave="handleVideoUnhover(`menu-video-${i}`)"
+            >
+              <video
+                :id="`menu-video-${i}`"
+                class="menu-video"
+                muted
+                loop
+                preload="auto"
+                playsinline
+              >
+                <source :src="item.video_url" type="video/mp4" />
+              </video>
+              <AntiImage
+                :src="item.image_url || ''"
+                :class="['img-fluid', 'img-menu']"
+                :alt="item.name || 'Icon'"
+              />
+              <div class="menu-body">
+                <h4>{{ item.name }}</h4>
+                <p class="mb-0">{{ item.description }}</p>
+              </div>
+            </nuxt-link>
           </UtilsTrackVisibility>
         </div>
       </div>

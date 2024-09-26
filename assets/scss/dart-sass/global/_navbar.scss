@@ -41,15 +41,13 @@
         padding-left: 0;
         .marquee-text-wrap {
           width: 200%;
-          .marquee-text-content {
-            .marquee-text-text {
-              text-transform: uppercase;
-              padding-right: 0.5rem;
-              font-size: 14px;
-              margin-bottom: 0;
-              @media (max-width: grid.$xl) {
-                font-size: 12px;
-              }
+          .marquee {
+            text-transform: uppercase;
+            padding-right: 0.5rem;
+            font-size: 14px;
+            margin-bottom: 0;
+            @media (max-width: grid.$xl) {
+              font-size: 12px;
             }
           }
         }

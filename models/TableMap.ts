@@ -24,13 +24,13 @@ export class TableMap {
       return "table-topview"
     }
 
-    if (this.status == this.STATUS.Reservation) {
+    if (this.status == this.STATUS.Available) {
       return "table-available"
     }
 
-    if (this.status == this.STATUS.WalkInWa) {
-      return "table-walkin"
-    }
+    // if (this.status == this.STATUS.WalkInWa) {
+    //   return "table-walkin"
+    // }
 
     if (this.status == this.STATUS.Unknown) {
       return "table-unkown"
@@ -40,7 +40,7 @@ export class TableMap {
       return "table-choosen"
     }
 
-    if (this.status == this.STATUS.WaitingForPayment) {
+    if (this.status == this.STATUS.OnHold) {
       return "table-waiting"
     }
 

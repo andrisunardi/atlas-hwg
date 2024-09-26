@@ -148,11 +148,17 @@ export type TableCard = {
 }
 
 export enum TABLE_MAP_STATUS {
-  Reservation = 1,
-  WalkInWa = 2,
-  Booked = 3,
-  Disable = 4,
-  WaitingForPayment = 5,
+  // ==== old type ====
+  // Reservation = 1,
+  // WalkInWa = 2,
+  // Booked = 3,
+  // Disable = 4,
+  // WaitingForPayment = 5,
+
+  // ==== new type ====
+  Available = 1,
+  OnHold = 2,
+  SoldOut = 3,
   Choosen = 100,
   Unknown = 120,
 }

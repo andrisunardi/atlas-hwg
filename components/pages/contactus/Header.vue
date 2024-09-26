@@ -44,7 +44,6 @@ const v$ = useVuelidate(rules, formData)
 
 const submitForm = async () => {
   try {
-    console.log("v$", v$)
     submitting.value = true
     v$.value.$touch() // Trigger validation
 

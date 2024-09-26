@@ -88,8 +88,6 @@ const handleReserve = async (
     isSubmiting.value = false
   }
 }
-
-console.log("selectedEvent", selectedEvent)
 </script>
 
 <template>

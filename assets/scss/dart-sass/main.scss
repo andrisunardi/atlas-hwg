@@ -723,7 +723,8 @@ input[type="radio"] {
 
 .VuePagination {
   padding: 0 1rem;
-  .VuePagination__pagination {
+  .pagination-container {
+    width: 100%;
     display: flex;
     list-style: none;
     justify-content: center;
@@ -734,16 +735,14 @@ input[type="radio"] {
   .VuePagination__count {
     display: none;
   }
-  .VuePagination__pagination-item {
+  li {
     button {
       width: 30px;
       height: 30px;
       border: 1px solid var(--gray-100);
       border-radius: 2px;
       background-color: unset;
-    }
-    &.active {
-      button {
+      &.active-page {
         background-color: var(--primary);
         color: var(--white);
         border-bottom: 0px;
@@ -762,6 +761,10 @@ input[type="radio"] {
     &::before {
       content: url("/public/img/common/img_icon-check-2.svg") !important;
     }
+  }
+
+  .marquee {
+    color: var(--white);
   }
 
   .VuePagination {

@@ -86,7 +86,6 @@ function handleScroll() {
 }
 
 function toggleMobileNav() {
-  console.log("eaa")
   mobileNav.value = !mobileNav.value
 }
 
@@ -154,9 +153,12 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
             <p>-8.665, 115.139</p>
           </div>
           <div class="col-md-8 col-xxl-9 col-right">
-            <MarqueeText>
+            <Vue3Marquee class="marquee-text-wrap" :duration="60">
               {{ marqueeData?.name }}
-            </MarqueeText>
+              {{ marqueeData?.name }}
+              {{ marqueeData?.name }}
+              {{ marqueeData?.name }}
+            </Vue3Marquee>
           </div>
         </div>
       </div>

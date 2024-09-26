@@ -377,7 +377,6 @@ export const useReservation = defineStore("reservation", {
         else if (element.msExitFullscreen) element.msExitFullscreen() /* IE11 */
       }
 
-      console.log("screen.orientation", screen.orientation)
       if (this.fullscreen) {
         if (screen.orientation && screen.orientation.unlock) {
           closeFullscreen(document)

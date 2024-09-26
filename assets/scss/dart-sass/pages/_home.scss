@@ -454,6 +454,19 @@
       display: none;
     }
   }
+  .swiper-menu {
+    overflow: visible;
+    .swiper-button-next,
+    .swiper-button-prev {
+      top: 50%;
+    }
+    .swiper-button-prev {
+      left: -2.25rem;
+    }
+    .swiper-button-next {
+      right: -2.25rem;
+    }
+  }
   .menu-card {
     background-color: unset;
     position: relative;
@@ -479,6 +492,79 @@
       &::after {
         right: 0.5rem;
       }
+    }
+  }
+}
+
+.menu-card-new {
+  position: relative;
+  display: block;
+  .img-menu {
+    object-fit: cover;
+    filter: brightness(85%);
+    aspect-ratio: 4/3;
+    width: 100%;
+    height: 100%;
+    transition: var(--transition-base);
+  }
+  .menu-video {
+    position: absolute;
+    left: 0;
+    top: 0;
+    object-fit: cover;
+    filter: brightness(85%);
+    aspect-ratio: 4/3;
+    width: 100%;
+    height: 100%;
+  }
+  .menu-body {
+    padding: 1.25rem;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: var(--white);
+    h4 {
+      margin-bottom: 0rem;
+      font-size: 1.5rem;
+      @media (min-width: grid.$md) {
+        font-size: 3rem;
+      }
+    }
+  }
+  &::after {
+    content: "";
+    background-color: var(--white);
+    position: absolute;
+    right: 1rem;
+    bottom: 2rem;
+    width: 12px;
+    height: 16px;
+    clip-path: polygon(100% 50%, 0% 100%, 0 0);
+    transition: var(--transition-base);
+  }
+  &.active {
+    @media (max-width: grid.$md) {
+      .img-menu {
+        opacity: 0;
+      }
+    }
+  }
+  &:hover {
+    &::after {
+      right: 0.5rem;
+    }
+    .img-menu {
+      opacity: 0;
+    }
+  }
+  &.no-video {
+    .img-menu {
+      opacity: 1 !important;
     }
   }
 }
@@ -522,5 +608,63 @@
 
   .container {
     padding: 1.5rem 2rem;
+  }
+}
+
+.sc-home-hwstore {
+  .col-image {
+    @media (min-width: grid.$lg) {
+      order: 2;
+    }
+  }
+  .col-body {
+    @media (min-width: grid.$lg) {
+      order: 1;
+    }
+    .hw-store-body {
+      overflow: hidden;
+      position: relative;
+      background-color: var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+      color: var(--white);
+
+      .label {
+        text-transform: uppercase;
+        font-family: "Mont";
+        font-size: 18px;
+      }
+
+      .title {
+        font-weight: 800;
+        font-family: "Mont";
+        font-size: 32px;
+        sup {
+          font-size: 18px;
+        }
+        @media (min-width: grid.$xl) {
+          font-size: 48px;
+          sup {
+            font-size: 28px;
+          }
+        }
+      }
+
+      .vector {
+        pointer-events: none;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        object-fit: cover;
+      }
+    }
   }
 }

@@ -173,7 +173,7 @@ const clickLink = (data: any) => {
               class="link-item"
               @click="() => clickLink(item)"
             >
-              <NuxtLink class="btn-link" :to="item.link">
+              <NuxtLink class="btn-link" :to="item.link" :target="item?.target">
                 {{ item.title }}
               </NuxtLink>
             </li>

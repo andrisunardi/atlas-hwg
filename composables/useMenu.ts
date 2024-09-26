@@ -4,6 +4,7 @@ type MenuDisplay = {
   description: string
   image_url: string
   link: string
+  video_url: string
 }
 
 export const useMenu = defineStore("menu", {
@@ -21,12 +22,14 @@ export const useMenu = defineStore("menu", {
             outlet_id,
           },
         })
+
         const sendData = await data.map((item: MenuDisplay) => {
           return {
             id: item.id,
             name: item.name,
             description: item.description,
             image_url: item.image_url,
+            video_url: item.video_url,
             link: item.link,
           }
         })
@@ -53,6 +56,7 @@ export const useMenu = defineStore("menu", {
             name: item.name,
             description: item.description,
             image_url: item.image_url,
+            video_url: item.video_url,
             link: item.link,
           }
         })

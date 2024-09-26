@@ -195,7 +195,6 @@ onMounted(() => {
   }, 5000)
 
   videoChangeLoop = setInterval(() => {
-    console.log("suk")
     if (currentSlide.value === 0) {
       currentSlide.value = 1
       handleVideoHover(`landing-video-${1}`)

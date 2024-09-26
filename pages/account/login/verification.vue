@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DeviceDetector from "device-detector-js"
 import { maskAccountId, validateAccountId } from "@/utils/Utils"
 
 definePageMeta({
@@ -58,6 +59,7 @@ const seconds = () => {
 // }
 
 onMounted(() => {
+  const deviceDetector = new DeviceDetector()
   // handleResend()
 
   focusInput()

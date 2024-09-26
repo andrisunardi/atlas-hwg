@@ -147,12 +147,17 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                 class-name="text-center text-secondary"
                 @click="handleShowMore"
               >
-                {{
-                  showMore
-                    ? "View Less"
-                    : `View ${data?.category?.benefits?.length}+ benefits`
-                }}
-                <i :class="`air ai-angle-${showMore ? 'up' : 'down'}`" />
+                <span>
+                  {{
+                    showMore
+                      ? "View Less"
+                      : `View ${data?.category?.benefits?.length}+ benefits`
+                  }}
+                </span>
+                <i
+                  :class="`ais ai-angle-${showMore ? 'up' : 'down'} ml-1`"
+                  :style="{ fontSize: '16px' }"
+                />
               </AntiButton>
             </div>
           </div>
@@ -254,7 +259,7 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                 v-for="(item, i) in data.prices"
                 class="type-item"
                 :class="[
-                  item.status !== TABLE_MAP_STATUS.Reservation ||
+                  item.status !== TABLE_MAP_STATUS.Available ||
                   data?.reservation_available == false
                     ? 'disabled'
                     : '',
@@ -265,7 +270,7 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                 @click="
                   () => {
                     if (
-                      item.status === TABLE_MAP_STATUS.Reservation &&
+                      item.status === TABLE_MAP_STATUS.Available &&
                       !data?.category?.announcement &&
                       item?.group?.is_reserved
                     )
@@ -286,7 +291,7 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                     {{ currencyConverter(item.price, store.currency) }}
                   </span>
                   <span class="pl-2">
-                    <i class="ail ai-angle-right text-dark icon-angle" />
+                    <i class="ail ai-angle-right icon-angle" />
                   </span>
                 </div>
               </li>

@@ -21,6 +21,11 @@ $font-weight-bolder:          bolder; // Antikode
 // @include font-face("PP Neue Montreal", "PPNeueMontreal-Medium", $font-weight-semibold);
 @include font-face("PP Neue Montreal", "PPNeueMontreal-Bold", $font-weight-bold);
 
+@include font-face("Mont", "Mont-Regular", $font-weight-normal);
+@include font-face("Mont", "Mont-SemiBold", $font-weight-semibold);
+@include font-face("Mont", "Mont-Bold", $font-weight-bold);
+@include font-face("Mont", "Mont-Heavy", 800);
+
 // @font-face {
 //     font-family: "Anti Icons Regular";
 //     src: url("~/assets/plugins/anti-icons/regular/fonts/icomoon.eot?ibvs2f");
@@ -40,7 +45,7 @@ $font-default-monospace:      SFMono-Regular, Menlo, Monaco, Consolas, "Liberati
 
 // Add custom font in front of the $font-default-
 // e.g. "Proxima Nova", $font-default-sans-serif
-$font-family-sans-serif: "Akzidenz Grotesk BQ", $font-default-sans-serif; // MODIFIED // Antikode
+$font-family-sans-serif:      "Akzidenz Grotesk BQ", $font-default-sans-serif; // MODIFIED // Antikode
 $font-family-serif:           $font-default-serif; // Antikode
 $font-family-monospace:       $font-default-monospace; // Antikode
 

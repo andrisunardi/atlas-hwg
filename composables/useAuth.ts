@@ -1,5 +1,7 @@
 import moment from "moment"
 import { AccountInfoType, RegisterFormType } from "@/utils/types/Account"
+import DeviceDetector from "device-detector-js"
+import { platform } from "os"
 
 export const useAuth = defineStore("auth", {
   state: () => ({
@@ -113,10 +115,18 @@ export const useAuth = defineStore("auth", {
       }
     },
     async handleLogin(otp: string, accountId: string) {
+      const deviceDetector = new DeviceDetector()
+      const { client, device, os } = deviceDetector.parse(
+        window.navigator.userAgent
+      )
+
       const api = useApi()
       try {
         const { data } = await api.post({
           url: "/api/v1/auth/login",
+          headers: {
+            platform: client?.name + " " + os?.name + " " + device?.type,
+          },
           params: { email: accountId, confirmation_code: otp },
         })
 
@@ -138,10 +148,18 @@ export const useAuth = defineStore("auth", {
       }
     },
     async handleGoogleLogin(params: any) {
+      const deviceDetector = new DeviceDetector()
+      const { client, device, os } = deviceDetector.parse(
+        window.navigator.userAgent
+      )
+
       const api = useApi()
       try {
         const { data } = await api.post({
           url: "/api/v1/auth/login-google",
+          headers: {
+            platform: client?.name + " " + os?.name + " " + device?.type,
+          },
           params,
         })
 
@@ -187,8 +205,6 @@ export const useAuth = defineStore("auth", {
       const api = useApi()
       let form_data = new FormData()
       form_data.append("image", file, "profile.jpg")
-
-      form_data.forEach((el) => console.log("el =>>", el))
 
       try {
         const { data } = await api.post({

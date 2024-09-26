@@ -46,7 +46,7 @@ const daysListSchedule = ref<any>([])
 const colorList = [
   { color: "primary", text: "Event Available" },
   { color: "orange", text: "Running Low" },
-  { color: "secondary", text: "Walk-In Only" },
+  // { color: "secondary", text: "Walk-In Only" },
   { color: "gray", text: "Unavailable" },
 ]
 

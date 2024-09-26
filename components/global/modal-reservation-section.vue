@@ -22,7 +22,7 @@ const emit = defineEmits<{
 const colorList = [
   { color: "hold", text: "On Hold" },
   { color: "danger", text: "Sold Out" },
-  { color: "secondary", text: "Walk-In Only" },
+  // { color: "secondary", text: "Walk-In Only" },
   { color: "selected", text: "Selected" },
 ]
 

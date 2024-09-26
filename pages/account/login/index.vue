@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import DeviceDetector from "device-detector-js"
+
 import { useVuelidate } from "@vuelidate/core"
 import { required, email } from "@vuelidate/validators"
 import {
@@ -96,7 +98,6 @@ const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
         },
       }
     )
-    console.log("data", data)
 
     const sendData = {
       name: data?.name,
@@ -105,8 +106,6 @@ const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
     }
 
     const res = await authApi.handleGoogleLogin(sendData)
-
-    console.log("res", res)
 
     if (res?.status === 200) {
       if (res?.user?.phone) {
@@ -134,6 +133,13 @@ const { isReady, login } = useTokenClient({
   // // other options
 })
 // ============ GOOGLE LOGIN =============
+
+// onMounted(() => {
+//   const deviceDetector = new DeviceDetector()
+//   const device = deviceDetector.parse(window.navigator.userAgent)
+
+//   console.log(device)
+// })
 </script>
 
 <template>

@@ -77,8 +77,6 @@ const v$ = useVuelidate(rules, formData)
 const submitForm = async () => {
   v$.value.$touch() // Trigger validation
 
-  console.log("formData.value", formData.value)
-
   // If there are pending validations or errors, don't submit the form
   if (v$.value.$pending || v$.value.$error) return
 
@@ -120,8 +118,6 @@ const onFileSelect = async (e) => {
 onMounted(() => {
   store.getNationality()
 })
-
-console.log("accountInfo", accountInfo)
 </script>
 
 <template>

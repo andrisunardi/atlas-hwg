@@ -23,8 +23,6 @@ useSeoMeta({
   twitterImage: metaTag.image,
   twitterDescription: metaTag.description,
 })
-
-console.log("eventData", eventData)
 </script>
 
 <template>

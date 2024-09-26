@@ -86,6 +86,7 @@ watchEffect(() => {
     />
     <!-- <PagesAboutMap :data="homeMapData()" /> -->
     <PagesHomeMenu v-if="menuData" :data="homeMenuData(menuData)" />
+    <PagesHomeHwStore />
     <PagesHomeAccess v-if="dayPassData" :data="homeAccessData(dayPassData)" />
     <!-- <PagesHomeGallery :data="homeGalleryData()" /> -->
   </div>

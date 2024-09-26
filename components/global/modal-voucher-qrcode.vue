@@ -36,7 +36,6 @@ const checkVoucherStatus = async () => {
 }
 
 onMounted(() => {
-  console.log("haa")
   dataLayer({
     event: "view_qr_code_my_voucher",
   })

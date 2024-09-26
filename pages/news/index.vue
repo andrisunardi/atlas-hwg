@@ -78,14 +78,21 @@ watch(
     />
     <PagesNewsForYou :data="newsListData(newsList.data)" />
 
-    <section v-if="newsList.total" class="pb-main">
+    <section v-if="newsList.total" class="pb-main VuePagination">
       <div class="container">
-        <Pagination
+        <!-- <Pagination
           v-model="page"
           :records="newsList.total"
           :per-page="12"
           @paginate="handlePagination"
           :options="{ chunk: 5 }"
+        /> -->
+        <vue-awesome-paginate
+          :total-items="newsList.total"
+          :items-per-page="12"
+          :max-pages-shown="5"
+          v-model="page"
+          @click="handlePagination"
         />
       </div>
     </section>

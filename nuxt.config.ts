@@ -5,7 +5,13 @@ export default defineNuxtConfig({
     "~/assets/scss/dart-sass/main.scss",
     "vue-final-modal/style.css",
   ],
-  devtools: { enabled: false },
+  routeRules: {
+    "/beach-club": { isr: 300 },
+    "/super-club": { isr: 300 },
+    "/beach-club/**": { isr: 300 },
+    "/super-club/**": { isr: 300 },
+  },
+  devtools: { enabled: true },
   modules: [
     "@nuxt/image",
     "@nuxt/image-edge",
@@ -29,16 +35,7 @@ export default defineNuxtConfig({
   image: {
     domains: ["**i.pcmag.com"],
   },
-  plugins: [
-    {
-      src: "@/plugins/vue-marquee-text-component.js",
-      mode: "client",
-    },
-    {
-      src: "@/plugins/gtm.ts",
-      mode: "client",
-    },
-  ],
+  plugins: ["@/plugins/gtm.ts"],
   app: {
     head: {
       title:

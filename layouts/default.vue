@@ -64,6 +64,7 @@ function handleNavAlt() {
     "menu",
     "daybed",
     "events/",
+    "offers/",
     "news/",
     "membership/benefit",
   ]

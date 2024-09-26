@@ -19,8 +19,6 @@ export const useEvents = defineStore("events", {
           params: { outlet_id },
         })
 
-        console.log("data event", data)
-
         const events: Event[] = data.map((item: any) => Event.fromJson(item))
         const limitedEvents = events.slice(0, 4)
 
