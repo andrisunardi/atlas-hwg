@@ -125,7 +125,8 @@ export const useAuth = defineStore("auth", {
         const { data } = await api.post({
           url: "/api/v1/auth/login",
           headers: {
-            platform: client?.name + " " + os?.name + " " + device?.type,
+            // prettier-ignore
+            platform: client?.name + ' ' + os?.name + ', '  + client?.version + ' - '  + device?.type,
           },
           params: { email: accountId, confirmation_code: otp },
         })
@@ -158,7 +159,8 @@ export const useAuth = defineStore("auth", {
         const { data } = await api.post({
           url: "/api/v1/auth/login-google",
           headers: {
-            platform: client?.name + " " + os?.name + " " + device?.type,
+            // prettier-ignore
+            platform: client?.name + ' ' + os?.name + ', '  + client?.version + ' - '  + device?.type,
           },
           params,
         })
