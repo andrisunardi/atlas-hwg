@@ -78,7 +78,8 @@
   .events-title {
     color: var(--secondary);
     text-transform: uppercase;
-    font-size: 48px;
+    // font-size: 48px;
+    font-size: 38px;
     @media (min-width: grid.$lg) {
       line-height: 75px;
       font-size: 64px;

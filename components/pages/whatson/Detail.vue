@@ -3,9 +3,14 @@ import moment, { Moment } from "moment-timezone"
 import { useModal } from "vue-final-modal"
 import { dataLayer, outletLink } from "~/utils/Utils"
 
+import { useIntersectionObserver } from "@vueuse/core"
+
 import ModalEventLayout from "@/components/global/modal-event-layout.vue"
 
 const { data } = defineProps<{ data: any }>()
+
+const target = ref(null)
+const hideStickyButton = ref(false)
 
 const router = useRouter()
 const route = useRoute()
@@ -79,6 +84,17 @@ const handleReserve = async (
     isSubmiting.value = false
   }
 }
+
+const { stop } = useIntersectionObserver(
+  target,
+  ([{ isIntersecting }], observerElement) => {
+    console.log("isIntersecting", isIntersecting)
+    hideStickyButton.value = isIntersecting
+  },
+  { threshold: 0.1 }
+)
+
+const listButton = []
 
 onMounted(() => {
   shareUrl.value = window.location.href
@@ -223,7 +239,7 @@ onMounted(() => {
                   <i class="air ai-info-circle mr-1" />
                   <span v-html="data?.credit_description" />
                 </div>
-                <div class="row mb-3 mt-4">
+                <div ref="target" class="row mb-3 mt-4">
                   <div
                     v-if="data?.general_admission_image_url"
                     :class="
@@ -333,6 +349,32 @@ onMounted(() => {
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      v-if="data.is_reserved"
+      class="container btn-sticky"
+      :class="hideStickyButton ? 'hidden' : ''"
+    >
+      <div class="row">
+        <div class="col-10">
+          <AntiButton
+            v-if="data.is_reserved"
+            variant="primary"
+            class="btn-block mb-2"
+            @click="
+              () => {
+                handleReserve(data.title, data.label, data.date, data.id)
+              }
+            "
+          >
+            <span v-if="!isSubmiting">Book a Sofa</span>
+            <div v-if="isSubmiting" class="ai-spin-anim">
+              <i class="ail ai-spinner-third" />
+            </div>
+          </AntiButton>
         </div>
       </div>
     </div>

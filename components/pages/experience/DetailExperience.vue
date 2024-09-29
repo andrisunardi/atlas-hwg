@@ -11,10 +11,8 @@ const { data, breadcrumb } = defineProps({
 })
 
 const router = useRouter()
-const route = useRoute()
 const isSuperClub = router.currentRoute.value.path.includes("super-club")
 
-const store = useSection()
 const reserve_store = useReservation()
 
 const handleReserve = (data: any) => {
@@ -76,7 +74,7 @@ onMounted(() => {
 <template>
   <section class="sc-news-detail-main py-main" ref="target">
     <div class="container">
-      <AntiBreadcrumb class="pt-5 pb-3" :path="breadcrumb" />
+      <AntiBreadcrumb class="pt-0 pt-md-5 pb-3" :path="breadcrumb" />
     </div>
 
     <div class="container h-100">

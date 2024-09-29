@@ -232,7 +232,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
                 </ul>
               </div>
             </li>
-            <!-- <li ref="loggedRef" class="nav-item position-relative">
+            <li ref="loggedRef" class="nav-item position-relative">
               <AntiButton
                 v-if="authApi.authenticated"
                 variant=""
@@ -312,7 +312,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
               >
                 Membership
               </AntiButton>
-            </li> -->
+            </li>
             <li class="nav-item">
               <AntiButton
                 variant="outline-light"

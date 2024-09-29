@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import { useIntersectionObserver } from "@vueuse/core"
 import { dataLayer, outletLink } from "~/utils/Utils"
 
 const { data } = defineProps<{ data?: any }>()
+
+const target = ref(null)
+const hideStickyButton = ref(false)
 
 const route = useRoute()
 
@@ -11,6 +15,15 @@ const handleDatalayer = (layer: any) => {
     content_title: layer.title,
   })
 }
+
+const { stop } = useIntersectionObserver(
+  target,
+  ([{ isIntersecting }], observerElement) => {
+    console.log("isIntersecting", isIntersecting)
+    hideStickyButton.value = isIntersecting
+  },
+  { threshold: 0.1 }
+)
 </script>
 
 <template>
@@ -54,6 +67,7 @@ const handleDatalayer = (layer: any) => {
               <div class="row">
                 <div class="col-md-10">
                   <AntiButton
+                    ref="target"
                     variant="primary"
                     class="btn-block mb-5"
                     :link="
@@ -68,6 +82,22 @@ const handleDatalayer = (layer: any) => {
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+    <div class="container btn-sticky" :class="hideStickyButton ? 'hidden' : ''">
+      <div class="row">
+        <div class="col-10">
+          <AntiButton
+            variant="primary"
+            class="btn-block"
+            :link="
+              data?.button?.link || `/${outletLink(route.path)}/contact-us`
+            "
+            @click="() => handleDatalayer(data?.title, data?.price)"
+          >
+            {{ data?.button?.label || "Book Now" }}
+          </AntiButton>
         </div>
       </div>
     </div>
