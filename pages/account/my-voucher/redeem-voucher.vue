@@ -278,7 +278,9 @@ const submitRedeem = async () => {
               package.
             </li>
             <li>Each voucher can be redeemed more than (1).</li>
-            <li>Maximum total of (4) vouchers can be redeemed.</li>
+            <li>
+              Maximum total of ({{ totalVoucher }}) vouchers can be redeemed.
+            </li>
             <li>
               Redemption of this voucher is subject to availability, and booking
               in advance is highly recommended
