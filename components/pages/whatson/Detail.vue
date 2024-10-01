@@ -293,7 +293,9 @@ onMounted(() => {
                         }
                       "
                     >
-                      <span v-if="!isSubmiting">Book a Sofa</span>
+                      <span v-if="!isSubmiting">
+                        Book a Sofa {{ !isSuperClub ? "or Daybed" : "" }}
+                      </span>
                       <div v-if="isSubmiting" class="ai-spin-anim">
                         <i class="ail ai-spinner-third" />
                       </div>
@@ -322,7 +324,10 @@ onMounted(() => {
                           })
                       "
                     >
-                      <span>General Admission</span>
+                      <span>
+                        General Admission
+                        {{ !isSuperClub ? "& VIP Tickets" : "" }}
+                      </span>
                     </AntiButton>
                   </div>
                 </div>
@@ -370,7 +375,9 @@ onMounted(() => {
               }
             "
           >
-            <span v-if="!isSubmiting">Book a Sofa</span>
+            <span v-if="!isSubmiting">
+              Book a Sofa {{ !isSuperClub ? "or Daybed" : "" }}
+            </span>
             <div v-if="isSubmiting" class="ai-spin-anim">
               <i class="ail ai-spinner-third" />
             </div>
