@@ -96,7 +96,6 @@ watchEffect(async () => {
     try {
       const loginRes = await authApi.handleLogin(inputRef.value, accountId)
       if (loginRes.status === 200) {
-        console.log("registered!")
         cookieRegisterForm.value = null
         dataLayer({
           event: "register_success",

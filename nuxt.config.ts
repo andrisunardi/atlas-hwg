@@ -5,12 +5,12 @@ export default defineNuxtConfig({
     "~/assets/scss/dart-sass/main.scss",
     "vue-final-modal/style.css",
   ],
-  routeRules: {
-    "/beach-club": { isr: 300 },
-    "/super-club": { isr: 300 },
-    "/beach-club/**": { isr: 300 },
-    "/super-club/**": { isr: 300 },
-  },
+  // routeRules: {
+  //   "/beach-club": { isr: 300 },
+  //   "/super-club": { isr: 300 },
+  //   "/beach-club/**": { isr: 300 },
+  //   "/super-club/**": { isr: 300 },
+  // },
   devtools: { enabled: true },
   modules: [
     "@nuxt/image",
@@ -31,9 +31,6 @@ export default defineNuxtConfig({
       rootUrl: process.env.ROOT_URL,
     },
     googleClientId: process.env.GOOGLE_CLIENT_ID,
-  },
-  image: {
-    domains: ["**i.pcmag.com"],
   },
   plugins: ["@/plugins/gtm.ts"],
   app: {

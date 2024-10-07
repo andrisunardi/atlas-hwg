@@ -19,7 +19,6 @@ const handleDatalayer = (layer: any) => {
 const { stop } = useIntersectionObserver(
   target,
   ([{ isIntersecting }], observerElement) => {
-    console.log("isIntersecting", isIntersecting)
     hideStickyButton.value = isIntersecting
   },
   { threshold: 0.1 }

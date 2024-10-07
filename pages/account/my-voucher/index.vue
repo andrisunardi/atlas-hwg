@@ -20,10 +20,6 @@ onMounted(() => {
     )
   }
 })
-
-console.log("accountInfo", accountInfo)
-console.log("MyVoucherList", MyVoucherList)
-console.log("MyVoucherPartnerList", MyVoucherPartnerList)
 </script>
 
 <template>

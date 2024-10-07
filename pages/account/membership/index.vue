@@ -74,8 +74,6 @@ onMounted(() => {
     })
   }
 })
-
-console.log("hasMembership", hasMembership)
 </script>
 
 <template>

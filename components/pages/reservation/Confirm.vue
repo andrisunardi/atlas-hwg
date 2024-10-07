@@ -15,6 +15,8 @@ const [target, anim] = useScrollAnim()
 const isSubmiting = ref(false)
 const agreeChecked = ref(false)
 
+const api = useApi()
+
 const router = useRouter()
 const route = useRoute()
 
@@ -163,7 +165,7 @@ const handleSubmit = async () => {
       // store.$reset()
     }
   } catch (error) {
-    console.log("error")
+    api.handleError(error)
   } finally {
     isSubmiting.value = false
   }

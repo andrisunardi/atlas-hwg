@@ -38,8 +38,6 @@ const accountType = fromLoginAccountId
   ? validateAccountId(fromLoginAccountId)
   : null
 
-console.log("fromLoginAccountId", fromLoginAccountId)
-
 const formData = ref({
   fullname: isRegisterForm?.fullname || "",
   email:
@@ -94,7 +92,6 @@ const submitForm = async () => {
 }
 
 const handleFieldDataLayer = (name: string, type: string) => {
-  console.log("datalayer run")
   dataLayer({
     event: "field_personal_data_click",
     field_location: "Register",

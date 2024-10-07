@@ -27,7 +27,6 @@ export const useAuth = defineStore("auth", {
       } catch (error: any) {
         const token = useCookie("authToken")
 
-        console.log("error handle Account Info", error)
         if (error.response.status === 401) {
           token.value = null
           window.location.reload()
@@ -51,12 +50,8 @@ export const useAuth = defineStore("auth", {
           },
         })
 
-        console.log("res reservations", res)
-
         return res.response.data
       } catch (error: any) {
-        console.log("error handle my reservation", error)
-        // api.handleError(error)
         return error
       }
     },
@@ -70,9 +65,7 @@ export const useAuth = defineStore("auth", {
 
         return res.response.data.data
       } catch (error: any) {
-        console.log("error", error)
         return error
-        // api.handleError(error)
       }
     },
     async handleOtp(accountId: string) {
@@ -85,8 +78,6 @@ export const useAuth = defineStore("auth", {
 
         return response.data.data
       } catch (error: any) {
-        console.log("error", error)
-
         return error?.response?.data?.data
       }
     },
@@ -108,8 +99,6 @@ export const useAuth = defineStore("auth", {
 
         return data
       } catch (error: any) {
-        console.log("error", error)
-
         if (error.response.status === 422) return error.response.data
         else return error.response.data.data
       }
@@ -139,7 +128,6 @@ export const useAuth = defineStore("auth", {
 
         return data
       } catch (error: any) {
-        console.log("error", error)
         let errorMsg
         if (error.response.status === 500)
           errorMsg = error.response.data.message
@@ -173,7 +161,6 @@ export const useAuth = defineStore("auth", {
 
         return data
       } catch (error: any) {
-        console.log("error", error)
         let errorMsg
         if (error.response.status === 500)
           errorMsg = error.response.data.message
@@ -199,7 +186,6 @@ export const useAuth = defineStore("auth", {
           window.location.href = "/beach-club"
         }
       } catch (error: any) {
-        console.log("error", error)
         window.location.href = "/beach-club"
       }
     },
@@ -223,7 +209,6 @@ export const useAuth = defineStore("auth", {
 
         return data
       } catch (error: any) {
-        console.log("error", error)
         const errorMsg = error?.response?.data?.data?.message
         useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
       }
@@ -247,7 +232,6 @@ export const useAuth = defineStore("auth", {
 
         return data
       } catch (error: any) {
-        console.log("error", error)
         const errorMsg = error.response.data.data.message
         useNuxtApp().$toast["error"](
           `<b>${errorMsg}</b><br/><span>${error.response.data.data.code}</span>`

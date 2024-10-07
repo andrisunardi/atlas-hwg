@@ -35,8 +35,6 @@ const { open, close } = useModal({
     }
   }),
 })
-
-console.log("data", data)
 </script>
 
 <template>

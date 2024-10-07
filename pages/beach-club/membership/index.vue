@@ -3,7 +3,6 @@ const _page = usePage()
 const _membership = useMembership()
 const pagedata: any = await _page.getPage(undefined, "membership")
 
-console.log("pagedata", pagedata)
 // // ======================== SEO ===========================
 useSeoMeta({
   title: pagedata?.meta_title,

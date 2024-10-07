@@ -63,7 +63,6 @@ export const useApi = defineStore("api", () => {
 
   async function handleError(error: any): Promise<boolean> {
     let handled = false
-    console.error("error => ", error)
     if (!error.response) {
       // snackbar.error({ title: "Failed to fetch data." });
       // alert("Failed to fetch data.")

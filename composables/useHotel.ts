@@ -77,7 +77,6 @@ export const useHotel = defineStore("hotel", {
 
         return data
       } catch (error: any) {
-        console.log("error", error)
         const { name, phone, email, arrival_date } = error.response.data
 
         const listError = [

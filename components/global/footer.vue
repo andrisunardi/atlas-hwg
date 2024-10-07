@@ -29,7 +29,6 @@ const validationSchema = toTypedSchema(
 // Submit handler
 async function onSubmit(values: any, { resetForm }) {
   // Submit to API
-  console.log(values)
   submitting.value = true
 
   try {

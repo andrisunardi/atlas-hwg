@@ -17,8 +17,6 @@ const id = router.params.id.toString()
 
 const data = await authApi.handleMyReservationDetail(id)
 
-console.log("data", data)
-
 const handleDataLayer = () => {
   dataLayer({ ecommerce: null }) // Clear the previous ecommerce object.
   dataLayer({

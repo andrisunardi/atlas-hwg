@@ -18,8 +18,6 @@ onMounted(() => {
     event: "view_voucher_history",
   })
 })
-
-console.log("listData", listData)
 </script>
 
 <template>

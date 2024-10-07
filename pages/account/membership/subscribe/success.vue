@@ -16,8 +16,6 @@ const _membership = useMembership()
 const accountInfo = computed(() => authApi.accountInfo)
 const data = await _membership.handleSuccessPayment(String(route.query.id))
 
-console.log("data", data)
-
 onMounted(() => {
   dataLayer({ ecommerce: null }) // Clear the previous ecommerce object.
   dataLayer({

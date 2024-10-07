@@ -25,8 +25,6 @@ const router = useRouter()
 
 const isLoading = ref<boolean>(false)
 
-console.log("accountInfo", accountInfo)
-
 // ======================== SEO ===========================
 useSeoMeta({
   title: pagedata?.meta_title,
