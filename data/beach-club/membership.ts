@@ -49,7 +49,8 @@ export const membershipContactData = () => {
             {
               text: "Contact Us",
               link: {
-                url: "/beach-club/contact-us",
+                target: "_blank",
+                url: "https://api.whatsapp.com/send/?phone=6281119082168&text=I%20want%20to%20subscribe%20Atlas%20Membership",
               },
               size: "lg",
               dataLayer: {
