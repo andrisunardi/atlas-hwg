@@ -37,6 +37,7 @@ onMounted(() => {
             <h5 class="text-uppercase mb-0">
               <span class="mr-2">
                 <NuxtImg
+                  loading="lazy"
                   :src="item?.template?.icon_url"
                   :width="32"
                   class="img-fluid aspect-square"
@@ -47,6 +48,7 @@ onMounted(() => {
             </h5>
           </div>
           <NuxtImg
+            loading="lazy"
             src="/img/profile/voucher-dashed.jpg"
             class="img-fluid img-dashed"
             alt="dashed"

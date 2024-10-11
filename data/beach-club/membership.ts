@@ -26,3 +26,40 @@ export const membershipBannerData = (data: any) => {
     section_name: "banner",
   }
 }
+
+export const membershipContactData = () => {
+  return {
+    section_component: "SectionCover",
+    type: "fullscreen",
+    args: {
+      sectionName: "sc-privateevents-contact",
+      variant: "middle-center",
+      showArrow: false,
+      data: [
+        {
+          imgMd: "/img/dummy/bg_private-events-contact.jpg",
+          img: "/img/dummy/bg_private-events-contact-mobile.jpg",
+          imgHeight: "h-350px h-md-300px",
+          label: "",
+          contentMaxWidth: "w-md-800px",
+          variant: "basic",
+          title: "HAVE QUESTIONS? REACH OUT & JOIN THE CLUB!",
+          text: "Got questions? Contact us and discover how membership unlocks exclusive offers and perks just for you!",
+          buttons: [
+            {
+              text: "Contact Us",
+              link: {
+                url: "/beach-club/contact-us",
+              },
+              size: "lg",
+              dataLayer: {
+                event: "contact_us",
+              },
+            },
+          ],
+        },
+      ],
+    },
+    section_name: "contact",
+  }
+}

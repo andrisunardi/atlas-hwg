@@ -180,6 +180,7 @@ const submitRedeem = async () => {
             @click="submitRedeem"
           >
             <NuxtImg
+              loading="lazy"
               src="/img/profile/btn-voucher.svg"
               class="img-fluid mr-2"
               alt="voucher"
@@ -211,6 +212,7 @@ const submitRedeem = async () => {
                 <h5 class="text-uppercase mb-0">
                   <span class="mr-2">
                     <NuxtImg
+                      loading="lazy"
                       :src="item?.icon_url"
                       :width="32"
                       class="img-fluid aspect-square"
@@ -225,6 +227,7 @@ const submitRedeem = async () => {
               </div>
             </div>
             <NuxtImg
+              loading="lazy"
               src="/img/profile/voucher-dashed.jpg"
               class="img-fluid img-dashed"
               alt="dashed"

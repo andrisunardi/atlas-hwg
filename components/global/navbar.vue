@@ -185,12 +185,14 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
         <div class="col-1 col-xl-2 col-middle">
           <nuxt-link :to="isSuperClub === true ? '/super-club' : '/beach-club'">
             <NuxtImg
+              loading="lazy"
               v-if="(navState.navbarScrolled || navbarAlt) && !isSuperClub"
               src="/img/navbar/img_navbar-primary.png"
               class="img-fluid navbar-img"
               alt="Navbar"
             />
             <NuxtImg
+              loading="lazy"
               v-else
               :src="
                 !isSuperClub
@@ -240,6 +242,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
                 @click="toggleLoggedNav"
               >
                 <NuxtImg
+                  loading="lazy"
                   :src="
                     authApi?.accountInfo?.image_url ||
                     '/img/common/img_profile.png'
@@ -301,7 +304,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
               <AntiButton
                 variant="link"
                 :class="['nav-button']"
-                link="/beach-club/membership"
+                link="/membership"
                 @click="
                   () => {
                     dataLayer({
@@ -341,12 +344,14 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
       <div class="col-left">
         <nuxt-link :to="isSuperClub === true ? '/super-club' : '/beach-club'">
           <NuxtImg
+            loading="lazy"
             v-if="(navState.navbarScrolled || navbarAlt) && !isSuperClub"
             src="/img/navbar/img_navbar-primary.svg"
             class="img-fluid navbar-img"
             alt="Navbar"
           />
           <NuxtImg
+            loading="lazy"
             v-else
             :src="
               !isSuperClub

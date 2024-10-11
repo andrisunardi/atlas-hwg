@@ -61,7 +61,7 @@ function filteredNavbarMenu() {
   } else if (router.currentRoute.value.path.includes("beach-club")) {
     return beachClubMenu
   }
-  return defaultMenu
+  return beachClubMenu
 }
 
 watch(
@@ -156,6 +156,7 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
         >
           <div class="d-flex justify-content-center align-items-center">
             <NuxtImg
+              loading="lazy"
               :src="
                 authApi?.accountInfo?.image_url || '/img/common/img_profile.png'
               "
@@ -208,12 +209,15 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
           <nuxt-link
             to="/account/login"
             @click="
-              () =>
+              () => {
+                toggleMobileNav()
                 dataLayer({
                   event: 'click_login_header',
                 })
+              }
             "
-            >Login
+          >
+            Login
           </nuxt-link>
         </li>
         <li
@@ -223,9 +227,10 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
           ]"
         >
           <nuxt-link
-            to="/beach-club/membership"
+            to="/membership"
             @click="
               () => {
+                toggleMobileNav()
                 dataLayer({
                   event: 'click_membership_header',
                 })

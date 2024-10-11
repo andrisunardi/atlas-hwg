@@ -4,6 +4,7 @@
 // import "vue-tel-input/vue-tel-input.css"
 
 import moment from "moment-timezone"
+import { ModalsContainer } from "vue-final-modal"
 
 useHead({
   script: [
@@ -100,6 +101,7 @@ watch(
   <NuxtLayout>
     <div>
       <NuxtPage />
+      <ModalsContainer />
     </div>
   </NuxtLayout>
 </template>

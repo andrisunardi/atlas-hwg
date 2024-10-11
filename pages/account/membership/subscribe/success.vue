@@ -145,6 +145,7 @@ onMounted(() => {
               <div class="booking-place-time">
                 <div class="place-time-item">
                   <NuxtImg
+                    loading="lazy"
                     :src="`/img/reservation/img_reservation-time.svg`"
                     alt="calendar"
                     class="img-fluid"

@@ -156,6 +156,7 @@ onClickOutside(sortRef, () => (sortDropdown.value = false))
               }}
             </span>
             <NuxtImg
+              loading="lazy"
               src="/img/common/icon/filter.svg"
               class="d-md-none"
               alt="filter"
@@ -189,6 +190,7 @@ onClickOutside(sortRef, () => (sortDropdown.value = false))
               }}
             </span>
             <NuxtImg
+              loading="lazy"
               src="/img/common/icon/sort.svg"
               class="d-md-none"
               alt="sort"
@@ -212,6 +214,7 @@ onClickOutside(sortRef, () => (sortDropdown.value = false))
     <div v-if="isLoading" class="reservation-list-loading pb-main">
       <div class="atlas-loading">
         <NuxtImg
+          loading="lazy"
           src="/img/navbar/img_navbar-primary.svg"
           class="img-fluid img-loading"
           alt="logo"
@@ -257,6 +260,7 @@ onClickOutside(sortRef, () => (sortDropdown.value = false))
               <div class="item-body">
                 <div class="d-md-flex">
                   <NuxtImg
+                    loading="lazy"
                     :width="20"
                     :src="item?.details[0]?.table?.category?.image_url"
                     class="item-thumbnail img-fluid mb-3 mb-md-0 mr-3"
@@ -294,6 +298,7 @@ onClickOutside(sortRef, () => (sortDropdown.value = false))
                   <div class="reservation-info">
                     <div class="pr-2">
                       <NuxtImg
+                        loading="lazy"
                         :width="20"
                         :src="`/img/reservation/img_reservation-calendar.svg`"
                         alt="calendar"
@@ -318,6 +323,7 @@ onClickOutside(sortRef, () => (sortDropdown.value = false))
                   >
                     <div class="pr-2">
                       <NuxtImg
+                        loading="lazy"
                         :src="`/img/reservation/img_reservation-time.svg`"
                         alt="calendar"
                         class="img-fluid mb-2 mb-md-0"

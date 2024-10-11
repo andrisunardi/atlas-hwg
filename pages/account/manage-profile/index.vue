@@ -127,6 +127,7 @@ onMounted(() => {
       <div class="header-left d-flex mb-3 mb-md-0">
         <div class="img-wrapper position-relative">
           <NuxtImg
+            loading="lazy"
             :src="accountInfo?.image_url || '/img/common/img_profile.png'"
             alt="profile"
             class="img-fluid aspect-circle w-100 h-100"
@@ -217,7 +218,7 @@ onMounted(() => {
             <!-- <div v-if="accountInfo.email_verified_at" class="input-verified">
               <span class="text-uppercase">
                 <b class="d-none d-md-inline">Email Verified</b>
-                <NuxtImg src="/img/profile/check-round.svg" alt="check" />
+                <NuxtImg loading="lazy" src="/img/profile/check-round.svg" alt="check" />
               </span>
             </div>
             <nuxt-link
@@ -260,7 +261,7 @@ onMounted(() => {
             <!-- <div v-if="accountInfo.phone_verified_at" class="input-verified">
               <span class="text-uppercase">
                 <b class="d-none d-md-inline">Phone Number Verified</b>
-                <NuxtImg src="/img/profile/check-round.svg" alt="check" />
+                <NuxtImg loading="lazy" src="/img/profile/check-round.svg" alt="check" />
               </span>
             </div>
             <nuxt-link

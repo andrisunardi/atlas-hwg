@@ -36,6 +36,7 @@ const isSuperClub = router.currentRoute.value.path.includes("super-club")
     </div>
     <div class="modal-body-wrapper">
       <NuxtImg
+        loading="lazy"
         :src="`/img/common/img_gfx-right-modal${
           isSuperClub ? '-dark' : ''
         }.png`"

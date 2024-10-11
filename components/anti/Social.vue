@@ -31,6 +31,7 @@ const social = reactive([
     <li v-for="(item, i) in social" :key="i" class="social-item">
       <NuxtLink :to="item.link" target="_blank">
         <NuxtImg
+          loading="lazy"
           :src="item.src"
           :alt="item.title"
           :quality="100"

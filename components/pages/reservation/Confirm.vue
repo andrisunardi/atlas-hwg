@@ -224,6 +224,7 @@ onMounted(() => {
               <div class="booking-place-time py-3">
                 <div class="place-time-item">
                   <NuxtImg
+                    loading="lazy"
                     :src="`/img/reservation/icon/location${
                       outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
                     }.svg`"
@@ -234,6 +235,7 @@ onMounted(() => {
                 </div>
                 <div v-if="store.selectedDate.date" class="place-time-item">
                   <NuxtImg
+                    loading="lazy"
                     :src="`/img/reservation/icon/calendar${
                       outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
                     }.svg`"
@@ -258,6 +260,7 @@ onMounted(() => {
                 </div>
                 <div v-if="selectedTime.id" class="place-time-item">
                   <NuxtImg
+                    loading="lazy"
                     :src="`/img/reservation/img_reservation-time${
                       outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
                     }.svg`"
@@ -339,6 +342,7 @@ onMounted(() => {
                   >
                     <h6 class="mb-0 text-secondary">ESTIMATED PRICE</h6>
                     <NuxtImg
+                      loading="lazy"
                       src="/img/common/img_icon-info-round.svg"
                       class="img-fluid ml-2"
                       alt="info"
@@ -423,7 +427,7 @@ onMounted(() => {
           <!-- <div :class="['voucher-wrapper', anim(6)]">
             <h5 class="text-uppercase mb-3">Voucher</h5>
             <div class="voucher-body" @click="openVoucher">
-              <NuxtImg
+              <NuxtImg loading="lazy"
                 src="/img/reservation/icon/voucher.svg"
                 alt="voucher"
                 class="img-fluid"
@@ -435,7 +439,7 @@ onMounted(() => {
             <h5 class="text-uppercase mb-3">Payment Method</h5>
             <div class="payment-body">
               <div class="col-left">
-                <NuxtImg
+                <NuxtImg loading="lazy"
                   src="/img/reservation/icon/payment.svg"
                   class="img-fluid"
                   alt="payment"

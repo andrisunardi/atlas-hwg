@@ -20,16 +20,13 @@
             })
         "
       >
-        <NuxtImg src="/img/common/img_icon-wa.svg" class="img-fluid" alt="wa" />
+        <NuxtImg loading="lazy" src="/img/common/img_icon-wa.svg" class="img-fluid" alt="wa" />
       </AntiButton> -->
     </div>
-    <ModalsContainer />
   </div>
 </template>
 
 <script setup>
-import { ModalsContainer } from "vue-final-modal"
-
 import "swiper/css"
 import "swiper/css/navigation"
 import GlobalNavbar from "@/components/global/navbar.vue"

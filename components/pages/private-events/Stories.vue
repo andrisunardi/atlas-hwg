@@ -31,6 +31,7 @@ const [trigger, anim] = useScrollAnim()
           >
             <div class="stories-detail">
               <NuxtImg
+                loading="lazy"
                 src="/img/common/img_gfx-quation.svg"
                 class="img-fluid mb-3 img-quation"
                 alt="quation"

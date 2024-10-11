@@ -159,6 +159,7 @@ const { isReady, login } = useTokenClient({
             :class="isLoading === 'google' ? 'loading' : ''"
           >
             <NuxtImg
+              loading="lazy"
               src="/img/common/img_icon-google.png"
               class="mr-2"
               alt="google"

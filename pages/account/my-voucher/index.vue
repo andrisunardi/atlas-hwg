@@ -37,6 +37,7 @@ onMounted(() => {
         </AntiButton>
         <button class="btn p-0 d-md-none">
           <NuxtImg
+            loading="lazy"
             src="/img/common/img_history.svg"
             class="img-fluid"
             alt="history"
@@ -69,6 +70,7 @@ onMounted(() => {
           "
         >
           <NuxtImg
+            loading="lazy"
             src="/img/profile/btn-voucher.svg"
             class="img-fluid mr-2"
             alt="voucher"
@@ -90,6 +92,7 @@ onMounted(() => {
                 <h5 class="text-uppercase mb-0">
                   <span class="mr-2">
                     <NuxtImg
+                      loading="lazy"
                       :src="item?.template?.icon_url"
                       :width="32"
                       class="img-fluid aspect-square"
@@ -100,6 +103,7 @@ onMounted(() => {
                 </h5>
               </div>
               <NuxtImg
+                loading="lazy"
                 src="/img/profile/voucher-dashed.jpg"
                 class="img-fluid img-dashed"
                 alt="dashed"
@@ -153,6 +157,7 @@ onMounted(() => {
               <h5 class="text-uppercase mb-0">
                 <span class="mr-2">
                   <NuxtImg
+                    loading="lazy"
                     :src="item?.template?.icon_url"
                     :width="32"
                     class="img-fluid aspect-square"
@@ -163,6 +168,7 @@ onMounted(() => {
               </h5>
             </div>
             <NuxtImg
+              loading="lazy"
               src="/img/profile/voucher-dashed.jpg"
               class="img-fluid img-dashed"
               alt="dashed"

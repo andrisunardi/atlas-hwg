@@ -25,7 +25,7 @@ const [target, anim, targetIsVisible] = useScrollAnim()
       <AntiButton
         variant="link-alt"
         :class-name="anim(11, 'slideInUp')"
-        link="/beach-club/membership/benefits"
+        link="/membership/benefits"
       >
         Membership Beneftis
       </AntiButton>

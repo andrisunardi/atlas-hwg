@@ -168,6 +168,7 @@ onMounted(() => {
             <h5 class="text-uppercase mb-3">Your Purchase</h5>
             <div class="d-flex mb-3">
               <NuxtImg
+                loading="lazy"
                 v-if="tempSelected.banner_url"
                 :src="tempSelected.banner_url"
                 class="subscribe-thumbnail aspect-circle"
@@ -182,6 +183,7 @@ onMounted(() => {
             </div>
             <div class="d-flex">
               <NuxtImg
+                loading="lazy"
                 :src="`/img/reservation/img_reservation-time.svg`"
                 alt="calendar"
                 class="img-fluid mr-1"

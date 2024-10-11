@@ -1,5 +1,5 @@
 <script setup>
-import { ModalsContainer, useModal } from "vue-final-modal"
+import { useModal } from "vue-final-modal"
 
 import "swiper/css"
 import "swiper/css/navigation"
@@ -117,6 +117,7 @@ onMounted(() => {
             <div class="d-flex justify-content-between align-items-center mb-3">
               <div class="d-flex align-items-center">
                 <NuxtImg
+                  loading="lazy"
                   :src="accountInfo?.image_url || '/img/common/img_profile.png'"
                   class="img-fluid aspect-circle img-profile mr-3"
                   alt="profile"
@@ -143,6 +144,7 @@ onMounted(() => {
               >
                 <div class="membership-body">
                   <NuxtImg
+                    loading="lazy"
                     src="/img/common/img_profile-gfx.png"
                     class="img-fluid"
                     alt="gfx"
@@ -193,6 +195,7 @@ onMounted(() => {
                   "
                 >
                   <NuxtImg
+                    loading="lazy"
                     :src="item?.icon"
                     class="img-fluid mr-2"
                     alt="icon"
@@ -206,6 +209,7 @@ onMounted(() => {
                   @click="openLogout()"
                 >
                   <NuxtImg
+                    loading="lazy"
                     src="/img/profile/nav-logout.svg"
                     class="img-fluid mr-2"
                     alt="icon"
@@ -232,7 +236,12 @@ onMounted(() => {
                   class="nav-swiper-item"
                   :class="item.id === initialSlide ? 'active' : ''"
                 >
-                  <NuxtImg :src="item.icon" class="img-fluid mr-2" alt="icon" />
+                  <NuxtImg
+                    loading="lazy"
+                    :src="item.icon"
+                    class="img-fluid mr-2"
+                    alt="icon"
+                  />
                   <h5 class="mb-0 text-uppercase">{{ item.title }}</h5>
                 </nuxt-link>
               </SwiperSlide>
@@ -242,6 +251,7 @@ onMounted(() => {
                   @click="openLogout()"
                 >
                   <NuxtImg
+                    loading="lazy"
                     src="/img/profile/nav-logout.svg"
                     class="img-fluid mr-2"
                     alt="icon"
@@ -258,6 +268,5 @@ onMounted(() => {
       </div>
       <GlobalFooter />
     </div>
-    <ModalsContainer />
   </div>
 </template>

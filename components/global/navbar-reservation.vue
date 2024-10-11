@@ -64,6 +64,7 @@ onClickOutside(dropdownRef, () => (dropdownCurrency.value = false))
       <div class="col-left">
         <nuxt-link :to="path">
           <NuxtImg
+            loading="lazy"
             :src="
               isSuperClub
                 ? '/img/navbar/img_navbar-super.png'
@@ -108,6 +109,7 @@ onClickOutside(dropdownRef, () => (dropdownCurrency.value = false))
             >
               <div class="col-left">
                 <NuxtImg
+                  loading="lazy"
                   :src="currentCurrency.flag"
                   class="img-fluid"
                   :alt="currentCurrency.currency"
@@ -124,6 +126,7 @@ onClickOutside(dropdownRef, () => (dropdownCurrency.value = false))
                 >
                   <div class="col-left">
                     <NuxtImg
+                      loading="lazy"
                       :src="item.flag"
                       class="img-fluid"
                       :alt="item.title"

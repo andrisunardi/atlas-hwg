@@ -45,6 +45,7 @@ const statusList = [
                   <div class="col-md-12 mb-2">
                     <div class="d-flex align-items-start">
                       <NuxtImg
+                        loading="lazy"
                         src="/img/reservation/img_reservation-money.svg"
                         class="img-fluid pr-2"
                         alt="money"
@@ -60,6 +61,7 @@ const statusList = [
                   <div class="col-md-12">
                     <div class="d-flex align-items-start">
                       <NuxtImg
+                        loading="lazy"
                         src="/img/reservation/img_reservation-people.svg"
                         class="img-fluid pr-2"
                         alt="people"

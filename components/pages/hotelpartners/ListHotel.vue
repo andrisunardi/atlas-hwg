@@ -53,6 +53,7 @@ const clickCard = (data: any) => {
               <h5>IDR{{ formatPrice(item.price) }}</h5>
               <div v-if="data.type === 'hotel'" class="d-flex mb-3">
                 <NuxtImg
+                  loading="lazy"
                   src="/img/common/img_icon-people.svg"
                   alt="people"
                   class="img-fluid"

@@ -221,6 +221,7 @@ onMounted(async () => {
               <div v-if="!isNoHotel" class="col-lg-12">
                 <div class="input-wrapper">
                   <NuxtImg
+                    loading="lazy"
                     src="/img/offers/icon/hotel.svg"
                     class="img-fluid input-icon"
                     alt="hotel"
@@ -257,6 +258,7 @@ onMounted(async () => {
                     </span>
                   </div>
                   <NuxtImg
+                    loading="lazy"
                     src="/img/offers/icon/calendar.svg"
                     class="img-fluid input-icon"
                     alt="calendar"
@@ -266,6 +268,7 @@ onMounted(async () => {
               <div class="col-lg-6">
                 <div class="input-wrapper">
                   <NuxtImg
+                    loading="lazy"
                     src="/img/offers/icon/people.svg"
                     class="img-fluid input-icon"
                     alt="people"

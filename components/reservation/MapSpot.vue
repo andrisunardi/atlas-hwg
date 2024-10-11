@@ -127,7 +127,7 @@ onMounted(async () => {
             </template>
           </svg>
         </div>
-        <NuxtImg id="base" :src="areaMap" class="img-fluid" />
+        <NuxtImg loading="lazy" id="base" :src="areaMap" class="img-fluid" />
       </div>
     </div>
   </div>

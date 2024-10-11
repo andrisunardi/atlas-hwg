@@ -139,6 +139,7 @@ onMounted(async () => {
               <div class="booking-place-time py-3">
                 <div class="place-time-item">
                   <NuxtImg
+                    loading="lazy"
                     :src="`/img/reservation/icon/location${
                       outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
                     }.svg`"
@@ -151,6 +152,7 @@ onMounted(async () => {
                 </div>
                 <div v-if="orderData.datetime" class="place-time-item">
                   <NuxtImg
+                    loading="lazy"
                     :src="`/img/reservation/icon/calendar${
                       outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
                     }.svg`"
@@ -166,6 +168,7 @@ onMounted(async () => {
                   class="place-time-item"
                 >
                   <NuxtImg
+                    loading="lazy"
                     :src="`/img/reservation/img_reservation-time${
                       outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
                     }.svg`"

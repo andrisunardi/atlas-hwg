@@ -145,6 +145,7 @@ onMounted(async () => {
         <div class="subscribe-package mb-3" :class="tempSelected?.code">
           <div class="menu-asset">
             <NuxtImg
+              loading="lazy"
               :src="`/img/membership/gfx-${tempSelected?.code}.svg`"
               class="img-fluid menu-gfx"
               alt="gfx"
@@ -183,6 +184,7 @@ onMounted(async () => {
         >
           <div class="menu-asset">
             <NuxtImg
+              loading="lazy"
               src="/img/reservation/img_reservation-menu.png"
               class="img-fluid menu-gfx"
               alt="gfx"
@@ -192,6 +194,7 @@ onMounted(async () => {
             <div class="check-wrapper mr-3">
               <i v-if="tempDuration.price" class="air ai-check" />
               <NuxtImg
+                loading="lazy"
                 v-else
                 src="/img/membership/icon_time.svg"
                 class="img-fluid"

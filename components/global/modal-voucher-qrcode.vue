@@ -73,6 +73,7 @@ onUnmounted(() => {
         class="d-flex justify-content-center align-items-center flex-column"
       >
         <NuxtImg
+          loading="lazy"
           src="/img/common/check-round.svg"
           :width="75"
           class="img-fluid my-4"

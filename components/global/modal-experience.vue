@@ -53,6 +53,7 @@ const handleReserve = () => {
     </div>
     <div class="modal-body-wrapper">
       <NuxtImg
+        loading="lazy"
         :src="`/img/common/img_gfx-right-modal${
           isSuperClub === true ? '-dark' : ''
         }.png`"

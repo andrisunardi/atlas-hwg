@@ -163,6 +163,7 @@ onMounted(() => {
             Expired
           </p>
           <NuxtImg
+            loading="lazy"
             src="/img/profile/gfx/gfx-membership.png"
             class="header-gfx"
             alt="gfx"
@@ -259,6 +260,7 @@ onMounted(() => {
         <div v-for="(item, i) in membershipData" class="col-md-6" :key="i">
           <div class="package-membership mb-md-0 mb-3" :class="item.code">
             <NuxtImg
+              loading="lazy"
               :src="`/img/membership/bg_package-${item.code}.jpg`"
               class="img-fluid bg-membership"
               alt="background"

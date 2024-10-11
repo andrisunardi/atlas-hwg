@@ -130,7 +130,7 @@ onMounted(() => {
         <span class="ml-2">Back</span>
       </AntiButton> -->
       <div class="modal-body-wrapper">
-        <!-- <NuxtImg
+        <!-- <NuxtImg loading="lazy"
           :src="`/img/common/img_gfx-right-modal${
             isSuperClub === true ? '-dark' : ''
           }.png`"
@@ -190,6 +190,7 @@ onMounted(() => {
                     "
                   >
                     <NuxtImg
+                      loading="lazy"
                       src="/img/common/img-icon-youtube.svg"
                       class="img-fluid mr-2"
                       alt="Youtube"
@@ -209,6 +210,7 @@ onMounted(() => {
                     "
                   >
                     <NuxtImg
+                      loading="lazy"
                       src="/img/common/img-icon-spotify.svg"
                       class="img-fluid mr-2"
                       alt="Spotify"
@@ -228,6 +230,7 @@ onMounted(() => {
                     "
                   >
                     <NuxtImg
+                      loading="lazy"
                       src="/img/common/img-icon-music.svg"
                       class="img-fluid"
                       alt="Apple Music"
@@ -343,6 +346,7 @@ onMounted(() => {
                       :title="`${data.title} - Atlas Beach Fest`"
                     >
                       <NuxtImg
+                        loading="lazy"
                         class="img-fluid"
                         :src="!isSuperClub ? item.icon : item.iconAlt"
                         :alt="item.name"

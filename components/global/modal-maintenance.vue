@@ -22,7 +22,12 @@ const emit = defineEmits<{
         <i class="ail ai-times" />
       </AntiButton>
     </div>
-    <NuxtImg :src="data.image_url" class="img-fluid" alt="banner" />
+    <NuxtImg
+      loading="lazy"
+      :src="data.image_url"
+      class="img-fluid"
+      alt="banner"
+    />
     <div class="container">
       <h2>{{ data.title }}</h2>
       <p>

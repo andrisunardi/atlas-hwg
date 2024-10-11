@@ -5,12 +5,11 @@
     <div v-if="!isWarning">
       <slot />
     </div>
-    <ModalsContainer />
   </div>
 </template>
 
 <script setup>
-import { ModalsContainer, useModal } from "vue-final-modal"
+import { useModal } from "vue-final-modal"
 
 import "swiper/css"
 import "swiper/css/navigation"

@@ -45,6 +45,7 @@ const outlet_id = page.getOutletId
       <div class="booking-place-time py-3">
         <div class="place-time-item">
           <NuxtImg
+            loading="lazy"
             :src="`/img/reservation/icon/location${
               outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
             }.svg`"
@@ -60,6 +61,7 @@ const outlet_id = page.getOutletId
         </div>
         <div v-if="selectedDate.date" class="place-time-item">
           <NuxtImg
+            loading="lazy"
             :src="`/img/reservation/icon/calendar${
               outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
             }.svg`"
@@ -80,6 +82,7 @@ const outlet_id = page.getOutletId
         </div>
         <div v-if="selectedTime.id" class="place-time-item">
           <NuxtImg
+            loading="lazy"
             :src="`/img/reservation/img_reservation-time${
               outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
             }.svg`"
@@ -149,6 +152,7 @@ const outlet_id = page.getOutletId
         >
           <h6 class="mb-0 text-secondary">ESTIMATED PRICE</h6>
           <NuxtImg
+            loading="lazy"
             src="/img/common/img_icon-info-round.svg"
             class="img-fluid ml-2"
             alt="info"

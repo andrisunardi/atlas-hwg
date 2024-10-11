@@ -19,6 +19,10 @@ export default defineNuxtConfig({
     "@pinia-plugin-persistedstate/nuxt",
     "nuxt-vue3-google-signin",
   ],
+  image: {
+    quality: 75,
+    format: ["webp"],
+  },
   googleSignIn: {
     clientId: process.env.GOOGLE_CLIENT_ID,
   },

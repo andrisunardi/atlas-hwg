@@ -50,6 +50,7 @@ onMounted(() => {
       <div class="subscribe-package mb-3" :class="unselectedMembership?.code">
         <div class="menu-asset">
           <NuxtImg
+            loading="lazy"
             :src="`/img/membership/gfx-${unselectedMembership?.code}.svg`"
             class="img-fluid menu-gfx"
             alt="gfx"

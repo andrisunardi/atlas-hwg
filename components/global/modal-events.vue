@@ -104,6 +104,7 @@ const handleReserve = async (
     </div>
     <div class="modal-body-wrapper">
       <NuxtImg
+        loading="lazy"
         :src="`/img/common/img_gfx-right-modal${
           isSuperClub === true ? '-dark' : ''
         }.png`"
@@ -170,6 +171,7 @@ const handleReserve = async (
                   "
                 >
                   <NuxtImg
+                    loading="lazy"
                     src="/img/common/img-icon-youtube.svg"
                     class="img-fluid mr-2"
                     alt="Youtube"
@@ -189,6 +191,7 @@ const handleReserve = async (
                   "
                 >
                   <NuxtImg
+                    loading="lazy"
                     src="/img/common/img-icon-spotify.svg"
                     class="img-fluid mr-2"
                     alt="Spotify"
@@ -208,6 +211,7 @@ const handleReserve = async (
                   "
                 >
                   <NuxtImg
+                    loading="lazy"
                     src="/img/common/img-icon-music.svg"
                     class="img-fluid"
                     alt="Apple Music"

@@ -62,7 +62,7 @@ function filteredFooterMenu() {
   } else if (router.currentRoute.value.path.includes("beach-club")) {
     return beachClubFooter
   }
-  return defaultFooter
+  return beachClubFooter
 }
 
 const clickLink = (data: any) => {

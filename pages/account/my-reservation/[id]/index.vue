@@ -108,6 +108,7 @@ onMounted(() => {
       <div v-if="data?.outlet?.name" class="detail-item">
         <div class="detail-icon">
           <NuxtImg
+            loading="lazy"
             :src="`/img/reservation/img_reservation-location.svg`"
             alt="calendar"
             class="img-fluid"
@@ -120,6 +121,7 @@ onMounted(() => {
       <div class="detail-item">
         <div class="detail-icon">
           <NuxtImg
+            loading="lazy"
             :src="`/img/reservation/img_reservation-calendar.svg`"
             alt="calendar"
             class="img-fluid"
@@ -137,6 +139,7 @@ onMounted(() => {
       <div class="detail-item" v-if="data?.table_price_group?.name">
         <div class="detail-icon">
           <NuxtImg
+            loading="lazy"
             :src="`/img/reservation/img_reservation-time.svg`"
             alt="calendar"
             class="img-fluid"
@@ -153,6 +156,7 @@ onMounted(() => {
       </div>
       <div class="detail-section my-4">
         <NuxtImg
+          loading="lazy"
           :src="data?.details[0]?.table?.category?.image_url"
           class="section-thumbnail img-fluid"
           alt="thumbnail"

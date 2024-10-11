@@ -54,6 +54,7 @@ const { open: openCC, close: closeCC } = useModal({
               <div class="payment-body">
                 <div class="col-left">
                   <NuxtImg
+                    loading="lazy"
                     src="/img/reservation/icon/payment.svg"
                     class="img-fluid"
                     alt="payment"
@@ -82,6 +83,7 @@ const { open: openCC, close: closeCC } = useModal({
             <ul class="method-list">
               <li class="method-item">
                 <NuxtImg
+                  loading="lazy"
                   src="/img/reservation/logo/qris.png"
                   alt="Qris"
                   class="img-fluid"
@@ -90,6 +92,7 @@ const { open: openCC, close: closeCC } = useModal({
               </li>
               <li class="method-item" @click="openCC">
                 <NuxtImg
+                  loading="lazy"
                   src="/img/reservation/logo/cc.png"
                   alt="cc"
                   class="img-fluid"
@@ -103,6 +106,7 @@ const { open: openCC, close: closeCC } = useModal({
             <ul class="method-list">
               <li class="method-item">
                 <NuxtImg
+                  loading="lazy"
                   src="/img/reservation/logo/bni.png"
                   alt="Bni"
                   class="img-fluid"
@@ -111,6 +115,7 @@ const { open: openCC, close: closeCC } = useModal({
               </li>
               <li class="method-item">
                 <NuxtImg
+                  loading="lazy"
                   src="/img/reservation/logo/bri.png"
                   alt="Bri"
                   class="img-fluid"
@@ -124,6 +129,7 @@ const { open: openCC, close: closeCC } = useModal({
             <ul class="method-list">
               <li class="method-item">
                 <NuxtImg
+                  loading="lazy"
                   src="/img/reservation/logo/bni.png"
                   alt="Bni"
                   class="img-fluid"
@@ -132,6 +138,7 @@ const { open: openCC, close: closeCC } = useModal({
               </li>
               <li class="method-item">
                 <NuxtImg
+                  loading="lazy"
                   src="/img/reservation/logo/bri.png"
                   alt="Bri"
                   class="img-fluid"

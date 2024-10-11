@@ -25,6 +25,7 @@ const { data, pagedata } = defineProps(["data", "pagedata"])
             >
               <div class="membership-package">
                 <NuxtImg
+                  loading="lazy"
                   :src="item.banner_url"
                   class="img-fluid"
                   alt="banner"
@@ -64,7 +65,7 @@ const { data, pagedata } = defineProps(["data", "pagedata"])
                       <AntiButton
                         variant="outline-primary"
                         class="btn-block"
-                        link="/beach-club/membership/benefits"
+                        link="/membership/benefits"
                         @click="
                           () => {
                             dataLayer({

@@ -207,7 +207,7 @@ watchEffect(() => {
         window.scrollTo({ top: scrollTopPosition, behavior: "smooth" })
 
         useNuxtApp().$toast["warning"](
-          `<div class="d-flex"><NuxtImg src="/img/common/img_icon-time.svg" class="img-fluid mr-1" alt="icon" /><div><b>YOU’RE ALMOST THERE</b><br /><span class='font-size-14px'>Fill in your details to secure your booking</span></div></div>`,
+          `<div class="d-flex"><NuxtImg loading="lazy" src="/img/common/img_icon-time.svg" class="img-fluid mr-1" alt="icon" /><div><b>YOU’RE ALMOST THERE</b><br /><span class='font-size-14px'>Fill in your details to secure your booking</span></div></div>`,
           { icon: false }
         )
       }
@@ -227,6 +227,7 @@ watchEffect(() => {
     >
       <div class="menu-asset">
         <NuxtImg
+          loading="lazy"
           src="/img/reservation/img_reservation-menu.png"
           class="img-fluid menu-gfx"
           alt="gfx"
@@ -237,7 +238,12 @@ watchEffect(() => {
           <i class="air ai-check" />
         </div>
         <div class="icon-wrapper">
-          <NuxtImg :src="item.icon" class="img-fluid" alt="icon" />
+          <NuxtImg
+            loading="lazy"
+            :src="item.icon"
+            class="img-fluid"
+            alt="icon"
+          />
         </div>
         <div class="row">
           <div class="col-12 title-col">

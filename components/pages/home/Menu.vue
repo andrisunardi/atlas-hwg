@@ -70,6 +70,7 @@ onMounted(() => {
 <template>
   <section class="sc-home-menu py-main" ref="target">
     <NuxtImg
+      loading="lazy"
       src="/img/home/menu/img_menu-left-asset.svg"
       class="img-fluid menu-asset"
       alt="asset"

@@ -19,6 +19,7 @@ const slug = router.params.slug.toString()
       <div class="item-body">
         <div class="d-flex">
           <NuxtImg
+            loading="lazy"
             src="/img/about/img_about-collaborate-2.jpg"
             class="item-thumbnail img-fluid mr-3"
             alt="thumbnail"
@@ -35,6 +36,7 @@ const slug = router.params.slug.toString()
           <div class="reservation-info">
             <div class="pr-2">
               <NuxtImg
+                loading="lazy"
                 :src="`/img/reservation/img_reservation-calendar.svg`"
                 alt="calendar"
                 class="img-fluid"
@@ -50,6 +52,7 @@ const slug = router.params.slug.toString()
           <div class="reservation-info">
             <div class="pr-2">
               <NuxtImg
+                loading="lazy"
                 :src="`/img/reservation/img_reservation-time.svg`"
                 alt="calendar"
                 class="img-fluid"

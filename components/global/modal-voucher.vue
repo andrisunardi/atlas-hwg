@@ -26,6 +26,7 @@ const handleViewMore = () => {
     <div v-if="data.code" class="modal-body-wrapper modal-lg w-100">
       <div class="voucher-header mb-4">
         <NuxtImg
+          loading="lazy"
           :src="data.image_url"
           class="img-fluid img-header"
           alt="thumbnail"

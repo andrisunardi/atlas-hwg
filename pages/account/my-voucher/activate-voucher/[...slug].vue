@@ -47,12 +47,14 @@ const { open, close } = useModal({
     <div class="activate-voucher">
       <div class="activate-body">
         <NuxtImg
+          loading="lazy"
           class="gfx-voucher"
           src="/img/profile/gfx/gfx-active-voucher.png"
           alt="gfx"
         />
         <div class="icon-wrapper d-none d-md-block">
           <NuxtImg
+            loading="lazy"
             :src="data?.template?.icon_url"
             :width="32"
             class="aspect-square"
@@ -64,6 +66,7 @@ const { open, close } = useModal({
             <div class="d-flex align-items-center mb-3 mb-md-1">
               <div class="icon-wrapper d-md-none">
                 <NuxtImg
+                  loading="lazy"
                   :src="data?.template?.icon_url"
                   :width="32"
                   class="aspect-square mr-2"

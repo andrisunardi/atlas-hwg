@@ -80,21 +80,25 @@ const submitForm = () => {
                 <label for="supported">Supported Card</label>
                 <div class="supported-card mb-3">
                   <NuxtImg
+                    loading="lazy"
                     src="/img/reservation/card/visa.png"
                     alt="Visa"
                     class="img-fluid"
                   />
                   <NuxtImg
+                    loading="lazy"
                     src="/img/reservation/card/mastercard.png"
                     alt="Mastercard"
                     class="img-fluid"
                   />
                   <NuxtImg
+                    loading="lazy"
                     src="/img/reservation/card/jcb.png"
                     alt="JCB"
                     class="img-fluid"
                   />
                   <NuxtImg
+                    loading="lazy"
                     src="/img/reservation/card/american-express.png"
                     alt="American Express"
                     class="img-fluid"

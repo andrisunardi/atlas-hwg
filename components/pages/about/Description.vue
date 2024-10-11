@@ -17,11 +17,13 @@ const [trigger, anim] = useScrollAnim()
 <template>
   <section class="sc-about-description py-main" ref="trigger">
     <NuxtImg
+      loading="lazy"
       :src="`/img/about/img_about-desc${!isSuperClub ? '' : '-super'}-gfx.svg`"
       class="img-fluid img-gfx"
       alt="gfx"
     />
     <NuxtImg
+      loading="lazy"
       :src="`/img/about/img_about-desc${!isSuperClub ? '' : '-super'}-gfx.svg`"
       class="img-fluid img-gfx gfx-2"
       alt="gfx"

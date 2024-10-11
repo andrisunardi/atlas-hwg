@@ -59,6 +59,7 @@ const dataLayer = () => {
         @click="dataLayer()"
       >
         <NuxtImg
+          loading="lazy"
           src="/img/social/img_social-instagram-btn.svg"
           alt="instagram"
           class="img-fluid"
