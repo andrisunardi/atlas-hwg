@@ -2,8 +2,6 @@
 import { Swiper, SwiperSlide } from "swiper/vue"
 import { Autoplay } from "swiper/modules"
 
-import "swiper/css"
-
 const { data } = defineProps({
   data: {
     type: Object,

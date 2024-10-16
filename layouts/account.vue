@@ -1,8 +1,6 @@
 <script setup>
 import { useModal } from "vue-final-modal"
 
-import "swiper/css"
-import "swiper/css/navigation"
 import { Swiper, SwiperSlide } from "swiper/vue"
 import { FreeMode } from "swiper/modules"
 

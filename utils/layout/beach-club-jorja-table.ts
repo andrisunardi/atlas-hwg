@@ -428,20 +428,20 @@ export default <Layout[]>[
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
-      // {
-      //   tableId: 39145, // LS-35
-      //   coordinates: [549, 349, 618, 348, 625, 359, 615, 416, 539, 417], // LS-35
-      //   shape: "polygon",
-      //   status: TABLE_MAP_STATUS.Unknown,
-      //   table: null,
-      // },
-      // {
-      //   tableId: 39146, // LS-36
-      //   coordinates: [529, 438, 601, 436, 609, 446, 596, 511, 515, 511], // LS-36
-      //   shape: "polygon",
-      //   status: TABLE_MAP_STATUS.Unknown,
-      //   table: null,
-      // },
+      {
+        tableId: 39145, // LS-35
+        coordinates: [416, 339, 387, 391, 493, 395, 517, 340], // LS-35
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Unknown,
+        table: null,
+      },
+      {
+        tableId: 39146, // LS-36
+        coordinates: [351, 458, 463, 459, 488, 402, 385, 397], // LS-36
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Unknown,
+        table: null,
+      },
       {
         tableId: 39147, // LS-37
         coordinates: [

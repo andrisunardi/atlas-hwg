@@ -4,7 +4,6 @@ import { useModal } from "vue-final-modal"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { Swiper, SwiperSlide } from "swiper/vue"
-import "swiper/css"
 
 // import ModalPromo from "@/components/global/modal-promo.vue"
 

@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { Swiper, SwiperSlide } from "swiper/vue"
-import "swiper/css"
 // import { useModal } from "vue-final-modal"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"

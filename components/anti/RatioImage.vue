@@ -34,7 +34,7 @@ export default {
     onClick: Function,
     id: {
       type: String,
-      required: true,
+      required: false,
     },
     src: {
       type: String,

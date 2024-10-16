@@ -11,8 +11,6 @@
 <script setup>
 import { useModal } from "vue-final-modal"
 
-import "swiper/css"
-import "swiper/css/navigation"
 import NavbarReservation from "@/components/global/navbar-reservation.vue"
 import ModalWarning from "@/components/global/modal-reservation-warning.vue"
 

@@ -14,8 +14,6 @@
 <script setup>
 import { ModalsContainer } from "vue-final-modal"
 
-import "swiper/css"
-import "swiper/css/navigation"
 import GlobalNavbar from "@/components/global/navbar.vue"
 import GlobalFooter from "@/components/global/footer.vue"
 import GlobalLoader from "@/components/global/loader.vue"

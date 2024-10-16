@@ -4,7 +4,6 @@ import { VueFinalModal, useModal } from "vue-final-modal"
 
 import { Swiper, SwiperSlide } from "swiper/vue"
 import { FreeMode } from "swiper/modules"
-import "swiper/css"
 
 import ModalAge from "@/components/global/modal-reservation-age.vue"
 import ModalSpot from "@/components/global/modal-reservation-spot.vue"

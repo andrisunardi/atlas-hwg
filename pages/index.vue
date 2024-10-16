@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup>
 import { Swiper, SwiperSlide } from "swiper/vue"
 import { Mousewheel } from "swiper/modules"
 
@@ -9,7 +9,7 @@ definePageMeta({
 })
 
 const _page = usePage()
-const pagedata: any = await _page.getPage(undefined, "welcome")
+const pagedata = await _page.getPage(undefined, "welcome")
 
 // ======================== SEO ===========================
 useSeoMeta({
@@ -137,28 +137,28 @@ const data = [
   },
 ]
 
-function onSwiper(swiper: any) {
+function onSwiper(swiper) {
   swiperRef.value = swiper
 }
 
-const handleVideoHover = (id: string) => {
-  const vid: any = document.getElementById(id)
+const handleVideoHover = (id) => {
+  const vid = document.getElementById(id)
   vid?.play()
 }
 
-const handleVideoUnhover = (id: string) => {
-  const vid: any = document.getElementById(id)
+const handleVideoUnhover = (id) => {
+  const vid = document.getElementById(id)
   vid?.pause()
 }
 
-const onSlideChange = (slide: any) => {
+const onSlideChange = (slide) => {
   handleVideoUnhover(`landing-video-${currentSlide.value}`)
 
   currentSlide.value = slide.realIndex
   handleVideoHover(`landing-video-${slide.realIndex}`)
 }
 
-// const arrowClick = (id: any) => {
+// const arrowClick = (id) => {
 //   if (id <= 0) swiperRef.value.slideTo(1)
 //   else swiperRef.value.slideTo(0)
 // }
@@ -230,7 +230,8 @@ onBeforeUnmount(() => clearInterval(videoChangeLoop))
         </video>
         <div class="cover-landing">
           <NuxtImg
-            loading="lazy"
+            preload
+            loading="eager"
             :src="item.background"
             alt="background"
             class="img-fluid"
@@ -238,7 +239,8 @@ onBeforeUnmount(() => clearInterval(videoChangeLoop))
         </div>
         <div class="row-top">
           <NuxtImg
-            loading="lazy"
+            preload
+            loading="eager"
             :src="item.logo"
             class="img-fluid navbar-img fadeInUp d5"
             alt="Navbar"

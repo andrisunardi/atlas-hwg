@@ -149,6 +149,7 @@ const clickLink = (data: any) => {
             @submit="onSubmit"
           >
             <AntiVeeFormInput
+              id="email"
               name="email"
               type="text"
               placeholder="Input your email here"

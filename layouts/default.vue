@@ -6,52 +6,23 @@
       <GlobalNavbar :navbarAlt="handleNavAlt()" />
       <slot />
       <GlobalFooter />
-      <!-- <AntiButton
-        variant="link"
-        :class="['btn btn-whatsapp', waScroll ? 'show' : '']"
-        link="https://api.whatsapp.com/send?fbclid=PAAaaSUYuChoj1zFQ38F5ZVeYebmoBh8Zf5PxCvvfGY9wGzOa0s4Ykyp22kmo_aem_Abzfd1qPBBF33tFX-jU1EZ2pvVaYTZUkIRCdp3ujEOgf68AYLOF-jTr-pYwQMnfH5cI&phone=6281119082168"
-        target="_blank"
-        @click="
-          () =>
-            dataLayer({
-              event: 'contact_us',
-              contact_type: 'WhatsApp', // Talk to us
-              contact_section: 'Floating Button',
-            })
-        "
-      >
-        <NuxtImg loading="lazy" src="/img/common/img_icon-wa.svg" class="img-fluid" alt="wa" />
-      </AntiButton> -->
     </div>
   </div>
 </template>
 
 <script setup>
-import "swiper/css"
-import "swiper/css/navigation"
 import GlobalNavbar from "@/components/global/navbar.vue"
 import GlobalFooter from "@/components/global/footer.vue"
 import GlobalLoader from "@/components/global/loader.vue"
 // import initSmoothScrolling from "@/hooks/useSmoothScrolling"
-import { computed, onMounted } from "vue"
 import { useGlobalStore } from "@/store/global"
 
 const route = useRoute()
 const store = useGlobalStore()
-// const waScroll = ref(false)
-// const navAlt = ref(false)
 
 const loaderState = computed(() => {
   return store.loader
 })
-
-// function handleScroll() {
-//   if (window.pageYOffset > 50) {
-//     waScroll.value = true
-//   } else {
-//     waScroll.value = false
-//   }
-// }
 
 function handleNavAlt() {
   let isAlt
