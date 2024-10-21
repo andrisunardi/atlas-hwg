@@ -28,37 +28,30 @@ export const useNews = defineStore("news", {
   }),
   actions: {
     async getAllNews(outlet_id: number, page: number, category: number) {
-      let apiUrl
-
-      if (category > 0)
-        apiUrl = `https://atlasbeachfest.com/wp-json/wp/v2/posts?_embed&per_page=12&page=${page}&categories=${category}`
-      else
-        apiUrl = `https://atlasbeachfest.com/wp-json/wp/v2/posts?_embed&per_page=12&page=${page}`
+      let apiUrl = `https://news.atlasbeachfest.com/wp-json/wp/v2/posts?_embed&per_page=12&page=${page}${
+        category > 0 ? `&categories=${category}` : ""
+      }`
 
       let response = await fetch(apiUrl)
       const json = await response?.json()
-      // const outlet =
-      //   outlet_id === BEACH_CLUB_OUTLET_ID ? "beach-club" : "super-club"
 
       const totalDataHeader = response.headers.get("X-WP-Total")
       const totalData =
         totalDataHeader !== null ? parseInt(totalDataHeader, 10) : 0
 
       const contentData = json.map((item: any) => {
-        // const category =
-        //   item.categories[0] === NEWS_PRESS_RELEASE_ID
-        //     ? "press-release"
-        //     : "article"
-
         return {
-          id: item.id,
-          title: item.title.rendered,
-          img: item.yoast_head_json.og_image[0].url,
-          link: `/news/${item.slug}`,
-          text: item.yoast_head_json.description,
-          date: moment(item.date).format("ddd DD MMMM YYYY"),
+          id: item?.id,
+          title: item?.title?.rendered,
+          img: "/img/bg_default.jpg",
+          // img: item.yoast_head_json.og_image[0].url,
+          link: `/news/${item?.slug}`,
+          text: item?.yoast_head_json?.og_description,
+          date: moment(item?.date).format("ddd DD MMMM YYYY"),
         }
       })
+
+      // const contentData = json.map((item: any) => item)
 
       const sendData = { total: totalData, data: contentData }
       return sendData

@@ -15,7 +15,7 @@ const newsStore = useNews()
 const _page = usePage()
 
 const page = ref(Number(route.query.page || 1))
-const newsList = ref({ total: 0, data: [] })
+const newsList: any = ref({ total: 0, data: [] })
 const category = ref(Number(route.query.category) || 0)
 
 const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "news")
@@ -24,6 +24,8 @@ const newsData = await newsStore.getAllNews(
   page.value,
   category.value
 )
+
+console.log("newsData", newsData)
 
 useSeoMeta({
   title: pagedata?.meta_title,
@@ -77,13 +79,6 @@ watch(
 
     <section v-if="newsList.total" class="pb-main VuePagination">
       <div class="container">
-        <!-- <Pagination
-          v-model="page"
-          :records="newsList.total"
-          :per-page="12"
-          @paginate="handlePagination"
-          :options="{ chunk: 5 }"
-        /> -->
         <vue-awesome-paginate
           :total-items="newsList.total"
           :items-per-page="12"
