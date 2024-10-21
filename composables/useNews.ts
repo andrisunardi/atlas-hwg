@@ -58,21 +58,23 @@ export const useNews = defineStore("news", {
     },
     async getNewsDetail(slug: string | number) {
       let response = await fetch(
-        `https://atlasbeachfest.com/wp-json/wp/v2/posts?slug=${slug}`
+        `https://news.atlasbeachfest.com/wp-json/wp/v2/posts?slug=${slug}`
       )
       const json = await response.json()
 
       const arrangeJson = json.map((item: any) => {
         return {
-          categories: item.categories[0],
-          content: item.content.rendered,
-          date: moment(item.date).format("ddd, DD MMMM YYYY"),
-          title: item.title.rendered,
-          thumbnail: item.yoast_head_json.og_image[0].url,
+          categories: item?.categories[0],
+          content: item?.content?.rendered,
+          date: moment(item?.date).format("ddd, DD MMMM YYYY"),
+          title: item?.title?.rendered,
+          // thumbnail: item.yoast_head_json.og_image[0].url,
+          thumbnail: "/img/bg_default.jpg",
           seo: {
-            title: item.yoast_head_json.og_title,
-            description: item.yoast_head_json.og_description,
-            image: item.yoast_head_json.og_image[0].url,
+            title: item?.yoast_head_json?.og_title,
+            description: item?.yoast_head_json?.og_description,
+            // image: item?.yoast_head_json?.og_image[0]?.url,
+            image: "/img/bg_default.jpg",
           },
         }
       })
