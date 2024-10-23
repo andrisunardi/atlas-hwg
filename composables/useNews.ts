@@ -43,8 +43,8 @@ export const useNews = defineStore("news", {
         return {
           id: item?.id,
           title: item?.title?.rendered,
-          img: "/img/bg_default.jpg",
-          // img: item.yoast_head_json.og_image[0].url,
+          // img: "/img/bg_default.jpg",
+          img: item.yoast_head_json.og_image[0].url,
           link: `/news/${item?.slug}`,
           text: item?.yoast_head_json?.og_description,
           date: moment(item?.date).format("ddd DD MMMM YYYY"),
@@ -68,13 +68,13 @@ export const useNews = defineStore("news", {
           content: item?.content?.rendered,
           date: moment(item?.date).format("ddd, DD MMMM YYYY"),
           title: item?.title?.rendered,
-          // thumbnail: item.yoast_head_json.og_image[0].url,
-          thumbnail: "/img/bg_default.jpg",
+          thumbnail: item.yoast_head_json.og_image[0].url,
+          // thumbnail: "/img/bg_default.jpg",
           seo: {
             title: item?.yoast_head_json?.og_title,
             description: item?.yoast_head_json?.og_description,
-            // image: item?.yoast_head_json?.og_image[0]?.url,
-            image: "/img/bg_default.jpg",
+            image: item?.yoast_head_json?.og_image[0]?.url,
+            // image: "/img/bg_default.jpg",
           },
         }
       })

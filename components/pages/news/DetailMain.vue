@@ -46,8 +46,9 @@ onMounted(() => {
   <section class="sc-news-detail-main py-main">
     <div class="container">
       <AntiBreadcrumb
+        noRootUrl
         class="pt-md-5 pb-md-3"
-        :path="removeFirstSlug(router.path)"
+        :path="`/news/${data.title}`"
       />
     </div>
     <div class="container mw-lg">

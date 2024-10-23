@@ -53,7 +53,7 @@ export default {
   setup(props) {
     const router = useRouter()
     const isObjectPath = typeof props.path === "object"
-    const defaultPath = props.path || router.currentRoute.value.path
+    const defaultPath = props.path || ""
     const defaultPathItems = defaultPath.split("/").slice(1)
 
     function breadcrumbHome() {
