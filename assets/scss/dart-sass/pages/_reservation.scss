@@ -1360,66 +1360,64 @@
   }
 }
 
-.bd-ab-testing {
-  .modal-time {
+.modal-time {
+  @media (max-width: grid.$md) {
+    align-items: flex-start;
+  }
+  .modal-body-wrapper {
     @media (max-width: grid.$md) {
-      align-items: flex-start;
+      height: 100%;
     }
-    .modal-body-wrapper {
-      @media (max-width: grid.$md) {
-        height: 100%;
-      }
-      .card-section {
-        &.ab-testing {
-          .card-header {
-            .header-text {
-              width: 100%;
-              position: absolute;
-              left: 0;
-              bottom: -1px;
-              padding: 1rem;
-              padding-bottom: 0;
-              color: var(--white);
-              display: flex;
-              justify-content: flex-end;
-              flex-direction: column;
-            }
-            .header-body {
+    .card-section {
+      &.ab-testing {
+        .card-header {
+          .header-text {
+            width: 100%;
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            padding: 1rem;
+            padding-bottom: 0;
+            color: var(--white);
+            display: flex;
+            justify-content: flex-end;
+            flex-direction: column;
+          }
+          .header-body {
+            display: block;
+            position: relative;
+            padding: 1rem;
+            padding-top: 0;
+          }
+        }
+        .card-body {
+          padding-left: 0;
+          padding-right: 0;
+          @media (max-width: grid.$md) {
+            padding-top: 0;
+          }
+          .list-benefit-reservation {
+            max-height: unset;
+          }
+          .ab-benefits {
+            padding: 1rem;
+            border-top: 1px solid var(--gray-400);
+            border-bottom: 1px solid var(--gray-400);
+            @media (max-width: grid.$md) {
               display: block;
-              position: relative;
-              padding: 1rem;
-              padding-top: 0;
+            }
+            .button-show {
+              display: flex;
+              justify-content: center;
             }
           }
-          .card-body {
-            padding-left: 0;
-            padding-right: 0;
-            @media (max-width: grid.$md) {
-              padding-top: 0;
-            }
-            .list-benefit-reservation {
-              max-height: unset;
-            }
-            .ab-benefits {
-              padding: 1rem;
-              border-top: 1px solid var(--gray-400);
-              border-bottom: 1px solid var(--gray-400);
-              @media (max-width: grid.$md) {
+          .body-content {
+            padding-left: 1rem;
+            padding-right: 1rem;
+            .ab-body {
+              display: none;
+              @media (min-width: grid.$md) {
                 display: block;
-              }
-              .button-show {
-                display: flex;
-                justify-content: center;
-              }
-            }
-            .body-content {
-              padding-left: 1rem;
-              padding-right: 1rem;
-              .ab-body {
-                display: none;
-                @media (min-width: grid.$md) {
-                  display: block;
-                }
               }
             }
           }

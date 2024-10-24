@@ -64,7 +64,7 @@ export default {
       } else if (rootpath.includes("beach-club")) {
         return "/beach-club"
       }
-      return "/"
+      return ""
     }
 
     const homeLink = breadcrumbHome()

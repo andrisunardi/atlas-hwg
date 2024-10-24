@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import moment from "moment-timezone"
 import { TABLE_MAP_STATUS } from "@/utils/types/Reservation"
 import { VueFinalModal } from "vue-final-modal"
 

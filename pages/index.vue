@@ -26,11 +26,13 @@ const data = [
     background: "/img/landing/img_landing-banner-beach-club.jpg",
     video: "/video/landing-page/video-landing-beach-club.mp4",
     logo: "/img/navbar/img_navbar-white-2.png",
-    title: ["CALMING", "POOLSIDE", "BY DAY"],
+    title: ["THE BIGGEST", "BEACH CLUB", "IN THE WORLD"],
+    description: "CHILL BY DAY, PARTY BY NIGHT",
     buttons: [
       {
-        text: "Enter Website",
+        text: "ENTER WEBSITE",
         link: "/beach-club",
+        class: "text-nowrap",
         variant: "primary",
         datalayer: {
           event: "click_enter_website",
@@ -38,9 +40,10 @@ const data = [
         },
       },
       {
-        text: "Reserve",
+        text: "BOOK & SAVE",
         link: "/beach-club/reservation",
-        variant: "outline-light",
+        variant: "light",
+        class: "text-secondary text-nowrap",
         datalayer: {
           event: "click_reserve_landing_page",
           content_title: "Atlas Beach Club",
@@ -82,12 +85,14 @@ const data = [
     background: "/img/landing/img_landing-banner-super-club.jpg",
     video: "/video/landing-page/video-landing-super-club.mp4",
     logo: "/img/navbar/img_navbar-super.png",
-    title: ["ELECTRIC", "DANCEFLOOR", "BY NIGHT"],
+    title: ["THE BIGGEST", "NIGHT CLUB", "IN BALI"],
+    description: "EXPERIENCE CLUBBING LIKE NEVER BEFORE!",
     buttons: [
       {
-        text: "Enter Website",
+        text: "ENTER WEBSITE",
         link: "/super-club",
         variant: "primary-night",
+        class: "text-nowrap",
         // class: "btn-primary-night",
         datalayer: {
           event: "click_enter_website",
@@ -95,9 +100,10 @@ const data = [
         },
       },
       {
-        text: "Reserve",
+        text: "BOOK & SAVE",
         link: "/super-club/reservation",
-        variant: "outline-light",
+        variant: "light",
+        class: "text-secondary text-nowrap",
         datalayer: {
           event: "click_reserve_landing_page",
           content_title: "Atlas Super Club",
@@ -258,6 +264,11 @@ onBeforeUnmount(() => clearInterval(videoChangeLoop))
               </h1>
             </div>
           </div>
+          <div class="overflow-hidden mb-3">
+            <p class="text-wrapper slideInUp mb-0" :class="[`d10`]">
+              {{ item.description }}
+            </p>
+          </div>
           <div class="button-wrapper fadeInUp d12">
             <AntiButton
               v-for="(item2, j) in item.buttons"
@@ -350,7 +361,7 @@ onBeforeUnmount(() => clearInterval(videoChangeLoop))
               alt="Navbar"
             />
           </div>
-          <div class="row-center">
+          <div class="row-center w-100">
             <div class="title-wrapper">
               <div
                 v-for="(item2, j) in item.title"
@@ -362,23 +373,30 @@ onBeforeUnmount(() => clearInterval(videoChangeLoop))
                 </h1>
               </div>
             </div>
-            <div class="button-wrapper fadeInUp d12">
-              <AntiButton
-                v-for="(item2, j) in item.buttons"
-                :variant="item2.variant"
-                :link="item2.link"
-                @click="
-                  () => {
-                    if (item2.setItem) {
-                      setItemId()
+            <div class="overflow-hidden mb-3">
+              <p class="text-wrapper slideInUp mb-0" :class="[`d10`]">
+                {{ item.description }}
+              </p>
+            </div>
+            <div class="row fadeInUp d12">
+              <div v-for="(item2, j) in item.buttons" class="col-6" :key="j">
+                <AntiButton
+                  :variant="item2.variant"
+                  :link="item2.link"
+                  :class="item2.class"
+                  @click="
+                    () => {
+                      if (item2.setItem) {
+                        setItemId()
+                      }
+                      dataLayer(item2.datalayer)
                     }
-                    dataLayer(item2.datalayer)
-                  }
-                "
-                :key="j"
-              >
-                {{ item2.text }}
-              </AntiButton>
+                  "
+                  className="btn-block mb-2"
+                >
+                  {{ item2.text }}
+                </AntiButton>
+              </div>
             </div>
           </div>
           <div class="row-bottom">

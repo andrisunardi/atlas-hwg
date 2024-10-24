@@ -103,9 +103,9 @@ watch(
   <NuxtLayout>
     <div>
       <NuxtPage />
-      <ModalsContainer />
     </div>
   </NuxtLayout>
+  <ModalsContainer />
 </template>
 
 <style>

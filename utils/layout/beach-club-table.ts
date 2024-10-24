@@ -1,14 +1,14 @@
 import liveMap from "@/assets/img/map_layouts/live-map.webp"
-import mainMap from "~/assets/img/map_layouts/atlas-new/main.webp"
-import leftSection from "~/assets/img/map_layouts/atlas-new/left.webp"
-import vvipSection from "~/assets/img/map_layouts/atlas-new/vvip.webp"
-// import backstageSection from "~/assets/img/map_layouts/atlas-new/backstage.webp";
-import midSection from "~/assets/img/map_layouts/atlas-new/mid.webp"
-import rightSection from "~/assets/img/map_layouts/atlas-new/right.webp"
-import slidingSection from "~/assets/img/map_layouts/atlas-new/sliding.webp"
-import poolbarSection from "~/assets/img/map_layouts/atlas-new/poolbar.webp"
-import copacabana from "~/assets/img/map_layouts/nye/copacabana.webp"
-import pavilion from "~/assets/img/map_layouts/nye/pavilion.webp"
+import mainMap from "~/assets/img/map_layouts/abc-general/main.webp"
+import leftSection from "~/assets/img/map_layouts/abc-general/palm-cove.webp"
+import vvipSection from "~/assets/img/map_layouts/abc-general/sultan-sofa.webp"
+import backstageSection from "~/assets/img/map_layouts/abc-general/the-main-stage.webp"
+import midSection from "~/assets/img/map_layouts/abc-general/nirwana.webp"
+import rightSection from "~/assets/img/map_layouts/abc-general/surf-side.webp"
+import slidingSection from "~/assets/img/map_layouts/abc-general/kids-zone.webp"
+import poolbarSection from "~/assets/img/map_layouts/abc-general/hidden-island.webp"
+import copacabana from "~/assets/img/map_layouts/abc-general/copacabana.webp"
+import pavilion from "~/assets/img/map_layouts/abc-general/pavilion.webp"
 
 import { Layout, Map, MapAction } from "../types/Map"
 import { TABLE_MAP_STATUS } from "../types/Reservation"
@@ -19,81 +19,115 @@ export default <Layout[]>[
     ratio: "0 0 1920 1080",
     maps: <Map[]>[
       {
-        tableId: 1, // left
-        coordinates: [55, 742, 130, 950, 472, 829, 375, 648],
+        tableId: 1, // palm cove
+        coordinates: [
+          285, 775, 321, 659, 318, 652, 323, 636, 319, 627, 328, 598, 585, 564,
+          585, 722, 557, 723,
+        ],
         shape: "polygon",
-        status: TABLE_MAP_STATUS.Reservation,
+        status: TABLE_MAP_STATUS.Available,
         action: MapAction.CHANGE_MAP,
         area: "Palm Cove",
-        textCoordinates: [55, 912],
-        style: "transform: rotate(-16deg)",
+        textCoordinates: [325, 785],
+        style: "transform: rotate(-9deg)",
       },
       {
-        tableId: 2, // middle
+        tableId: 2, // nirwana
         coordinates: [
-          408, 647, 505, 823, 964, 727, 949, 706, 905, 697, 921, 660, 811, 530,
+          618, 697, 612, 561, 936, 516, 964, 592, 982, 595, 988, 611, 975, 626,
+          977, 638,
         ],
         shape: "polygon",
-        status: TABLE_MAP_STATUS.Reservation,
+        status: TABLE_MAP_STATUS.Available,
         action: MapAction.CHANGE_MAP,
         area: "Nirwana",
-        textCoordinates: [488, 922],
-        style: "transform: rotate(-16deg)",
+        textCoordinates: [700, 670],
+        style: "transform: rotate(-7deg)",
       },
       {
-        tableId: 3, // backstage
-        coordinates: [922, 687, 974, 589, 1100, 618, 1058, 717],
+        tableId: 3, // the main stage
+        coordinates: [
+          1092, 671, 1071, 662, 1062, 673, 1041, 664, 1033, 673, 989, 656, 989,
+          650, 997, 642, 979, 635, 979, 624, 1011, 589, 1028, 596, 1061, 567,
+          1110, 580, 1118, 570, 1177, 591, 1177, 603, 1162, 622, 1162, 628,
+          1143, 654, 1129, 649, 1118, 663, 1103, 657,
+        ],
         shape: "polygon",
-        status: TABLE_MAP_STATUS.Reservation,
+        status: TABLE_MAP_STATUS.Available,
         action: MapAction.CHANGE_MAP,
         area: "The Main Stage",
-        textCoordinates: [802, 927],
-        style: "transform: rotate(-16deg)",
+        textCoordinates: [975, 775],
+        style: "transform: rotate(-9deg)",
       },
       {
-        tableId: 4, // vvip
-        coordinates: [822, 517, 882, 594, 1033, 544, 966, 474],
+        tableId: 4, // sultan's
+        coordinates: [
+          952, 514, 960, 545, 971, 573, 1084, 556, 1103, 545, 1078, 496,
+        ],
         shape: "polygon",
-        status: TABLE_MAP_STATUS.Reservation,
+        status: TABLE_MAP_STATUS.Available,
         action: MapAction.CHANGE_MAP,
         area: "Sultan's",
-        textCoordinates: [742, 787],
-        style: "transform: rotate(-16deg)",
+        textCoordinates: [935, 700],
+        style: "transform: rotate(-9deg)",
       },
       {
-        tableId: 5, // right
+        tableId: 5, // surf side
         coordinates: [
-          1040, 468, 1502, 469, 1548, 671, 1479, 670, 1143, 709, 1093, 650,
-          1113, 606, 1040, 591,
+          1131, 496, 1511, 548, 1522, 627, 1519, 632, 1531, 690, 1165, 632,
+          1180, 602, 1180, 583, 1151, 579, 1114, 567,
         ],
         shape: "polygon",
-        status: TABLE_MAP_STATUS.Reservation,
+        status: TABLE_MAP_STATUS.Available,
         action: MapAction.CHANGE_MAP,
         area: "Surf Side",
-        textCoordinates: [1280, 658],
-        // style: "transform: rotate(-16deg)",
+        textCoordinates: [1350, 435],
+        style: "transform: rotate(6deg)",
       },
       {
-        tableId: 6, // sliding
+        tableId: 6, // kids zone
         coordinates: [
-          1365, 291, 1383, 387, 1413, 440, 1483, 466, 1580, 467, 1526, 289,
+          1412, 385, 1550, 402, 1594, 541, 1412, 517, 1413, 473, 1420, 445,
         ],
         shape: "polygon",
-        status: TABLE_MAP_STATUS.Reservation,
+        status: TABLE_MAP_STATUS.Available,
         action: MapAction.CHANGE_MAP,
         area: "Kids Zone",
-        textCoordinates: [1525, -59],
-        style: "transform: rotate(17deg)",
+        textCoordinates: [1525, 315],
+        style: "transform: rotate(6deg)",
       },
       {
-        tableId: 7, // poolbar
-        coordinates: [1581, 586, 1608, 677, 1905, 678, 1864, 586],
+        tableId: 7, // Hidden Island
+        coordinates: [1600, 729, 1585, 671, 1853, 714, 1883, 774],
         shape: "polygon",
-        status: TABLE_MAP_STATUS.Reservation,
+        status: TABLE_MAP_STATUS.Available,
         action: MapAction.CHANGE_MAP,
         area: "Hidden Island",
-        textCoordinates: [1741, 671],
-        // style: "transform: rotate(17deg)",
+        textCoordinates: [1850, 460],
+        style: "transform: rotate(9deg)",
+      },
+      {
+        tableId: 12, // copacabana
+        coordinates: [336, 512, 315, 574, 479, 552, 487, 494],
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Available,
+        action: MapAction.CHANGE_MAP,
+        area: "Copacabana",
+        textCoordinates: [350, 575],
+        style: "transform: rotate(-6deg)",
+      },
+      {
+        tableId: 13, // pavilion
+        coordinates: [
+          197, 481, 82, 704, 74, 743, 246, 719, 323, 518, 317, 497, 296, 500,
+          307, 472,
+        ],
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Available,
+        action: MapAction.CHANGE_MAP,
+        area: "Pavilion",
+        textCoordinates: [200, 610],
+        style: "transform: rotate(0deg)",
       },
     ],
     background: mainMap,
@@ -105,28 +139,32 @@ export default <Layout[]>[
     maps: <Map[]>[
       {
         tableId: 22956, // LVIP-1
-        coordinates: [585, 214, 583, 272, 584, 304, 755, 297, 750, 209],
+        coordinates: [
+          576, 244, 567, 220, 582, 164, 704, 162, 698, 217, 701, 241,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 22959, // LVIP-2
-        coordinates: [750, 208, 754, 297, 921, 290, 922, 258, 915, 202],
+        coordinates: [703, 241, 700, 217, 706, 162, 829, 159, 831, 238],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 22962, // LVIP-3
-        coordinates: [962, 199, 972, 285, 1134, 279, 1135, 249, 1119, 193],
+        coordinates: [867, 235, 864, 157, 985, 155, 991, 213, 991, 232],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 22965, // LVIP-4
-        coordinates: [1165, 191, 1183, 277, 1346, 270, 1348, 241, 1326, 184],
+        coordinates: [
+          1027, 231, 1024, 212, 1022, 153, 1143, 151, 1155, 204, 1151, 228,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -134,7 +172,7 @@ export default <Layout[]>[
       {
         tableId: 22968, // LVIP-5
         coordinates: [
-          1325, 183, 1348, 240, 1345, 269, 1508, 263, 1512, 233, 1486, 178,
+          1152, 228, 1156, 204, 1144, 151, 1265, 148, 1282, 202, 1276, 225,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -142,161 +180,163 @@ export default <Layout[]>[
       },
       {
         tableId: 22971, // LS-1
-        coordinates: [490, 465, 480, 535, 583, 531, 589, 461],
+        coordinates: [
+          538, 464, 530, 450, 542, 399, 613, 398, 617, 409, 610, 461,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 22974, // LS-2
-        coordinates: [624, 458, 619, 531, 721, 526, 722, 456],
+        coordinates: [640, 460, 634, 446, 644, 396, 721, 395, 715, 459],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 22977, // LS-3
-        coordinates: [757, 455, 757, 523, 857, 519, 855, 452],
+        coordinates: [742, 458, 737, 445, 742, 394, 817, 393, 816, 457],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 22980, // LS-4
-        coordinates: [890, 450, 891, 517, 992, 513, 986, 446],
+        coordinates: [841, 454, 839, 391, 914, 389, 917, 451],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 22983, // LS-5
-        coordinates: [1021, 444, 1026, 513, 1124, 509, 1117, 440],
+        coordinates: [942, 450, 941, 387, 1016, 386, 1019, 448],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 22986, // LS-6
-        coordinates: [1147, 440, 1157, 506, 1261, 502, 1244, 434],
+        coordinates: [1042, 447, 1040, 384, 1112, 383, 1119, 432, 1116, 445],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 22989, // LS-7
-        coordinates: [1276, 434, 1296, 501, 1398, 497, 1375, 430],
+        coordinates: [1143, 444, 1131, 382, 1208, 381, 1220, 426, 1215, 442],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 22992, // LS-8
-        coordinates: [1405, 431, 1428, 496, 1528, 493, 1504, 426],
+        coordinates: [1242, 441, 1226, 378, 1305, 375, 1320, 423, 1314, 439],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 22995, // LS-9
-        coordinates: [1531, 424, 1561, 491, 1662, 489, 1633, 420],
+        coordinates: [1342, 438, 1322, 373, 1402, 370, 1420, 420, 1412, 436],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 22998, // LS-10
-        coordinates: [499, 627, 486, 710, 603, 705, 605, 623],
+        coordinates: [496, 655, 487, 640, 503, 573, 588, 572, 580, 652],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23001, // LS-11
-        coordinates: [654, 623, 651, 706, 758, 700, 758, 619],
+        coordinates: [611, 651, 604, 637, 612, 570, 697, 569, 697, 648],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23004, // LS-12
-        coordinates: [808, 615, 808, 697, 918, 690, 913, 612],
+        coordinates: [726, 646, 720, 633, 725, 566, 810, 566, 811, 644],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23007, // LS-13
-        coordinates: [960, 609, 965, 691, 1075, 684, 1065, 605],
+        coordinates: [837, 643, 835, 565, 922, 564, 924, 642],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23010, // LS-14
-        coordinates: [1107, 604, 1122, 683, 1233, 678, 1213, 598],
+        coordinates: [951, 638, 948, 562, 1034, 561, 1038, 637],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23013, // LS-15
-        coordinates: [1258, 597, 1278, 675, 1386, 670, 1365, 592],
+        coordinates: [1063, 634, 1062, 558, 1138, 554, 1150, 616, 1145, 631],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23016, // LS-16
-        coordinates: [1405, 589, 1430, 666, 1541, 662, 1513, 585],
+        coordinates: [1176, 630, 1169, 553, 1248, 549, 1263, 612, 1256, 627],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23019, // LS-17
-        coordinates: [1550, 585, 1582, 659, 1698, 655, 1663, 581],
+        coordinates: [1288, 626, 1274, 548, 1358, 546, 1376, 608, 1369, 624],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23022, // LS-18
-        coordinates: [1697, 578, 1735, 651, 1846, 650, 1811, 573],
+        coordinates: [1399, 621, 1378, 546, 1465, 542, 1488, 603, 1479, 618],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23025, // LS-19
-        coordinates: [342, 450, 330, 540, 443, 536, 451, 444],
+        coordinates: [377, 458, 391, 391, 461, 388, 469, 400, 455, 456],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23028, // LS-20
-        coordinates: [329, 561, 317, 651, 430, 647, 438, 555],
+        coordinates: [349, 544, 368, 471, 440, 469, 448, 481, 430, 542],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23031, // LS-21
-        coordinates: [316, 676, 304, 766, 417, 762, 425, 670],
+        coordinates: [307, 662, 332, 580, 408, 577, 418, 589, 400, 660],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 35272, // LS-22
-        coordinates: [301, 774, 288, 870, 407, 866, 415, 768],
+        coordinates: [273, 774, 294, 684, 378, 681, 389, 692, 370, 772],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 35275, // LS-23
-        coordinates: [283, 879, 267, 986, 390, 980, 405, 873],
+        coordinates: [234, 899, 258, 801, 347, 798, 357, 808, 334, 898],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -310,7 +350,9 @@ export default <Layout[]>[
     maps: <Map[]>[
       {
         tableId: 23034, // MVIP-1
-        coordinates: [215, 350, 204, 403, 210, 430, 369, 418, 371, 341],
+        coordinates: [
+          319, 365, 308, 343, 332, 296, 464, 291, 459, 340, 452, 360,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -318,7 +360,7 @@ export default <Layout[]>[
       {
         tableId: 23037, // MVIP-2
         coordinates: [
-          413, 338, 408, 390, 413, 417, 575, 405, 573, 380, 572, 329,
+          487, 356, 480, 335, 496, 289, 624, 283, 616, 329, 619, 351,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -326,14 +368,18 @@ export default <Layout[]>[
       },
       {
         tableId: 23040, // MVIP-3
-        coordinates: [573, 327, 574, 379, 576, 404, 736, 395, 729, 319],
+        coordinates: [
+          621, 351, 618, 329, 626, 283, 757, 278, 757, 326, 756, 346,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23043, // MVIP-4
-        coordinates: [767, 314, 773, 389, 931, 379, 932, 355, 922, 304],
+        coordinates: [
+          790, 342, 788, 322, 792, 276, 916, 271, 920, 316, 920, 338,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -341,7 +387,7 @@ export default <Layout[]>[
       {
         tableId: 23046, // MVIP-5
         coordinates: [
-          923, 304, 933, 355, 932, 380, 1087, 370, 1089, 343, 1073, 294,
+          922, 338, 922, 315, 918, 271, 1042, 266, 1053, 308, 1052, 332,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -350,7 +396,7 @@ export default <Layout[]>[
       {
         tableId: 23049, // MVIP-6
         coordinates: [
-          1112, 293, 1127, 342, 1127, 366, 1280, 357, 1281, 332, 1263, 283,
+          1085, 328, 1080, 313, 1074, 264, 1198, 258, 1215, 301, 1211, 323,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -359,7 +405,7 @@ export default <Layout[]>[
       {
         tableId: 23052, // MVIP-7
         coordinates: [
-          1264, 284, 1282, 333, 1281, 358, 1431, 349, 1434, 322, 1411, 275,
+          1213, 323, 1217, 301, 1199, 258, 1321, 253, 1344, 294, 1337, 318,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -367,7 +413,10 @@ export default <Layout[]>[
       },
       {
         tableId: 23055, // MVIP-8
-        coordinates: [1446, 272, 1467, 344, 1612, 336, 1615, 309, 1588, 262],
+        coordinates: [
+          1371, 315, 1362, 300, 1350, 261, 1352, 252, 1470, 247, 1499, 287,
+          1491, 310,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -376,7 +425,7 @@ export default <Layout[]>[
       {
         tableId: 23067, // MS-1
         coordinates: [
-          181, 578, 171, 616, 178, 639, 260, 634, 268, 591, 264, 573,
+          250, 560, 246, 546, 269, 499, 338, 497, 342, 508, 326, 558,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -385,7 +434,7 @@ export default <Layout[]>[
       {
         tableId: 23070, // MS-2
         coordinates: [
-          337, 567, 331, 605, 337, 626, 417, 621, 422, 577, 419, 561,
+          368, 555, 361, 537, 380, 493, 452, 491, 455, 502, 440, 553,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -393,64 +442,60 @@ export default <Layout[]>[
       },
       {
         tableId: 23073, // MS-3
-        coordinates: [492, 557, 490, 598, 493, 616, 573, 611, 573, 553],
+        coordinates: [
+          496, 547, 489, 534, 506, 484, 570, 483, 576, 495, 566, 544,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23076, // MS-4
-        coordinates: [646, 546, 648, 604, 730, 600, 727, 541],
+        coordinates: [
+          608, 541, 603, 527, 613, 482, 681, 481, 684, 488, 679, 539,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23079, // MS-5
-        coordinates: [800, 534, 807, 590, 888, 587, 879, 528],
+        coordinates: [732, 533, 729, 521, 735, 475, 804, 474, 802, 531],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23082, // MS-6
-        coordinates: [946, 527, 956, 583, 1036, 579, 1027, 521],
+        coordinates: [841, 527, 840, 467, 909, 466, 913, 525],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23637, // MS-7
-        coordinates: [
-          1097, 514, 1095, 537, 1108, 571, 1184, 567, 1185, 543, 1173, 510,
-        ],
+        coordinates: [963, 520, 957, 463, 1027, 460, 1033, 503, 1031, 517],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23634, // MS-8
-        coordinates: [
-          1244, 502, 1244, 520, 1257, 558, 1332, 553, 1334, 530, 1320, 497,
-        ],
+        coordinates: [1070, 515, 1060, 458, 1130, 455, 1141, 496, 1137, 512],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23628, // MS-9
-        coordinates: [
-          1385, 494, 1382, 511, 1401, 549, 1474, 544, 1477, 522, 1461, 488,
-        ],
+        coordinates: [1190, 508, 1175, 451, 1245, 448, 1261, 490, 1256, 506],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23631, // MS-10
-        coordinates: [
-          1530, 484, 1529, 502, 1550, 539, 1624, 534, 1625, 511, 1608, 478,
-        ],
+        coordinates: [1294, 502, 1274, 448, 1347, 443, 1367, 483, 1360, 500],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -458,7 +503,7 @@ export default <Layout[]>[
       {
         tableId: 23430, // MS-11
         coordinates: [
-          1673, 473, 1671, 491, 1695, 529, 1765, 524, 1769, 502, 1749, 469,
+          1410, 495, 1386, 446, 1387, 440, 1459, 437, 1483, 477, 1475, 493,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -466,7 +511,9 @@ export default <Layout[]>[
       }, // 12 skip, table tidak ada
       {
         tableId: 23103, // MS-13
-        coordinates: [96, 664, 84, 705, 91, 728, 176, 721, 188, 675, 182, 657],
+        coordinates: [
+          175, 650, 165, 635, 193, 582, 269, 579, 276, 592, 252, 646,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -474,7 +521,7 @@ export default <Layout[]>[
       {
         tableId: 23106, // MS-14
         coordinates: [
-          211, 655, 201, 697, 208, 719, 295, 713, 302, 666, 296, 649,
+          277, 644, 267, 628, 293, 575, 368, 572, 371, 586, 352, 640,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -483,7 +530,7 @@ export default <Layout[]>[
       {
         tableId: 23109, // MS-15
         coordinates: [
-          330, 646, 323, 688, 330, 709, 415, 704, 420, 655, 414, 640,
+          376, 638, 368, 622, 388, 568, 463, 567, 467, 579, 452, 635,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -492,7 +539,7 @@ export default <Layout[]>[
       {
         tableId: 23112, // MS-16
         coordinates: [
-          449, 637, 445, 678, 452, 700, 535, 694, 538, 648, 534, 631,
+          476, 632, 468, 616, 482, 567, 558, 565, 562, 576, 552, 628,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -500,73 +547,63 @@ export default <Layout[]>[
       },
       {
         tableId: 23115, // MS-17
-        coordinates: [565, 629, 566, 692, 652, 687, 650, 624],
+        coordinates: [573, 626, 567, 611, 578, 562, 654, 560, 648, 623],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23118, // MS-18
-        coordinates: [682, 622, 685, 684, 770, 679, 766, 616],
+        coordinates: [670, 620, 665, 606, 672, 558, 747, 556, 747, 617],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23121, // MS-19
-        coordinates: [795, 613, 802, 674, 887, 669, 879, 608],
+        coordinates: [764, 614, 765, 554, 839, 551, 840, 611],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23124, // MS-20
-        coordinates: [909, 604, 918, 664, 999, 659, 990, 598],
+        coordinates: [860, 609, 859, 549, 931, 546, 935, 606],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23835, // MS-21
-        coordinates: [
-          1021, 597, 1018, 613, 1032, 657, 1112, 652, 1112, 625, 1102, 590,
-        ],
+        coordinates: [955, 604, 950, 545, 1023, 541, 1031, 600],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23832, // MS-22
-        coordinates: [
-          1129, 590, 1129, 608, 1143, 649, 1221, 645, 1222, 619, 1209, 583,
-        ],
+        coordinates: [1048, 597, 1040, 539, 1114, 535, 1124, 576, 1122, 594],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23829, // MS-23
-        coordinates: [
-          1242, 581, 1239, 598, 1256, 641, 1333, 636, 1335, 611, 1322, 576,
-        ],
+        coordinates: [1141, 592, 1128, 533, 1201, 528, 1217, 572, 1213, 588],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23826, // MS-24
-        coordinates: [
-          1351, 572, 1348, 592, 1368, 632, 1444, 627, 1446, 602, 1431, 567,
-        ],
+        coordinates: [1233, 586, 1213, 527, 1290, 521, 1309, 566, 1304, 583],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23823, // MS-25
-        coordinates: [
-          1458, 565, 1458, 582, 1477, 623, 1554, 619, 1555, 594, 1538, 560,
-        ],
+        coordinates: [1325, 581, 1300, 519, 1379, 515, 1400, 560, 1394, 579],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -574,7 +611,7 @@ export default <Layout[]>[
       {
         tableId: 23433, // MS-26
         coordinates: [
-          1568, 556, 1566, 572, 1589, 615, 1664, 610, 1665, 586, 1647, 552,
+          1414, 575, 1388, 522, 1393, 513, 1466, 510, 1491, 555, 1485, 572,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -583,7 +620,7 @@ export default <Layout[]>[
       {
         tableId: 23436, // MS-27
         coordinates: [
-          1675, 548, 1671, 566, 1696, 606, 1772, 602, 1774, 577, 1753, 542,
+          1505, 569, 1474, 516, 1478, 507, 1550, 505, 1580, 550, 1574, 566,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -592,7 +629,7 @@ export default <Layout[]>[
       {
         tableId: 23439, // MS-28
         coordinates: [
-          1780, 540, 1777, 556, 1803, 597, 1877, 592, 1880, 569, 1858, 535,
+          1592, 563, 1562, 517, 1570, 504, 1640, 504, 1669, 545, 1663, 561,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -600,189 +637,189 @@ export default <Layout[]>[
       },
       {
         tableId: 23151, // MS-29
-        coordinates: [128, 773, 113, 836, 226, 829, 238, 767],
+        coordinates: [135, 775, 172, 695, 265, 693, 230, 773],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23154, // MS-30
-        coordinates: [259, 762, 247, 823, 359, 817, 368, 756],
+        coordinates: [263, 766, 293, 690, 383, 687, 357, 762],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23157, // MS-31
-        coordinates: [386, 752, 380, 812, 489, 805, 494, 745],
+        coordinates: [390, 758, 414, 683, 500, 680, 482, 753],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23160, // MS-32
-        coordinates: [514, 740, 510, 800, 621, 794, 621, 733],
+        coordinates: [517, 750, 532, 675, 618, 672, 607, 744],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23163, // MS-33
-        coordinates: [639, 728, 641, 789, 748, 782, 745, 721],
+        coordinates: [641, 742, 651, 667, 735, 664, 730, 736],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23166, // MS-34
-        coordinates: [761, 719, 765, 778, 873, 772, 866, 713],
+        coordinates: [764, 734, 766, 661, 851, 659, 851, 730],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23169, // MS-35
-        coordinates: [889, 709, 896, 769, 1001, 762, 993, 703],
+        coordinates: [884, 729, 882, 655, 966, 652, 972, 724],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24018, // MS-36
-        coordinates: [1010, 699, 1019, 758, 1126, 751, 1112, 693],
+        coordinates: [1004, 721, 995, 650, 1078, 645, 1090, 716],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24021, // MS-37
-        coordinates: [1130, 690, 1143, 748, 1248, 741, 1231, 683],
+        coordinates: [1122, 713, 1107, 641, 1190, 635, 1209, 706],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24024, // MS-38
-        coordinates: [1249, 680, 1266, 738, 1369, 731, 1350, 673],
+        coordinates: [1240, 708, 1218, 635, 1300, 628, 1324, 701],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24027, // MS-39
-        coordinates: [1368, 668, 1388, 724, 1491, 717, 1470, 661],
+        coordinates: [1356, 700, 1327, 628, 1409, 622, 1440, 693],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23442, // MS-40
-        coordinates: [1486, 658, 1510, 713, 1611, 707, 1586, 651],
+        coordinates: [1469, 691, 1434, 620, 1519, 614, 1552, 682],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23445, // MS-41
-        coordinates: [1599, 649, 1625, 704, 1726, 698, 1699, 642],
+        coordinates: [1580, 684, 1542, 614, 1625, 609, 1664, 675],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23448, // MS-42
-        coordinates: [1717, 641, 1746, 694, 1846, 688, 1815, 633],
+        coordinates: [1691, 674, 1650, 608, 1729, 602, 1776, 667],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23193, // MS-43
-        coordinates: [190, 845, 176, 910, 293, 904, 303, 837],
+        coordinates: [147, 886, 183, 798, 289, 791, 255, 880],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23196, // MS-44
-        coordinates: [321, 834, 312, 899, 428, 892, 434, 827],
+        coordinates: [286, 876, 316, 786, 414, 782, 389, 869],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23199, // MS-45
-        coordinates: [455, 821, 450, 887, 564, 880, 566, 813],
+        coordinates: [422, 866, 448, 778, 540, 774, 524, 859],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23202, // MS-46
-        coordinates: [584, 809, 582, 875, 697, 867, 694, 802],
+        coordinates: [558, 856, 572, 770, 665, 766, 655, 849],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23205, // MS-47
-        coordinates: [715, 800, 717, 864, 828, 856, 823, 792],
+        coordinates: [692, 846, 698, 761, 790, 757, 788, 840],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23208, // MS-48
-        coordinates: [841, 787, 847, 852, 957, 844, 949, 780],
+        coordinates: [824, 837, 824, 755, 914, 752, 919, 831],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23211, // MS-49
-        coordinates: [969, 778, 979, 840, 1089, 833, 1076, 771],
+        coordinates: [953, 828, 946, 749, 1037, 743, 1048, 822],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24030, // MS-50
-        coordinates: [1096, 767, 1109, 830, 1217, 822, 1201, 760],
+        coordinates: [1081, 820, 1067, 738, 1155, 732, 1176, 813],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24033, // MS-51
-        coordinates: [1218, 757, 1235, 818, 1344, 811, 1324, 749],
+        coordinates: [1208, 810, 1187, 731, 1274, 725, 1299, 803],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24036, // MS-52
-        coordinates: [1340, 746, 1362, 807, 1470, 801, 1446, 739],
+        coordinates: [1333, 801, 1305, 722, 1391, 716, 1424, 793],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24039, // MS-53
-        coordinates: [1465, 735, 1488, 796, 1596, 790, 1568, 728],
+        coordinates: [1455, 792, 1421, 716, 1505, 709, 1547, 785],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23451, // MS-54
-        coordinates: [1584, 724, 1610, 783, 1717, 777, 1686, 716],
+        coordinates: [1576, 784, 1535, 707, 1624, 701, 1667, 776],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23454, // MS-55
-        coordinates: [1703, 715, 1733, 773, 1840, 767, 1806, 707],
+        coordinates: [1696, 775, 1649, 700, 1739, 694, 1787, 768],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -797,8 +834,8 @@ export default <Layout[]>[
       {
         tableId: 24492, // BSTGL
         coordinates: [
-          454, 285, 202, 490, 213, 530, 472, 686, 568, 594, 557, 553, 466, 489,
-          506, 345, 498, 309,
+          286, 618, 276, 560, 603, 489, 645, 508, 646, 521, 579, 541, 816, 657,
+          813, 717, 683, 773, 566, 696, 434, 745,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -807,16 +844,15 @@ export default <Layout[]>[
       {
         tableId: 24495, // BSTGR
         coordinates: [
-          1376, 144, 1686, 268, 1681, 305, 1506, 525, 1381, 469, 1387, 428,
-          1434, 343, 1345, 217, 1346, 176,
+          1621, 618, 1631, 556, 1300, 482, 1255, 502, 1255, 517, 1343, 540,
+          1107, 656, 1107, 715, 1237, 771, 1352, 692, 1484, 741,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
     ],
-    background:
-      "https://atlasbeachfest.s3.ap-southeast-3.amazonaws.com/maps/backstage.webP",
+    background: backstageSection,
   },
   {
     id: 4,
@@ -824,21 +860,27 @@ export default <Layout[]>[
     maps: <Map[]>[
       {
         tableId: 23058, // VVIP-1
-        coordinates: [340, 319, 290, 440, 302, 503, 682, 509, 702, 325],
+        coordinates: [
+          267, 614, 244, 549, 353, 450, 690, 452, 664, 571, 645, 614,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23061, // VVIP-2
-        coordinates: [796, 326, 776, 448, 781, 509, 1166, 515, 1161, 329],
+        coordinates: [
+          740, 614, 735, 549, 771, 450, 1103, 451, 1128, 553, 1121, 615,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23064, // VVIP-3
-        coordinates: [1254, 333, 1263, 514, 1651, 521, 1662, 461, 1619, 336],
+        coordinates: [
+          1218, 616, 1203, 571, 1185, 454, 1523, 452, 1620, 553, 1598, 616,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -853,7 +895,7 @@ export default <Layout[]>[
       {
         tableId: 23232, // RVIP-1
         coordinates: [
-          327, 104, 278, 141, 279, 166, 384, 190, 435, 148, 434, 125,
+          355, 216, 346, 200, 382, 163, 463, 185, 463, 194, 427, 236,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -862,7 +904,7 @@ export default <Layout[]>[
       {
         tableId: 23235, // RVIP-2
         coordinates: [
-          465, 131, 415, 172, 416, 196, 531, 219, 531, 195, 576, 153,
+          450, 240, 443, 224, 475, 186, 550, 204, 523, 243, 526, 259,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -871,7 +913,7 @@ export default <Layout[]>[
       {
         tableId: 23238, // RVIP-3
         coordinates: [
-          575, 152, 531, 194, 531, 218, 649, 241, 691, 202, 691, 176,
+          527, 259, 524, 243, 551, 204, 636, 224, 638, 237, 608, 280,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -880,7 +922,7 @@ export default <Layout[]>[
       {
         tableId: 23241, // RVIP-4
         coordinates: [
-          725, 183, 685, 224, 685, 249, 806, 275, 806, 249, 842, 207,
+          632, 285, 627, 268, 656, 228, 736, 247, 711, 290, 713, 306,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -889,7 +931,7 @@ export default <Layout[]>[
       {
         tableId: 23244, // RVIP-5
         coordinates: [
-          842, 206, 806, 248, 806, 274, 931, 300, 968, 256, 968, 231,
+          715, 306, 713, 290, 738, 247, 827, 269, 827, 280, 800, 327,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -898,7 +940,7 @@ export default <Layout[]>[
       {
         tableId: 23247, // RVIP-6
         coordinates: [
-          1004, 237, 970, 281, 970, 309, 1094, 336, 1129, 285, 1130, 263,
+          825, 332, 824, 316, 849, 274, 934, 294, 935, 307, 911, 354,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -907,7 +949,7 @@ export default <Layout[]>[
       {
         tableId: 23250, // RVIP-7
         coordinates: [
-          1362, 308, 1336, 355, 1335, 382, 1451, 406, 1482, 350, 1485, 334,
+          1075, 393, 1076, 377, 1096, 332, 1172, 350, 1168, 369, 1153, 412,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -915,14 +957,14 @@ export default <Layout[]>[
       },
       {
         tableId: 23253, // RVIP-8
-        coordinates: [1524, 339, 1501, 388, 1498, 414, 1618, 442, 1651, 363],
+        coordinates: [1185, 419, 1205, 358, 1284, 377, 1268, 441],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23256, // RVIP-9
-        coordinates: [1689, 371, 1665, 449, 1794, 477, 1814, 396],
+        coordinates: [1299, 448, 1313, 385, 1400, 404, 1392, 455, 1385, 469],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -930,266 +972,266 @@ export default <Layout[]>[
       // RIGHT DAYBEDS
       {
         tableId: 23259, // RS-1
-        coordinates: [171, 308, 126, 343, 200, 365, 245, 326],
+        coordinates: [250, 382, 285, 344, 332, 358, 300, 398],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23262, // RS-2
-        coordinates: [260, 327, 213, 365, 291, 385, 335, 347],
+        coordinates: [312, 399, 345, 360, 393, 375, 361, 415],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23265, // RS-3
-        coordinates: [350, 347, 307, 386, 386, 407, 428, 366],
+        coordinates: [375, 417, 407, 377, 456, 392, 425, 433],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23268, // RS-4
-        coordinates: [444, 368, 402, 406, 480, 427, 521, 386],
+        coordinates: [439, 435, 470, 394, 519, 408, 490, 451],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23271, // RS-5
-        coordinates: [597, 404, 556, 447, 639, 469, 679, 424],
+        coordinates: [548, 466, 577, 423, 627, 438, 600, 482],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23274, // RS-6
-        coordinates: [696, 426, 657, 468, 740, 490, 780, 446],
+        coordinates: [617, 485, 643, 442, 694, 457, 669, 501],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23277, // RS-7
-        coordinates: [796, 448, 760, 492, 849, 515, 884, 468],
+        coordinates: [687, 505, 712, 460, 765, 476, 740, 522],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23280, // RS-8
-        coordinates: [900, 470, 864, 515, 957, 538, 990, 492],
+        coordinates: [757, 525, 782, 479, 836, 495, 813, 542],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23283, // RS-9
-        coordinates: [1269, 556, 1243, 605, 1342, 630, 1368, 580],
+        coordinates: [1025, 600, 1042, 550, 1101, 566, 1085, 618],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23286, // RS-10
-        coordinates: [1385, 581, 1359, 631, 1460, 658, 1484, 605],
+        coordinates: [1101, 622, 1117, 570, 1176, 587, 1162, 640],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23289, // RS-11
-        coordinates: [1504, 606, 1481, 660, 1587, 686, 1607, 631],
+        coordinates: [1179, 645, 1193, 591, 1254, 608, 1242, 662],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23292, // RS-12
-        coordinates: [1627, 633, 1608, 689, 1714, 715, 1731, 659],
+        coordinates: [1259, 667, 1271, 612, 1334, 630, 1323, 685],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24228, // RS-13
-        coordinates: [230, 496, 179, 542, 260, 566, 311, 521],
+        coordinates: [302, 569, 337, 524, 390, 540, 355, 587],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24225, // RS-14
-        coordinates: [326, 521, 276, 567, 366, 591, 409, 544],
+        coordinates: [372, 591, 404, 545, 457, 560, 424, 609],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24222, // RS-15
-        coordinates: [426, 544, 379, 592, 468, 618, 511, 566],
+        coordinates: [442, 613, 476, 566, 528, 582, 496, 631],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24219, // RS-16
-        coordinates: [527, 569, 484, 618, 571, 643, 615, 592],
+        coordinates: [515, 636, 548, 588, 599, 604, 570, 654],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24216, // RS-17
-        coordinates: [632, 595, 590, 644, 683, 671, 723, 618],
+        coordinates: [589, 660, 618, 610, 674, 626, 645, 678],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24213, // RS-18
-        coordinates: [739, 620, 699, 671, 794, 698, 834, 644],
+        coordinates: [665, 683, 694, 632, 750, 649, 724, 703],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23313, // RS-19
-        coordinates: [849, 647, 811, 699, 909, 727, 946, 672],
+        coordinates: [744, 708, 771, 655, 828, 672, 803, 727],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23316, // RS-20
-        coordinates: [963, 674, 927, 729, 1029, 757, 1062, 700],
+        coordinates: [824, 733, 848, 678, 907, 697, 885, 752],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23319, // RS-21
-        coordinates: [1080, 702, 1047, 757, 1149, 787, 1180, 728],
+        coordinates: [907, 759, 931, 703, 989, 721, 969, 779],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23322, // RS-22
-        coordinates: [1200, 732, 1168, 789, 1275, 819, 1304, 758],
+        coordinates: [992, 786, 1012, 728, 1074, 747, 1056, 806],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23325, // RS-23
-        coordinates: [1322, 762, 1294, 819, 1404, 850, 1429, 787],
+        coordinates: [1080, 813, 1097, 753, 1160, 774, 1144, 834],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23328, // RS-24
-        coordinates: [1449, 791, 1423, 853, 1537, 884, 1559, 818],
+        coordinates: [1170, 841, 1184, 780, 1248, 800, 1236, 863],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23331, // RS-25
-        coordinates: [1579, 823, 1558, 885, 1673, 917, 1691, 851],
+        coordinates: [1262, 870, 1274, 808, 1340, 825, 1331, 892],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24231, // RS-26
-        coordinates: [103, 539, 50, 586, 133, 612, 186, 562],
+        coordinates: [216, 624, 258, 578, 309, 593, 269, 643],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24243, // RS-27
-        coordinates: [202, 565, 150, 612, 237, 639, 286, 587],
+        coordinates: [287, 647, 325, 599, 377, 615, 340, 665],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24246, // RS-28
-        coordinates: [301, 589, 251, 639, 339, 666, 389, 613],
+        coordinates: [358, 671, 393, 622, 448, 638, 413, 690],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24249, // RS-29
-        coordinates: [404, 615, 357, 667, 445, 692, 494, 639],
+        coordinates: [432, 695, 467, 645, 521, 661, 488, 714],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24240, // RS-30
-        coordinates: [510, 641, 464, 694, 554, 721, 601, 666],
+        coordinates: [508, 720, 542, 668, 596, 685, 565, 740],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24237, // RS-31
-        coordinates: [619, 668, 574, 722, 671, 749, 713, 694],
+        coordinates: [585, 746, 619, 693, 674, 709, 644, 766],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24234, // RS-32
-        coordinates: [731, 696, 688, 752, 786, 780, 826, 722],
+        coordinates: [665, 773, 696, 718, 753, 734, 726, 793],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23355, // RS-33
-        coordinates: [844, 726, 804, 782, 907, 812, 943, 753],
+        coordinates: [747, 799, 777, 741, 835, 760, 809, 820],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23358, // RS-34
-        coordinates: [963, 755, 925, 813, 1029, 843, 1064, 782],
+        coordinates: [832, 827, 858, 768, 918, 787, 895, 848],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23361, // RS-35
-        coordinates: [1083, 785, 1049, 844, 1156, 876, 1188, 814],
+        coordinates: [919, 856, 944, 795, 1005, 814, 984, 877],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23364, // RS-36
-        coordinates: [1208, 816, 1177, 877, 1286, 909, 1315, 846],
+        coordinates: [1009, 885, 1029, 822, 1094, 842, 1076, 907],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23367, // RS-37
-        coordinates: [1336, 849, 1308, 911, 1421, 944, 1447, 879],
+        coordinates: [1101, 916, 1119, 850, 1185, 871, 1170, 938],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23370, // RS-38
-        coordinates: [1467, 883, 1443, 946, 1560, 980, 1582, 913],
+        coordinates: [1197, 947, 1211, 880, 1277, 900, 1267, 970],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -2362,63 +2404,77 @@ export default <Layout[]>[
     maps: <Map[]>[
       {
         tableId: 24393, // POOL-1
-        coordinates: [841, 159, 873, 214, 974, 198, 936, 140],
+        coordinates: [614, 138, 626, 178, 693, 169, 678, 128],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24396, // POOL-2
-        coordinates: [674, 186, 707, 247, 804, 226, 771, 169],
+        coordinates: [
+          528, 204, 592, 185, 591, 177, 557, 150, 502, 167, 502, 175, 499, 175,
+          499, 181,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24399, // POOL-3
-        coordinates: [449, 415, 471, 492, 579, 469, 550, 398],
+        coordinates: [
+          315, 318, 399, 311, 411, 269, 407, 261, 401, 263, 399, 256, 325, 261,
+          322, 269, 314, 308,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24402, // POOL-4
-        coordinates: [478, 504, 528, 586, 639, 555, 590, 479],
+        coordinates: [
+          424, 399, 411, 348, 404, 339, 317, 358, 323, 403, 328, 422,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24405, // POOL-5
-        coordinates: [545, 598, 614, 681, 727, 633, 657, 560],
+        coordinates: [402, 530, 497, 489, 493, 479, 448, 430, 353, 466],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24408, // POOL-6
-        coordinates: [648, 709, 735, 784, 844, 722, 754, 649],
+        coordinates: [
+          509, 639, 593, 575, 590, 566, 514, 522, 434, 582, 436, 595,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24411, // POOL-7
-        coordinates: [770, 805, 877, 873, 976, 796, 872, 733],
+        coordinates: [
+          686, 734, 758, 654, 755, 644, 663, 604, 596, 675, 600, 692,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24414, // POOL-8
-        coordinates: [919, 898, 1040, 965, 1130, 870, 1012, 814],
+        coordinates: [
+          909, 821, 960, 727, 959, 716, 853, 682, 804, 773, 810, 785,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 24417, // POOL-9
-        coordinates: [1106, 988, 1242, 1040, 1305, 933, 1176, 886],
+        coordinates: [1157, 854, 1165, 742, 1042, 725, 1025, 839],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -2432,35 +2488,43 @@ export default <Layout[]>[
     maps: <Map[]>[
       {
         tableId: 23373, // ISLAND-1
-        coordinates: [286, 568, 307, 739, 552, 696, 512, 533],
+        coordinates: [339, 844, 331, 829, 365, 641, 587, 602, 589, 797],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23376, // ISLAND-2
-        coordinates: [566, 524, 608, 687, 828, 649, 768, 494],
+        coordinates: [
+          653, 783, 646, 768, 636, 596, 846, 560, 888, 723, 889, 735,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23379, // ISLAND-3
-        coordinates: [948, 467, 1020, 618, 1226, 584, 1141, 438],
+        coordinates: [
+          1076, 699, 1076, 694, 1007, 532, 1164, 507, 1248, 653, 1248, 666,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23382, // ISLAND-4
-        coordinates: [1189, 430, 1277, 576, 1477, 543, 1372, 401],
+        coordinates: [
+          1312, 652, 1313, 648, 1215, 497, 1356, 472, 1465, 609, 1464, 622,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 23385, // ISLAND-5
-        coordinates: [1418, 396, 1525, 533, 1720, 502, 1600, 366],
+        coordinates: [
+          1531, 607, 1532, 604, 1408, 463, 1540, 441, 1670, 569, 1666, 579,
+        ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -2474,120 +2538,110 @@ export default <Layout[]>[
     maps: <Map[]>[
       {
         tableId: 39155, // COPA-1
-        coordinates: [
-          557, 431, 547, 408, 577, 324, 698, 324, 705, 344, 684, 431,
-        ],
+        coordinates: [423, 366, 535, 366, 578, 269, 467, 271],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39156, // COPA-2
-        coordinates: [730, 435, 723, 412, 741, 326, 866, 328, 859, 435],
+        coordinates: [660, 366, 681, 268, 789, 268, 774, 365],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39157, // COPA-3
-        coordinates: [903, 440, 906, 331, 1031, 331, 1035, 441],
+        coordinates: [893, 364, 1007, 363, 1007, 264, 889, 265],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39158, // COPA-4
-        coordinates: [
-          1079, 446, 1069, 348, 1074, 335, 1197, 335, 1215, 422, 1210, 446,
-        ],
+        coordinates: [1130, 362, 1244, 361, 1213, 261, 1110, 262],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39159, // COPA-5
-        coordinates: [
-          1255, 450, 1233, 355, 1242, 337, 1367, 338, 1398, 426, 1388, 450,
-        ],
+        coordinates: [1474, 357, 1424, 263, 1315, 265, 1361, 363],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39160, // COPA-6
-        coordinates: [
-          576, 581, 590, 604, 732, 604, 752, 488, 745, 471, 609, 470,
-        ],
+        coordinates: [454, 562, 595, 565, 629, 449, 496, 450],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39161, // COPA-7
-        coordinates: [785, 608, 932, 607, 933, 476, 796, 476, 779, 587],
+        coordinates: [743, 562, 873, 558, 878, 430, 751, 434],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39162, // COPA-8
-        coordinates: [984, 614, 1133, 613, 1139, 592, 1123, 480, 982, 481],
+        coordinates: [1024, 558, 1153, 554, 1132, 428, 1012, 430],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39163, // COPA-9
-        coordinates: [
-          1185, 619, 1167, 502, 1173, 485, 1311, 486, 1344, 599, 1333, 620,
-        ],
+        coordinates: [1300, 556, 1427, 553, 1433, 535, 1388, 433, 1265, 436],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
-      {
-        tableId: 39164, // COPA-10
-        coordinates: [
-          421, 828, 401, 810, 456, 659, 616, 660, 627, 679, 592, 827,
-        ],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-      },
-      {
-        tableId: 39165, // COPA-11
-        coordinates: [
-          653, 835, 639, 816, 671, 665, 831, 667, 836, 683, 823, 835,
-        ],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-      },
-      {
-        tableId: 39166, // COPA-12
-        coordinates: [879, 842, 886, 672, 1051, 673, 1060, 842],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-      },
-      {
-        tableId: 39167, // COPA-13
-        coordinates: [
-          1117, 853, 1100, 694, 1108, 678, 1268, 679, 1301, 833, 1296, 852,
-        ],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-      },
-      {
-        tableId: 39168, // COPA-14
-        coordinates: [
-          1353, 861, 1315, 700, 1329, 684, 1489, 685, 1547, 841, 1529, 861,
-        ],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-      },
+      // {
+      //   tableId: 39164, // COPA-10
+      //   coordinates: [
+      //     421, 828, 401, 810, 456, 659, 616, 660, 627, 679, 592, 827,
+      //   ],
+      //   shape: "polygon",
+      //   status: TABLE_MAP_STATUS.Unknown,
+      //   table: null,
+      // },
+      // {
+      //   tableId: 39165, // COPA-11
+      //   coordinates: [
+      //     653, 835, 639, 816, 671, 665, 831, 667, 836, 683, 823, 835,
+      //   ],
+      //   shape: "polygon",
+      //   status: TABLE_MAP_STATUS.Unknown,
+      //   table: null,
+      // },
+      // {
+      //   tableId: 39166, // COPA-12
+      //   coordinates: [879, 842, 886, 672, 1051, 673, 1060, 842],
+      //   shape: "polygon",
+      //   status: TABLE_MAP_STATUS.Unknown,
+      //   table: null,
+      // },
+      // {
+      //   tableId: 39167, // COPA-13
+      //   coordinates: [
+      //     1117, 853, 1100, 694, 1108, 678, 1268, 679, 1301, 833, 1296, 852,
+      //   ],
+      //   shape: "polygon",
+      //   status: TABLE_MAP_STATUS.Unknown,
+      //   table: null,
+      // },
+      // {
+      //   tableId: 39168, // COPA-14
+      //   coordinates: [
+      //     1353, 861, 1315, 700, 1329, 684, 1489, 685, 1547, 841, 1529, 861,
+      //   ],
+      //   shape: "polygon",
+      //   status: TABLE_MAP_STATUS.Unknown,
+      //   table: null,
+      // },
     ],
     background: copacabana,
   },
@@ -2597,21 +2651,14 @@ export default <Layout[]>[
     maps: <Map[]>[
       {
         tableId: 39169, // S-1
-        coordinates: [1353, 511, 1353, 477, 1439, 439, 1496, 489, 1391, 543],
-        // coordinates: [
-        //   1219, 104, 1345, 41, 1399, 86, 1399, 114, 1277, 175, 1278, 164, 1218,
-        //   118,
-        // ],
+        coordinates: [1460, 521, 1529, 564, 1603, 508, 1523, 460, 1470, 496],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39170, // S-2
-        coordinates: [1497, 488, 1595, 434, 1539, 388, 1440, 438],
-        // coordinates: [
-        //   1452, 151, 1452, 124, 1522, 88, 1620, 169, 1554, 205, 1553, 232,
-        // ],
+        coordinates: [1604, 507, 1678, 453, 1598, 411, 1524, 459],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
@@ -2619,7 +2666,7 @@ export default <Layout[]>[
       {
         tableId: 39171, // S-3
         coordinates: [
-          1554, 233, 1555, 206, 1621, 169, 1720, 251, 1720, 279, 1651, 313,
+          1625, 358, 1662, 334, 1673, 312, 1559, 259, 1524, 281, 1515, 304,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -2627,9 +2674,8 @@ export default <Layout[]>[
       },
       {
         tableId: 39172, // S-4
-        // coordinates: [1354, 483, 1547, 386, 1606, 435, 1411, 531],
         coordinates: [
-          1452, 151, 1452, 124, 1522, 88, 1620, 169, 1554, 205, 1553, 232,
+          1513, 303, 1522, 280, 1557, 258, 1460, 214, 1422, 233, 1416, 255,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -2637,10 +2683,9 @@ export default <Layout[]>[
       },
       {
         tableId: 39173, // S-5
-        // coordinates: [1385, 251, 1483, 201, 1403, 136, 1310, 187],
         coordinates: [
-          1219, 104, 1345, 41, 1399, 86, 1399, 114, 1277, 175, 1278, 164, 1218,
-          118,
+          1295, 269, 1368, 234, 1373, 213, 1326, 189, 1253, 222, 1251, 233,
+          1290, 254, 1289, 264,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -2648,9 +2693,8 @@ export default <Layout[]>[
       },
       {
         tableId: 39174, // S-6
-        // coordinates: [1390, 252, 1447, 302, 1542, 252, 1486, 202],
         coordinates: [
-          1152, 186, 1150, 152, 1217, 120, 1278, 170, 1274, 197, 1208, 231,
+          1194, 272, 1238, 297, 1282, 277, 1288, 256, 1240, 230, 1195, 249,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
@@ -2658,185 +2702,128 @@ export default <Layout[]>[
       },
       {
         tableId: 39175, // S-7
-        // coordinates: [1527, 373, 1450, 304, 1546, 254, 1620, 318],
         coordinates: [
-          1032, 246, 1029, 218, 1102, 182, 1106, 202, 1161, 249, 1085, 292,
+          1115, 307, 1160, 335, 1213, 307, 1166, 279, 1165, 263, 1115, 284,
         ],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
-      // {
-      //   tableId: 39176, // S-8
-      //   coordinates: [1272, 316, 1383, 253, 1309, 188, 1193, 253],
-      //   shape: "polygon",
-      //   status: TABLE_MAP_STATUS.Unknown,
-      //   table: null,
-      // },
+      {
+        tableId: 39176, // S-8
+        coordinates: [1349, 446, 1425, 499, 1492, 448, 1415, 401],
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Unknown,
+        table: null,
+      },
       {
         tableId: 39177, // S-9
-        // coordinates: [1336, 367, 1444, 304, 1385, 254, 1274, 317],
-        coordinates: [1420, 436, 1526, 374, 1446, 305, 1337, 368],
+        coordinates: [1417, 400, 1494, 447, 1547, 407, 1471, 365],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39178, // S-10
-        // coordinates: [1420, 436, 1526, 374, 1446, 305, 1337, 368],
-        coordinates: [1527, 373, 1450, 304, 1546, 254, 1620, 318],
+        coordinates: [1473, 364, 1549, 406, 1596, 367, 1525, 330],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
-      // {
-      //   tableId: 39179, // S-11
-      //   coordinates: [
-      //     1152, 186, 1150, 152, 1217, 120, 1278, 170, 1274, 197, 1208, 231,
-      //   ],
-      //   shape: "polygon",
-      //   status: TABLE_MAP_STATUS.Unknown,
-      //   table: null,
-      // },
+      {
+        tableId: 39179, // S-11
+        coordinates: [1280, 403, 1346, 445, 1413, 400, 1347, 361],
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Unknown,
+        table: null,
+      },
       {
         tableId: 39180, // S-12
-        // coordinates: [
-        //   1032, 246, 1029, 218, 1102, 182, 1106, 202, 1161, 249, 1085, 292,
-        // ],
-        coordinates: [1336, 367, 1444, 304, 1385, 254, 1274, 317],
+        coordinates: [1350, 360, 1414, 398, 1469, 363, 1404, 328],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39181, // S-13
-        coordinates: [1390, 252, 1447, 302, 1542, 252, 1486, 202],
-        // coordinates: [652, 445, 754, 538, 860, 469, 759, 383],
+        coordinates: [1407, 327, 1470, 361, 1521, 327, 1459, 296],
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Unknown,
+        table: null,
+      },
+      {
+        tableId: 39182, // S-14
+        coordinates: [1219, 364, 1278, 402, 1344, 360, 1284, 325],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39183, // S-15
-        // coordinates: [757, 541, 862, 472, 962, 561, 853, 629],
-        coordinates: [1272, 316, 1383, 253, 1309, 188, 1193, 253],
+        coordinates: [1287, 324, 1346, 358, 1401, 326, 1344, 293],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39184, // S-16
-        // coordinates: [855, 631, 964, 563, 1057, 645, 954, 713],
-        coordinates: [1385, 251, 1483, 201, 1403, 136, 1310, 187],
+        coordinates: [1347, 291, 1404, 325, 1455, 294, 1397, 262],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39185, // DS-1
-        // coordinates: [623, 550, 699, 496, 646, 448, 565, 502],
-        coordinates: [855, 631, 964, 563, 1057, 645, 954, 713],
+        coordinates: [1021, 651, 1117, 749, 1201, 687, 1099, 599],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39186, // DS-2
-        // coordinates: [751, 542, 701, 497, 624, 551, 675, 595],
-        coordinates: [757, 541, 862, 472, 962, 561, 853, 629],
+        coordinates: [919, 554, 1006, 639, 1087, 589, 996, 509],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39187, // DS-3
-        // coordinates: [779, 632, 820, 602, 753, 543, 711, 572],
-        coordinates: [652, 445, 754, 538, 860, 469, 759, 383],
+        coordinates: [834, 471, 911, 547, 988, 503, 909, 433],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39188, // DT-1
-        // coordinates: [803, 702, 875, 650, 822, 604, 746, 656],
-        coordinates: [953, 715, 877, 764, 804, 703, 877, 651],
+        coordinates: [969, 757, 1025, 816, 1093, 767, 1035, 708],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39189, // DT-2
-        // coordinates: [953, 715, 877, 764, 804, 703, 877, 651],
-        coordinates: [803, 702, 875, 650, 822, 604, 746, 656],
+        coordinates: [902, 685, 963, 752, 1028, 702, 968, 642],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39190, // DT-3
-        // coordinates: [364, 666, 437, 729, 513, 689, 437, 626],
-        coordinates: [779, 632, 820, 602, 753, 543, 711, 572],
+        coordinates: [872, 607, 920, 661, 962, 636, 912, 584],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39191, // DT-4
-        // coordinates: [471, 761, 550, 828, 628, 785, 547, 719],
-        coordinates: [751, 542, 701, 497, 624, 551, 675, 595],
+        coordinates: [786, 563, 832, 614, 898, 575, 850, 527],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
         tableId: 39192, // DT-5
-        // coordinates: [581, 846, 663, 913, 734, 874, 653, 806],
-        coordinates: [623, 550, 699, 496, 646, 448, 565, 502],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-      },
-      {
-        tableId: 39193, // SB-1
-        // coordinates: [261, 754, 343, 822, 419, 783, 334, 713],
-        coordinates: [581, 846, 663, 913, 734, 874, 653, 806],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-      },
-      {
-        tableId: 39194, // SB-2
-        // coordinates: [370, 844, 454, 917, 532, 875, 447, 805],
-        coordinates: [471, 761, 550, 828, 628, 785, 547, 719],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-      },
-      {
-        tableId: 39195, // SB-3
-        // coordinates: [475, 929, 561, 1002, 639, 961, 550, 889],
-        coordinates: [364, 666, 437, 729, 513, 689, 437, 626],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-      },
-      {
-        tableId: 39196, // SB-4
-        coordinates: [475, 929, 561, 1002, 639, 961, 550, 889],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-      },
-      {
-        tableId: 39197, // SB-5
-        coordinates: [370, 844, 454, 917, 532, 875, 447, 805],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-      },
-      {
-        tableId: 39198, // SB-6
-        coordinates: [261, 754, 343, 822, 419, 783, 334, 713],
+        coordinates: [737, 509, 780, 558, 848, 523, 801, 477],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
