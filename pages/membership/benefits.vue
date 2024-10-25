@@ -137,9 +137,7 @@ const activeTab = ref("benefits")
                       >
                         <div class="col-6">
                           <div class="col-benefit">
-                            <p class="mb-0">
-                              {{ item2.name }}
-                            </p>
+                            <p class="mb-0" v-html="item2.name"></p>
                           </div>
                         </div>
                         <div
