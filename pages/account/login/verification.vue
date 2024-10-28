@@ -81,6 +81,11 @@ watchEffect(async () => {
     try {
       const loginRes = await authApi.handleLogin(inputRef.value, accountIdValue)
 
+      dataLayer({
+        subscription:
+          loginRes?.user?.membership?.package?.name || "No Membership", // Atlantis
+      })
+
       if (loginRes.status === 200) {
         cookieAccountId.value = null
         dataLayer({

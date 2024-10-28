@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import DeviceDetector from "device-detector-js"
-
 import { useVuelidate } from "@vuelidate/core"
 import { required, email } from "@vuelidate/validators"
 import {
@@ -109,6 +107,10 @@ const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
 
     if (res?.status === 200) {
       if (res?.user?.phone) {
+        dataLayer({
+          subscription: res?.user?.membership?.package?.name || "No Membership", // Atlantis
+        })
+
         _page.handleSendToast(
           "success",
           `<b>WELCOME TO ATLAS BEACH FEST!</b>\n<span>SEASIDE LUXURY AWAITS</span>`
