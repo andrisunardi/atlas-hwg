@@ -54,7 +54,7 @@ const loggedInList = [
     url: "/account/my-reservation",
     dataLayer: "click_myreservation_header",
   },
-  { title: "My Membership", url: "/account/membership" },
+  // { title: "My Membership", url: "/account/membership" },
   { title: "My Voucher", url: "/account/my-voucher" },
   { title: "Manage Profile", url: "/account/manage-profile" },
   { title: "Logout", url: "#logout", dataLayer: "click_logout_header" },
@@ -300,7 +300,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
                 </ul>
               </div>
             </li>
-            <li class="nav-item">
+            <!-- <li class="nav-item">
               <AntiButton
                 variant="link"
                 :class="['nav-button']"
@@ -315,7 +315,7 @@ onClickOutside(loggedRef, () => (loggedNav.value = false))
               >
                 Membership
               </AntiButton>
-            </li>
+            </li> -->
             <li class="nav-item">
               <AntiButton
                 variant="outline-light"

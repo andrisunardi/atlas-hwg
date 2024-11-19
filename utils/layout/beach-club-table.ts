@@ -1,5 +1,5 @@
 import liveMap from "@/assets/img/map_layouts/live-map.webp"
-import mainMap from "~/assets/img/map_layouts/abc-general/main.webp"
+import mainMap from "~/assets/img/map_layouts/abc-general/main-new.webp"
 import leftSection from "~/assets/img/map_layouts/abc-general/palm-cove.webp"
 import vvipSection from "~/assets/img/map_layouts/abc-general/sultan-sofa.webp"
 import backstageSection from "~/assets/img/map_layouts/abc-general/the-main-stage.webp"
@@ -129,6 +129,30 @@ export default <Layout[]>[
         textCoordinates: [200, 610],
         style: "transform: rotate(0deg)",
       },
+      {
+        tableId: NIGHT_CLUB_OUTLET_ID, // super-club
+        coordinates: [
+          887, 184, 910, 179, 910, 137, 1065, 101, 1127, 122, 1127, 137, 1142,
+          136, 1142, 155, 1156, 159, 1154, 203, 1022, 248,
+        ],
+        shape: "polygon",
+        status: TABLE_MAP_STATUS.Available,
+        action: MapAction.CHANGE_OUTLET,
+        area: "Super Club",
+        textCoordinates: [1050, 210],
+        style: "transform: rotate(0deg)",
+      },
+      // {
+      //   tableId: 14, // Atlas Super Club
+      //   coordinates:
+      //     "M 1548 402 L 1535 362 C 1558 322 1561 264 1541 237 C 1519 205 1245 149 1144 217 C 1082 267 1224 336 1227 343 L 1233 358 C 1187 384 1228 398 1232 413 L 1235 424 L 1418 446 L 1413 388 Z",
+      //   shape: "path",
+      //   status: TABLE_MAP_STATUS.Available,
+      //   action: MapAction.CHANGE_MAP,
+      //   area: "Super Club",
+      //   textCoordinates: [1350, 325],
+      //   style: "transform: rotate(0deg)",
+      // },
     ],
     background: mainMap,
     isDefault: true,

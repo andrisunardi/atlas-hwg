@@ -5,12 +5,10 @@ export default defineNuxtConfig({
     "~/assets/scss/dart-sass/main.scss",
     "vue-final-modal/style.css",
   ],
-  // routeRules: {
-  //   "/beach-club": { isr: 300 },
-  //   "/super-club": { isr: 300 },
-  //   "/beach-club/**": { isr: 300 },
-  //   "/super-club/**": { isr: 300 },
-  // },
+  routeRules: {
+    "/**": { isr: 360 },
+    "/account/**": { ssr: true },
+  },
   devtools: { enabled: true },
   modules: [
     "@nuxt/image",

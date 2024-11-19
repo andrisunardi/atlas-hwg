@@ -1,6 +1,6 @@
 export const usePage = defineStore("page", {
   state: () => ({
-    outlet_id: <number>BEACH_CLUB_OUTLET_ID,
+    outlet_id: <number | null>null,
     toast: {},
   }),
   getters: {

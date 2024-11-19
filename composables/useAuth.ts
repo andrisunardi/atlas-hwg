@@ -1,7 +1,6 @@
 import moment from "moment"
 import { AccountInfoType, RegisterFormType } from "@/utils/types/Account"
 import DeviceDetector from "device-detector-js"
-import { platform } from "os"
 
 export const useAuth = defineStore("auth", {
   state: () => ({
@@ -26,11 +25,12 @@ export const useAuth = defineStore("auth", {
         this.accountInfo = data
       } catch (error: any) {
         const token = useCookie("authToken")
-
-        if (error.response.status === 401) {
-          token.value = null
-          window.location.reload()
-        } else api.handleError(error)
+        token.value = null
+        window.location.reload()
+        // if (error.message === "Unauthenticated") {
+        //   token.value = null
+        //   window.location.reload()
+        // } else api.handleError(error)
       }
     },
     async handleMyReservation(
@@ -50,8 +50,9 @@ export const useAuth = defineStore("auth", {
           },
         })
 
-        return res.response.data
+        return res.response.value
       } catch (error: any) {
+        console.log("error", error)
         return error
       }
     },
@@ -71,14 +72,14 @@ export const useAuth = defineStore("auth", {
     async handleOtp(accountId: string) {
       const api = useApi()
       try {
-        const { response } = await api.post({
+        const { data, response } = await api.post({
           url: "/api/v1/auth/send-confirmation",
           params: { email: accountId },
         })
 
-        return response.data.data
+        return data
       } catch (error: any) {
-        return error?.response?.data?.data
+        return error
       }
     },
     async handleRegister(otpType: string, form: RegisterFormType) {
@@ -99,8 +100,8 @@ export const useAuth = defineStore("auth", {
 
         return data
       } catch (error: any) {
-        if (error.response.status === 422) return error.response.data
-        else return error.response.data.data
+        console.log("error", error)
+        return error
       }
     },
     async handleLogin(otp: string, accountId: string) {
@@ -128,12 +129,7 @@ export const useAuth = defineStore("auth", {
 
         return data
       } catch (error: any) {
-        let errorMsg
-        if (error.response.status === 500)
-          errorMsg = error.response.data.message
-        else errorMsg = error.response.data.data.message
-
-        useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
+        return error
       }
     },
     async handleGoogleLogin(params: any) {
@@ -232,6 +228,7 @@ export const useAuth = defineStore("auth", {
 
         return data
       } catch (error: any) {
+        console.log("error", error)
         const errorMsg = error.response.data.data.message
         useNuxtApp().$toast["error"](
           `<b>${errorMsg}</b><br/><span>${error.response.data.data.code}</span>`

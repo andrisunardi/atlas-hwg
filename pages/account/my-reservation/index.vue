@@ -32,7 +32,8 @@ const sortList = [
 const authApi = useAuth()
 const isLoading = ref(true)
 
-const reservationData = ref(null)
+const reservationData = ref([])
+
 const currentPage = ref(Number(route.query.page || 1))
 const currentFilter = ref(
   route.query.filter ? Number(route.query.filter) : undefined
@@ -96,21 +97,27 @@ const getMyReservation = async (page, filter, sort) => {
   return { data, meta }
 }
 
+const getList = getMyReservation(
+  currentPage.value,
+  currentFilter.value,
+  currentSort.value
+)
+
 onMounted(async () => {
   dataLayer({
     event: "view_my_reservation",
   })
 
-  const getList = await getMyReservation(
-    currentPage.value,
-    currentFilter.value,
-    currentSort.value
-  )
+  const preData = await getList
 
-  reservationData.value = getList.data
-  pageState.value = {
-    perPage: getList.meta.per_page,
-    totalPage: getList.meta.total,
+  console.log("preData", preData)
+
+  if (preData) {
+    reservationData.value = preData.data
+    pageState.value = {
+      perPage: preData.meta.per_page,
+      totalPage: preData.meta.total,
+    }
   }
   isLoading.value = false
 })
@@ -176,8 +183,8 @@ onClickOutside(sortRef, () => (sortDropdown.value = false))
           </div>
         </div>
         <div ref="sortRef" class="filter-item">
-          <span class="font-size-14px text-gray-400 mr-1 d-none d-md-block"
-            >Sort by:
+          <span class="font-size-14px text-gray-400 mr-1 d-none d-md-block">
+            Sort by:
           </span>
           <button
             class="btn py-0 pl-0 font-weight-bold atlas-angle-down text-capitalize"
@@ -222,7 +229,7 @@ onClickOutside(sortRef, () => (sortDropdown.value = false))
       </div>
     </div>
 
-    <div v-if="!isLoading && reservationData.length > 0">
+    <div v-if="!isLoading && reservationData?.length > 0">
       <ul class="reservation-list">
         <li v-for="(item, i) in reservationData" :key="item.id">
           <div
@@ -363,7 +370,7 @@ onClickOutside(sortRef, () => (sortDropdown.value = false))
       </ul>
     </div>
 
-    <section class="pt-main" v-if="!isLoading && reservationData.length > 0">
+    <section class="pt-main" v-if="!isLoading && reservationData?.length > 0">
       <div class="container">
         <Pagination
           v-model="currentPage"
@@ -376,7 +383,7 @@ onClickOutside(sortRef, () => (sortDropdown.value = false))
     </section>
 
     <div
-      v-if="!isLoading && reservationData.length <= 0"
+      v-if="!isLoading && reservationData?.length <= 0"
       class="d-flex justify-content-center align-items-center flex-column py-main"
     >
       <h6 class="text-gray-200 text-uppercase text-center">

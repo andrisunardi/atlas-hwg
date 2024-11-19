@@ -220,7 +220,7 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
             Login
           </nuxt-link>
         </li>
-        <li
+        <!-- <li
           :class="[
             'nav-item',
             props.open ? `fadeInUp d${11}` : `fadeOutUp d${11}`,
@@ -239,7 +239,7 @@ onClickOutside(mobileLoginRef, () => (mobileLoginNav.value = false))
           >
             Membership
           </nuxt-link>
-        </li>
+        </li> -->
       </ul>
     </div>
   </div>

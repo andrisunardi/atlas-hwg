@@ -24,6 +24,8 @@ const outlet_id = page.getOutletId
 const renderMenu = ref(false)
 const accountInfo = computed(() => authApi.accountInfo)
 
+await store.getNationality()
+
 // ==================== DEFINE STATE ====================
 
 // ==================== DEFINE FORM ====================
@@ -118,7 +120,6 @@ const submitForm = () => {
 // ==================== DEFINE LIFESYCLE ====================
 onMounted(async () => {
   renderMenu.value = true
-  store.getNationality()
 
   if (accountInfo.value && isEmpty(currentForm)) {
     const getFormData = {
@@ -202,35 +203,16 @@ watchEffect(() => {
                 :validate="v$"
                 :formData="formData"
                 :submitForm="submitForm"
-                :nationalityList="store.nationality"
-                :dateActive="store.dateActive"
-                :sectionActive="store.sectionActive"
               />
             </div>
             <div class="col-lg-4 position-relative">
               <div class="pb-md-down-5">
-                <PagesReservationComponentsBookingInfo
-                  :selectedDate="store.selectedDate"
-                  :selectedSection="store.selectedSection"
-                  :selectedSpot="store.selectedSpot"
-                  :selectedTime="store.selectedTime"
-                  :selectedPackage="store.selectedPackage"
-                  :currency="store.currency"
-                />
+                <PagesReservationComponentsBookingInfo />
               </div>
             </div>
           </div>
         </div>
-        <PagesReservationComponentsStickyCheckOut
-          :dateActive="store.dateActive"
-          :sectionActive="store.sectionActive"
-          :selectedSection="store.selectedSection"
-          :selectedTime="store.selectedTime"
-          :selectedPackage="store.selectedPackage"
-          :currency="store.currency"
-          :formData="formData"
-          :submitForm="submitForm"
-        />
+        <PagesReservationComponentsStickyCheckOut :submitForm="submitForm" />
       </div>
     </section>
   </div>

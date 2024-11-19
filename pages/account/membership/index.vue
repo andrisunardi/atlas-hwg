@@ -23,6 +23,9 @@ const authApi = useAuth()
 const accountInfo = computed(() => authApi.accountInfo)
 const hasMembership = accountInfo.value.current_membership
 
+if (!accountInfo.value.current_membership)
+  await navigateTo("/account/my-reservation")
+
 const membershipData = !hasMembership && (await _membership.getMembershipList())
 const membershipBenefits =
   !hasMembership && (await _membership.getMembershipBenefits())
@@ -202,9 +205,7 @@ onMounted(() => {
               >
                 <div class="col-6">
                   <div class="col-benefit">
-                    <p class="mb-0">
-                      {{ item2.name }}
-                    </p>
+                    <span class="mb-0" v-html="item2.name"> </span>
                   </div>
                 </div>
                 <div class="col-6">

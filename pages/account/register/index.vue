@@ -27,13 +27,15 @@ useSeoMeta({
 const cookieRegisterForm = useCookie("tempRegisterForm", {
   maxAge: 3600,
 })
-const isRegisterForm = cookieRegisterForm.value
+const isRegisterForm: any = cookieRegisterForm.value
 
 const router = useRouter()
 const route = useRoute()
 const store = useReservation()
 
-const fromLoginAccountId = route?.query?.accountId
+await store.getNationality()
+
+const fromLoginAccountId: any = route?.query?.accountId
 const accountType = fromLoginAccountId
   ? validateAccountId(fromLoginAccountId)
   : null
@@ -102,8 +104,6 @@ const handleFieldDataLayer = (name: string, type: string) => {
 }
 
 onMounted(() => {
-  store.getNationality()
-
   dataLayer({
     event: "landing_registration",
   })

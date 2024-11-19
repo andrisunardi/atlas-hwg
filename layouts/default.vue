@@ -47,7 +47,7 @@ function handleNavAlt() {
 }
 
 onMounted(() => {
-  const loggedIn = route.query?.loggedIn
+  const loggedIn = route.query?.login
 
   if (loggedIn) {
     useNuxtApp().$toast["success"](

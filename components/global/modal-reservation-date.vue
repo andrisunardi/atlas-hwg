@@ -262,7 +262,6 @@ watch(
             >
               <div class="atlas-loading">
                 <NuxtImg
-                  loading="lazy"
                   src="/img/navbar/img_navbar-primary.svg"
                   class="img-fluid img-loading"
                   alt="logo"

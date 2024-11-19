@@ -559,11 +559,6 @@
   @media (min-width: grid.$md) {
     margin-top: 15rem;
   }
-  .atlas-loading {
-    .img-loading {
-      animation: rotateImg 2s ease-in-out infinite;
-    }
-  }
 }
 
 .account-filter {

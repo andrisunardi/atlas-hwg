@@ -22,6 +22,9 @@ const outlet_id = page.getOutletId
 const store = useReservation()
 const showMore = ref(false)
 
+const dataNoWalkIn = data.prices.filter((x: any) => x.group.id !== 7)
+const walkIndData = data.prices.find((x: any) => x.group.id === 7)
+
 // const priceClass = (id: number) => {
 //   if (id === 1 || id === 4) return "all-day"
 //   else if (id === 2 || id === 5) return "first-half"
@@ -51,6 +54,8 @@ const handleSelect = (selectedTime: any) => {
 }
 
 const handleShowMore = () => (showMore.value = !showMore.value)
+
+console.log("data.prices", data.prices)
 </script>
 
 <template>
@@ -254,7 +259,19 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                 Choose Time Slot
               </h5>
             </div>
-            <ul v-if="data.prices" class="type-list">
+            <ul class="type-list">
+              <!-- <li v-if="walkIndData" class="type-item type-walk-in">
+                <div class="type-col-left">
+                  <span class="label">{{ walkIndData.group.name }}</span>
+                  <span class="time">BASED ON AVAILABILITY</span>
+                </div>
+                <div class="type-col-right">
+                  <h6 class="text-secondary mb-0">FREE MC</h6>
+                  <span class="price">
+                    {{ currencyConverter(walkIndData.price, store.currency) }}
+                  </span>
+                </div>
+              </li> -->
               <li
                 v-for="(item, i) in data.prices"
                 class="type-item"
@@ -266,7 +283,10 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                   data?.category?.announcement ? 'disabled' : '',
                   item?.group?.is_reserved ? '' : 'disabled',
                 ]"
-                :style="{ borderColor: item.group.color }"
+                :style="{
+                  borderColor: item.group.border_color || item?.group?.color,
+                  backgroundColor: item?.group?.background_color,
+                }"
                 @click="
                   () => {
                     if (
@@ -280,17 +300,30 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                 :key="i"
               >
                 <div class="type-col-left">
-                  <span class="label">{{ item.group.name }}</span>
-                  <span class="time">
-                    ({{ convertTo12HourFormat(item.group.start_time) }} -
-                    {{ convertTo12HourFormat(item.group.end_time) }})
+                  <span class="label">{{ item?.group?.name }}</span>
+                  <span
+                    v-if="item?.group?.start_time && item?.group?.end_time"
+                    class="time"
+                  >
+                    ({{ convertTo12HourFormat(item?.group?.start_time) }} -
+                    {{ convertTo12HourFormat(item?.group?.end_time) }})
                   </span>
+                  <span v-else> item?.group?.description </span>
                 </div>
                 <div class="type-col-right">
-                  <span class="price" :style="{ color: item.group.color }">
+                  <h6 v-if="item.minimum_cost <= 0" class="text-secondary mb-0">
+                    FREE MC
+                  </h6>
+                  <span
+                    v-else
+                    class="price"
+                    :style="{
+                      color: item?.group?.text_color || item?.group?.color,
+                    }"
+                  >
                     {{ currencyConverter(item.price, store.currency) }}
                   </span>
-                  <span class="pl-2">
+                  <span v-if="item?.group?.is_reserved" class="pl-2">
                     <i class="ail ai-angle-right icon-angle" />
                   </span>
                 </div>

@@ -140,6 +140,19 @@ onMounted(() => {
                   @mouseenter="changeStyle"
                   @mouseout="removeStyle"
                 />
+                <path
+                  v-else-if="table.shape == 'path'"
+                  stroke="#000"
+                  :stroke-width="setStrokeWidth(table)"
+                  :name="`table-${table.tableId}`"
+                  :d="table.coordinates"
+                  class="polygon"
+                  :data-atlasid="setCypressId(table)"
+                  :class="table.tableColor"
+                  @click="emit('chooseTable', table)"
+                  @mouseenter="changeStyle"
+                  @mouseout="removeStyle"
+                />
                 <circle
                   v-else-if="table.shape == 'circle'"
                   stroke="#000"

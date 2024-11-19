@@ -130,41 +130,8 @@ const getDate = store?.selectedDate?.date
   ? moment(store.selectedDate.date).format("YYYY-MM-DD")
   : moment().format("YYYY-MM-DD")
 
-const handleSelectSection = (data: any) => {
-  tempTable.value = data
-  dataLayer({
-    event: "choose_section",
-    spot_visit: data.name,
-    spot_list_term: "Card View",
-  })
-  // meta
-  dataLayer({
-    event: "choose_section_477594907087579",
-    meta_event: "choose_section",
-  })
-  // tiktok
-  dataLayer({
-    event: "choose_section_7246300868616716289",
-    tiktok_trigger_event: "choose_section",
-  })
-
-  if (data.with_kids) {
-    openSpot()
-    router.push({
-      query: {
-        ck: route.query.ck,
-        ck3: "popup-choose-spot-time",
-      },
-    })
-  } else {
-    router.push({
-      query: { ck: route.query.ck, ck2: "popup-age-confirmation" },
-    })
-    openAge()
-  }
-}
-
 const chooseTable = async (table: any) => {
+  console.log("table", table)
   if (table.action === 2) {
     router.push({
       query: {
@@ -174,6 +141,9 @@ const chooseTable = async (table: any) => {
     selectSection.value = store.getLayout.listTab.find(
       (x) => x.value === table.tableId
     )
+  } else if (table.action === 3) {
+    store.setOutletState(NIGHT_CLUB_OUTLET_ID)
+    window.location.href = "/super-club/reservation?section=open"
   } else if (table.status === 1) {
     isLoading.value = true
     const getDetail = await store.getTableView(table.tableId, getDate)
@@ -247,7 +217,12 @@ watch(
   () => selectSection.value.value,
   async () => {
     isLoading.value = true
-    await store.getTableCardList(outlet_id, selectSection.value.value, getDate)
+    if (outlet_id && selectSection.value.value && getDate)
+      await store.getTableCardList(
+        outlet_id,
+        selectSection.value.value,
+        getDate
+      )
 
     if (selectSection.value.value !== 0) {
       await store.getTableMapList(
@@ -357,3 +332,37 @@ watch(
     </div>
   </VueFinalModal>
 </template>
+
+<!-- const handleSelectSection = (data: any) => {
+  tempTable.value = data
+  dataLayer({
+    event: "choose_section",
+    spot_visit: data.name,
+    spot_list_term: "Card View",
+  })
+  // meta
+  dataLayer({
+    event: "choose_section_477594907087579",
+    meta_event: "choose_section",
+  })
+  // tiktok
+  dataLayer({
+    event: "choose_section_7246300868616716289",
+    tiktok_trigger_event: "choose_section",
+  })
+
+  if (data.with_kids) {
+    openSpot()
+    router.push({
+      query: {
+        ck: route.query.ck,
+        ck3: "popup-choose-spot-time",
+      },
+    })
+  } else {
+    router.push({
+      query: { ck: route.query.ck, ck2: "popup-age-confirmation" },
+    })
+    openAge()
+  }
+} -->

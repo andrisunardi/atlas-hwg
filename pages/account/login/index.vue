@@ -71,7 +71,7 @@ const submitForm = async () => {
     cookieRegisterForm.value = null
     _page.handleSendToast("error", `<b>${res.message}</b>`)
     router.push(`/account/register?accountId=${formData.value.accountId}`)
-  } else useNuxtApp().$toast["error"](`<b>${res.message}</b>`)
+  }
 
   isLoading.value = null
 }
@@ -88,7 +88,7 @@ const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
   isLoading.value = "google"
 
   if (access_token) {
-    const { data } = await axios.get(
+    const { data } = await useFetch(
       "https://www.googleapis.com/oauth2/v3/userinfo",
       {
         headers: {
@@ -98,9 +98,9 @@ const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
     )
 
     const sendData = {
-      name: data?.name,
-      email: data?.email,
-      google_uuid: data?.sub,
+      name: data?.value?.name,
+      email: data?.value?.email,
+      google_uuid: data?.value?.sub,
     }
 
     const res = await authApi.handleGoogleLogin(sendData)
@@ -111,11 +111,7 @@ const handleOnSuccess = async (response: AuthCodeFlowSuccessResponse) => {
           subscription: res?.user?.membership?.package?.name || "No Membership", // Atlantis
         })
 
-        _page.handleSendToast(
-          "success",
-          `<b>WELCOME TO ATLAS BEACH FEST!</b>\n<span>SEASIDE LUXURY AWAITS</span>`
-        )
-        router.push("/beach-club")
+        window.location.href = "/beach-club?login=success"
       } else router.push("/account/register/add-profile")
     }
 

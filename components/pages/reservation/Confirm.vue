@@ -106,7 +106,10 @@ const handleSubmit = async () => {
       notes: store.formData.message,
     }
 
+    console.log("sendData", sendData)
     const submitForm = await store.handleProceed(sendData)
+
+    console.log("submitForm", submitForm)
 
     if (submitForm.payment.invoice_url) {
       ecomDataLayer({
@@ -159,13 +162,18 @@ const handleSubmit = async () => {
         tiktok_trigger_event: "begin_checkout",
       })
 
+      store.clickDate({})
+      store.clickSection({})
+      store.clickSpot({})
+      store.clickTime({})
+      store.setTimer({ active: false, value: 6 * 60 })
+
       window.open(submitForm.payment.invoice_url, "_blank")
       store.savePaymentInfo(submitForm.payment)
+
       router.push(`/${outletLink(route.path)}/reservation/payment`)
       // store.$reset()
     }
-  } catch (error) {
-    api.handleError(error)
   } finally {
     isSubmiting.value = false
   }
@@ -195,7 +203,17 @@ onMounted(() => {
       </div>
       <div class="row">
         <div class="col-lg-6">
-          <h1 :class="['reservation-title', anim(1)]">CONFIRM YOUR BOOKING</h1>
+          <div class="d-flex justify-content-between align-items-center">
+            <h1 :class="['reservation-title', anim(1)]">
+              CONFIRM YOUR BOOKING
+            </h1>
+            <div v-if="store.timer.active" :class="anim(7)">
+              <div class="form-timer">
+                <span class="timer-label">Book in</span>
+                <span class="timer-value">{{ store.formattedTime }}</span>
+              </div>
+            </div>
+          </div>
           <p :class="anim(2)">
             Review your booking before you proceed to payment
           </p>

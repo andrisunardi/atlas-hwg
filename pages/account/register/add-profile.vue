@@ -20,10 +20,11 @@ const store = useReservation()
 const pagedata: any = await _page.getPage(undefined, "register")
 const accountInfo = computed(() => authApi.accountInfo).value
 
-const route = useRoute()
 const router = useRouter()
 
 const isLoading = ref<boolean>(false)
+
+await store.getNationality()
 
 // ======================== SEO ===========================
 useSeoMeta({
@@ -93,8 +94,6 @@ const handleFieldDataLayer = (name: string, type: string) => {
 }
 
 onMounted(() => {
-  store.getNationality()
-
   dataLayer({
     event: "landing_registration",
   })

@@ -6,6 +6,7 @@ const [target, anim] = useScrollAnim()
 
 const route = useRoute()
 
+const api = useApi()
 const store = useReservation()
 const orderData: any = ref(null)
 
@@ -13,21 +14,14 @@ const page = usePage()
 const outlet_id = page.getOutletId
 const isBeachClub = computed(() => page.isBeachClub)
 
+const reservation_id = route.query.reservation_id
+
+const data = await store.getReservationSuccess(reservation_id)
+
 onMounted(async () => {
-  const api = useApi()
-  const reservation_id = route.query.reservation_id
-
-  try {
-    const { data } = await api.get({
-      url: `/api/v1/reservation/detail?reservation_id=${reservation_id}`,
-    })
-
-    orderData.value = data
+  if (data) {
     store.$reset()
-  } catch (error) {
-    api.handleError(error)
-  } finally {
-    const getOrder = orderData.value
+    const getOrder = data
 
     ecomDataLayer({
       event: "purchase",
@@ -86,7 +80,7 @@ onMounted(async () => {
     dataLayer({
       event: "purchase_11011976309",
       conversion_label: "6qpUCNXon50YEPXY9YIp",
-      conversion_value: orderData.value.detail.price,
+      conversion_value: orderData?.value?.detail?.price,
     })
   }
 })
@@ -120,9 +114,9 @@ onMounted(async () => {
             see you!
           </h1>
           <p :class="['text-white', anim(3)]">
-            We’ve sent your booking details to <b>{{ orderData?.email }} </b>,
-            but you can also see your booking by logging in to your Fly HWG App.
-            See you soon!
+            We’ve sent your booking details to <b>{{ data?.email }} </b>, but
+            you can also see your booking by logging in to your Fly HWG App. See
+            you soon!
           </p>
           <AntiButton
             variant="primary"
@@ -133,7 +127,7 @@ onMounted(async () => {
           </AntiButton>
         </div>
         <div class="offset-md-1 col-md-5">
-          <div v-if="orderData" class="booking-info">
+          <div v-if="data" class="booking-info">
             <h6 class="booking-title mb-0">Your Booking</h6>
             <div class="booking-detail">
               <div class="booking-place-time py-3">
@@ -147,10 +141,10 @@ onMounted(async () => {
                     class="img-fluid"
                   />
                   <p class="mb-0">
-                    {{ orderData.detail.table.category.outlet.name }}
+                    {{ data?.detail?.table?.category?.outlet?.name }}
                   </p>
                 </div>
-                <div v-if="orderData.datetime" class="place-time-item">
+                <div v-if="data?.datetime" class="place-time-item">
                   <NuxtImg
                     loading="lazy"
                     :src="`/img/reservation/icon/calendar${
@@ -160,11 +154,11 @@ onMounted(async () => {
                     class="img-fluid"
                   />
                   <p class="mb-0">
-                    {{ moment(orderData.datetime).format("ddd, DD MMMM YYYY") }}
+                    {{ moment(data?.datetime).format("ddd, DD MMMM YYYY") }}
                   </p>
                 </div>
                 <div
-                  v-if="orderData.details[0].table_price"
+                  v-if="data?.details[0]?.table_price"
                   class="place-time-item"
                 >
                   <NuxtImg
@@ -176,27 +170,27 @@ onMounted(async () => {
                     class="img-fluid"
                   />
                   <p class="mb-0">
-                    {{ orderData.details[0].table_price.group.name }}
+                    {{ data?.details[0]?.table_price?.group?.name }}
                     ({{
                       convertTo12HourFormat(
-                        orderData.details[0].table_price.group.start_time
+                        data?.details[0]?.table_price?.group?.start_time
                       )
                     }}
                     -
                     {{
                       convertTo12HourFormat(
-                        orderData.details[0].table_price.group.end_time
+                        data?.details[0]?.table_price?.group?.end_time
                       )
                     }})
                   </p>
                 </div>
               </div>
-              <div v-if="orderData.detail.id" class="booking-list mb-3">
+              <div v-if="data?.detail?.id" class="booking-list mb-3">
                 <div class="booking-item">
                   <div class="col-left w-100">
                     <div class="w-100px">
                       <AntiRatioImage
-                        :src="orderData.detail.table.category.image_url"
+                        :src="data?.detail?.table?.category?.image_url"
                         class-name="img-fluid"
                         ratio="r-1-1"
                         alt="image"
@@ -205,63 +199,34 @@ onMounted(async () => {
                     <div class="body-wrapper w-100">
                       <p class="font-size-14px text-uppercase mb-1">
                         {{
-                          orderData.details[0].table.category.table_section.name
+                          data?.details[0]?.table?.category?.table_section?.name
                         }}
                         (FOR
-                        {{
-                          orderData?.detail?.table?.category?.maximum_capacity
-                        }}
+                        {{ data?.detail?.table?.category?.maximum_capacity }}
                         PEOPLE)
                       </p>
                       <h5 class="mb-1">
-                        {{ orderData?.detail?.table?.category?.name }}
-                        <span v-if="orderData?.detail?.table?.name">
-                          ({{ orderData.detail.table.name }})
+                        {{ data?.detail?.table?.category?.name }}
+                        <span v-if="data?.detail?.table?.name">
+                          ({{ data?.detail?.table?.name }})
                         </span>
                       </h5>
 
-                      <h5 v-if="orderData?.table_package?.name" class="mb-1">
-                        {{ orderData.table_package.name }}
+                      <h5 v-if="data?.table_package?.name" class="mb-1">
+                        {{ data?.table_package?.name }}
                       </h5>
-                      <!-- <div class="w-100 d-flex justify-content-between">
-                        <p class="font-size-14px mb-0 d-md-none">
-                          {{
-                            currencyConverter(
-                              orderData.payment.amount,
-                              store.currency
-                            )
-                          }}
-                        </p>
-                      </div> -->
                     </div>
                   </div>
                 </div>
               </div>
 
               <div>
-                <!-- <div v-if="orderData.payment.amount" class="booking-total mb-3">
-                  <h5 class="font-weight-normal mb-0">Subtotal**</h5>
-                  <h4 class="mb-0 subtotal">
-                    {{
-                      currencyConverter(
-                        orderData.payment.amount,
-                        store.currency
-                      )
-                    }}
-                  </h4>
-                </div> -->
                 <hr class="my-4" />
                 <div class="booking-total mb-1">
-                  <h5 class="font-weight-normal mb-0">
-                    <!-- {{ orderData.payment_type_text }} -->
-                    Subtotal
-                  </h5>
+                  <h5 class="font-weight-normal mb-0">Subtotal</h5>
                   <h4 class="mb-0">
                     {{
-                      currencyConverter(
-                        orderData.payment.amount,
-                        store.currency
-                      )
+                      currencyConverter(data?.payment?.amount, store?.currency)
                     }}
                   </h4>
                 </div>
@@ -269,7 +234,7 @@ onMounted(async () => {
                   <p class="mb-0 font-size-14px text-success">
                     Paid Via
                     <span class="text-uppercase">{{
-                      orderData.payment.type_text
+                      data?.payment?.type_text
                     }}</span>
                   </p>
                 </div>

@@ -38,6 +38,10 @@ export const useReservation = defineStore("reservation", {
     formData: <FormDisplay>{},
     currency: <string>"IDR",
     nationality: <NationalityDisplay[]>[],
+    timer: {
+      active: false,
+      value: 6 * 60,
+    },
   }),
   persist: {
     storage: persistedState.sessionStorage,
@@ -80,17 +84,26 @@ export const useReservation = defineStore("reservation", {
         return true
       return false
     },
+    formattedTime: (state) => {
+      //prettier-ignore
+      const minutes = String(Math.floor(state.timer.value / 60)).padStart(2, "0")
+      const seconds = String(state.timer.value % 60).padStart(2, "0")
+      return `${minutes}:${seconds}`
+    },
   },
   actions: {
     async getSchedule(outlet_id: number) {
       const api = useApi()
       try {
-        const { data } = await api.get({
+        const { data, response } = await api.get({
           url: "/api/v1/reservation/calendar",
           params: {
             outlet_id,
           },
         })
+
+        console.log("outlet_id inside", outlet_id)
+        console.log("response scheduled", response)
 
         this.schedule = data.map((item: any) => ({
           outlet_id: item.outlet_id,
@@ -105,6 +118,7 @@ export const useReservation = defineStore("reservation", {
           event: item.event,
         }))
       } catch (error) {
+        console.log("error schecduls", error)
         api.handleError(error)
       }
     },
@@ -120,19 +134,22 @@ export const useReservation = defineStore("reservation", {
           },
         })
 
-        const getSectionList = data.map((item: any) => ({
-          value: item.id,
-          text: item.name,
-        }))
+        if (data) {
+          const getSectionList = data.map((item: any) => ({
+            value: item.id,
+            text: item.name,
+          }))
 
-        let sectionList = [...getSectionList]
-        if (outlet_id === BEACH_CLUB_OUTLET_ID) {
-          sectionList.unshift({ value: 0, text: "All Section" })
+          let sectionList = [...getSectionList]
+          if (outlet_id === BEACH_CLUB_OUTLET_ID) {
+            sectionList.unshift({ value: 0, text: "All Section" })
+          }
+
+          this.tableSection = sectionList
+          return sectionList
         }
-
-        this.tableSection = sectionList
-        return sectionList
       } catch (error) {
+        console.log("error", error)
         api.handleError(error)
       }
     },
@@ -245,8 +262,8 @@ export const useReservation = defineStore("reservation", {
         })
 
         return data
-      } catch (error) {
-        api.handleError(error)
+      } catch (error: any) {
+        api.handleError(error.data)
       }
     },
     async handleVerifyPayment(id: number) {
@@ -281,6 +298,21 @@ export const useReservation = defineStore("reservation", {
         api.handleError(error)
       }
     },
+    async getReservationSuccess(reservation_id: any) {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/reservation/detail",
+          params: {
+            reservation_id,
+          },
+        })
+
+        return data
+      } catch (error: any) {
+        return error
+      }
+    },
     async clickEventTracker(id: number) {
       const api = useApi()
       try {
@@ -291,9 +323,17 @@ export const useReservation = defineStore("reservation", {
         api.handleError(error)
       }
     },
-    setOutletState() {
-      const outlet_id = useCookie<number>("outlet_id")
-      this.reservation_id = outlet_id.value
+    setTimer(value: any) {
+      this.timer = value
+    },
+    setOutletState(value?: number) {
+      const page = usePage()
+
+      const outlet_id = value || page.getOutletId
+      console.log("page", page.outlet_id)
+      console.log("outlet_id", outlet_id)
+
+      this.reservation_id = outlet_id
     },
     clickDate(item: any) {
       this.selectedDate = item

@@ -23,6 +23,8 @@ const accountInfo = computed(() => authApi.accountInfo)
 const imageUploading = ref(false)
 const isSubmitting = ref(false)
 
+await store.getNationality()
+
 const { open, close } = useModal({
   component: ModalProfileQrcode,
   attrs: computed(() => {
@@ -84,8 +86,9 @@ const submitForm = async () => {
   const { status } = await authApi.handleEditProfile(formData.value)
 
   if (status === 200) {
-    useNuxtApp().$toast["success"](`<b>EDIT PROFILE SUCCESS!</b>`)
     await authApi.handleAccountInfo()
+
+    useNuxtApp().$toast["success"](`<b>EDIT PROFILE SUCCESS!</b>`)
 
     // Update formData with the new accountInfo data
     formData.value = {
@@ -102,8 +105,8 @@ const submitForm = async () => {
       date: new Date(accountInfo.value.date_of_birth) || "",
       gender: accountInfo.value.gender || "",
     }
+    isSubmitting.value = false
   }
-  isSubmitting.value = false
 }
 
 const onFileSelect = async (e) => {
@@ -114,10 +117,6 @@ const onFileSelect = async (e) => {
     imageUploading.value = false
   }
 }
-
-onMounted(() => {
-  store.getNationality()
-})
 </script>
 
 <template>

@@ -24,4 +24,5 @@ export type Layout = {
 export enum MapAction {
   POPUP = 1,
   CHANGE_MAP = 2,
+  CHANGE_OUTLET = 3,
 }

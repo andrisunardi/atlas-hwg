@@ -28,6 +28,20 @@ const { open: openDate, close: closeDate } = useModal({
       },
       async onSelect(val: any) {
         await router.push({ query: {} })
+
+        if (store?.selectedTime?.id) {
+          page.handleToast(
+            "warning",
+            `<b>The spot selection was adjusted due to the date change to ${moment(
+              val.date
+            ).format("DD MMMM")}. Please choose your spot again.`
+          )
+
+          store.clickSection({})
+          store.clickSpot({})
+          store.clickTime({})
+        }
+
         if (
           store.selectedDate.date !== val.date &&
           val.date === "2024-12-31" &&
@@ -189,11 +203,18 @@ const menuList = computed(() => [
 
 // ==================== DEFINE LIFECYCLE ====================
 onMounted(async () => {
-  if (route.query.section) openSection() // when open from day beds sofa homepage
+  console.log("route.query.section", route.query.section)
+  if (route.query.section) {
+    setTimeout(() => {
+      openSection()
+    }, 150)
+  }
 })
 
 watchEffect(async () => {
-  await store.getTableSection(page.getOutletId, store.selectedDate.date)
+  if (page.getOutletId) {
+    await store.getTableSection(page.getOutletId, store?.selectedDate?.date)
+  }
 })
 
 watchEffect(() => {

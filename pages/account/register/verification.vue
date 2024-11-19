@@ -105,8 +105,7 @@ watchEffect(async () => {
           `<b>WELCOME TO ATLAS BEACH FEST!</b>\n<span>SEASIDE LUXURY AWAITS</span>`
         )
 
-        router.push("/beach-club?loggedIn=1")
-      } else {
+        window.location.href = "/beach-club?login=success"
       }
     } catch (error) {}
     falseOtpAnim.value = true

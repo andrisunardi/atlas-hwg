@@ -2,7 +2,7 @@
   <div>
     <NuxtLoadingIndicator />
     <NavbarReservation path="/" />
-    <div v-if="!isWarning">
+    <div :class="isWarning ? 'd-none' : ''">
       <slot />
     </div>
   </div>
@@ -10,13 +10,17 @@
 
 <script setup>
 import { useModal } from "vue-final-modal"
+import { isEmpty } from "lodash"
 
 import NavbarReservation from "@/components/global/navbar-reservation.vue"
 import ModalWarning from "@/components/global/modal-reservation-warning.vue"
+import ModalReservationTimesUp from "@/components/global/modal-reservation-times-up.vue"
+import ModalReservationContinueBooking from "@/components/global/modal-reservation-continue-booking.vue"
 
+const route = useRoute()
 const page = usePage()
 const store = useReservation()
-// const router = useRouter()
+const router = useRouter()
 const isWarning = ref(false)
 const isSuperClub = page.isSuperClub
 
@@ -119,7 +123,74 @@ const { open: openWarning, close: closeWarning } = useModal({
   }),
 })
 
+// const { open: openModalTimeUp, close: closeModalTimeUp } = useModal({
+//   component: ModalReservationTimesUp,
+//   attrs: computed(() => {
+//     return {
+//       onClose() {
+//         closeModalTimeUp()
+//         if (route.path.includes("/confirm"))
+//           router.push(route.path.replace("/confirm", ""))
+//       },
+//     }
+//   }),
+// })
+
+// const { open: openModal, close: closeModal } = useModal({
+//   component: ModalReservationContinueBooking,
+//   attrs: computed(() => {
+//     return {
+//       onClose() {
+//         closeModal()
+//         startCountdown()
+//         store.setTimer({ value: 6 * 60, active: true })
+//       },
+//       onReset() {
+//         store.clickDate({})
+//         store.clickSection({})
+//         store.clickSpot({})
+//         store.clickTime({})
+//         store.setTimer({ value: 6 * 60, active: false })
+//         closeModal()
+//         openModalTimeUp()
+//       },
+//     }
+//   }),
+// })
+
+// let intervalId = null // Track the interval ID
+
+// const startCountdown = () => {
+//   if (intervalId) return // Prevent multiple intervals
+
+//   intervalId = setInterval(() => {
+//     if (store.timer.value > 0) {
+//       store.setTimer({ ...store.timer, value: store.timer.value - 1 })
+//     } else {
+//       clearInterval(intervalId)
+//       intervalId = null
+//       openModal()
+//     }
+//   }, 1000)
+// }
+
+// watchEffect(() => {
+//   if (!store.timer.active) {
+//     clearInterval(intervalId)
+//     intervalId = null
+//   }
+
+//   if (!isEmpty(store.selectedDate) && !isEmpty(store.selectedTime)) {
+//     if (!store.timer.active) startCountdown()
+
+//     store.setTimer({ ...store.timer, active: true })
+//   } else store.setTimer({ ...store.timer, active: false })
+// })
+
 onMounted(() => {
+  // if (!store.timer.active) store.setTimer({ ...store.timer, value: 6 * 60 })
+  // else startCountdown()
+
   const page = usePage()
   const outlet_id = page.getOutletId
   if (outlet_id === BEACH_CLUB_OUTLET_ID) {
@@ -131,7 +202,6 @@ onMounted(() => {
   if (isNotEmpty && store.reservation_id !== page.getOutletId) {
     isWarning.value = true
     setTimeout(() => {
-      console.log("suk??")
       openWarning()
     }, 500)
   }

@@ -10,21 +10,14 @@ import Datepicker from "@vuepic/vue-datepicker"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { dataLayer } from "@/utils/Utils"
 
-const {
-  validate,
-  formData,
-  submitForm,
-  nationalityList,
-  dateActive,
-  sectionActive,
-} = defineProps<{
+const { validate, formData, submitForm } = defineProps<{
   validate?: any
   formData?: any
   submitForm?: any
-  nationalityList?: any
-  dateActive?: any
-  sectionActive?: any
 }>()
+
+const store = useReservation()
+const [target, anim] = useScrollAnim("fadeInUp")
 
 const handleFieldDataLayer = (name: string, type: string) => {
   dataLayer({
@@ -45,27 +38,34 @@ const handleFieldDataLayer = (name: string, type: string) => {
     tiktok_trigger_event: "field_personal_data_click",
   })
 }
-
-const [target, anim] = useScrollAnim("fadeInUp")
-
-// const isFormExist = () => {
-//   if (
-//     formData.name &&
-//     formData.mobileNumber &&
-//     formData.email &&
-//     formData.nationality
-//   )
-//     return true
-//   else false
-// }
-
-// console.log("nationalityList", nationalityList)
 </script>
 
 <template>
   <div v-if="formData" class="form-body" ref="target">
     <div class="mb-4">
-      <h2 :class="['title-secondary mb-0', anim(7)]">FILL IN YOUR DETAILS</h2>
+      <div class="form-body-header">
+        <div>
+          <h2 :class="['title-secondary mb-0', anim(7)]">
+            FILL IN YOUR <br class="d-md-none" />
+            DETAILS
+          </h2>
+        </div>
+        <div
+          v-if="store.timer.active"
+          :class="anim(7)"
+          v-tooltip="{
+            triggers: ['hover', 'click'],
+            html: true,
+            content:
+              'Fill in details and book seat now. <br/> 10 other people are looking at this seat right now.',
+          }"
+        >
+          <div class="form-timer">
+            <span class="timer-label">Book in</span>
+            <span class="timer-value">{{ store.formattedTime }}</span>
+          </div>
+        </div>
+      </div>
       <p :class="['title-secondary', anim(8)]">
         Review your booking before you proceed to payment
       </p>
@@ -185,7 +185,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
           >
             <vSelect
               v-model="formData.nationality"
-              :options="nationalityList"
+              :options="store.nationality"
               id="nationality"
               name="nationality"
               placeholder="Nationality"

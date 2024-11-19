@@ -2,41 +2,22 @@
 import { currencyConverter } from "~/utils/Utils"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
-const {
-  dateActive,
-  sectionActive,
-  selectedSection,
-  selectedTime,
-  selectedPackage,
-  formData,
-  currency,
-  submitForm,
-} = defineProps<{
-  dateActive?: any
-  sectionActive?: any
-  selectedSection?: any
-  selectedTime?: any
-  selectedPackage?: any
-  currency?: any
-  formData?: any
+const props = defineProps<{
   submitForm?: any
 }>()
 
 const [target, anim] = useScrollAnim("fadeInUp")
 
-// const isFormExist = () => {
-//   if (
-//     formData.name &&
-//     formData.mobileNumber &&
-//     formData.email &&
-//     formData.nationality
-//   )
-//     return true
-//   else false
-// }
+// Keep useReservation as a reactive object without destructuring
+const reservation = useReservation()
 </script>
+
 <template>
-  <div v-if="dateActive && sectionActive" class="sticky-checkout" ref="target">
+  <div
+    v-if="reservation.dateActive && reservation.sectionActive"
+    class="sticky-checkout"
+    ref="target"
+  >
     <div class="container-fluid">
       <div :class="['checkout-wrapper', anim(1)]">
         <div class="row row-4">
@@ -45,27 +26,18 @@ const [target, anim] = useScrollAnim("fadeInUp")
             <h4 class="text-nowrap">
               {{
                 currencyConverter(
-                  selectedTime.price + parseInt(selectedPackage.price || 0),
-                  currency
+                  reservation.selectedTime.price +
+                    parseInt(reservation.selectedPackage?.price || 0),
+                  reservation.currency
                 )
               }}
             </h4>
-            <!-- <p class="font-size-12px mb-0">
-                  Subtotal
-                  {{
-                    currencyConverter(
-                      selectedSection.selectedPrice.price +
-                        parseInt(selectedPackage.price || 0),
-                      currency
-                    )
-                  }}
-                </p> -->
           </div>
           <div class="col-6 col-right">
             <AntiButton
               variant="primary"
               class-name="btn-block text-nowrap"
-              @click="submitForm"
+              @click="props.submitForm"
             >
               Check Out
             </AntiButton>

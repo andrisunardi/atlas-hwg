@@ -27,6 +27,7 @@ const cookieAccountId = useCookie("tempAccountId") // get token from cookies
 const accountIdValue = cookieAccountId.value || ""
 const accountType = validateAccountId(accountIdValue)
 
+const isLoading = ref(false)
 const inputRef = ref("")
 const focusInput = () => {
   const getInput = document.getElementById("code")
@@ -59,9 +60,6 @@ const seconds = () => {
 // }
 
 onMounted(() => {
-  const deviceDetector = new DeviceDetector()
-  // handleResend()
-
   focusInput()
   intervalId = setInterval(() => {
     if (count.value > 0) count.value--
@@ -71,13 +69,15 @@ onMounted(() => {
 
 onUnmounted(() => clearInterval(intervalId))
 
-watchEffect(async () => {
+watch(inputRef, async () => {
   if (inputRef.value.length === 6) {
+    isLoading.value = true
     dataLayer({
       event: "enter_otp_code",
       content_section: `Login - ${accountType}`, // Phone Number
       content_title: "Verification",
     })
+
     try {
       const loginRes = await authApi.handleLogin(inputRef.value, accountIdValue)
 
@@ -93,12 +93,7 @@ watchEffect(async () => {
           field_name: accountType,
         })
 
-        _page.handleSendToast(
-          "success",
-          `<b>WELCOME TO ATLAS BEACH FEST!</b>\n<span>SEASIDE LUXURY AWAITS</span>`
-        )
-
-        router.push("/beach-club")
+        window.location.href = "/beach-club?login=success"
       } else {
         falseOtpAnim.value = true
         inputRef.value = ""
@@ -111,6 +106,8 @@ watchEffect(async () => {
       falseOtpAnim.value = true
       inputRef.value = ""
       document.getElementById("code")?.focus()
+    } finally {
+      isLoading.value = false
     }
   }
 })
@@ -126,7 +123,7 @@ watchEffect(async () => {
             <span> Back </span>
           </AntiButton>
         </div>
-        <div class="login-wrapper">
+        <div class="login-wrapper position-relative">
           <div class="header mb-0">
             <h1 class="text-secondary">VERIFICATION</h1>
             <p>
@@ -173,6 +170,14 @@ watchEffect(async () => {
                 </button>
               </div>
             </div>
+          </div>
+          <div v-if="isLoading" class="atlas-loading">
+            <NuxtImg
+              loading="lazy"
+              src="/img/navbar/img_navbar-primary.svg"
+              class="img-fluid img-loading"
+              alt="logo"
+            />
           </div>
         </div>
       </div>

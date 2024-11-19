@@ -1,0 +1,106 @@
+@use "../utils/grid";
+
+// @media (min-width: grid.$lg) {
+//     padding-right: 1rem;
+//     border-right: 1px solid var(--primary);
+//   }
+
+.card-career {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  @media (min-width: grid.$md) {
+    aspect-ratio: 3 / 4;
+  }
+  cursor: pointer;
+  .card-img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgb(0, 0, 0);
+      background: linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 1) 0%,
+        rgba(0, 0, 0, 0) 50%
+      );
+    }
+    img {
+      object-fit: cover;
+    }
+  }
+  .card-body {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 1rem;
+    @media (min-width: grid.$md) {
+      padding: 2rem 1.5rem;
+    }
+    .label {
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+    .title {
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--white);
+      font-size: 1.5rem;
+      @media (min-width: grid.$md) {
+        font-size: 2.25rem;
+      }
+    }
+    .btn-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      &::after {
+        display: inline-block;
+        content: "";
+        margin-left: 0.75rem;
+        width: 6px;
+        height: 12px;
+        clip-path: polygon(100% 50%, 0% 100%, 0 0);
+        transition: var(--transition-base);
+        background-color: var(--white);
+      }
+      .btn-link {
+        color: var(--white);
+      }
+    }
+  }
+
+  &:hover {
+    .card-body {
+      .btn-wrapper {
+        &::after {
+          margin-left: 1rem;
+        }
+        .btn-link {
+          &::before {
+            transform: scale3d(1, 1, 1);
+            transform-origin: 0% 50%;
+            transition-timing-function: ease;
+          }
+        }
+      }
+    }
+  }
+}

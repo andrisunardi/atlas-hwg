@@ -1,6 +1,4 @@
-// import { useUserData } from './userData';
-// import { useAuth } from './useAuth';
-import Axios, { AxiosResponse } from "axios"
+import { defineStore } from "pinia"
 
 type Request = {
   url: string
@@ -10,130 +8,82 @@ type Request = {
 
 type Response = {
   data: any
-  response: AxiosResponse<any, any>
+  response: any
 }
 
 export const useApi = defineStore("api", () => {
   const config = useRuntimeConfig()
-  const axios = Axios
   const userToken = useCookie("authToken")
 
-  // const snackbar = useSnackbar();
-  // const auth = useAuth();
-  // const userData = useUserData();
-
-  axios.defaults.baseURL = config.public.baseUrl
-  setHeader()
-
-  function setHeader() {
-    axios.defaults.headers.common["Accept"] = "application/json"
-    axios.defaults.headers.common["Content-Type"] = "application/json"
-    axios.defaults.headers.common["Atlas-App-Version"] = config.version
+  // Memoize headers to avoid regenerating for each request
+  const headers = computed(() => {
+    const baseHeaders: any = {
+      "Content-Type": "application/json",
+      // Accept: "application/json",
+      // "Atlas-App-Version": config.version,
+    }
 
     if (userToken.value) {
-      axios.defaults.headers.common[
-        "Authorization"
-      ] = `Bearer ${decodeURIComponent(userToken.value)}`
+      baseHeaders["Authorization"] = `Bearer ${decodeURIComponent(
+        userToken.value
+      )}`
+    }
+    return baseHeaders
+  })
+
+  function getHeaders(
+    extraHeaders: Record<string, any> = {}
+  ): Record<string, any> {
+    const sendHeaders = { ...headers.value, ...extraHeaders }
+    return sendHeaders
+  }
+
+  async function fetchWithMethod(
+    method: "GET" | "POST",
+    { url, params = {}, headers = {} }: Request
+  ): Promise<Response> {
+    try {
+      const { data, error }: { data: any; error: any } = await useFetch(url, {
+        method,
+        baseURL: config.public.baseUrl,
+        [method === "POST" ? "body" : "params"]: params,
+        headers: getHeaders(headers),
+      })
+
+      if (error.value?.data) throw error.value?.data
+      return { data: data?.value?.data, response: data }
+    } catch (error: any) {
+      handleError(error?.data || error)
+      throw error?.data || error
     }
   }
 
-  function get({ url, params = {} }: Request): Promise<Response> {
-    setHeader()
-    return new Promise((resolve, reject) => {
-      axios
-        .get(url, { params })
-        .then((response) => resolve({ data: response.data.data, response }))
-        .catch((error) => reject(error))
-    })
+  async function get(request: Request): Promise<Response> {
+    return fetchWithMethod("GET", request)
   }
 
-  function post({
-    url,
-    params = {},
-    headers = {},
-  }: Request): Promise<Response> {
-    setHeader()
-    return new Promise((resolve, reject) => {
-      axios
-        .post(url, params, { headers: headers })
-        .then((response) => resolve({ data: response.data.data, response }))
-        .catch((error) => reject(error))
-    })
+  async function post(request: Request): Promise<Response> {
+    return fetchWithMethod("POST", request)
   }
 
   async function handleError(error: any): Promise<boolean> {
-    let handled = false
-    if (!error.response) {
-      // snackbar.error({ title: "Failed to fetch data." });
-      // alert("Failed to fetch data.")
-      useNuxtApp().$toast["error"](`<b>Failed to fetch data.</b>`)
-      return true
+    const toast = useNuxtApp().$toast
+
+    if (error) {
+      const message =
+        error?.data?.message ?? error?.message ?? "Failed to fetch data."
+
+      if (error.status !== 404) toast.error(`<b>${message}</b>`)
+
+      if (error.status === 503) {
+        throw showError({
+          statusCode: error.response.status,
+          statusMessage: message,
+        })
+      }
     }
 
-    if (error?.response?.status === 503) {
-      throw showError({
-        statusCode: error.response?.status,
-        statusMessage: error?.response?.data?.message,
-      })
-    } else if (error?.response?.data?.data?.message) {
-      useNuxtApp().$toast["error"](
-        `<b>${error?.response?.data?.data?.message}</b>`
-      )
-    } else if (error?.response?.data?.message) {
-      useNuxtApp().$toast["error"](`<b>${error?.response?.data?.message}</b>`)
-    } else {
-      useNuxtApp().$toast["error"](`<b>Failed to fetch data.</b>`)
-    }
-
-    // if (error.response?.status == 422) {
-    //   const errors = error?.response?.data
-    //   const message: string[] = []
-
-    //   Object.keys(errors).forEach((key) => {
-    //     if (errors[key] instanceof Array) {
-    //       message.push(errors[key][0])
-    //     }
-    //   })
-
-    //   alert(`${message.join("<br>")}`)
-    //   handled = true
-    // } else if (error?.response?.status === 503) {
-    //   throw showError({
-    //     statusCode: error.response?.status,
-    //     statusMessage: error?.response?.data?.message,
-    //   })
-    // } else if (error.response?.status >= 500) {
-    //   useNuxtApp().$toast["error"](
-    //     `<b>Server error. Please try again later.</b>`
-    //   )
-    //   handled = true
-    // } else if (error.response?.status == 401) {
-    //   handled = true
-    // } else if (error.response?.status == 400) {
-    //   const code = error?.response?.data.code
-    //   if (code == "refresh_required") {
-    //     window.location.reload()
-    //     return true
-    //   } else {
-    //     useNuxtApp().$toast["error"](
-    //       `<b>SOMETHING WENT WRONG.</b> \n${error?.response?.data?.message}`
-    //     )
-
-    //     handled = true
-    //   }
-    // } else if (error.response?.status == 403) {
-    //   const code = error?.response?.data?.message
-    //   useNuxtApp().$toast["error"](`<b>SOMETHING WENT WRONG.</b> \n${code}`)
-    //   // Handle other error
-    // } else {
-    //   throw createError({
-    //     statusCode: error?.response?.status,
-    //     statusMessage: error?.response?.data?.message,
-    //   })
-    //   // Handle other error
-    // }
-
-    return handled
+    return true
   }
 
   return {

@@ -13,6 +13,9 @@ const accountInfo = computed(() => authApi.accountInfo)
 const MyVoucherList = await authApi.getMyVoucher()
 const MyVoucherPartnerList = await authApi.getMyVoucherPartner()
 
+if (!accountInfo.value.current_membership)
+  await navigateTo("/account/my-reservation")
+
 onMounted(() => {
   if (route?.query?.redeem === "success") {
     useNuxtApp().$toast["success"](

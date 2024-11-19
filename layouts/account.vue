@@ -131,7 +131,10 @@ onMounted(() => {
                 class="air ai-qrcode text-muted cursor-pointer"
               />
             </div>
-            <nuxt-link href="/account/membership">
+            <nuxt-link
+              v-if="accountInfo?.current_membership"
+              href="/account/membership"
+            >
               <div
                 class="membership position-relative"
                 :class="[
@@ -187,7 +190,12 @@ onMounted(() => {
                 <nuxt-link
                   :href="item.link"
                   class="nav-item"
-                  :class="item.id === initialSlide ? 'active' : ''"
+                  :class="[
+                    item.id === initialSlide ? 'active' : '',
+                    item.id === 1 && !accountInfo?.current_membership?.id
+                      ? 'd-none'
+                      : '',
+                  ]"
                   @click="
                     () => (item.dataLayer ? dataLayer(item.dataLayer) : null)
                   "

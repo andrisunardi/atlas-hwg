@@ -58,6 +58,7 @@ watchEffect(() => {
     }, 2000)
   }
 })
+
 // ==================== DEFINE MODAL ====================
 </script>
 <template>

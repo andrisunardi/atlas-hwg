@@ -124,7 +124,12 @@
   }
 }
 
+.table-wrapper {
+  overflow: auto;
+}
+
 .table-benefit {
+  min-width: 400px;
   border: 1px solid var(--gray-200);
   .benefit-header {
     background-color: var(--secondary);

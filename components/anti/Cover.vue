@@ -3,7 +3,7 @@ import { useScrollAnim } from "@/hooks/useScrollAnim"
 
 type Props = {
   variant?: "basic" | "responsive" | "fluid"
-  theme?: "light" | "dark"
+  theme?: "light" | "dark" | "test"
   breadcrumb?: string | string[] | Record<string, any>
   img?: any
   imgMd?: any
