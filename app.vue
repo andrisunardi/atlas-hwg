@@ -61,6 +61,10 @@ async function changeTheme() {
     document.documentElement.style.setProperty("--modal-bg", "#ffffff")
     document.documentElement.style.setProperty("--cyan-light", "#F3F9FA")
     document.documentElement.style.setProperty("--bd-wrapper", "#ffffff")
+
+    if (route.fullPath.includes("reservation"))
+      document.querySelector("body").classList.add("bd-reservation")
+    else document.querySelector("body").classList.remove("bd-reservation")
   }
 
   const superClubTheme = () => {
@@ -70,27 +74,26 @@ async function changeTheme() {
     document.documentElement.style.setProperty("--modal-bg", "#000000")
     document.documentElement.style.setProperty("--cyan-light", "#1e1e1e")
     document.documentElement.style.setProperty("--bd-wrapper", "#121212")
+    document.querySelector("body").classList.remove("bd-reservation")
   }
 
   if (_page.isSuperClub) superClubTheme()
   else beachClubTheme()
 }
 
-watchEffect(() => {
-  if (typeof document !== "undefined") {
-    changeTheme()
-  }
-})
-
-
 watch(
   () => route.fullPath,
   async () => {
+    changeTheme()
+
     await useNuxtApp().$toast[_page?.toast?.status](_page?.toast?.message)
     _page.$reset()
   }
 )
 
+onMounted(() => {
+  changeTheme()
+})
 </script>
 
 <template>

@@ -5,12 +5,13 @@ definePageMeta({
 
 // ======================== SEO ===========================
 const _page = usePage()
-const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "reservation")
+const pagedata = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "reservation")
 
 useSeoMeta({
   title: pagedata?.meta_title,
   description: pagedata?.meta_description,
 })
+
 // ======================== SEO ===========================
 </script>
 

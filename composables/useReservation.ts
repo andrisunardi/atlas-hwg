@@ -330,8 +330,6 @@ export const useReservation = defineStore("reservation", {
       const page = usePage()
 
       const outlet_id = value || page.getOutletId
-      console.log("page", page.outlet_id)
-      console.log("outlet_id", outlet_id)
 
       this.reservation_id = outlet_id
     },

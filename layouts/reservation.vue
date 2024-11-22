@@ -24,85 +24,85 @@ const router = useRouter()
 const isWarning = ref(false)
 const isSuperClub = page.isSuperClub
 
-useHead({
-  link: [
-    {
-      rel: "preconnect",
-      href: "https://dev.visualwebsiteoptimizer.com",
-    },
-  ],
-  script: [
-    {
-      id: "vwoCode",
-      type: "text/javascript",
-      children: `
-        window._vwo_code || (function() {
-          var account_id = 979533,
-            version = 2.1,
-            settings_tolerance = 2000,
-            hide_element = 'body',
-            hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important;transition:none !important;';
+// useHead({
+//   link: [
+//     {
+//       rel: "preconnect",
+//       href: "https://dev.visualwebsiteoptimizer.com",
+//     },
+//   ],
+//   script: [
+//     {
+//       id: "vwoCode",
+//       type: "text/javascript",
+//       children: `
+//         window._vwo_code || (function() {
+//           var account_id = 979533,
+//             version = 2.1,
+//             settings_tolerance = 2000,
+//             hide_element = 'body',
+//             hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important;transition:none !important;';
 
-          var f = false, w = window, d = document, v = d.querySelector('#vwoCode'),
-            cK = '_vwo_' + account_id + '_settings', cc = {};
+//           var f = false, w = window, d = document, v = d.querySelector('#vwoCode'),
+//             cK = '_vwo_' + account_id + '_settings', cc = {};
 
-          try {
-            var c = JSON.parse(localStorage.getItem('_vwo_' + account_id + '_config'));
-            cc = c && typeof c === 'object' ? c : {};
-          } catch (e) {}
+//           try {
+//             var c = JSON.parse(localStorage.getItem('_vwo_' + account_id + '_config'));
+//             cc = c && typeof c === 'object' ? c : {};
+//           } catch (e) {}
 
-          var stT = cc.stT === 'session' ? w.sessionStorage : w.localStorage;
+//           var stT = cc.stT === 'session' ? w.sessionStorage : w.localStorage;
 
-          var code = {
-            nonce: v && v.nonce,
-            settings_tolerance: function() { return cc.sT || settings_tolerance; },
-            hide_element_style: function() { return '{' + (cc.hES || hide_element_style) + '}'; },
-            hide_element: function() {
-              if (performance.getEntriesByName('first-contentful-paint')[0]) return '';
-              return typeof cc.hE === 'string' ? cc.hE : hide_element;
-            },
-            finish: function(e) {
-              if (!f) {
-                f = true;
-                var t = d.getElementById('_vis_opt_path_hides');
-                if (t) t.parentNode.removeChild(t);
-                if (e) (new Image).src = 'https://dev.visualwebsiteoptimizer.com/ee.gif?a=' + account_id + e;
-              }
-            },
-            init: function() {
-              if (d.URL.indexOf('__vwo_disable__') > -1) return;
-              w._vwo_settings_timer = setTimeout(function() { _vwo_code.finish(); stT.removeItem(cK); }, this.settings_tolerance());
-              var t;
-              if (this.hide_element() !== 'body') {
-                t = d.createElement('style');
-                t.id = '_vis_opt_path_hides';
-                t.type = 'text/css';
-                t.textContent = this.hide_element() + this.hide_element_style();
-                d.head.appendChild(t);
-              } else {
-                t = d.createElement('div');
-                t.style.cssText = 'z-index: 2147483647; position: fixed; left: 0; top: 0; width: 100%; height: 100%; background: white;';
-                t.id = '_vis_opt_path_hides';
-                d.body.appendChild(t);
-              }
-              var s = 'https://dev.visualwebsiteoptimizer.com/j.php?a=' + account_id + '&u=' + encodeURIComponent(d.URL) + '&vn=' + version;
-              this.load(s + '&x=true');
-            },
-            load: function(src) {
-              var script = d.createElement('script');
-              script.src = src;
-              script.async = true;
-              d.head.appendChild(script);
-            }
-          };
+//           var code = {
+//             nonce: v && v.nonce,
+//             settings_tolerance: function() { return cc.sT || settings_tolerance; },
+//             hide_element_style: function() { return '{' + (cc.hES || hide_element_style) + '}'; },
+//             hide_element: function() {
+//               if (performance.getEntriesByName('first-contentful-paint')[0]) return '';
+//               return typeof cc.hE === 'string' ? cc.hE : hide_element;
+//             },
+//             finish: function(e) {
+//               if (!f) {
+//                 f = true;
+//                 var t = d.getElementById('_vis_opt_path_hides');
+//                 if (t) t.parentNode.removeChild(t);
+//                 if (e) (new Image).src = 'https://dev.visualwebsiteoptimizer.com/ee.gif?a=' + account_id + e;
+//               }
+//             },
+//             init: function() {
+//               if (d.URL.indexOf('__vwo_disable__') > -1) return;
+//               w._vwo_settings_timer = setTimeout(function() { _vwo_code.finish(); stT.removeItem(cK); }, this.settings_tolerance());
+//               var t;
+//               if (this.hide_element() !== 'body') {
+//                 t = d.createElement('style');
+//                 t.id = '_vis_opt_path_hides';
+//                 t.type = 'text/css';
+//                 t.textContent = this.hide_element() + this.hide_element_style();
+//                 d.head.appendChild(t);
+//               } else {
+//                 t = d.createElement('div');
+//                 t.style.cssText = 'z-index: 2147483647; position: fixed; left: 0; top: 0; width: 100%; height: 100%; background: white;';
+//                 t.id = '_vis_opt_path_hides';
+//                 d.body.appendChild(t);
+//               }
+//               var s = 'https://dev.visualwebsiteoptimizer.com/j.php?a=' + account_id + '&u=' + encodeURIComponent(d.URL) + '&vn=' + version;
+//               this.load(s + '&x=true');
+//             },
+//             load: function(src) {
+//               var script = d.createElement('script');
+//               script.src = src;
+//               script.async = true;
+//               d.head.appendChild(script);
+//             }
+//           };
 
-          w._vwo_code = code;
-          code.init();
-        })();
-      `,
-    },
-  ],
-})
+//           w._vwo_code = code;
+//           code.init();
+//         })();
+//       `,
+//     },
+//   ],
+// })
 
 const { open: openWarning, close: closeWarning } = useModal({
   component: ModalWarning,
@@ -192,10 +192,6 @@ onMounted(() => {
   // else startCountdown()
 
   const page = usePage()
-  const outlet_id = page.getOutletId
-  if (outlet_id === BEACH_CLUB_OUTLET_ID) {
-    document.querySelector("body").classList.add("bd-reservation")
-  }
 
   const isNotEmpty = store.isNotEmpty
 
@@ -205,9 +201,5 @@ onMounted(() => {
       openWarning()
     }, 500)
   }
-})
-
-onBeforeUnmount(() => {
-  document.querySelector("body").classList.remove("bd-reservation")
 })
 </script>

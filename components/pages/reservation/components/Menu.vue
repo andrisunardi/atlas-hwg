@@ -203,7 +203,6 @@ const menuList = computed(() => [
 
 // ==================== DEFINE LIFECYCLE ====================
 onMounted(async () => {
-  console.log("route.query.section", route.query.section)
   if (route.query.section) {
     setTimeout(() => {
       openSection()

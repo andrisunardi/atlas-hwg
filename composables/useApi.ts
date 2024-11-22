@@ -19,7 +19,7 @@ export const useApi = defineStore("api", () => {
   const headers = computed(() => {
     const baseHeaders: any = {
       "Content-Type": "application/json",
-      // Accept: "application/json",
+      Accept: "application/json",
       // "Atlas-App-Version": config.version,
     }
 

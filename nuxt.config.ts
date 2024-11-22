@@ -6,8 +6,9 @@ export default defineNuxtConfig({
     "vue-final-modal/style.css",
   ],
   routeRules: {
-    "/**": { isr: 360 },
     "/account/**": { ssr: true },
+    "/beach-club/**": { swr: 360 },
+    "/super-club/**": { swr: 360 },
   },
   devtools: { enabled: true },
   modules: [

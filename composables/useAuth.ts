@@ -64,7 +64,7 @@ export const useAuth = defineStore("auth", {
           url: `/api/v1/reservation/view/${id}`,
         })
 
-        return res.response.data.data
+        return res.data
       } catch (error: any) {
         return error
       }

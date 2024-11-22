@@ -16,6 +16,8 @@ definePageMeta({
   middleware: "auth-protection",
 })
 
+const render = ref(false)
+
 const authApi = useAuth()
 const store = useReservation()
 
@@ -117,6 +119,12 @@ const onFileSelect = async (e) => {
     imageUploading.value = false
   }
 }
+
+onMounted(() => {
+  setTimeout(() => {
+    render.value = true
+  }, 150)
+})
 </script>
 
 <template>
@@ -173,7 +181,7 @@ const onFileSelect = async (e) => {
         </div>
       </AntiButton>
     </div>
-    <form class="form" @submit.prevent="submitForm">
+    <form v-if="render" class="form" @submit.prevent="submitForm">
       <div class="form-row">
         <div class="col-12">
           <div

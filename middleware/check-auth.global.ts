@@ -1,4 +1,4 @@
-export default defineNuxtRouteMiddleware(() => {
+export default defineNuxtRouteMiddleware(async () => {
   const authApi = useAuth()
   const { authenticated, accountInfo } = storeToRefs(authApi)
   const token = useCookie("authToken")
@@ -6,7 +6,7 @@ export default defineNuxtRouteMiddleware(() => {
   if (token.value) {
     authenticated.value = true
     if (!accountInfo?.value?.id) {
-      authApi.handleAccountInfo()
+      await authApi.handleAccountInfo()
     }
   }
 })
