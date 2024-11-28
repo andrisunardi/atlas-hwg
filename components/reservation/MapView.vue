@@ -98,6 +98,8 @@ function removeStyle(event: any) {
 
 onMounted(() => {
   setupPanzoom()
+
+  console.log("tables", tables.value)
 })
 </script>
 

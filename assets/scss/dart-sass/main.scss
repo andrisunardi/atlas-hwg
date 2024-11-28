@@ -656,6 +656,7 @@ input[type="radio"] {
       //   margin-bottom: 2rem;
       // }
       .title {
+        display: block;
         text-transform: uppercase;
         font-size: calc(1rem + 2.5vw);
         line-height: calc(1rem + 1.5vw);

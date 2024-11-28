@@ -144,6 +144,9 @@ const chooseTable = async (table: any) => {
   } else if (table.action === 3) {
     store.setOutletState(NIGHT_CLUB_OUTLET_ID)
     window.location.href = "/super-club/reservation?section=open"
+  } else if (table.action === 4) {
+    store.setOutletState(NIGHT_CLUB_OUTLET_ID)
+    window.open("https://atlasbeachfest.com/news/atlas-pool-club", "_blank")
   } else if (table.status === 1) {
     isLoading.value = true
     const getDetail = await store.getTableView(table.tableId, getDate)

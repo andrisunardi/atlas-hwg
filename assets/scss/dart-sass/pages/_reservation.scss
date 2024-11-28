@@ -1337,8 +1337,16 @@
         .type-col-right {
           display: flex;
           align-items: center;
-          font-size: 14px;
           font-weight: bold;
+          .price {
+            text-align: right;
+            font-size: 14px;
+          }
+          .price-before {
+            text-align: right;
+            font-size: 12px;
+            text-decoration: line-through;
+          }
           .icon-angle {
             font-size: 1.5rem;
           }

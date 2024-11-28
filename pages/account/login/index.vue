@@ -71,6 +71,8 @@ const submitForm = async () => {
     cookieRegisterForm.value = null
     _page.handleSendToast("error", `<b>${res.message}</b>`)
     router.push(`/account/register?accountId=${formData.value.accountId}`)
+  } else {
+    _page.handleToast("error", `<b>${res.message}</b>`)
   }
 
   isLoading.value = null

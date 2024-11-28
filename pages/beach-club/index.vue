@@ -63,6 +63,7 @@ watchEffect(() => {
 </script>
 <template>
   <div>
+    <h1 class="d-none">ATLAS BEACH CLUB BALI</h1>
     <PagesHomeBanner
       v-if="pagedata"
       id-scroll="event"

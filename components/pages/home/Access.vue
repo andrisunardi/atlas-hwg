@@ -31,7 +31,7 @@ const { data } = defineProps({
           :key="i"
         >
           <div v-if="item.label">
-            <h6 class="label">{{ item.label }}</h6>
+            <h3 class="h6 label">{{ item.label }}</h3>
 
             <p class="price">
               {{
@@ -42,9 +42,9 @@ const { data } = defineProps({
         </div>
       </div>
 
-      <p v-if="data.notes" class="notes">
+      <h3 v-if="data.notes" class="notes">
         {{ data.notes }}
-      </p>
+      </h3>
     </AntiCover>
   </section>
 </template>

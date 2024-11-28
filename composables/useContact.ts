@@ -30,12 +30,16 @@ export const useContact = defineStore("contact", {
           params: { outlet_id },
         })
 
-        this.subjectList = data.map((item: any) => {
-          return {
-            id: item.id,
-            name: item.name,
-          }
-        })
+        if (data) {
+          this.subjectList = data.map((item: any) => {
+            return {
+              id: item.id,
+              name: item.name,
+            }
+          })
+        }
+
+        // return data
       } catch (error) {
         api.handleError(error)
       }

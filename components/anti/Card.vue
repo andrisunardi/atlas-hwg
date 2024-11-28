@@ -76,14 +76,12 @@ const cardVariant = computed(() => {
       </div>
       <div :class="['col-body', props.colRight]">
         <div :class="['card-body', props.cardBodyClassName]">
-          <span
-            v-if="props.label"
-            :class="['card-label', props.labelClassName]"
-            >{{ props.label }}</span
-          >
-          <h4 v-if="title" :class="['card-title', props.titleClassName]">
-            {{ props.title }}
+          <h4 v-if="props.label" :class="['card-label', props.labelClassName]">
+            {{ props.label }}
           </h4>
+          <h3 v-if="title" :class="['h4 card-title', props.titleClassName]">
+            {{ props.title }}
+          </h3>
           <p v-if="text" :class="['card-text', props.textClassName]">
             {{ props.text }}
           </p>

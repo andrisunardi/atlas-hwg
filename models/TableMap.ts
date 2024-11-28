@@ -20,7 +20,11 @@ export class TableMap {
   }
 
   public get tableColor() {
-    if (this.action == MapAction.CHANGE_MAP) {
+    if (
+      this.action == MapAction.CHANGE_MAP ||
+      this.action == MapAction.CHANGE_OUTLET ||
+      this.action == MapAction.CUSTOM
+    ) {
       return "table-topview"
     }
 

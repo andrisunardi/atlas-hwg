@@ -48,12 +48,16 @@
   }
 }
 
+.map-body {
+  overflow: auto !important;
+}
+
 .map-view {
   position: relative;
   height: auto;
   display: flex;
   justify-content: center;
-  overflow: scroll;
+  overflow: auto;
   .map-layout {
     position: absolute;
     top: 0;

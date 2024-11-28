@@ -38,6 +38,7 @@ export const useReservation = defineStore("reservation", {
     formData: <FormDisplay>{},
     currency: <string>"IDR",
     nationality: <NationalityDisplay[]>[],
+    counterMessage: <string>"",
     timer: {
       active: false,
       value: 6 * 60,
@@ -321,6 +322,30 @@ export const useReservation = defineStore("reservation", {
         })
       } catch (error) {
         api.handleError(error)
+      }
+    },
+    async getCounterMessage(
+      date: string,
+      outlet_id: number,
+      table_price_group_id: number,
+      table_id: number
+    ) {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/reservation/counter",
+          params: {
+            date,
+            outlet_id,
+            table_price_group_id,
+            table_id,
+          },
+        })
+
+        this.counterMessage = data.message
+        return data
+      } catch (error: any) {
+        return error
       }
     },
     setTimer(value: any) {

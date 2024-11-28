@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import moment from "moment-timezone"
 import { TABLE_MAP_STATUS } from "@/utils/types/Reservation"
 import { VueFinalModal } from "vue-final-modal"
 
@@ -22,8 +23,10 @@ const outlet_id = page.getOutletId
 const store = useReservation()
 const showMore = ref(false)
 
-const dataNoWalkIn = data.prices.filter((x: any) => x.group.id !== 7)
-const walkIndData = data.prices.find((x: any) => x.group.id === 7)
+const isLoading = ref(false)
+
+// const dataNoWalkIn = data.prices.filter((x: any) => x.group.id !== 7)
+// const walkIndData = data.prices.find((x: any) => x.group.id === 7)
 
 // const priceClass = (id: number) => {
 //   if (id === 1 || id === 4) return "all-day"
@@ -32,7 +35,7 @@ const walkIndData = data.prices.find((x: any) => x.group.id === 7)
 //   else return ""
 // }
 
-const handleSelect = (selectedTime: any) => {
+const handleSelect = async (selectedTime: any) => {
   dataLayer({
     event: "choose_spot_time",
     spot_visit: data.category.name,
@@ -49,7 +52,18 @@ const handleSelect = (selectedTime: any) => {
     event: "choose_spot_time_7246300868616716289",
     tiktok_trigger_event: "choose_spot_time",
   })
+
+  isLoading.value = true
+
+  await store.getCounterMessage(
+    store.selectedDate.date || moment(new Date()).format("YYYY-MM-DD"),
+    page.getOutletId,
+    selectedTime.group.id,
+    data.id
+  )
+
   store.clickTime(selectedTime)
+  isLoading.value = false
   emit("confirm")
 }
 
@@ -311,18 +325,34 @@ console.log("data.prices", data.prices)
                   <span v-else> item?.group?.description </span>
                 </div>
                 <div class="type-col-right">
-                  <h6 v-if="item.minimum_cost <= 0" class="text-secondary mb-0">
-                    FREE MC
-                  </h6>
-                  <span
-                    v-else
-                    class="price"
-                    :style="{
-                      color: item?.group?.text_color || item?.group?.color,
-                    }"
-                  >
-                    {{ currencyConverter(item.price, store.currency) }}
-                  </span>
+                  <div>
+                    <h6
+                      v-if="item.minimum_cost <= 0"
+                      class="text-secondary mb-0"
+                    >
+                      FREE MC
+                    </h6>
+                    <h6
+                      v-else
+                      class="price mb-0"
+                      :style="{
+                        color: item?.group?.text_color || item?.group?.color,
+                      }"
+                    >
+                      {{ currencyConverter(item.price, store.currency) }}
+                    </h6>
+                    <h6
+                      v-if="item.discount > 0"
+                      class="price-before text-muted mb-0"
+                    >
+                      {{
+                        currencyConverter(
+                          item.discount + item.price,
+                          store.currency
+                        )
+                      }}
+                    </h6>
+                  </div>
                   <span v-if="item?.group?.is_reserved" class="pl-2">
                     <i class="ail ai-angle-right icon-angle" />
                   </span>
@@ -330,6 +360,15 @@ console.log("data.prices", data.prices)
               </li>
             </ul>
           </div>
+        </div>
+      </div>
+      <div v-if="isLoading" class="atlas-loading-wrapper">
+        <div class="atlas-loading">
+          <img
+            src="/img/navbar/img_navbar-primary.svg"
+            class="img-fluid img-loading"
+            alt="logo"
+          />
         </div>
       </div>
     </div>

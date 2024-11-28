@@ -130,7 +130,7 @@ onMounted(() => {
                 :alt="item.name || 'Icon'"
               />
               <div class="menu-body">
-                <h4>{{ item.name }}</h4>
+                <h3>{{ item.name }}</h3>
                 <p class="mb-0">{{ item.description }}</p>
               </div>
             </nuxt-link>

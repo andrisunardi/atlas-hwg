@@ -77,8 +77,12 @@ const [trigger, anim] = useScrollAnim("fadeInUp")
     <div class="py-3">
       <div class="container">
         <div class="grid-image-column__heading">
-          <h1 :class="`title ${titleClassName} ${anim(1)}`">{{ title }}</h1>
-          <p :class="`description ${textClassName} ${anim(2)}`">{{ text }}</p>
+          <h2 v-if="title" :class="`title ${titleClassName} ${anim(1)}`">
+            {{ title }}
+          </h2>
+          <p v-if="text" :class="`description ${textClassName} ${anim(2)}`">
+            {{ text }}
+          </p>
           <AntiButton
             v-if="props.buttons"
             :id="`${props.sectionName}__button`"

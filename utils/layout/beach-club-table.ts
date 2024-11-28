@@ -142,17 +142,17 @@ export default <Layout[]>[
         textCoordinates: [1050, 210],
         style: "transform: rotate(0deg)",
       },
-      // {
-      //   tableId: 14, // Atlas Super Club
-      //   coordinates:
-      //     "M 1548 402 L 1535 362 C 1558 322 1561 264 1541 237 C 1519 205 1245 149 1144 217 C 1082 267 1224 336 1227 343 L 1233 358 C 1187 384 1228 398 1232 413 L 1235 424 L 1418 446 L 1413 388 Z",
-      //   shape: "path",
-      //   status: TABLE_MAP_STATUS.Available,
-      //   action: MapAction.CHANGE_MAP,
-      //   area: "Super Club",
-      //   textCoordinates: [1350, 325],
-      //   style: "transform: rotate(0deg)",
-      // },
+      {
+        tableId: 14, // Atlas Pool Club
+        coordinates:
+          "M 1548 402 L 1535 362 C 1558 322 1561 264 1541 237 C 1519 205 1245 149 1144 217 C 1082 267 1224 336 1227 343 L 1233 358 C 1187 384 1228 398 1232 413 L 1235 424 L 1418 446 L 1412 385 Z",
+        shape: "path",
+        status: TABLE_MAP_STATUS.Available,
+        action: MapAction.CUSTOM,
+        area: "Atlas Pool Club",
+        textCoordinates: [1350, 260],
+        style: "transform: rotate(4deg)",
+      },
     ],
     background: mainMap,
     isDefault: true,

@@ -25,4 +25,5 @@ export enum MapAction {
   POPUP = 1,
   CHANGE_MAP = 2,
   CHANGE_OUTLET = 3,
+  CUSTOM = 4,
 }

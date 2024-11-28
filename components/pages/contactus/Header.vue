@@ -24,6 +24,8 @@ const _contact = useContact()
 const submitting = ref(false)
 const route = useRoute()
 
+await _contact.getSubject(outlet_id)
+
 const formData = reactive({
   name: "",
   mobileNumber: "",
@@ -84,10 +86,6 @@ const submitForm = async () => {
     submitting.value = false
   }
 }
-
-onMounted(async () => {
-  await _contact.getSubject(outlet_id)
-})
 
 const listSubject = computed(() => [
   ..._contact.subjectList.map((item: any) => ({

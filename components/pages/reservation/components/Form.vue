@@ -56,8 +56,7 @@ const handleFieldDataLayer = (name: string, type: string) => {
           v-tooltip="{
             triggers: ['hover', 'click'],
             html: true,
-            content:
-              'Fill in details and book seat now. <br/> 10 other people are looking at this seat right now.',
+            content: store.counterMessage,
           }"
         >
           <div class="form-timer">

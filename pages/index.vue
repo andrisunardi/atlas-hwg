@@ -216,6 +216,7 @@ onBeforeUnmount(() => clearInterval(videoChangeLoop))
 
 <template>
   <div>
+    <h1 class="d-none">Atlas Beach Fest</h1>
     <div class="landing-page in-transition row row-0 d-none d-lg-flex">
       <div
         v-for="(item, i) in data"
@@ -259,9 +260,9 @@ onBeforeUnmount(() => clearInterval(videoChangeLoop))
               class="overflow-hidden mb-2"
               :key="j"
             >
-              <h1 class="title slideInUp mb-0" :class="[`d${7 + j}`]">
+              <span class="h1 title slideInUp mb-0" :class="[`d${7 + j}`]">
                 {{ item2 }}
-              </h1>
+              </span>
             </div>
           </div>
           <div class="overflow-hidden mb-3">
@@ -368,9 +369,9 @@ onBeforeUnmount(() => clearInterval(videoChangeLoop))
                 class="overflow-hidden mb-2"
                 :key="j"
               >
-                <h1 class="title slideInUp mb-0" :class="[`d${7 + j}`]">
+                <span class="title slideInUp mb-0" :class="[`d${7 + j}`]">
                   {{ item2 }}
-                </h1>
+                </span>
               </div>
             </div>
             <div class="overflow-hidden mb-3">

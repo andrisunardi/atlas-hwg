@@ -15,20 +15,20 @@ const [trigger, anim, targetIsVisble] = useScrollAnim()
 <template>
   <section class="sc-about-entertainment-destination pt-main" ref="trigger">
     <div class="container">
-      <div :class="['about-entertainment-destination__title mb-5']">
+      <h2 :class="['about-entertainment-destination__title']">
         <div class="overflow-hidden">
-          <h2 :class="anim(1, 'slideInUp')">{{ data.titleLine1 }}</h2>
+          <span :class="anim(1, 'slideInUp')">{{ data.titleLine1 }}</span>
         </div>
         <div class="overflow-hidden">
-          <h2 :class="anim(2, 'slideInUp')">{{ data.titleLine2 }}</h2>
+          <span :class="anim(2, 'slideInUp')">{{ data.titleLine2 }}</span>
         </div>
         <div class="overflow-hidden">
-          <h2 :class="anim(3, 'slideInUp')">{{ data.titleLine3 }}</h2>
+          <span :class="anim(3, 'slideInUp')">{{ data.titleLine3 }}</span>
         </div>
-        <p :class="['mt-2', anim(4)]">
-          NIGHTLIFE WONDERLAND OF UNMATCHED SCALE.
-        </p>
-      </div>
+      </h2>
+      <p :class="['mt-2 text-center', anim(4)]">
+        NIGHTLIFE WONDERLAND OF UNMATCHED SCALE.
+      </p>
       <!-- <Swiper
         :initial-slide="data.gallery.length / 2"
         class="about-swiper"

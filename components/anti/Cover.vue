@@ -125,7 +125,7 @@ const dataLayer = (data: object) => {
           >
             <span :class="['d-block', anim(5, 'slideInUp')]" v-html="title" />
           </h1>
-          <h1
+          <h2
             v-if="titleLine1"
             :class="[props.titleClassName, 'cover-title overflow-hidden']"
           >
@@ -144,7 +144,7 @@ const dataLayer = (data: object) => {
                 props.titleLine3
               }}</span>
             </div>
-          </h1>
+          </h2>
           <div v-if="props.text" :class="[`cover-text ${props.textClassName}`]">
             <div class="overflow-hidden">
               <div :class="`${anim(9, 'slideInUp')}`" v-html="props.text" />

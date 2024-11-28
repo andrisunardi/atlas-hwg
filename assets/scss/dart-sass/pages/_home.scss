@@ -370,7 +370,7 @@
         }
         .body-wrapper {
           margin-bottom: 0.5rem;
-          span {
+          h4 {
             color: var(--primary);
             font-size: 12px;
             font-weight: bold;
@@ -528,7 +528,7 @@
     flex-direction: column;
     justify-content: flex-end;
     color: var(--white);
-    h4 {
+    h3 {
       margin-bottom: 0rem;
       font-size: 1.5rem;
       @media (min-width: grid.$md) {
@@ -593,6 +593,7 @@
     margin-bottom: 0;
     font-size: 12px;
     white-space: pre-wrap;
+    font-weight: normal;
     @media (min-width: grid.$md) {
       font-size: 14px;
     }
