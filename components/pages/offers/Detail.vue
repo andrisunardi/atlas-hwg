@@ -39,9 +39,9 @@ const { stop } = useIntersectionObserver(
             />
           </div>
           <div class="col-md-7 col-right">
-            <h2 class="events-title mb-2">
+            <h1 class="h2 events-title mb-2">
               {{ data?.title }}
-            </h2>
+            </h1>
             <div v-if="data?.date" class="date-wrapper">
               <h4 class="date">VALID UNTIL {{ data?.date }}</h4>
             </div>
@@ -64,7 +64,7 @@ const { stop } = useIntersectionObserver(
                 </ul>
               </div>
               <div class="row">
-                <div class="col-md-10">
+                <div class="col-md-12">
                   <AntiButton
                     ref="target"
                     variant="primary"

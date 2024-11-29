@@ -14,6 +14,7 @@ type Props = {
   label?: string
   labelClassName?: string
   title?: string
+  logo?: string
   titleLine1?: string
   titleLine2?: string
   titleLine3?: string
@@ -36,6 +37,7 @@ type Props = {
   scrollHint?: boolean
   scrollHintLink?: string
   scrollHintText?: string
+  customHeading?: string
 }
 const props = withDefaults(defineProps<Props>(), {
   variant: "basic",
@@ -43,9 +45,9 @@ const props = withDefaults(defineProps<Props>(), {
   imgHeight: "h-400px h-xs-500px h-md-600px",
   img: "/img/dummy/img_dummy.jpg",
   imgMd: "",
-  title: "Title",
-  text: "Text",
-  label: "Label",
+  title: "",
+  text: "",
+  label: "",
   contentPosition: "middle-left",
   contentMaxWidth: "mw-md-550px",
 })
@@ -57,6 +59,8 @@ const [target, anim, targetIsVisible] = useScrollAnim()
 const dataLayer = (data: object) => {
   window.dataLayer?.push(data)
 }
+
+const HeadingCover = props.customHeading || "h2"
 </script>
 <template>
   <div
@@ -108,23 +112,30 @@ const dataLayer = (data: object) => {
       >
         <div :class="['cover-content', props.contentMaxWidth]">
           <div class="overflow-hidden">
-            <p
+            <h3
               v-if="props.label"
               :class="[
                 props.labelClassName,
-                'overflow-hidden',
+                'font-size-16px font-weight-normal overflow-hidden',
                 anim(4, 'slideInUp'),
               ]"
             >
               <span class="d-block">{{ label }}</span>
-            </p>
+            </h3>
           </div>
-          <h1
+          <HeadingCover
             v-if="props.title && !titleLine1 && !titleLine2"
             :class="[props.titleClassName, 'overflow-hidden', 'cover-title']"
           >
             <span :class="['d-block', anim(5, 'slideInUp')]" v-html="title" />
-          </h1>
+          </HeadingCover>
+          <div v-if="props.logo" class="overflow-hidden mb-4">
+            <NuxtImg
+              :src="props.logo"
+              :class="['cover-logo', anim(6, 'slideInUp')]"
+              alt="Logo"
+            />
+          </div>
           <h2
             v-if="titleLine1"
             :class="[props.titleClassName, 'cover-title overflow-hidden']"
@@ -140,9 +151,9 @@ const dataLayer = (data: object) => {
               }}</span>
             </div>
             <div class="overflow-hidden">
-              <span :class="['d-block', anim(8, 'slideInUp')]">{{
-                props.titleLine3
-              }}</span>
+              <span :class="['d-block', anim(8, 'slideInUp')]">
+                {{ props.titleLine3 }}
+              </span>
             </div>
           </h2>
           <div v-if="props.text" :class="[`cover-text ${props.textClassName}`]">

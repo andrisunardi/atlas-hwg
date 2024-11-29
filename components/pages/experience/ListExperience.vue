@@ -58,6 +58,7 @@ const clickCard = (data: any) => {
             "
           >
             <AntiCard
+              custom-heading="h2"
               :className="['card-hotel mb-3 fadeInUp', `d${i + 4}`]"
               variant="overlay"
               :img="item.image_url"

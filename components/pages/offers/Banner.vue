@@ -68,6 +68,7 @@ const clickCard = (data: any) => {
 <template>
   <section class="sc-offers-banner">
     <AntiCover
+      :custom-heading="dataCover.customHeading"
       :variant="dataCover.variant"
       :breadcrumb="dataCover.breadcrumb"
       :img="dataCover.img"

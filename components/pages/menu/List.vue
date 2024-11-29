@@ -82,7 +82,7 @@ const handleVideoUnhover = (id: string) => {
                 :alt="item.name || 'Icon'"
               />
               <div class="menu-body">
-                <h3>{{ item.name }}</h3>
+                <h2>{{ item.name }}</h2>
                 <p class="mb-0">{{ item.description }}</p>
               </div>
             </nuxt-link>

@@ -24,6 +24,7 @@ type CardProps = {
   cardBgClassName?: string
   cardBodyClassName?: string
   className?: string | string[]
+  customHeading?: string
   id?: string
   onClick?: () => void
   viewDataLayer?: () => void
@@ -116,6 +117,7 @@ const [trigger, anim] = useScrollAnim("fadeInUp")
                     ? 'r-126-61'
                     : imgRatio
                 "
+                :customHeading="item.customHeading"
                 :title="item.title"
                 :text="item.text"
                 :variant="props.cardVariant"

@@ -8,6 +8,7 @@ export const offersBannerData = (data: any) => {
       showArrow: true,
       data: [
         {
+          customHeading: "h1",
           breadcrumb: "/offers",
           img: data.image_url,
           label: "",

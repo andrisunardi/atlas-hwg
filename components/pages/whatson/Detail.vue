@@ -148,16 +148,16 @@ onMounted(() => {
               />
             </div>
             <div class="col-md-7 col-xl-6 col-right">
-              <h2 v-if="data.title" class="events-title mb-0">
+              <h1 v-if="data.title" class="events-title mb-0">
                 {{ data.title }}
-              </h2>
+              </h1>
               <div class="date-wrapper">
-                <h4 v-if="data.label" class="date">
+                <h2 v-if="data.label" class="h4 date">
                   {{ data.label }}
-                </h4>
-                <p v-if="data?.outlet" class="place">
+                </h2>
+                <h2 v-if="data?.outlet" class="place font-weight-normal">
                   {{ data?.outlet }}
-                </p>
+                </h2>
               </div>
               <div class="body-wrapper">
                 <div v-if="data?.description" v-html="data?.description" />

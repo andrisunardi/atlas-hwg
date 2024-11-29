@@ -271,9 +271,9 @@ watchEffect(() => {
         </div>
         <div class="row">
           <div class="col-12 title-col">
-            <h4 class="mb-0 text-uppercase">
+            <h2 class="h4 mb-0 text-uppercase">
               {{ item.title }}
-            </h4>
+            </h2>
             <span v-if="item.selectedSpot?.name" class="table-id">
               {{ item.selectedSpot.name }}
             </span>

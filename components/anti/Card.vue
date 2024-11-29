@@ -26,6 +26,7 @@ type Props = {
   onClick?: () => void
   forwardRef?: string
   content?: any
+  customHeading?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -43,6 +44,8 @@ const cardVariant = computed(() => {
   }
   return ""
 })
+
+const HeadingCover = props.customHeading || "h3"
 </script>
 
 <template>
@@ -79,9 +82,12 @@ const cardVariant = computed(() => {
           <h4 v-if="props.label" :class="['card-label', props.labelClassName]">
             {{ props.label }}
           </h4>
-          <h3 v-if="title" :class="['h4 card-title', props.titleClassName]">
+          <HeadingCover
+            v-if="title"
+            :class="['h4 card-title', props.titleClassName]"
+          >
             {{ props.title }}
-          </h3>
+          </HeadingCover>
           <p v-if="text" :class="['card-text', props.textClassName]">
             {{ props.text }}
           </p>

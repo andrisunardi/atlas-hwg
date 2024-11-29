@@ -35,9 +35,7 @@ onMounted(() => {
         <div class="row">
           <div class="col-lg-5">
             <div class="overflow-hidden">
-              <h2 :class="['h1 events-title', anim(1)]">
-                <div v-html="data.title" />
-              </h2>
+              <h2 :class="['h1 events-title', anim(1)]" v-html="data.title" />
             </div>
             <div class="overflow-hidden">
               <p :class="anim(2)">
@@ -49,7 +47,7 @@ onMounted(() => {
         <div class="row event-list">
           <div v-for="(item, i) in data.eventList" class="col-lg-4" :key="i">
             <div class="event-item">
-              <h2>{{ item.title }}</h2>
+              <h3 class="h2">{{ item.title }}</h3>
               <p class="mb-4">{{ item.text }}</p>
               <!-- <small class="text-uppercase font-weight-bold">
                 PRICING StartS from

@@ -8,6 +8,7 @@ export const partnershipBannerData = (data: any) => {
       showArrow: true,
       data: [
         {
+          customHeading: "h1",
           breadcrumb: "/partnership",
           img: data.image_url,
           imgOverlay: "10",

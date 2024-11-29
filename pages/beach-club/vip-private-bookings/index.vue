@@ -25,6 +25,7 @@ useSeoMeta({
 
 <template>
   <div>
+    <h1 class="d-none">VIP AND PRIVATE BOOKINGS AT ATLAS BEACH CLUB BALI</h1>
     <!-- <PagesPrivateEventsBanner :data="privateEventsBannerData()" /> -->
     <PagesPrivateEventsEvent
       v-if="pagedata"

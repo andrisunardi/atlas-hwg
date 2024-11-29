@@ -98,6 +98,7 @@ export const privateEventsWeddingData = () => {
       showArrow: false,
       data: [
         {
+          customHeading: "h3",
           img: "/img/private-events/bg_wedding-4.jpg",
           imgOverlay: 0,
           label: "WEDDING AT ATLAS",

@@ -40,7 +40,11 @@ const { data, title } = defineProps(["data", "title"])
               <h2 class="title">{{ item.name }}</h2>
               <CAccordion flush>
                 <CAccordionItem v-for="(item2, j) in item.faqs" :key="j">
-                  <CAccordionHeader> {{ item2.title }} </CAccordionHeader>
+                  <CAccordionHeader>
+                    <h3 class="h4">
+                      {{ item2.title }}
+                    </h3>
+                  </CAccordionHeader>
                   <CAccordionBody>
                     <div v-html="item2.description"></div>
                   </CAccordionBody>

@@ -64,6 +64,7 @@ export const useOffers = defineStore("offers", {
         })
 
         const sendData = data.map((item: any) => ({
+          customHeading: "h2",
           id: item.id,
           title: item.title,
           img: item.image_url,

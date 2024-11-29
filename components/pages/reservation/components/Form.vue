@@ -82,7 +82,7 @@ watchEffect(() => {
       </p>
     </div>
 
-    <h5 :class="['text-uppercase', anim(9)]">Contact Details</h5>
+    <h3 :class="['h5 text-uppercase', anim(9)]">Contact Details</h3>
 
     <form
       :class="['form', anim(11)]"

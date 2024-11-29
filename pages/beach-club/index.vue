@@ -59,6 +59,7 @@ watchEffect(() => {
   }
 })
 
+console.log("pagedata", pagedata)
 // ==================== DEFINE MODAL ====================
 </script>
 <template>

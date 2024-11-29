@@ -104,6 +104,13 @@
         line-height: 1.1;
       }
     }
+    .cover-logo {
+      width: 100%;
+      max-width: 250px;
+      @media (min-width: grid.$md) {
+        max-width: 500px;
+      }
+    }
     .cover-text {
       margin-bottom: 0;
       @media (max-width: grid.$sm) {
@@ -528,7 +535,7 @@
     flex-direction: column;
     justify-content: flex-end;
     color: var(--white);
-    h3 {
+    h2 {
       margin-bottom: 0rem;
       font-size: 1.5rem;
       @media (min-width: grid.$md) {

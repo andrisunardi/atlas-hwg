@@ -175,9 +175,9 @@ watchEffect(() => {
       <div class="container-fluid">
         <div class="row">
           <div class="col-lg-6">
-            <h1 :class="['reservation-title mb-0', anim(1)]">
+            <h2 :class="['reservation-title mb-0', anim(1)]">
               PLAN YOUR VISIT
-            </h1>
+            </h2>
             <p :class="anim(2)" class="mb-0">
               You are one step away from partying at Atlas
               {{

@@ -87,7 +87,8 @@
   }
   .header-content {
     margin-bottom: 0.5rem;
-    span {
+    span,
+    .label {
       color: var(--primary);
       font-size: 12px;
       font-weight: bold;

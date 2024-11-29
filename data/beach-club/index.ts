@@ -16,6 +16,7 @@ export const homeBannerData = (data: any) => {
           imgOverlay: 30,
           contentMaxWidth: "w-100",
           // revealEffect: true,
+          logo: data.logo,
           titleLine1: data.headlines ? data.headlines[0] : "",
           titleLine2: data.headlines ? data.headlines[1] : "",
           titleLine3: data.headlines ? data.headlines[2] : "",

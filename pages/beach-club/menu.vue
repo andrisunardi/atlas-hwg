@@ -15,6 +15,7 @@ useSeoMeta({
 
 <template>
   <div>
+    <h1 class="d-none">MENU AT ATLAS BEACH CLUB BALI</h1>
     <PagesMenuHeader />
     <PagesMenuList v-if="pagedata" :data="menuListData(pagedata, menudata)" />
   </div>

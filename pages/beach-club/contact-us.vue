@@ -16,6 +16,7 @@ useSeoMeta({
 </script>
 <template>
   <div>
+    <h1 class="d-none">CONTACT US - ATLAS BEACH CLUB BALI</h1>
     <PagesContactusHeader
       v-if="pagedata"
       :data="contactUsHeaderData(pagedata)"

@@ -16,6 +16,9 @@ useSeoMeta({
 
 <template>
   <div class="overflow-hidden">
+    <h1 class="d-none">
+      RESERVATION & BOOKING SYSTEM AT ATLAS BEACH CLUB BALI
+    </h1>
     <PagesReservationLanding />
   </div>
 </template>

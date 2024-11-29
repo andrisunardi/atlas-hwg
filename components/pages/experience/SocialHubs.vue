@@ -88,9 +88,9 @@ const clickCard = (data: any) => {
               'revealBlockInUp'
             )}`"
           >
-            <h4 v-if="item.title" :class="['card-title']">
+            <h3 v-if="item.title" :class="['card-title']">
               {{ item.title }}
-            </h4>
+            </h3>
             <span v-if="item.label" :class="['card-label mb-2 text-white']">
               {{ item.label }}
             </span>

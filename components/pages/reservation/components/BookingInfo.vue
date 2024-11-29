@@ -19,7 +19,7 @@ const isSuperClub = computed(() => route.path.includes("super-club"))
     ref="target"
     id="summary"
   >
-    <h6 class="booking-title mb-0">Your Booking</h6>
+    <h2 class="h6 booking-title mb-0">Your Booking</h2>
     <!-- State when the booking isn't set yet -->
     <p
       v-if="!reservation.selectedDate?.date && !reservation.selectedSection?.id"

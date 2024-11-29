@@ -90,9 +90,9 @@ onMounted(() => {
           />
         </div>
         <div class="col-md-7 col-right">
-          <h2 class="events-title mb-0">
+          <h1 class="events-title mb-0">
             {{ data.title || data.name }}
-          </h2>
+          </h1>
 
           <!-- <div class="row row-0">
             <p class="wrapper-flag">Under Maintenance</p>
@@ -100,20 +100,20 @@ onMounted(() => {
 
           <div class="row row-0 header-content">
             <div v-if="data.price" class="col-6">
-              <span>Start From</span>
+              <h2 class="label">Start From</h2>
               <p class="mb-0">IDR{{ formatPrice(data.price) }}</p>
             </div>
             <div v-if="data.maximum_capacity" class="col-6">
-              <span>Perfect For</span>
+              <h2 class="label">Perfect For</h2>
               <p class="mb-0">{{ data.maximum_capacity }} Persons</p>
             </div>
           </div>
           <div class="body-wrapper">
             <p v-if="data.description" v-html="data.description" />
 
-            <h6 v-if="data.benefits" class="text-uppercase text-muted">
+            <h2 v-if="data.benefits" class="h6 text-uppercase text-muted">
               Inclusions
-            </h6>
+            </h2>
             <ul v-if="data.benefits" class="list-benefit">
               <li
                 v-for="(item, i) in data.benefits"
