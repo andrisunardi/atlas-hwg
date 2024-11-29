@@ -8,8 +8,8 @@ const { data } = defineProps({
   },
 })
 
-const router = useRouter()
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const route = useRoute()
+const isSuperClub = computed(() => route.path.includes("super-club"))
 
 const [trigger, anim] = useScrollAnim()
 </script>

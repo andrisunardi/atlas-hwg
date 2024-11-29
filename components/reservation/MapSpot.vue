@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from "vue"
 import Panzoom, { PanzoomObject } from "@panzoom/panzoom"
 import { MapLayout } from "~~/models/MapLayout"
 import { TableMap } from "~~/models/TableMap"
-import { isSuperClub, snakeCase } from "~/utils/Utils"
+import { snakeCase } from "~/utils/Utils"
 
 const props = defineProps<{
   layout: TableMap[]
@@ -17,6 +17,9 @@ const props = defineProps<{
 
 const page = usePage()
 const emit = defineEmits(["chooseTable"])
+
+const route = useRoute()
+const isSuperClub = computed(() => route.path.includes("super-club"))
 
 const map = ref<HTMLDivElement | null>(null)
 const panzoom = ref<PanzoomObject | null>(null)
@@ -41,7 +44,7 @@ function setupPanzoom() {
       startX: 0,
       maxScale: 4,
       // minScale: 0.75 /* 1 -> disable zoomout */,
-      minScale: page.isSuperClub ? 0.5 : 0.75 /* 1 -> disable zoomout */,
+      minScale: isSuperClub.value ? 0.5 : 0.75 /* 1 -> disable zoomout */,
       panOnlyWhenZoomed: true,
       pinchAndPan: true,
       overflow: "scroll",

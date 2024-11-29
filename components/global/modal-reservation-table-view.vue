@@ -12,8 +12,9 @@ const { data } = defineProps({
     required: true,
   },
 })
-const router = useRouter()
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
+
+const route = useRoute()
+const isSuperClub = computed(() => route.path.includes("super-club"))
 
 const store = useSection()
 const { selectedSection } = store

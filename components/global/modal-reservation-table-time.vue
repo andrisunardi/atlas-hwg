@@ -68,8 +68,6 @@ const handleSelect = async (selectedTime: any) => {
 }
 
 const handleShowMore = () => (showMore.value = !showMore.value)
-
-console.log("data.prices", data.prices)
 </script>
 
 <template>

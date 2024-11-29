@@ -7,12 +7,7 @@ const emit = defineEmits<{
   (e: "opentime"): void
 }>()
 
-const router = useRouter()
 const { data } = defineProps(["data"])
-
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
-
-const store = useReservation()
 
 const handleConfirm = () => {
   if (data.id) {

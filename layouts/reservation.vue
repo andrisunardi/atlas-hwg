@@ -7,11 +7,12 @@ import ModalReservationTimesUp from "@/components/global/modal-reservation-times
 import ModalReservationContinueBooking from "@/components/global/modal-reservation-continue-booking.vue"
 
 const route = useRoute()
-const page = usePage()
 const store = useReservation()
 const router = useRouter()
 const isWarning = ref(false)
-const isSuperClub = page.isSuperClub
+const isSuperClub = computed(() => route.path.includes("super-club"))
+
+let intervalId = null // Track the interval ID
 
 useHead({
   link: [
@@ -44,7 +45,7 @@ const { open: openWarning, close: closeWarning } = useModal({
     return {
       onFinish() {
         closeWarning()
-        window.location.href = isSuperClub
+        window.location.href = isSuperClub.value
           ? "/beach-club/reservation"
           : "/super-club/reservation"
       },
@@ -92,54 +93,59 @@ const { open: openModal, close: closeModal } = useModal({
   }),
 })
 
-let intervalId = null // Track the interval ID
-
 const startCountdown = () => {
   if (intervalId) return // Prevent multiple intervals
 
   intervalId = setInterval(() => {
-    if (store.timer.value > 0) {
+    if (store.timer.active && store.timer.value > 0) {
       store.setTimer({ ...store.timer, value: store.timer.value - 1 })
-    } else {
+    } else if (store.timer.active && store.timer.value <= 0) {
       clearInterval(intervalId)
       intervalId = null
       openModal()
+    } else {
+      clearInterval(intervalId)
+      intervalId = null
     }
   }, 1000)
 }
 
-// watchEffect(() => {
-//   const getVwoStatus =
-//     typeof window !== "undefined" ? sessionStorage.getItem("ab_testing") : null
+watchEffect(() => {
+  const getVwoStatus =
+    typeof window !== "undefined" ? sessionStorage.getItem("ab_testing") : null
 
-//   if (getVwoStatus !== "disabled") {
-//     if (!store.timer.active) {
-//       clearInterval(intervalId)
-//       intervalId = null
-//     }
+  if (getVwoStatus !== "disabled") {
+    if (!store.timer.active) {
+      clearInterval(intervalId)
+      intervalId = null
+    }
 
-//     if (store?.selectedDate?.date && store?.selectedTime?.id) {
-//       if (!store.timer.active) startCountdown()
+    if (store?.selectedDate?.date && store?.selectedTime?.id) {
+      if (!store.timer.active) startCountdown()
 
-//       store.setTimer({ ...store.timer, active: true })
-//     } else store.setTimer({ ...store.timer, active: false })
-//   }
-// })
+      store.setTimer({ ...store.timer, active: true })
+    } else {
+      store.setTimer({ ...store.timer, active: false })
+    }
+  }
+})
 
 onMounted(() => {
-  // const getVwoStatus =
-  //   typeof window !== "undefined" ? sessionStorage.getItem("ab_testing") : null
+  const getVwoStatus =
+    typeof window !== "undefined" ? sessionStorage.getItem("ab_testing") : null
 
-  // if (getVwoStatus !== "disabled") {
-  //   if (!store.timer.active) store.setTimer({ ...store.timer, value: 6 * 60 })
-  //   else startCountdown()
-  // }
-
-  const page = usePage()
+  if (getVwoStatus !== "disabled") {
+    if (!store.timer.active) store.setTimer({ ...store.timer, value: 6 * 60 })
+    else startCountdown()
+  }
 
   const isNotEmpty = store.isNotEmpty
 
-  if (isNotEmpty && store.reservation_id !== page.getOutletId) {
+  const pageOutletId = computed(() =>
+    isSuperClub.value ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID
+  )
+
+  if (isNotEmpty && store.reservation_id !== pageOutletId.value) {
     isWarning.value = true
     setTimeout(() => {
       openWarning()

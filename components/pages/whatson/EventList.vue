@@ -10,9 +10,7 @@ const { data } = defineProps({
 
 const router = useRouter()
 const route = useRoute()
-const isSuperClub: boolean =
-  router.currentRoute.value.path.includes("super-club")
-
+const isSuperClub = computed(() => route.path.includes("super-club"))
 const _controller = useEvents()
 
 const clickCard = (data: any) => {

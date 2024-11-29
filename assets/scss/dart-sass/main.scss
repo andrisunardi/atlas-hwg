@@ -830,9 +830,14 @@ input[type="radio"] {
   .v-popper__wrapper {
     .v-popper__inner {
       background-color: var(--secondary);
-      border-radius: 0;
+      border-radius: 6px;
       border: 1px solid var(--dark);
       margin-left: 3rem;
+    }
+    .v-popper__arrow-container {
+      .v-popper__arrow-inner {
+        border-color: var(--secondary);
+      }
     }
   }
 }

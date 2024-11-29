@@ -4,8 +4,8 @@ import Social from "@/components/global/social.vue"
 const { error } = defineProps(["error"])
 
 const router = useRouter()
-const page = usePage()
-const isSuperClub = page.isSuperClub
+const route = useRoute()
+const isSuperClub = computed(() => route.path.includes("super-club"))
 const statusCode = error.statusCode
 
 const data404 = {

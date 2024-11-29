@@ -8,7 +8,9 @@ const emit = defineEmits<{
 }>()
 
 const router = useRouter()
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
+
+const route = useRoute()
+const isSuperClub = computed(() => route.path.includes("super-club"))
 
 const store = useSection()
 const reserve_store = useReservation()
@@ -31,7 +33,7 @@ const handleReserve = () => {
     localStorage.setItem("item_name", "Click Reserve Experience")
     router.push(
       `/${
-        isSuperClub === true ? "super-club" : "beach-club"
+        isSuperClub ? "super-club" : "beach-club"
       }/reservation?section=selected`
     )
   }

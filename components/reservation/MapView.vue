@@ -15,6 +15,9 @@ const page = usePage()
 const store = useReservation()
 const emit = defineEmits(["chooseTable", "resetMap"])
 
+const route = useRoute()
+const isSuperClub = computed(() => route.path.includes("super-club"))
+
 const map = ref<HTMLDivElement | null>(null)
 const panzoom = ref<PanzoomObject | null>(null)
 const lockScreen = ref(false)
@@ -28,7 +31,7 @@ function setupPanzoom() {
       startX: 0,
       maxScale: 4,
       // minScale: 0.75 /* 1 -> disable zoomout */,
-      minScale: page.isSuperClub ? 0.5 : 0.75 /* 1 -> disable zoomout */,
+      minScale: isSuperClub.value ? 0.5 : 0.75 /* 1 -> disable zoomout */,
       panOnlyWhenZoomed: true,
       pinchAndPan: true,
       overflow: "scroll",
@@ -98,8 +101,6 @@ function removeStyle(event: any) {
 
 onMounted(() => {
   setupPanzoom()
-
-  console.log("tables", tables.value)
 })
 </script>
 

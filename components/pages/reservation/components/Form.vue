@@ -18,6 +18,7 @@ const { validate, formData, submitForm } = defineProps<{
 
 const store = useReservation()
 const [target, anim] = useScrollAnim("fadeInUp")
+const showTooltip = ref(false)
 
 const handleFieldDataLayer = (name: string, type: string) => {
   dataLayer({
@@ -38,6 +39,10 @@ const handleFieldDataLayer = (name: string, type: string) => {
     tiktok_trigger_event: "field_personal_data_click",
   })
 }
+
+watchEffect(() => {
+  if (store.timer.active) showTooltip.value = true
+})
 </script>
 
 <template>
@@ -50,20 +55,27 @@ const handleFieldDataLayer = (name: string, type: string) => {
             DETAILS
           </h2>
         </div>
-        <div
+        <VMenu
           v-if="store.timer.active"
-          :class="anim(7)"
-          v-tooltip="{
-            triggers: ['hover', 'click'],
-            html: true,
-            content: store.counterMessage,
-          }"
+          :triggers="['hover', 'click']"
+          placement="bottom-end"
+          :shown="showTooltip"
         >
-          <div class="form-timer">
-            <span class="timer-label">Book in</span>
-            <span class="timer-value">{{ store.formattedTime }}</span>
+          <div>
+            <div class="form-timer">
+              <span class="timer-label">Book in</span>
+              <span class="timer-value">{{ store.formattedTime }}</span>
+            </div>
           </div>
-        </div>
+
+          <template #popper>
+            <div class="timer-tooltip p-2">
+              <p class="mb-0">
+                {{ store.counterMessage }}
+              </p>
+            </div>
+          </template>
+        </VMenu>
       </div>
       <p :class="['title-secondary', anim(8)]">
         Review your booking before you proceed to payment

@@ -19,6 +19,7 @@ const { navbarAlt } = defineProps({
 
 const authApi = useAuth()
 const page = usePage()
+const route = useRoute()
 const router = useRouter()
 const store = useGlobalStore()
 const mobileNav = ref(false)
@@ -32,8 +33,7 @@ const loggedRef = ref(null)
 const navState = computed(() => {
   return store // Access the global state
 })
-const isSuperClub = computed(() => page.isSuperClub)
-const isBeachClub = computed(() => page.isBeachClub)
+const isSuperClub = computed(() => route.path.includes("super-club"))
 
 const time = ref("")
 

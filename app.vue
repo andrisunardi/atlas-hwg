@@ -44,6 +44,7 @@ useSeoMeta({
 })
 
 const route = useRoute()
+const isSuperClub = ref(route.path.includes("super-club"))
 
 const _page = usePage()
 const nuxtApp = useNuxtApp()
@@ -77,17 +78,21 @@ async function changeTheme() {
     document.querySelector("body").classList.remove("bd-reservation")
   }
 
-  if (_page.isSuperClub) superClubTheme()
+  if (isSuperClub.value) superClubTheme()
   else beachClubTheme()
 }
 
 watch(
   () => route.fullPath,
-  async () => {
+  async (value) => {
+    isSuperClub.value = value.includes("super-club")
+
     changeTheme()
 
-    await useNuxtApp().$toast[_page?.toast?.status](_page?.toast?.message)
-    _page.$reset()
+    if (_page?.toast?.status) {
+      await useNuxtApp().$toast[_page?.toast?.status](_page?.toast?.message)
+      _page.$reset()
+    }
   }
 )
 

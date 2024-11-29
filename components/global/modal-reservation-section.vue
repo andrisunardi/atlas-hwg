@@ -27,10 +27,11 @@ const colorList = [
 
 const router = useRouter()
 const route = useRoute()
-const fromOuterPage = route.query.section
+const isSuperClub = computed(() => route.path.includes("super-club"))
 
-const page = usePage()
-const outlet_id = page.getOutletId
+const outlet_id = isSuperClub.value
+  ? NIGHT_CLUB_OUTLET_ID
+  : BEACH_CLUB_OUTLET_ID
 
 const store = useReservation()
 
@@ -122,6 +123,7 @@ const { open: openTime, close } = useModal({
 })
 
 const getLayout = store.getLayout.tableLayout
+
 const currentLayout = computed(() =>
   MapLayout.fromJson(getLayout.find((x) => x.id === selectSection.value.value))
 )
@@ -145,7 +147,6 @@ const chooseTable = async (table: any) => {
     store.setOutletState(NIGHT_CLUB_OUTLET_ID)
     window.location.href = "/super-club/reservation?section=open"
   } else if (table.action === 4) {
-    store.setOutletState(NIGHT_CLUB_OUTLET_ID)
     window.open("https://atlasbeachfest.com/news/atlas-pool-club", "_blank")
   } else if (table.status === 1) {
     isLoading.value = true

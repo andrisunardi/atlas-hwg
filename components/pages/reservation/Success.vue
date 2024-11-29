@@ -12,7 +12,8 @@ const orderData: any = ref(null)
 
 const page = usePage()
 const outlet_id = page.getOutletId
-const isBeachClub = computed(() => page.isBeachClub)
+// const isBeachClub = computed(() => page.isBeachClub)
+const isBeachClub = computed(() => route.path.includes("beach-club"))
 
 const reservation_id = route.query.reservation_id
 

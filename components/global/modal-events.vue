@@ -18,7 +18,7 @@ const route = useRoute()
 const page = usePage()
 const outlet_id = page.getOutletId
 
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const isSuperClub = computed(() => route.path.includes("super-club"))
 
 const isSubmiting = ref(false)
 

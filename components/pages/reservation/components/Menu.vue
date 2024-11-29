@@ -17,6 +17,7 @@ const store = useReservation()
 
 const page = usePage()
 
+const isSuperClub = computed(() => route.path.includes("super-club"))
 // ==================== DEFINE MODAL ====================
 const { open: openDate, close: closeDate } = useModal({
   component: ModalDate,
@@ -136,7 +137,7 @@ const menuList = computed(() => [
     active: store.dateActive,
     buttonText: store.dateActive ? "EDIT" : "CHOOSE DATE",
     icon: `/img/reservation/icon/calendar${
-      page.isSuperClub ? "-super" : ""
+      isSuperClub.value ? "-super" : ""
     }.svg`,
   },
   {
@@ -169,7 +170,7 @@ const menuList = computed(() => [
     active: store.sectionActive,
     buttonText: store.sectionActive ? "EDIT" : "CHOOSE SECTION",
     icon: `/img/reservation/icon/location${
-      page.isSuperClub ? "-super" : ""
+      isSuperClub.value ? "-super" : ""
     }.svg`,
   },
   // {
@@ -195,7 +196,7 @@ const menuList = computed(() => [
   //   active: store.packageActive,
   //   buttonText: "COMING SOON",
   //   icon: `/img/reservation/icon/bottle${
-  //     page.isSuperClub ? "-super" : ""
+  //     isSuperClub.value ? "-super" : ""
   //   }.svg`,
   // },
 ])
@@ -212,7 +213,10 @@ onMounted(async () => {
 
 watchEffect(async () => {
   if (page.getOutletId) {
-    await store.getTableSection(page.getOutletId, store?.selectedDate?.date)
+    await store.getTableSection(
+      isSuperClub.value ? NIGHT_CLUB_OUTLET_ID : BEACH_CLUB_OUTLET_ID,
+      store?.selectedDate?.date
+    )
   }
 })
 

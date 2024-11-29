@@ -8,6 +8,9 @@ const [target, anim] = useScrollAnim("fadeInUp")
 const reservation = useReservation() // Keep it as an object
 const page = usePage()
 const outlet_id = page.getOutletId
+
+const route = useRoute()
+const isSuperClub = computed(() => route.path.includes("super-club"))
 </script>
 
 <template>
@@ -33,16 +36,14 @@ const outlet_id = page.getOutletId
           <NuxtImg
             loading="lazy"
             :src="`/img/reservation/icon/location${
-              outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+              isSuperClub ? '-super' : ''
             }.svg`"
             alt="location"
             class="img-fluid"
           />
           <p class="mb-0">
             Atlas
-            {{
-              outlet_id === BEACH_CLUB_OUTLET_ID ? "Beach Club" : "Super Club"
-            }}
+            {{ isSuperClub ? "Super Club" : "Beach Club" }}
           </p>
         </div>
         <!-- Date display -->
@@ -50,7 +51,7 @@ const outlet_id = page.getOutletId
           <NuxtImg
             loading="lazy"
             :src="`/img/reservation/icon/calendar${
-              outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+              isSuperClub ? '-super' : ''
             }.svg`"
             alt="calendar"
             class="img-fluid"
@@ -76,7 +77,7 @@ const outlet_id = page.getOutletId
           <NuxtImg
             loading="lazy"
             :src="`/img/reservation/img_reservation-time${
-              outlet_id === NIGHT_CLUB_OUTLET_ID ? '-super' : ''
+              isSuperClub ? '-super' : ''
             }.svg`"
             alt="calendar"
             class="img-fluid"

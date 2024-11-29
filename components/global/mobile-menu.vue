@@ -29,8 +29,6 @@ const dropdownRef = ref(null)
 const mobileLoginNav = ref(false)
 const mobileLoginRef = ref(null)
 
-// const isSuperClub = router.currentRoute.value.path.includes("super-club")
-
 function playAnimation() {
   if (animation) {
     setTimeout(() => {

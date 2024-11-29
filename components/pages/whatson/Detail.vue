@@ -15,9 +15,8 @@ const hideStickyButton = ref(false)
 const router = useRouter()
 const route = useRoute()
 
+const isSuperClub = computed(() => route.path.includes("super-club"))
 const _reservation = useReservation()
-
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
 const page = usePage()
 const outlet_id = page.getOutletId
 

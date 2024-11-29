@@ -66,12 +66,6 @@ export const useReservation = defineStore("reservation", {
         : specialEventAbc.find((x) => x.date === state.selectedDate.date)
             ?.table || BEACH_CLUB_TABLE
 
-      // const tableLayout = isSuperClub
-      //   ? SUPER_CLUB_TABLE
-      //   : state.selectedDate.date === "2024-12-31"
-      //   ? BEACH_CLUB_NYE
-      //   : BEACH_CLUB_TABLE
-
       return {
         // layout,
         tableLayout,
@@ -123,7 +117,7 @@ export const useReservation = defineStore("reservation", {
         api.handleError(error)
       }
     },
-    async getTableSection(outlet_id: number, date: string) {
+    async getTableSection(outlet_id?: number, date?: string) {
       const api = useApi()
 
       try {
@@ -150,7 +144,6 @@ export const useReservation = defineStore("reservation", {
           return sectionList
         }
       } catch (error) {
-        console.log("error", error)
         api.handleError(error)
       }
     },
@@ -352,9 +345,13 @@ export const useReservation = defineStore("reservation", {
       this.timer = value
     },
     setOutletState(value?: number) {
-      const page = usePage()
+      const router = useRoute()
+      const isSuperClub = computed(() => router.path.includes("super-club"))
+      const getOutletId = isSuperClub.value
+        ? NIGHT_CLUB_OUTLET_ID
+        : BEACH_CLUB_OUTLET_ID
 
-      const outlet_id = value || page.getOutletId
+      const outlet_id = value || getOutletId
 
       this.reservation_id = outlet_id
     },

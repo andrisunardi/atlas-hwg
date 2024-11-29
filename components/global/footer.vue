@@ -16,7 +16,10 @@ import { dataLayer } from "@/utils/Utils"
 const page = usePage()
 const _contact = useContact()
 const router = useRouter()
+const route = useRoute()
 const submitting = ref(false)
+
+const isSuperClub = computed(() => route.path.includes("super-club"))
 
 const outlet_id = page.getOutletId
 
@@ -81,7 +84,7 @@ const clickLink = (data: any) => {
           <!-- src="/img/navbar/img_navbar-primary.png" -->
           <AntiImage
             :src="
-              page.isSuperClub
+              isSuperClub
                 ? `/img/navbar/img_navbar-super.png`
                 : '/img/navbar/img_navbar-primary.png'
             "
@@ -90,7 +93,7 @@ const clickLink = (data: any) => {
           />
           <AntiImage
             :src="`/img/common/img_wonderful-indonesia${
-              page.isSuperClub ? '-white' : ''
+              isSuperClub ? '-white' : ''
             }.png`"
             className="img-fluid footer-wonderful"
             alt="Wonderful Indonesia"

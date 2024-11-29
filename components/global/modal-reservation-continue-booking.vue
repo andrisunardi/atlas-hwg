@@ -8,9 +8,12 @@ const emit = defineEmits<{
 }>()
 
 const store = usePage()
+const route = useRoute()
 
 const targetTime = ref(30)
 const timeLeft = ref(targetTime.value)
+
+const isBeachClub = computed(() => route.path.includes("beach-club"))
 
 const startCountdown = () => {
   const interval = setInterval(() => {
@@ -60,7 +63,7 @@ onMounted(() => {
             <AntiButton
               variant=""
               class-name="btn-block text-dark py-0"
-              :link="store.isBeachClub ? '/beach-club' : '/super-club'"
+              :link="isBeachClub ? '/beach-club' : '/super-club'"
             >
               Go to Home
             </AntiButton>

@@ -6,6 +6,9 @@ const emit = defineEmits<{
 }>()
 
 const store = usePage()
+const route = useRoute()
+
+const isBeachClub = computed(() => route.path.includes("beach-club"))
 </script>
 
 <template>
@@ -37,7 +40,7 @@ const store = usePage()
             <AntiButton
               variant=""
               class-name="btn-block text-dark py-0"
-              :link="store.isBeachClub ? '/beach-club' : '/super-club'"
+              :link="isBeachClub ? '/beach-club' : '/super-club'"
             >
               Go to Home
             </AntiButton>

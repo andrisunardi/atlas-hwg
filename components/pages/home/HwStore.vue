@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
-const router = useRouter()
 const [target, anim] = useScrollAnim()
 
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const route = useRoute()
+const isSuperClub = computed(() => route.path.includes("super-club"))
 </script>
 
 <template>

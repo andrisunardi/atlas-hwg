@@ -11,12 +11,13 @@ const { data, breadcrumb } = defineProps({
 })
 
 const router = useRouter()
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const route = useRoute()
+const isSuperClub = computed(() => route.path.includes("super-club"))
 
 const reserve_store = useReservation()
 
 const handleReserve = (data: any) => {
-  if (isSuperClub) {
+  if (isSuperClub.value) {
     // meta
     dataLayer({
       event: "Click_Sofa_477594907087579",
@@ -52,9 +53,9 @@ const handleReserve = (data: any) => {
   localStorage.setItem("item_name", "Click Reserve Experience")
 
   router.push(
-    `/${
-      isSuperClub === true ? "super-club" : "beach-club"
-    }/reservation?section=${data?.table_section?.id}`
+    `/${isSuperClub ? "super-club" : "beach-club"}/reservation?section=${
+      data?.table_section?.id
+    }`
   )
 }
 

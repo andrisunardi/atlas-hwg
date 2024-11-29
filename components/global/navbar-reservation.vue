@@ -23,10 +23,10 @@ const navListSuperClub = [
   { title: "Contact Us", link: "/super-club/contact-us" },
 ]
 
-const router = useRouter()
-const isSuperClub = router.currentRoute.value.path.includes("super-club")
+const route = useRoute()
+const isSuperClub = computed(() => route.path.includes("super-club"))
 
-const navList = isSuperClub ? navListSuperClub : navListBeachClub
+const navList = isSuperClub.value ? navListSuperClub : navListBeachClub
 
 const _controller = useReservation()
 
