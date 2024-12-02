@@ -16,6 +16,8 @@ const isSuperClub = computed(() => route.path.includes("super-club"))
 
 const reserve_store = useReservation()
 
+console.log("isSuperClub", isSuperClub)
+
 const handleReserve = (data: any) => {
   if (isSuperClub.value) {
     // meta
@@ -53,7 +55,7 @@ const handleReserve = (data: any) => {
   localStorage.setItem("item_name", "Click Reserve Experience")
 
   router.push(
-    `/${isSuperClub ? "super-club" : "beach-club"}/reservation?section=${
+    `/${isSuperClub.value ? "super-club" : "beach-club"}/reservation?section=${
       data?.table_section?.id
     }`
   )
