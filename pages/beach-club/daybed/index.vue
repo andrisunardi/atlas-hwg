@@ -23,6 +23,7 @@ useSeoMeta({
 
 <template>
   <div>
+    <h1 class="d-none">SOFA & DAYBED AT ATLAS BEACH CLUB BALI</h1>
     <div class="py-5" />
     <PagesExperienceBanner
       v-if="pagedata"

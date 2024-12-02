@@ -9,10 +9,14 @@ const eventData: any = await _controller.getEventDetail(
   BEACH_CLUB_OUTLET_ID
 )
 
+console.log("eventData", eventData)
+
 const metaTag = {
-  title: `${eventData.title || ""} at Atlas Beach Club Bali`,
+  title:
+    eventData?.meta?.title ||
+    `${eventData.title || ""} at Atlas Beach Club Bali`,
   image: eventData.img || "",
-  description: eventData.description || "",
+  description: eventData?.meta?.description || eventData.description || "",
 }
 
 useSeoMeta({

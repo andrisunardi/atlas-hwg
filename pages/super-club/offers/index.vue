@@ -15,6 +15,7 @@ useSeoMeta({
 
 <template>
   <div>
+    <h1 class="d-none">SPECIAL OFFERS AT ATLAS SUPER CLUB BALI</h1>
     <PagesOffersBanner v-if="pagedata" :data="offersBannerData(pagedata)" />
     <PagesOffersPromos :data="offersPromoData(offerList)" />
   </div>

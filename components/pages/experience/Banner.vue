@@ -19,9 +19,9 @@ const [target, anim] = useScrollAnim()
           <p class="text-muted mb-0" :class="anim(2)">{{ data.label }}</p>
           <div class="mb-2">
             <div class="overflow-hidden">
-              <h1 class="mb-0" :class="anim(3, 'slideInUp')">
+              <h2 class="h1 mb-0" :class="anim(3, 'slideInUp')">
                 <span v-html="data.title" />
-              </h1>
+              </h2>
             </div>
           </div>
 

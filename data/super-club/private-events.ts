@@ -116,6 +116,7 @@ export const privateEventsWeddingData = (data: any) => {
       showArrow: false,
       data: [
         {
+          customeHeading: "h2",
           breadcrumb: "/super-club/vip-private-bookings",
           img: data.image_url,
           imgOverlay: 30,

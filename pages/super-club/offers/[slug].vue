@@ -6,9 +6,10 @@ const slug: any = route?.params?.slug
 const offerData: any = await _controller.getDetail(slug, NIGHT_CLUB_OUTLET_ID)
 
 const metaTag = {
-  title: `${offerData.title || ""} at Atlas Beach Club Bali`,
+  title:
+    offerData.meta.title || `${offerData.title} at Atlas Beach Club Bali` || "",
   image: offerData.img || "",
-  description: offerData.description || "",
+  description: offerData.meta.description || offerData.description || "",
 }
 
 useSeoMeta({

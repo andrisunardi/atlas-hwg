@@ -112,13 +112,13 @@ watch(
       <AntiBreadcrumb class="pb-3" path="/contact-us" />
       <div class="row">
         <div class="col-lg-5">
-          <h1 class="contact-title">{{ data.title }}</h1>
+          <h2 class="contact-title">{{ data.title }}</h2>
           <p class="mb-0">
             {{ data.text }}
           </p>
           <div class="row row-contact">
             <div v-for="(item, i) in data.contactList" class="col-12" :key="i">
-              <label>{{ item.label }}</label>
+              <h2>{{ item.label }}</h2>
               <div>
                 <a
                   :href="item.url"

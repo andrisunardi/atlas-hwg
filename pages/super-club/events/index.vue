@@ -17,6 +17,7 @@ useSeoMeta({
 
 <template>
   <div>
+    <h1 class="d-none">UPCOMING EVENTS AT ATLAS SUPER CLUB BALI</h1>
     <PagesWhatsonBanner v-if="pagedata" :data="whatsonBannerData(pagedata)" />
     <PagesWhatsonEventList :data="whatsonEventData(eventData)" />
   </div>

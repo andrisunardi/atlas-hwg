@@ -105,6 +105,10 @@ export const useOffers = defineStore("offers", {
             description: data.description,
             tnc: data.terms_and_conditions,
           },
+          meta: {
+            title: data.meta_title,
+            description: data.meta_description,
+          },
         }
 
         return sendData

@@ -124,6 +124,10 @@ export const useEvents = defineStore("events", {
           is_reserved: event.is_reserved,
           button_link: event.button_link,
           button_name: event.button_name,
+          meta: {
+            title: data.meta_title,
+            description: data.meta_description,
+          },
         }
         return sendData
       } catch (error) {
