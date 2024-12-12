@@ -46,6 +46,8 @@ const errData = ref(data404)
 onMounted(async () => {
   if (statusCode === 500) errData.value = data500
   else if (statusCode === 503) errData.value = data503
+
+  console.error("error=>", error)
 })
 </script>
 

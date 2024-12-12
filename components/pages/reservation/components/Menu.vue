@@ -68,7 +68,7 @@ const { open: openSection, close: closeSection } = useModal({
   attrs: computed(() => {
     return {
       onConfirm() {
-        store.resetFullscreen()
+        // store.resetFullscreen()
         closeSection()
         router.push(`/${outletLink(route.path)}/reservation`)
       },

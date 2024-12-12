@@ -31,7 +31,7 @@ await store.getNationality()
 // ==================== DEFINE FORM ====================
 const currentForm = store.formData
 
-const formData = ref({
+const formData = reactive({
   name: currentForm.name || "",
   mobileNumber: currentForm.mobileNumber || "",
   date: currentForm.date || "",
@@ -56,6 +56,7 @@ const v$ = useVuelidate(rules, formData)
 
 // ==================== DEFINE FUNCTION ====================
 const submitForm = () => {
+  console.log("formData", formData)
   v$.value.$touch() // Trigger validation
 
   if (v$.value.$pending || v$.value.$error) {
@@ -112,7 +113,7 @@ const submitForm = () => {
     tiktok_trigger_event: "add_to_cart",
   })
 
-  store.submitForm(formData.value)
+  store.submitForm(formData)
   router.push(`/${outletLink(route.path)}/reservation/confirm`)
 }
 // ==================== DEFINE FUNCTION ====================
@@ -138,7 +139,7 @@ onMounted(async () => {
       message: "",
     }
 
-    formData.value = getFormData
+    Object.assign(formData, getFormData)
 
     //   store.submitForm(getFormData)
   }
@@ -154,13 +155,10 @@ watchEffect(() => {
       .split(":")
       .map(Number)
 
-    formData.value = {
-      ...formData.value,
-      eta: {
-        hours,
-        minutes,
-        seconds: 0,
-      },
+    formData.eta = {
+      hours,
+      minutes,
+      seconds: 0,
     }
   }
 })
