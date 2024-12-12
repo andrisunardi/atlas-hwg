@@ -50,6 +50,7 @@ export class Event {
     public is_reserved: boolean,
     public button_name: string,
     public button_link: string,
+    public button_sticky: string,
     public slug: string
   ) {
     this.RESERVATION_TYPE = ReservationType
@@ -112,6 +113,7 @@ export class Event {
       json.is_reserved,
       json.button_name,
       json.button_link,
+      json.button_sticky,
       json.slug
     )
   }

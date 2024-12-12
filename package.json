@@ -16,6 +16,8 @@
     "@nuxtjs/eslint-module": "^4.1.0",
     "@types/lodash": "^4.17.13",
     "@types/node": "^18.16.19",
+    "@types/vue-select": "^3.16.8",
+    "@types/vue-tel-input": "^2.1.7",
     "nuxt": "^3.6.2"
   },
   "dependencies": {
@@ -58,7 +60,7 @@
     "vue-qrcode": "^2.2.2",
     "vue-select": "^4.0.0-beta.6",
     "vue-social-sharing": "^4.0.0-alpha4",
-    "vue-tel-input": "^8.1.4",
+    "vue-tel-input": "^9.2.0",
     "vue-timer-hook": "^1.0.84",
     "vue-toggles": "^2.1.0",
     "vue3-marquee": "^4.2.2",

@@ -4,7 +4,13 @@ import "@vuepic/vue-datepicker/dist/main.css"
 import "vue-select/dist/vue-select.css"
 
 import { useVuelidate } from "@vuelidate/core"
-import { required, email, minLength } from "@vuelidate/validators"
+import {
+  required,
+  email,
+  minLength,
+  maxLength,
+  numeric,
+} from "@vuelidate/validators"
 import { VueTelInput } from "vue-tel-input"
 import Datepicker from "@vuepic/vue-datepicker"
 import vSelect from "vue-select"
@@ -59,7 +65,12 @@ const rules = {
   fullname: { required, minLength: minLength(6) },
   email: { required, email },
   nationality: { required },
-  mobileNumber: { required, minLength: minLength(10) },
+  mobileNumber: {
+    required,
+    minLength: minLength(4),
+    maxLength: maxLength(16),
+    numeric,
+  },
   date: { required },
   gender: { required },
 }

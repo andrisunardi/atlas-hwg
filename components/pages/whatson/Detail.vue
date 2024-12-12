@@ -113,6 +113,36 @@ onMounted(() => {
     tiktok_trigger_event: "PageView",
   })
 })
+
+const stickyButtonList = [
+  {
+    id: 1,
+    function: () => {
+      handleReserve(data.title, data.label, data.date, data.id)
+    },
+    label: `Book a Sofa ${!isSuperClub ? "or Daybed" : ""}`,
+  },
+  {
+    id: 2,
+    function: () => {
+      dataLayer({
+        event: "click_reserve_event_general",
+        content_title: data.title,
+        button_click: "General Admission",
+      })
+    },
+    link: data.general_admission_url,
+    class: "btn-ga",
+    label: `General Admission ${!isSuperClub ? "& VIP Tickets" : ""}`,
+  },
+  {
+    id: 3,
+    link: data.button_link,
+    label: data.button_name,
+  },
+]
+
+const selectedButton = stickyButtonList.find((x) => x.id === data.button_sticky)
 </script>
 
 <template>
@@ -361,24 +391,22 @@ onMounted(() => {
     </div>
 
     <div
-      v-if="data.is_reserved"
+      v-if="selectedButton"
       class="container btn-sticky"
       :class="hideStickyButton ? 'hidden' : ''"
     >
       <div class="row">
         <div class="col-10">
           <AntiButton
-            v-if="data.is_reserved"
+            v-if="selectedButton"
             variant="primary"
             class="btn-block mb-2"
-            @click="
-              () => {
-                handleReserve(data.title, data.label, data.date, data.id)
-              }
-            "
+            :class="selectedButton.class"
+            @click="selectedButton.function"
+            :link="selectedButton.link"
           >
             <span v-if="!isSubmiting">
-              Book a Sofa {{ !isSuperClub ? "or Daybed" : "" }}
+              {{ selectedButton.label }}
             </span>
             <div v-if="isSubmiting" class="ai-spin-anim">
               <i class="ail ai-spinner-third" />

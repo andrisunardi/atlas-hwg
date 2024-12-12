@@ -218,6 +218,7 @@ watchEffect(() => {
           <div class="input-wrapper">
             <Datepicker
               v-model="formData.eta"
+              :teleport="true"
               placeholder="Estimated Time Arrival"
               :is24="false"
               time-picker

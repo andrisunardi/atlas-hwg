@@ -253,11 +253,50 @@ export const useReservation = defineStore("reservation", {
         const { data } = await api.post({
           url: "/api/v1/reservation/create",
           params: { ...postData },
+          customError: true,
         })
 
         return data
       } catch (error: any) {
-        api.handleError(error.data)
+        const toast = useNuxtApp().$toast
+
+        if (error.status === 422) {
+          const listVar = [
+            "name",
+            "email",
+            "phone",
+            "date",
+            "outlet_id",
+            "tables",
+            "date_of_birth",
+            "package_id",
+            "nationality_id",
+            "eta",
+            "notes",
+          ]
+
+          const listErr: string[] = [] // Explicitly typing for better clarity
+
+          listVar.forEach((item) => {
+            if (error[item]) {
+              error[item].forEach((msg: string) => {
+                listErr.push(msg)
+              })
+            }
+          })
+
+          const message =
+            error?.data?.message ?? error?.message ?? "Failed to fetch data."
+
+          if (error.status !== 404)
+            toast.error(
+              `<b>${message}</b> ${listErr.map(
+                (item) => `<br/><span>${item}</span>`
+              )}`
+            )
+        } else {
+          api.handleError(error)
+        }
       }
     },
     async handleVerifyPayment(id: number) {
@@ -269,7 +308,7 @@ export const useReservation = defineStore("reservation", {
         })
 
         return data
-      } catch (error) {
+      } catch (error: any) {
         api.handleError(error)
       }
     },

@@ -286,6 +286,9 @@
     padding: 1rem;
     background-color: var(--bd-wrapper);
     border: 1px solid var(--gray-100);
+    @media (min-width: grid.$md) {
+      min-width: 400px;
+    }
     .col-right {
       display: flex;
       flex-direction: column;

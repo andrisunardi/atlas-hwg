@@ -23,6 +23,7 @@ const currentSlide = ref(1)
 
 const data = [
   {
+    heading: "ATLAS BEACH CLUB BALI",
     background: "/img/landing/img_landing-banner-beach-club.jpg",
     video: "/video/landing-page/video-landing-beach-club.mp4",
     logo: "/img/navbar/img_navbar-white-2.png",
@@ -82,6 +83,7 @@ const data = [
     ],
   },
   {
+    heading: "ATLAS SUPER CLUB BALI",
     background: "/img/landing/img_landing-banner-super-club.jpg",
     video: "/video/landing-page/video-landing-super-club.mp4",
     logo: "/img/navbar/img_navbar-super.png",

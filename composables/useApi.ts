@@ -4,6 +4,7 @@ type Request = {
   url: string
   params?: Record<string, any>
   headers?: Record<string, any>
+  customError?: boolean
 }
 
 type Response = {
@@ -40,7 +41,7 @@ export const useApi = defineStore("api", () => {
 
   async function fetchWithMethod(
     method: "GET" | "POST",
-    { url, params = {}, headers = {} }: Request
+    { url, params = {}, headers = {}, customError }: Request
   ): Promise<Response> {
     try {
       const { data, error }: { data: any; error: any } = await useFetch(url, {
@@ -53,7 +54,8 @@ export const useApi = defineStore("api", () => {
       if (error.value?.data) throw error.value?.data
       return { data: data?.value?.data, response: data }
     } catch (error: any) {
-      handleError(error?.data || error)
+      if (!customError) handleError(error?.data || error)
+
       throw error?.data || error
     }
   }
