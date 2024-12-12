@@ -69,7 +69,6 @@ const rules = {
     required,
     minLength: minLength(4),
     maxLength: maxLength(16),
-    numeric,
   },
   date: { required },
   gender: { required },
