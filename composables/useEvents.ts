@@ -102,8 +102,6 @@ export const useEvents = defineStore("events", {
 
         const event: Event = Event.fromJson(data)
 
-        console.log("data =>>>", data)
-
         const sendData = {
           id: event.id,
           img: event.imageUrl,

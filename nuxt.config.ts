@@ -5,26 +5,33 @@ export default defineNuxtConfig({
     "~/assets/scss/dart-sass/main.scss",
     "vue-final-modal/style.css",
   ],
+
   routeRules: {
     "/account/**": { ssr: true },
     "/beach-club/**": { swr: 360 },
     "/super-club/**": { swr: 360 },
   },
+
   devtools: { enabled: true },
+
   modules: [
     "@nuxt/image",
     "@nuxt/image-edge",
     "@pinia/nuxt",
     "@pinia-plugin-persistedstate/nuxt",
     "nuxt-vue3-google-signin",
+    "floating-vue/nuxt",
   ],
+
   image: {
     quality: 75,
     format: ["webp"],
   },
+
   googleSignIn: {
     clientId: process.env.GOOGLE_CLIENT_ID,
   },
+
   runtimeConfig: {
     version: "0.9.0",
     enviroment: "DEVELOPMENT",
@@ -35,7 +42,9 @@ export default defineNuxtConfig({
     },
     googleClientId: process.env.GOOGLE_CLIENT_ID,
   },
+
   plugins: ["@/plugins/gtm.ts"],
+
   app: {
     head: {
       title:
@@ -61,4 +70,6 @@ export default defineNuxtConfig({
     pageTransition: { name: "page", mode: "out-in" },
     layoutTransition: { name: "layout", mode: "out-in" },
   },
+
+  compatibilityDate: "2024-12-12",
 })

@@ -68,7 +68,9 @@ export function countWords(text: string) {
 }
 
 export function formatPrice(value: number | string) {
-  return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+  if (value) return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+
+  return ""
 }
 
 export const handlePriceEmpty = (value: number) => {
@@ -143,28 +145,32 @@ export function validateAccountId(input: string) {
 export function maskAccountId(accountId: string, accountType: string) {
   if (accountType === "WhatsApp") {
     // Ensure the phone number is a string
-    accountId = accountId.toString()
+    accountId = accountId?.toString()
 
     // Check if the phone number length is sufficient
-    if (accountId.length < 3) {
+    if (accountId?.length < 3) {
       throw new Error("Phone number is too short to mask properly.")
     }
 
     // Mask the middle digits
     let masked =
       accountId.slice(0, 2) +
-      "*".repeat(accountId.length - 3) +
+      "*".repeat(accountId?.length - 3) +
       accountId.slice(-1)
     return masked
   } else if (accountType === "email") {
     // Split the email into local part and domain
-    const [localPart, domain] = accountId.split("@")
+    if (accountId?.split("@")) {
+      const [localPart, domain] = accountId.split("@")
 
-    // Replace all characters in the local part with '*' except for the first one
-    const maskedLocalPart = localPart[0] + "*".repeat(localPart.length - 1)
+      // Replace all characters in the local part with '*' except for the first one
+      const maskedLocalPart = localPart[0] + "*".repeat(localPart.length - 1)
 
-    // Join the masked local part with the domain
-    return `${maskedLocalPart}@${domain}`
+      // Join the masked local part with the domain
+      return `${maskedLocalPart}@${domain}`
+    }
+
+    return accountId
   }
 }
 

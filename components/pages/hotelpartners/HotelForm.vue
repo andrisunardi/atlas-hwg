@@ -74,7 +74,7 @@ const submitForm = async () => {
     // Your form submission logic here
 
     if (submitForm.status === 200) {
-      useNuxtApp().$toast["success"](
+      useNuxtApp()?.$toast["success"](
         `<b>MESSAGE SENT!</b>\n${submitForm.message}`
       )
 

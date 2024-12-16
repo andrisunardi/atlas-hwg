@@ -25,7 +25,11 @@ const _home = useHome()
 const { selectedSection, selectedTime, selectedDate } = store
 
 const page = usePage()
-const outlet_id = page.getOutletId
+const isSuperClub = computed(() => route.path.includes("super-club"))
+
+const outlet_id = isSuperClub.value
+  ? NIGHT_CLUB_OUTLET_ID
+  : BEACH_CLUB_OUTLET_ID
 
 // ==================== DEFINE MODAL ====================
 const { open: openVoucher, close: closeVoucher } = useModal({
@@ -249,7 +253,13 @@ onMounted(() => {
                     alt="location"
                     class="img-fluid"
                   />
-                  <p class="mb-0">Atlas Beach Club</p>
+                  <p class="mb-0">
+                    Atlas
+                    {{
+                      outlet_id === NIGHT_CLUB_OUTLET_ID ? "Super" : "Beach"
+                    }}
+                    Club
+                  </p>
                 </div>
                 <div v-if="store.selectedDate.date" class="place-time-item">
                   <NuxtImg

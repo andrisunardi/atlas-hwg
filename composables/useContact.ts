@@ -64,7 +64,7 @@ export const useContact = defineStore("contact", {
         ]
 
         if (listError.length > 0) {
-          useNuxtApp().$toast["error"](
+          useNuxtApp()?.$toast["error"](
             `<b>OOPS! SOMETHING WENT WRONG.</b>\n${listError[0]}`
           )
           return
@@ -88,7 +88,7 @@ export const useContact = defineStore("contact", {
         const getError = listError[0] || data?.message
 
         if (listError.length > 0) {
-          useNuxtApp().$toast["error"](
+          useNuxtApp()?.$toast["error"](
             `<b>OOPS! SOMETHING WENT WRONG.</b>\n${listError[0]}`
           )
           return

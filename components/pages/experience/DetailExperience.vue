@@ -16,8 +16,6 @@ const isSuperClub = computed(() => route.path.includes("super-club"))
 
 const reserve_store = useReservation()
 
-console.log("isSuperClub", isSuperClub)
-
 const handleReserve = (data: any) => {
   if (isSuperClub.value) {
     // meta

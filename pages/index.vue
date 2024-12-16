@@ -24,8 +24,8 @@ const currentSlide = ref(1)
 const data = [
   {
     heading: "ATLAS BEACH CLUB BALI",
-    background: "/img/landing/img_landing-banner-beach-club.jpg",
-    video: "/video/landing-page/video-landing-beach-club.mp4",
+    background: "/img/landing/img_landing-banner-beach-club-new.jpg",
+    video: "/video/landing-page/video-landing-beach-club-new.mp4",
     logo: "/img/navbar/img_navbar-white-2.png",
     title: ["THE BIGGEST", "BEACH CLUB", "IN THE WORLD"],
     description: "CHILL BY DAY, PARTY BY NIGHT",
@@ -84,8 +84,8 @@ const data = [
   },
   {
     heading: "ATLAS SUPER CLUB BALI",
-    background: "/img/landing/img_landing-banner-super-club.jpg",
-    video: "/video/landing-page/video-landing-super-club.mp4",
+    background: "/img/landing/img_landing-banner-super-club-new.jpg",
+    video: "/video/landing-page/video-landing-super-club-new.mp4",
     logo: "/img/navbar/img_navbar-super.png",
     title: ["THE BIGGEST", "NIGHT CLUB", "IN BALI"],
     description: "EXPERIENCE CLUBBING LIKE NEVER BEFORE!",

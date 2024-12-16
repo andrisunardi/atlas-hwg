@@ -1,6 +1,6 @@
 import moment from "moment-timezone"
 
-import {
+import type {
   FormDisplay,
   NationalityDisplay,
   PacakageDisplay,
@@ -25,6 +25,7 @@ export const useReservation = defineStore("reservation", {
     fullscreen: <boolean>false,
     reservation_id: <number | null>null,
     schedule: <ScheduleDisplay[]>[],
+    calendar: <any>[],
     tables: [],
     tablesCard: <TableCard[]>[],
     tableSection: <SectionList[]>[],
@@ -114,6 +115,27 @@ export const useReservation = defineStore("reservation", {
         }))
       } catch (error) {
         console.log("error schecduls", error)
+        api.handleError(error)
+      }
+    },
+    async getCalendar(outlet_id: number) {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/calendar",
+          params: {
+            outlet_id,
+          },
+        })
+
+        this.calendar = data.map((item: any) => ({
+          outlet_id: outlet_id,
+          date: item.date,
+          status: item.status,
+          cover_image: item?.event?.image_url,
+          event: item.event,
+        }))
+      } catch (error) {
         api.handleError(error)
       }
     },
@@ -258,7 +280,7 @@ export const useReservation = defineStore("reservation", {
 
         return data
       } catch (error: any) {
-        const toast = useNuxtApp().$toast
+        const toast = useNuxtApp()?.$toast
 
         if (error.status === 422) {
           const listVar = [
@@ -443,7 +465,7 @@ export const useReservation = defineStore("reservation", {
 
         if (getSelectedTime.price !== getSpecificPrice.price) {
           this.clickTime(getSpecificPrice)
-          useNuxtApp().$toast["warning"](
+          useNuxtApp()?.$toast["warning"](
             `<b>The price in your cart has been updated due to recent changes.</b>`
           )
         }

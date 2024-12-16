@@ -42,7 +42,7 @@ const formData = reactive({
 })
 
 const rules = {
-  name: { required, minLength: minLength(6) },
+  name: { required, minLength: minLength(6), maxLength: maxLength(50) },
   mobileNumber: { required, minLength: minLength(10) },
   date: { required },
   email: { required, email },
@@ -56,7 +56,6 @@ const v$ = useVuelidate(rules, formData)
 
 // ==================== DEFINE FUNCTION ====================
 const submitForm = () => {
-  console.log("formData", formData)
   v$.value.$touch() // Trigger validation
 
   if (v$.value.$pending || v$.value.$error) {
@@ -140,8 +139,6 @@ onMounted(async () => {
     }
 
     Object.assign(formData, getFormData)
-
-    //   store.submitForm(getFormData)
   }
 
   // for datalayer

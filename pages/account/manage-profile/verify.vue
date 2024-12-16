@@ -61,7 +61,7 @@ watchEffect(async () => {
 
       if (loginRes.status === 200) {
         router.push("/account/manage-profile")
-        useNuxtApp().$toast["success"](`<b>Verfication Success!</b>`)
+        useNuxtApp()?.$toast["success"](`<b>Verfication Success!</b>`)
       } else {
         inputRef.value = ""
         document.getElementById("code")?.focus()

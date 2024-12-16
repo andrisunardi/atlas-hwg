@@ -90,7 +90,7 @@ const submitForm = async () => {
   if (status === 200) {
     await authApi.handleAccountInfo()
 
-    useNuxtApp().$toast["success"](`<b>EDIT PROFILE SUCCESS!</b>`)
+    useNuxtApp()?.$toast["success"](`<b>EDIT PROFILE SUCCESS!</b>`)
 
     // Update formData with the new accountInfo data
     formData.value = {

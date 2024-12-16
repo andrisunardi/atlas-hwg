@@ -26,7 +26,7 @@ export const usePage = defineStore("page", {
   actions: {
     async handleToast(status: string, message: string) {
       // normal show toast
-      useNuxtApp().$toast[status](message)
+      useNuxtApp()?.$toast[status](message)
     },
     async handleSendToast(status: string, message: string) {
       // this function when you want to show toast after redirect to another page. example after success login

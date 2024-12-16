@@ -42,9 +42,7 @@ const { data } = defineProps({
         </div>
       </div>
 
-      <h3 v-if="data.notes" class="notes">
-        {{ data.notes }}
-      </h3>
+      <div v-if="data.notes" class="notes text-white" v-html="data.notes"></div>
     </AntiCover>
   </section>
 </template>

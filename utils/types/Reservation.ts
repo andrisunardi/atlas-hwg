@@ -175,3 +175,10 @@ export enum RESERVATION_STATUS {
   Walkout = 8,
   ClosedBill = 9,
 }
+
+export enum CALENDAR_STATUS {
+  Reguler = 1,
+  Event = 2,
+  WalkIn = 3,
+  Off = 4,
+}

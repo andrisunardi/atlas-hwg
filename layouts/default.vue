@@ -50,7 +50,7 @@ onMounted(() => {
   const loggedIn = route.query?.login
 
   if (loggedIn) {
-    useNuxtApp().$toast["success"](
+    useNuxtApp()?.$toast["success"](
       `<b>WELCOME TO ATLAS BEACH FEST!</b>\n<span>SEASIDE LUXURY AWAITS</span>`
     )
   }

@@ -230,7 +230,7 @@ watchEffect(() => {
         const scrollTopPosition = window.scrollY + targetRect.top - 250
         window.scrollTo({ top: scrollTopPosition, behavior: "smooth" })
 
-        // useNuxtApp().$toast["warning"](
+        // useNuxtApp()?.$toast["warning"](
         //   `<div class="d-flex"><NuxtImg loading="lazy" src="/img/common/img_icon-time.svg" class="img-fluid mr-1" alt="icon" /><div><b>YOU’RE ALMOST THERE</b><br /><span class='font-size-14px'>Fill in your details to secure your booking</span></div></div>`,
         //   { icon: false }
         // )

@@ -69,7 +69,7 @@ export const useApi = defineStore("api", () => {
   }
 
   async function handleError(error: any): Promise<boolean> {
-    const toast = useNuxtApp().$toast
+    const toast = useNuxtApp()?.$toast
 
     if (error) {
       const message =

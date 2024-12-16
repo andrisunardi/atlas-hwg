@@ -44,7 +44,7 @@ async function onSubmit(values: any, { resetForm }) {
 
     if (submitForm.status === 200) {
       resetForm()
-      useNuxtApp().$toast["success"](
+      useNuxtApp()?.$toast["success"](
         `<b>SUBSCRIBE SUCCESS!</b>\n${submitForm.message}`
       )
 

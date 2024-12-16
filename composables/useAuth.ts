@@ -162,7 +162,7 @@ export const useAuth = defineStore("auth", {
           errorMsg = error.response.data.message
         else errorMsg = error.response.data.data.message
 
-        useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
+        useNuxtApp()?.$toast["error"](`<b>${errorMsg}</b>`)
 
         return error.response
       }
@@ -200,13 +200,13 @@ export const useAuth = defineStore("auth", {
         })
 
         if (data.status === 200) {
-          useNuxtApp().$toast["success"](`<b>${data.message}</b>`)
+          useNuxtApp()?.$toast["success"](`<b>${data.message}</b>`)
         }
 
         return data
       } catch (error: any) {
         const errorMsg = error?.response?.data?.data?.message
-        useNuxtApp().$toast["error"](`<b>${errorMsg}</b>`)
+        useNuxtApp()?.$toast["error"](`<b>${errorMsg}</b>`)
       }
     },
     async handleEditProfile(formData: any) {
@@ -230,7 +230,7 @@ export const useAuth = defineStore("auth", {
       } catch (error: any) {
         console.log("error", error)
         const errorMsg = error.response.data.data.message
-        useNuxtApp().$toast["error"](
+        useNuxtApp()?.$toast["error"](
           `<b>${errorMsg}</b><br/><span>${error.response.data.data.code}</span>`
         )
         return error.response.data.data

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { VueToggles } from "vue-toggles"
+// import { VueToggles } from "vue-toggles"
 import { VueFinalModal, useModal } from "vue-final-modal"
 
 import ModalCC from "@/components/global/modal-reservation-cc.vue"
@@ -74,7 +74,7 @@ const { open: openCC, close: closeCC } = useModal({
                   <p class="mb-0 font-size-14px text-muted">Use Cashback</p>
                   <p class="mb-0 font-size-14px">Available Cashback: 500.000</p>
                 </div>
-                <VueToggles :width="50" checkedBg="#12C9D3" />
+                <!-- <VueToggles :width="50" checkedBg="#12C9D3" /> -->
               </div>
             </div>
           </div>

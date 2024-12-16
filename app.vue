@@ -50,7 +50,7 @@ const _page = usePage()
 const nuxtApp = useNuxtApp()
 moment.tz.setDefault("Asia/Makassar")
 
-nuxtApp.hook("page:finish", () => {
+nuxtApp?.hook("page:finish", () => {
   window.scrollTo(0, 0)
 })
 
@@ -90,7 +90,7 @@ watch(
     changeTheme()
 
     if (_page?.toast?.status) {
-      await useNuxtApp().$toast[_page?.toast?.status](_page?.toast?.message)
+      await useNuxtApp()?.$toast[_page?.toast?.status](_page?.toast?.message)
       _page.$reset()
     }
   }

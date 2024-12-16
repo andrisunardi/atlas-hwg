@@ -6,6 +6,7 @@ import { useModal, VueFinalModal } from "vue-final-modal"
 
 import ModalEvents from "@/components/global/modal-events.vue"
 import { dataLayer } from "@/utils/Utils"
+import { CALENDAR_STATUS } from "@/utils/types/Reservation"
 
 dayjs.extend(weekday)
 dayjs.extend(weekOfYear)
@@ -153,7 +154,7 @@ const selectNext = () => {
 
 const handleSchedule = () => {
   daysListSchedule.value = currentDaysList.value.map((item: any) => {
-    const getScheduleDay = store.schedule.find((x) => x.date === item.date)
+    const getScheduleDay = store.calendar.find((x: any) => x.date === item.date)
     return {
       ...item,
       ...getScheduleDay,
@@ -161,26 +162,25 @@ const handleSchedule = () => {
   })
 }
 
-const scheduleStatus = (data: any) => {
-  const { reservation_available, walkin_available, is_on_event, date } = data
-
-  if (is_on_event) return "available"
-  else if (!reservation_available && walkin_available) return "walk-in"
-  else if (!reservation_available && !walkin_available) return "unavailable"
-  else if (!reservation_available && !walkin_available) return "unavailable"
-  else if (date === store?.selectedDate?.date) return "selected"
-  else return ""
+const calendarStatus = (data: any) => {
+  if (data.status === CALENDAR_STATUS.Reguler) return ""
+  else if (data.status === CALENDAR_STATUS.Event) return "available"
+  else if (data.status === CALENDAR_STATUS.WalkIn) return "walk-in"
+  else if (data.status === CALENDAR_STATUS.Off) return "unavailable"
+  else if (data.date === store?.selectedDate?.date) return "selected"
+  else return "unavailable"
 }
 
 const handleSelect = (data: any) => {
-  if (scheduleStatus(data) !== "unavailable") {
+  console.log("data", data)
+  if (calendarStatus(data) !== "unavailable") {
     const dateTracker = useCookie<boolean>("dateTracker")
     if (!dateTracker.value) {
       dateTracker.value = true
       dataLayer({
         event: "choose_date",
         button_click: data.date,
-        content_title: data?.bands[0]?.name || "",
+        // content_title: data?.bands[0]?.name || "",
       })
       // meta
       dataLayer({
@@ -207,7 +207,8 @@ const handleSelect = (data: any) => {
 }
 
 onMounted(async () => {
-  await store.getSchedule(outlet_id)
+  // await store.getSchedule(outlet_id)
+  await store.getCalendar(outlet_id)
   handleSchedule()
 })
 
@@ -281,19 +282,19 @@ watch(
                       class="date-wrapper"
                       :class="[
                         item2.isCurrentMonth ? '' : 'd-none',
-                        scheduleStatus(item2),
+                        calendarStatus(item2),
                       ]"
                       @click="handleSelect(item2)"
                     >
                       <span class="date-number">
                         {{ dayjs(item2.date).format("D") }}
                       </span>
-                      <span
+                      <!-- <span
                         v-if="item2.bands"
                         class="date-text text-truncate-twoline"
                       >
                         {{ item2.bands[0]?.name }}
-                      </span>
+                      </span> -->
                     </div>
                   </td>
                 </tr>

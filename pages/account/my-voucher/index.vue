@@ -18,7 +18,7 @@ if (!accountInfo.value.current_membership)
 
 onMounted(() => {
   if (route?.query?.redeem === "success") {
-    useNuxtApp().$toast["success"](
+    useNuxtApp()?.$toast["success"](
       `<b>REDEEM VOUCHER SUCCESS</b>\nPLEASE ENJOY THE UNFORGETTABLE EXPERIENCE `
     )
   }

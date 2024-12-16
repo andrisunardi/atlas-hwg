@@ -9,8 +9,6 @@ const eventData: any = await _controller.getEventDetail(
   BEACH_CLUB_OUTLET_ID
 )
 
-console.log("eventData", eventData)
-
 const metaTag = {
   title:
     eventData?.meta?.title ||
