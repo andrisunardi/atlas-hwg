@@ -6,6 +6,10 @@ import {
   contactUsListData,
 } from "@/data/super-club/contact-us"
 
+definePageMeta({
+  layout: "default-alt",
+})
+
 const _page = usePage()
 const pagedata = await _page.getPage(NIGHT_CLUB_OUTLET_ID, "contact-us")
 

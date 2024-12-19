@@ -5,6 +5,10 @@ import {
   experienceSocialHubsData,
 } from "@/data/beach-club/experience"
 
+definePageMeta({
+  layout: "default-alt",
+})
+
 const _section = useSection()
 const _page = usePage()
 const _controller = useExperience()

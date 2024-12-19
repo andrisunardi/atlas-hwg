@@ -1,7 +1,7 @@
 <script setup>
-// import "vue3-toastify/dist/index.css"
-// import "vue-select/dist/vue-select.css"
-// import "vue-tel-input/vue-tel-input.css"
+import "vue3-toastify/dist/index.css"
+import "vue-select/dist/vue-select.css"
+import "vue-tel-input/vue-tel-input.css"
 import "swiper/css"
 import "swiper/css/navigation"
 

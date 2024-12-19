@@ -1,4 +1,8 @@
 <script setup lang="ts">
+definePageMeta({
+  layout: "default-alt",
+})
+
 const route = useRoute()
 const _controller = useEvents()
 

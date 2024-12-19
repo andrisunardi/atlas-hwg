@@ -7,6 +7,10 @@ import {
 } from "@coreui/vue"
 import { handleValueColor } from "@/utils/Utils"
 
+definePageMeta({
+  layout: "default-alt",
+})
+
 const _membership = useMembership()
 
 const getBenefit = await _membership.getMembershipBenefits()

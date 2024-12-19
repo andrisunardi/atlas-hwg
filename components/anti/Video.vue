@@ -1,5 +1,6 @@
 <script setup lang="ts">
 type Props = {
+  controls?: boolean
   id?: string
   poster?: string
   autoPlay?: boolean
@@ -13,6 +14,7 @@ type Props = {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  controls: false,
   className: "",
   autoPlay: true,
   loop: true,
@@ -25,6 +27,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 <template>
   <video
+    :controls="controls"
     :id="props.id"
     :class="['anti-video', props.className]"
     :poster="props.poster"

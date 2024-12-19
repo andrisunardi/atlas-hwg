@@ -289,12 +289,12 @@ watch(
                       <span class="date-number">
                         {{ dayjs(item2.date).format("D") }}
                       </span>
-                      <!-- <span
-                        v-if="item2.bands"
+                      <span
+                        v-if="item2?.event?.name"
                         class="date-text text-truncate-twoline"
                       >
-                        {{ item2.bands[0]?.name }}
-                      </span> -->
+                        {{ item2?.event?.name }}
+                      </span>
                     </div>
                   </td>
                 </tr>

@@ -68,7 +68,7 @@ const rules = {
   mobileNumber: {
     required,
     minLength: minLength(4),
-    maxLength: maxLength(16),
+    maxLength: maxLength(20),
   },
   date: { required },
   gender: { required },

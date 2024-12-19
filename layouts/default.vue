@@ -3,7 +3,7 @@
     <NuxtLoadingIndicator />
     <GlobalLoader />
     <div :class="loaderState ? 'd-none' : ''">
-      <GlobalNavbar :navbarAlt="handleNavAlt()" />
+      <GlobalNavbar :navbarAlt="false" />
       <slot />
       <GlobalFooter />
     </div>
@@ -23,28 +23,6 @@ const store = useGlobalStore()
 const loaderState = computed(() => {
   return store.loader
 })
-
-function handleNavAlt() {
-  let isAlt
-  const listPage = [
-    "contact-us",
-    "faq",
-    "menu",
-    "daybed",
-    "events/",
-    "offers/",
-    "news/",
-    "membership/benefit",
-  ]
-  const route = useRoute()
-  listPage.forEach((item) => {
-    const validateAlt = route.fullPath.includes(item)
-
-    if (validateAlt) isAlt = true
-  })
-
-  return isAlt
-}
 
 onMounted(() => {
   const loggedIn = route.query?.login
