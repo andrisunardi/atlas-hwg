@@ -101,6 +101,10 @@ onMounted(() => {
     store.loader = false
   }, 1500)
 })
+
+onUnmounted(() => {
+  window.removeEventListener("scroll", handleScroll)
+})
 </script>
 
 <template>

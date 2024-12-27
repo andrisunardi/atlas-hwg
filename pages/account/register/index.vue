@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import "vue-tel-input/vue-tel-input.css"
-import "@vuepic/vue-datepicker/dist/main.css"
-import "vue-select/dist/vue-select.css"
+// import "vue-tel-input/vue-tel-input.css"
+// import "@vuepic/vue-datepicker/dist/main.css"
+// import "vue-select/dist/vue-select.css"
 
 import { useVuelidate } from "@vuelidate/core"
 import {

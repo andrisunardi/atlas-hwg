@@ -20,17 +20,6 @@ const router = useRouter()
 const route = useRoute()
 const _controller = useEvents()
 
-// const { open, close } = useModal({
-//   component: ModalEvents,
-//   attrs: computed(() => {
-//     return {
-//       onConfirm() {
-//         close()
-//       },
-//     }
-//   }),
-// })
-
 const cardClick = (data: any) => {
   _controller.clickEvent(data)
   router.push(`/${outletLink(route.path)}/events/${data.slug}`)

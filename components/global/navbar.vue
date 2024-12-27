@@ -133,6 +133,10 @@ const setItemId = () => {
 
 onClickOutside(dropdownRef, () => (dropdownNav.value = false))
 onClickOutside(loggedRef, () => (loggedNav.value = false))
+
+onUnmounted(() => {
+  window.removeEventListener("scroll", handleScroll)
+})
 </script>
 
 <template>

@@ -45,6 +45,7 @@ export const usePage = defineStore("page", {
 
         return data
       } catch (error) {
+        console.log("error", error)
         api.handleError(error)
       }
     },

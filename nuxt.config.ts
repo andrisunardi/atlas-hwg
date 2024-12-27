@@ -4,6 +4,11 @@ export default defineNuxtConfig({
     "~/assets/scss/node-sass/anti.css",
     "~/assets/scss/dart-sass/main.scss",
     "vue-final-modal/style.css",
+    "vue-tel-input/vue-tel-input.css",
+    "@vuepic/vue-datepicker/dist/main.css",
+    "vue-select/dist/vue-select.css",
+    "swiper/css",
+    "swiper/css/navigation",
   ],
 
   routeRules: {
