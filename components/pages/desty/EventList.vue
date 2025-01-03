@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/vue"
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 import { dataLayer, eventLink, outletLink } from "@/utils/Utils"
 
-const { data } = defineProps(["data"])
+const { btnText, data } = defineProps(["btnText", "data"])
 
 const [target, anim] = useScrollAnim()
 
@@ -91,7 +91,7 @@ const handleDatalayer = (data: any) => {
           :class="anim(5)"
           :link="`/${outletLink(route.path)}/reservation`"
         >
-          Get me a daybed
+          {{ btnText }}
         </AntiButton>
         <AntiButton
           variant="outline-primary"

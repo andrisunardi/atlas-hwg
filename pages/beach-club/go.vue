@@ -22,12 +22,13 @@ useSeoMeta({
 <template>
   <div>
     <PagesDestyBanner
+      poster="/img/desty/img-poster-beach-club.jpg"
       video="/video/desty/desty-cover.mp4#t=0.1"
       title1="The Biggest"
       title2="Beach Club"
       title3="in the World"
     />
-    <PagesDestyEventList :data="eventData" />
+    <PagesDestyEventList btnText="Get me a daybed" :data="eventData" />
     <PagesDestyOffersList :data="offerData" />
   </div>
 </template>
