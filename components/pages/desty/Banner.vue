@@ -1,27 +1,30 @@
 <script setup>
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
-const { poster, video, title1, title2, title3 } = defineProps([
+const { poster, video, headlines, subtitle } = defineProps([
   "poster",
   "video",
-  "title1",
-  "title2",
-  "title3",
+  "headlines",
+  "subtitle",
 ])
 
-// const videoRef = ref(null)
+const videoRef = ref(null)
 
 const [target, anim] = useScrollAnim()
 
-// onMounted(() => {
-//   videoRef.value.play()
-// })
+onMounted(() => videoRef.value && videoRef.value.play())
 </script>
 
 <template>
   <div class="sc-desty-banner" ref="target">
-    <AntiImage :src="poster" class-name="desty-video" alt="poster" />
-    <!-- <video
+    <AntiImage
+      v-if="!video"
+      :src="poster"
+      class-name="desty-video"
+      alt="poster"
+    />
+    <video
+      v-if="video"
       class="desty-video"
       muted
       loop
@@ -30,7 +33,7 @@ const [target, anim] = useScrollAnim()
       :poster="poster"
     >
       <source :src="video" type="video/mp4" />
-    </video> -->
+    </video>
     <!-- <AntiImage
       src="/img/desty/desty-vector.svg"
       class-name="desty-gfx"
@@ -39,10 +42,15 @@ const [target, anim] = useScrollAnim()
     <div class="banner-body">
       <div class="container">
         <div class="overflow-hidden">
-          <h2 class="banner-label" :class="anim(1, 'slideInUp')">Welcome To</h2>
+          <h2 class="banner-label" :class="anim(1, 'slideInUp')">
+            {{ subtitle }}
+          </h2>
         </div>
         <h1 class="banner-title">
-          <div class="overflow-hidden">
+          <div v-for="(item, i) in headlines" class="overflow-hidden" :key="i">
+            <span :class="anim(2 + i, 'slideInUp')">{{ item }}</span>
+          </div>
+          <!-- <div class="overflow-hidden">
             <span :class="anim(2, 'slideInUp')">{{ title1 }}</span>
           </div>
           <div class="overflow-hidden">
@@ -50,7 +58,7 @@ const [target, anim] = useScrollAnim()
           </div>
           <div class="overflow-hidden">
             <span :class="anim(4, 'slideInUp')">{{ title3 }}</span>
-          </div>
+          </div> -->
         </h1>
       </div>
     </div>

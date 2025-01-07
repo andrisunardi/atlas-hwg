@@ -19,13 +19,20 @@ const [target, anim, targetIsVisble] = useScrollAnim()
 
 const clickCard = (data: any) => {
   router.push(`/${outletLink(route.path)}/offers/${data.slug}`)
+
+  dataLayer({
+    event: "click_offer",
+    content_title: data.title,
+    content_section: "Go Page",
+  })
 }
 
 const handleDatalayer = (data: any) => {
-  // dataLayer({
-  //   event: "view_offer",
-  //   content_title: data.title,
-  // })
+  dataLayer({
+    event: "view_offer",
+    content_title: data.title,
+    content_section: "Go Page",
+  })
 }
 </script>
 

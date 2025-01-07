@@ -17,16 +17,16 @@ useSeoMeta({
   description: pagedata?.meta_description,
 })
 // ======================== SEO ===========================
+
 </script>
 
 <template>
   <div>
     <PagesDestyBanner
-      poster="/img/desty/img-poster-beach-club.jpg"
-      video="/video/desty/desty-cover.mp4#t=0.1"
-      title1="The Biggest"
-      title2="Beach Club"
-      title3="in the World"
+      :poster="pagedata.image_url"
+      :video="pagedata.video_url"
+      :subtitle="pagedata.sub_title"
+      :headlines="pagedata.headlines"
     />
     <PagesDestyEventList btnText="Get me a daybed" :data="eventData" />
     <PagesDestyOffersList :data="offerData" />

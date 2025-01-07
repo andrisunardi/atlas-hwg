@@ -16,14 +16,21 @@ const _controller = useEvents()
 const cardClick = (data: any) => {
   _controller.clickEvent(data)
   router.push(`/${outletLink(route.path)}/events/${data.slug}`)
+  dataLayer({
+    event: "click_upcoming_event",
+    content_title: data.title,
+    content_date: data.label,
+    content_section: "Go Page",
+  })
 }
 
 const handleDatalayer = (data: any) => {
-  //   dataLayer({
-  //     event: "view_upcoming_event",
-  //     content_title: data.title,
-  //     content_date: data.label,
-  //   })
+  dataLayer({
+    event: "view_upcoming_event",
+    content_title: data.title,
+    content_date: data.label,
+    content_section: "Go Page",
+  })
 }
 </script>
 
@@ -41,6 +48,14 @@ const handleDatalayer = (data: any) => {
             <AntiButton
               variant="link"
               :class="anim(2, 'slideInUp')"
+              @click="
+                () =>
+                  dataLayer({
+                    event: 'click_view_all',
+                    content_title: 'view all',
+                    content_section: 'Go Page',
+                  })
+              "
               :link="`/${outletLink(route.path)}/events`"
             >
               View All
@@ -90,6 +105,14 @@ const handleDatalayer = (data: any) => {
           class-name="btn-block font-size-16px mb-3"
           :class="anim(5)"
           :link="`/${outletLink(route.path)}/reservation`"
+          @click="
+            () =>
+              dataLayer({
+                event: `click_${btnText.toLowerCase().replaceAll(' ', '_')}`,
+                content_title: btnText,
+                content_section: 'Go Page',
+              })
+          "
         >
           {{ btnText }}
         </AntiButton>
@@ -99,6 +122,14 @@ const handleDatalayer = (data: any) => {
           :class="anim(6)"
           target="_blank"
           link="https://www.google.com/maps/place/Atlas+Beach+Club/@-8.665447,115.138454,16z/data=!4m6!3m5!1s0x2dd2477f04748e85:0x65b83481caecd509!8m2!3d-8.665447!4d115.1384535!16s%2Fg%2F11jt8sv2fq?hl=en&entry=ttu&g_ep=EgoyMDI0MTIxMS4wIKXMDSoASAFQAw%3D%3D"
+          @click="
+            () =>
+              dataLayer({
+                event: 'click_our_location',
+                content_title: 'our location',
+                content_section: 'Go Page',
+              })
+          "
         >
           Our Location
         </AntiButton>

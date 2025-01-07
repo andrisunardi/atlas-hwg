@@ -2,6 +2,7 @@
 import { useGlobalStore } from "@/store/global"
 import GlobalLoader from "@/components/global/loader.vue"
 import Social from "@/components/global/social.vue"
+import { dataLayer } from "@/utils/Utils"
 
 const store = useGlobalStore()
 const route = useRoute()
@@ -81,8 +82,9 @@ onUnmounted(() => window.removeEventListener("scroll", handleScroll))
                 () => {
                   setItemId()
                   dataLayer({
-                    event: 'click_desty_header',
-                    content_title: 'desty',
+                    event: 'click_reserve_header',
+                    content_title: 'reserve',
+                    content_section: 'Go Page',
                   })
                 }
               "

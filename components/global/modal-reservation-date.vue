@@ -172,7 +172,6 @@ const calendarStatus = (data: any) => {
 }
 
 const handleSelect = (data: any) => {
-  console.log("data", data)
   if (calendarStatus(data) !== "unavailable") {
     const dateTracker = useCookie<boolean>("dateTracker")
     if (!dateTracker.value) {

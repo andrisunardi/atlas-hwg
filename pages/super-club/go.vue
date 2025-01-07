@@ -22,11 +22,10 @@ useSeoMeta({
 <template>
   <div>
     <PagesDestyBanner
-      poster="/img/desty/img-poster-super-club.jpg"
-      video="/video/desty/desty-cover-super.mp4#t=0.1"
-      title1="The Biggest"
-      title2="Night Club"
-      title3="in Bali"
+      :poster="pagedata.image_url"
+      :video="pagedata.video_url"
+      :subtitle="pagedata.sub_title"
+      :headlines="pagedata.headlines"
     />
     <PagesDestyEventList btnText="Book a table" :data="eventData" />
     <PagesDestyOffersList :data="offerData" />
