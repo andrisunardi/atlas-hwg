@@ -2,6 +2,9 @@ import moment, { Moment } from "moment-timezone"
 import { CURRENCY_LIST } from "./Constants"
 import { MEMBERSHIP_DURATION } from "./types/Membership"
 
+// ** Type
+import type { CountryInfo } from "./types/VueTelInput"
+
 export function isProduction() {
   const config = useRuntimeConfig()
   return config.environment == "production"
@@ -206,4 +209,17 @@ export function formatGoogleDate(dateObject: any) {
   const formattedDay = day.toString().padStart(2, "0")
 
   return `${year}-${formattedMonth}-${formattedDay}`
+}
+
+export const handleCountryChange = (
+  country: CountryInfo,
+  formData: any,
+  field: string
+) => {
+  formData[field] = `${country.dialCode}`.replace(/\D/g, "")
+}
+
+export const handleVueTelInput = (formData: any, field: string) => {
+  // Ensure that only numbers are allowed
+  formData[field] = formData[field].replace(/\D/g, "")
 }

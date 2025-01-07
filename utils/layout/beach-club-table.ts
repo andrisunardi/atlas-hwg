@@ -2937,22 +2937,24 @@ export default <Layout[]>[
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
+      // {
+      //   tableId: 39152, // POOL-13
+      //   coordinates: [768, 781, 836, 822, 884, 756, 817, 716],
+      //   shape: "polygon",
+      //   status: TABLE_MAP_STATUS.Unknown,
+      //   table: null,
+      // },
       {
         tableId: 39152, // POOL-13
-        coordinates: [768, 781, 836, 822, 884, 756, 817, 716],
-        shape: "polygon",
-        status: TABLE_MAP_STATUS.Unknown,
-        table: null,
-      },
-      {
-        tableId: 39153, // POOL-14
+        // tableId: 39153, // POOL-14
         coordinates: [872, 839, 948, 876, 985, 799, 912, 765],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,
         table: null,
       },
       {
-        tableId: 39154, // POOL-15
+        tableId: 39153, // POOL-14
+        // tableId: 39154, // POOL-15
         coordinates: [990, 895, 1075, 924, 1097, 838, 1018, 811],
         shape: "polygon",
         status: TABLE_MAP_STATUS.Unknown,

@@ -4,7 +4,13 @@ import { VueTelInput } from "vue-tel-input"
 import Datepicker from "@vuepic/vue-datepicker"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
-import { dataLayer } from "@/utils/Utils"
+
+// ** Utils
+import {
+  dataLayer,
+  handleVueTelInput,
+  handleCountryChange,
+} from "@/utils/Utils"
 
 const { validate, formData, submitForm } = defineProps<{
   validate?: any
@@ -121,6 +127,11 @@ watchEffect(() => {
                 showDialCode: true,
               }"
               mode="international"
+              :autoFormat="false"
+              v-on:country-changed="
+                (e) => handleCountryChange(e, formData, 'mobileNumber')
+              "
+              @input="() => handleVueTelInput(formData, 'mobileNumber')"
             />
             <div
               class="input-errors"

@@ -14,6 +14,7 @@ import {
   phoneNumberValidation,
   nameValidation,
 } from "@/utils/form-validation-helpers"
+import { handleVueTelInput, handleCountryChange } from "@/utils/Utils"
 
 const route = useRoute()
 const page = usePage()
@@ -22,8 +23,6 @@ const _contact = useContact()
 const submitting = ref(false)
 
 const isSuperClub = computed(() => route.path.includes("super-club"))
-
-console.log("isSuperClub", isSuperClub.value)
 
 const formData = reactive({
   name: "",
@@ -147,6 +146,11 @@ const inputDataLayer = (field_name: string, field_type: string) => {
                   :class="{ error: v$.mobileNumber.$errors.length }"
                   mode="international"
                   @click="inputDataLayer('Phone Number', 'Text Box')"
+                  :autoFormat="false"
+                  v-on:country-changed="
+                    (e) => handleCountryChange(e, formData, 'mobileNumber')
+                  "
+                  @input="() => handleVueTelInput(formData, 'mobileNumber')"
                 />
                 <div
                   class="input-errors"
