@@ -52,6 +52,7 @@ const { open: openAge, close: closeAge } = useModal({
   attrs: computed(() => {
     return {
       data: getTableData.value,
+      age: store?.selectedDate?.event?.age,
       onClose() {
         getTableData.value = {}
         closeAge()
@@ -169,7 +170,7 @@ const chooseTable = async (table: any) => {
 
     tempSpot.value = table.table
     getTableData.value = getDetail
-    if (table.table.category.with_kids) {
+    if (table.table.category.with_kids && !store?.selectedDate?.event?.age) {
       router.push({
         query: {
           ck: route.query.ck,

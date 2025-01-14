@@ -11,6 +11,8 @@ import { required, email, maxLength, minLength } from "@vuelidate/validators"
 
 import ModalProfileQrcode from "@/components/global/modal-profile-qrcode.vue"
 
+import { handleCountryChange, handleVueTelInput } from "@/utils/Utils"
+
 definePageMeta({
   layout: "account",
   middleware: "auth-protection",
@@ -263,6 +265,11 @@ onMounted(() => {
               }"
               :disabled="accountInfo?.phone"
               mode="international"
+              :autoFormat="false"
+              v-on:country-changed="
+                (e) => handleCountryChange(e, formData, 'mobileNumber')
+              "
+              @input="() => handleVueTelInput(formData, 'mobileNumber')"
             />
             <!-- :disabled="accountInfo.phone_verified_at" -->
             <!-- <div v-if="accountInfo.phone_verified_at" class="input-verified">

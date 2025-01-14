@@ -7,13 +7,15 @@ const emit = defineEmits<{
   (e: "opentime"): void
 }>()
 
-const { data } = defineProps(["data"])
+const { data, age } = defineProps(["data", "age"])
 
 const handleConfirm = () => {
   if (data.id) {
     emit("opentime")
   } else emit("confirm")
 }
+
+console.log("age", age)
 </script>
 
 <template>
@@ -33,7 +35,7 @@ const handleConfirm = () => {
         <h2 class="h1 text-uppercase text-secondary">
           This section is <br />
           intended for age <br />
-          18 AND above
+          {{ age ? age : "18" }} AND above
         </h2>
         <p>Are you sure you want to choose this section?</p>
         <div class="row">

@@ -7,7 +7,12 @@ import { VueTelInput } from "vue-tel-input"
 
 import { useVuelidate } from "@vuelidate/core"
 import { required, email, maxLength } from "@vuelidate/validators"
-import { countWords, dataLayer } from "@/utils/Utils"
+import {
+  countWords,
+  dataLayer,
+  handleCountryChange,
+  handleVueTelInput,
+} from "@/utils/Utils"
 
 const { data } = defineProps({
   data: {
@@ -165,6 +170,11 @@ watch(
                     }"
                     :class="{ error: v$.mobileNumber.$errors.length }"
                     mode="international"
+                    :autoFormat="false"
+                    v-on:country-changed="
+                      (e) => handleCountryChange(e, formData, 'mobileNumber')
+                    "
+                    @input="() => handleVueTelInput(formData, 'mobileNumber')"
                   />
                   <div
                     class="input-errors"

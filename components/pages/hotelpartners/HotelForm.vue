@@ -10,7 +10,12 @@ import moment from "moment-timezone"
 
 import { useVuelidate } from "@vuelidate/core"
 import { required, email, maxLength } from "@vuelidate/validators"
-import { countWords, dataLayer } from "@/utils/Utils"
+import {
+  countWords,
+  dataLayer,
+  handleCountryChange,
+  handleVueTelInput,
+} from "@/utils/Utils"
 
 const { data } = defineProps({
   data: {
@@ -183,6 +188,11 @@ onMounted(async () => {
                     }"
                     :class="{ error: v$.mobileNumber.$errors.length }"
                     mode="international"
+                    :autoFormat="false"
+                    v-on:country-changed="
+                      (e) => handleCountryChange(e, formData, 'mobileNumber')
+                    "
+                    @input="() => handleVueTelInput(formData, 'mobileNumber')"
                     @click="() => fieldDataLayer('mobileNumber')"
                   />
                   <div

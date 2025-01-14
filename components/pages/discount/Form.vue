@@ -224,6 +224,9 @@ const inputDataLayer = (field_name: string, field_type: string) => {
           </div>
         </form>
       </div>
+      <div class="term-conditon">
+        <span>Terms and Conditions Applied</span>
+      </div>
     </div>
   </section>
 </template>

@@ -63,6 +63,7 @@ export const useEvents = defineStore("events", {
 
         const events: Event[] = data.map((item: any) => Event.fromJson(item))
 
+        console.log("events", events)
         const sendData = events.map((item: any) => {
           // const slug = getEventSlug(item.name, item.event_date)
           return {
@@ -104,7 +105,7 @@ export const useEvents = defineStore("events", {
 
         const sendData = {
           id: event.id,
-          img: event.imageUrl,
+          img: event.imagePublicUrl || event.imageUrl,
           credit_description: event.credit_description,
           title: event.name,
           date: event.event_date,

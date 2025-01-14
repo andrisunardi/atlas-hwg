@@ -9,6 +9,8 @@ import { VueTelInput } from "vue-tel-input"
 import Datepicker from "@vuepic/vue-datepicker"
 import vSelect from "vue-select"
 
+import { handleCountryChange, handleVueTelInput } from "@/utils/Utils"
+
 definePageMeta({
   layout: "login",
   // middleware: "auth-protection",
@@ -200,6 +202,11 @@ onMounted(() => {
                     }"
                     :class="handleError(v$.mobileNumber.$errors)"
                     mode="international"
+                    :autoFormat="false"
+                    v-on:country-changed="
+                      (e) => handleCountryChange(e, formData, 'mobileNumber')
+                    "
+                    @input="() => handleVueTelInput(formData, 'mobileNumber')"
                   />
                   <div
                     class="input-errors"

@@ -27,6 +27,18 @@ export const useNews = defineStore("news", {
     selectedNews: <SelectedNews[]>[],
   }),
   actions: {
+    async getNewsList() {
+      const api = useApi()
+      try {
+        const { data } = await api.get({
+          url: "/api/v1/news",
+        })
+
+        return data
+      } catch (error) {
+        api.handleError(error)
+      }
+    },
     async getAllNews(outlet_id: number, page: number, category: number) {
       let apiUrl = `https://news.atlasbeachfest.com/wp-json/wp/v2/posts?_embed&per_page=12&page=${page}${
         category > 0 ? `&categories=${category}` : ""

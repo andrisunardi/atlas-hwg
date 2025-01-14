@@ -115,8 +115,16 @@ const handleReserve = async (
         <div class="row row-5">
           <div class="col-md-5 col-left">
             <AntiRatioImage
-              v-if="selectedEvent.img || selectedEvent.image_url"
-              :src="selectedEvent.img || selectedEvent.image_url"
+              v-if="
+                selectedEvent.img ||
+                selectedEvent.image_detail_url ||
+                selectedEvent.image_url
+              "
+              :src="
+                selectedEvent.img ||
+                selectedEvent.image_detail_url ||
+                selectedEvent.image_url
+              "
               alt="Thumbnail"
               ratio="r-1-1"
               class="img-fluid my-3 my-md-0"

@@ -6,6 +6,8 @@ import vSelect from "vue-select"
 import { useModal } from "vue-final-modal"
 import ModalWork from "@/components/pages/career/detail/modal/modal-work.vue"
 
+import { handleCountryChange, handleVueTelInput } from "@/utils/Utils"
+
 definePageMeta({
   layout: "login",
 })
@@ -138,6 +140,11 @@ const $v = useVuelidate(rules, formData)
                       showDialCode: true,
                     }"
                     mode="international"
+                    :autoFormat="false"
+                    v-on:country-changed="
+                      (e) => handleCountryChange(e, formData, 'mobileNumber')
+                    "
+                    @input="() => handleVueTelInput(formData, 'mobileNumber')"
                   />
                   <div
                     class="input-errors"
