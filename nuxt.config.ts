@@ -11,11 +11,11 @@ export default defineNuxtConfig({
     "swiper/css/navigation",
   ],
 
-  routeRules: {
-    "/account/**": { ssr: true },
-    "/beach-club/**": { swr: 360 },
-    "/super-club/**": { swr: 360 },
-  },
+  // routeRules: {
+  //   "/account/**": { ssr: true },
+  //   "/beach-club/**": { swr: 360 },
+  //   "/super-club/**": { swr: 360 },
+  // },
 
   devtools: { enabled: true },
 

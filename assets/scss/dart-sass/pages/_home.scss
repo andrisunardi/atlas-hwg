@@ -96,7 +96,11 @@
     .cover-title {
       margin-bottom: 0;
       font-size: 42px;
-      @media (min-width: grid.$lg) {
+      @media (min-width: grid.$md) {
+        line-height: 0.85;
+        font-size: 60px;
+      }
+      @media (min-width: grid.$xl) {
         line-height: 0.85;
         font-size: 120px;
       }
@@ -123,7 +127,7 @@
     // bottom: 5rem;
     // left: 50%;
     // transform: translateX(-50%);
-    bottom: 5rem;
+    bottom: 5%;
   }
 }
 
