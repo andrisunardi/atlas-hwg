@@ -6,15 +6,11 @@ const { data } = defineProps({
   },
 })
 
-const newsStore = useNews()
-
-const listTabData = await newsStore.getListTabCategory()
-
-// const listTab = [
-//   { name: "All", target: 0 },
-//   { name: "Press Release", target: 125 },
-//   { name: "Article", target: 132 },
-// ]
+const listTab = [
+  { name: "All", target: 0 },
+  { name: "Press Release", target: 125 },
+  { name: "Article", target: 132 },
+]
 
 const listSEO = [
   { id: 6289, event: "View_Banner_1D" },
@@ -65,7 +61,7 @@ onMounted(() => {
         {{ data?.title }}
       </h1>
       <p :class="['news-detail-main__label']">
-        {{ listTabData?.find((x) => x.target === data?.categories)?.name }} •
+        {{ listTab.find((x) => x.target === data?.categories)?.name }} •
         <span v-if="data?.date">{{ data?.date }}</span>
       </p>
       <div

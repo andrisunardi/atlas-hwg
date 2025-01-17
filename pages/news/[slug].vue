@@ -8,7 +8,7 @@ const newsStore = useNews()
 const slug = router.params.slug.toString()
 
 const config = useRuntimeConfig()
-const newsDetailData = await newsStore.getNewsDetail(slug)
+const data = await newsStore.getNewsDetail(slug)
 
 useHead({
   link: [
@@ -24,40 +24,20 @@ useHead({
   ],
 })
 
-useHead({
-  script: [
-    {
-      type: "application/ld+json",
-      children: JSON.stringify(newsDetailData?.scriptTag ?? ""),
-    },
-  ],
-})
-
-// useSeoMeta({
-//   title: newsDetailData[0]?.seo?.title,
-//   ogTitle: newsDetailData[0]?.seo?.title,
-//   description: newsDetailData[0]?.seo?.description,
-//   ogDescription: newsDetailData[0]?.seo?.description,
-//   ogImage: newsDetailData[0]?.seo?.image,
-//   twitterTitle: newsDetailData[0]?.seo?.title,
-//   twitterDescription: newsDetailData[0]?.seo?.description,
-//   twitterImage: newsDetailData[0]?.seo?.image,
-// })
 useSeoMeta({
-  title: newsDetailData?.seo?.title,
-  ogTitle: newsDetailData?.seo?.title,
-  description: newsDetailData?.seo?.description,
-  ogDescription: newsDetailData?.seo?.description,
-  ogImage: newsDetailData?.seo?.image,
-  twitterTitle: newsDetailData?.seo?.title,
-  twitterDescription: newsDetailData?.seo?.description,
-  twitterImage: newsDetailData?.seo?.image,
+  title: data[0]?.seo?.title,
+  ogTitle: data[0]?.seo?.title,
+  description: data[0]?.seo?.description,
+  ogDescription: data[0]?.seo?.description,
+  ogImage: data[0]?.seo?.image,
+  twitterTitle: data[0]?.seo?.title,
+  twitterDescription: data[0]?.seo?.description,
+  twitterImage: data[0]?.seo?.image,
 })
 </script>
 
 <template>
   <div>
-    <PagesNewsDetailMain :data="newsDetailData" />
-    <!-- <PagesNewsDetailMain :data="newsDetailData[0]" /> -->
+    <PagesNewsDetailMain :data="data[0]" />
   </div>
 </template>
