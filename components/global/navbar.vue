@@ -5,6 +5,7 @@ import { onClickOutside } from "@vueuse/core"
 
 import ModalLogout from "@/components/global/modal-logout.vue"
 import GlobalMobileMenu from "@/components/global/mobile-menu.vue"
+import NavbarMarquee from "@/components/global/navbar-marquee.vue"
 
 import { useGlobalStore } from "@/store/global"
 import { dataLayer } from "@/utils/Utils"
@@ -157,12 +158,7 @@ onUnmounted(() => {
             <p>-8.665, 115.139</p>
           </div>
           <div class="col-md-8 col-xxl-9 col-right">
-            <Vue3Marquee class="marquee-text-wrap" :duration="60">
-              {{ marqueeData?.name }}
-              {{ marqueeData?.name }}
-              {{ marqueeData?.name }}
-              {{ marqueeData?.name }}
-            </Vue3Marquee>
+            <NavbarMarquee :data="marqueeData?.name" />
           </div>
         </div>
       </div>

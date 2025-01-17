@@ -63,7 +63,6 @@ export const useEvents = defineStore("events", {
 
         const events: Event[] = data.map((item: any) => Event.fromJson(item))
 
-        console.log("events", events)
         const sendData = events.map((item: any) => {
           // const slug = getEventSlug(item.name, item.event_date)
           return {

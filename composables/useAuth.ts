@@ -133,6 +133,8 @@ export const useAuth = defineStore("auth", {
       }
     },
     async handleGoogleLogin(params: any) {
+      const nuxtApp = useNuxtApp()
+
       const deviceDetector = new DeviceDetector()
       const { client, device, os } = deviceDetector.parse(
         window.navigator.userAgent
@@ -162,7 +164,7 @@ export const useAuth = defineStore("auth", {
           errorMsg = error.response.data.message
         else errorMsg = error.response.data.data.message
 
-        useNuxtApp()?.$toast["error"](`<b>${errorMsg}</b>`)
+        nuxtApp?.$toast["error"](`<b>${errorMsg}</b>`)
 
         return error.response
       }
@@ -186,6 +188,7 @@ export const useAuth = defineStore("auth", {
       }
     },
     async handleUploadImage(file: any) {
+      const nuxtApp = useNuxtApp()
       const api = useApi()
       let form_data = new FormData()
       form_data.append("image", file, "profile.jpg")
@@ -200,17 +203,18 @@ export const useAuth = defineStore("auth", {
         })
 
         if (data.status === 200) {
-          useNuxtApp()?.$toast["success"](`<b>${data.message}</b>`)
+          nuxtApp?.$toast["success"](`<b>${data.message}</b>`)
         }
 
         return data
       } catch (error: any) {
         const errorMsg = error?.response?.data?.data?.message
-        useNuxtApp()?.$toast["error"](`<b>${errorMsg}</b>`)
+        nuxtApp?.$toast["error"](`<b>${errorMsg}</b>`)
       }
     },
     async handleEditProfile(formData: any) {
       const api = useApi()
+      const nuxtApp = useNuxtApp()
       const { name, gender, email, mobileNumber, date, nationality } = formData
 
       try {
@@ -230,7 +234,7 @@ export const useAuth = defineStore("auth", {
       } catch (error: any) {
         console.log("error", error)
         const errorMsg = error.response.data.data.message
-        useNuxtApp()?.$toast["error"](
+        nuxtApp?.$toast["error"](
           `<b>${errorMsg}</b><br/><span>${error.response.data.data.code}</span>`
         )
         return error.response.data.data

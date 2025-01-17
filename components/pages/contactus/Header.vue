@@ -23,6 +23,7 @@ const { data } = defineProps({
 
 const page = usePage()
 const outlet_id = page.getOutletId
+const nuxtApp = useNuxtApp()
 
 const _contact = useContact()
 
@@ -72,9 +73,7 @@ const submitForm = async () => {
     // Your form submission logic here
 
     if (submitForm.status === 200) {
-      useNuxtApp()?.$toast["success"](
-        `<b>MESSAGE SENT!</b>\n${submitForm.message}`
-      )
+      nuxtApp?.$toast["success"](`<b>MESSAGE SENT!</b>\n${submitForm.message}`)
       dataLayer({
         event: "contact_us_submit",
       })

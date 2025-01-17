@@ -25,8 +25,10 @@ export const usePage = defineStore("page", {
   },
   actions: {
     async handleToast(status: string, message: string) {
+      const nuxtApp = useNuxtApp()
+
       // normal show toast
-      useNuxtApp()?.$toast[status](message)
+      nuxtApp.$toast[status](message)
     },
     async handleSendToast(status: string, message: string) {
       // this function when you want to show toast after redirect to another page. example after success login
@@ -45,7 +47,6 @@ export const usePage = defineStore("page", {
 
         return data
       } catch (error) {
-        console.log("error", error)
         api.handleError(error)
       }
     },

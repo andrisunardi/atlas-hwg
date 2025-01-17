@@ -31,6 +31,8 @@ export default {
       default: "r-16-9",
     },
     ratioClassName: String,
+    className: String,
+    priority: Number,
     onClick: Function,
     id: {
       type: String,

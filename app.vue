@@ -86,8 +86,8 @@ watch(
 
     changeTheme()
 
-    if (_page?.toast?.status) {
-      await useNuxtApp()?.$toast[_page?.toast?.status](_page?.toast?.message)
+    if (nuxtApp && _page?.toast?.status) {
+      await nuxtApp?.$toast[_page?.toast?.status](_page?.toast?.message)
       _page.$reset()
     }
   }

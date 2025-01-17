@@ -14,8 +14,6 @@ const handleConfirm = () => {
     emit("opentime")
   } else emit("confirm")
 }
-
-console.log("age", age)
 </script>
 
 <template>

@@ -157,9 +157,10 @@ export function maskAccountId(accountId: string, accountType: string) {
 
     // Mask the middle digits
     let masked =
+      accountId &&
       accountId.slice(0, 2) +
-      "*".repeat(accountId?.length - 3) +
-      accountId.slice(-1)
+        "*".repeat(accountId?.length - 3) +
+        accountId.slice(-1)
     return masked
   } else if (accountType === "email") {
     // Split the email into local part and domain

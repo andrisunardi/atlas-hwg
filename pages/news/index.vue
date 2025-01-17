@@ -19,6 +19,13 @@ const newsList: any = ref({ total: 0, data: [] })
 const category = ref(Number(route.query.category) || 0)
 
 const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "news")
+// const newsData = await newsStore.getAllNews(
+//   BEACH_CLUB_OUTLET_ID,
+//   page.value,
+//   category.value
+// )
+const listTabData = await newsStore.getListTabCategory()
+
 const newsData = await newsStore.getAllNews(
   BEACH_CLUB_OUTLET_ID,
   page.value,
@@ -55,13 +62,13 @@ watch(
       page.value = Number(val.page)
       category.value = Number(val.category)
 
-      const newNewsData = await newsStore.getAllNews(
+      const newsData = await newsStore.getAllNews(
         BEACH_CLUB_OUTLET_ID,
         Number(val.page),
         Number(val.category)
       )
 
-      newsList.value = newNewsData
+      newsList.value = newsData
     }
   }
 )
@@ -71,7 +78,7 @@ watch(
   <div>
     <PagesNewsBanner v-if="pagedata" :data="newsBannerData(pagedata)" />
     <PagesNewsTab
-      :data="listTab"
+      :data="listTabData"
       :active="category"
       :handleClick="handleCategory"
     />

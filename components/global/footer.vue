@@ -30,7 +30,9 @@ const validationSchema = toTypedSchema(
 )
 
 // Submit handler
-async function onSubmit(values: any, { resetForm }) {
+async function onSubmit(values: any, { resetForm }: any) {
+  const nuxtApp = useNuxtApp()
+
   // Submit to API
   submitting.value = true
 
@@ -44,7 +46,7 @@ async function onSubmit(values: any, { resetForm }) {
 
     if (submitForm.status === 200) {
       resetForm()
-      useNuxtApp()?.$toast["success"](
+      nuxtApp?.$toast["success"](
         `<b>SUBSCRIBE SUCCESS!</b>\n${submitForm.message}`
       )
 

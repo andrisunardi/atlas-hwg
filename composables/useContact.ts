@@ -45,6 +45,7 @@ export const useContact = defineStore("contact", {
       }
     },
     async handleSubmit(postData: SubmitData) {
+      const nuxtApp = useNuxtApp()
       const api = useApi()
       try {
         const { data } = await api.post({
@@ -64,7 +65,7 @@ export const useContact = defineStore("contact", {
         ]
 
         if (listError.length > 0) {
-          useNuxtApp()?.$toast["error"](
+          nuxtApp?.$toast["error"](
             `<b>OOPS! SOMETHING WENT WRONG.</b>\n${listError[0]}`
           )
           return
@@ -74,6 +75,8 @@ export const useContact = defineStore("contact", {
     },
     async handleNewsLetter(params: SubscribeData) {
       const api = useApi()
+      const nuxtApp = useNuxtApp()
+
       try {
         const { data } = await api.post({
           url: "/api/v1/newsletter/create",
@@ -88,7 +91,7 @@ export const useContact = defineStore("contact", {
         const getError = listError[0] || data?.message
 
         if (listError.length > 0) {
-          useNuxtApp()?.$toast["error"](
+          nuxtApp?.$toast["error"](
             `<b>OOPS! SOMETHING WENT WRONG.</b>\n${listError[0]}`
           )
           return

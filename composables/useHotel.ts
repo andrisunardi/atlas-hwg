@@ -69,6 +69,8 @@ export const useHotel = defineStore("hotel", {
     },
     async handleSubmit(postData: SubmitData) {
       const api = useApi()
+      const nuxtApp = useNuxtApp()
+
       try {
         const { data } = await api.post({
           url: "/api/v1/hotel/inquiry",
@@ -87,7 +89,7 @@ export const useHotel = defineStore("hotel", {
         ]
 
         if (listError.length > 0) {
-          useNuxtApp()?.$toast["error"](
+          nuxtApp?.$toast["error"](
             `<b>OOPS! SOMETHING WENT WRONG.</b>\n${listError[0]}`
           )
 
