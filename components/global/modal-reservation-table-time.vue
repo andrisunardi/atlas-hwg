@@ -16,9 +16,11 @@ const { data } = defineProps({
     required: true,
   },
 })
+console.log(data.category.table_section)
 
 const page = usePage()
 const outlet_id = page.getOutletId
+const tableSectionId = data.category.table_section.id
 
 const store = useReservation()
 const showMore = ref(false)
@@ -99,7 +101,9 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                 v-if="data?.category?.announcement"
                 class="wrapper-flag mb-0"
               >
-                <span> {{ data?.category?.announcement }} </span>
+                <span v-show="tableSectionId !== 13">
+                  {{ data?.category?.announcement }}
+                </span>
               </div>
               <p class="text-uppercase mb-0">
                 {{ data?.category?.table_section?.name }}
@@ -324,12 +328,18 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                 </div>
                 <div class="type-col-right">
                   <div>
-                    <h6
+                    <!-- color: var(--gray-400); -->
+                    <div
                       v-if="item.minimum_cost <= 0"
-                      class="text-secondary mb-0"
+                      class="container-free-mc"
                     >
-                      FREE MC
-                    </h6>
+                      <h6 class="text-secondary mb-0 text-free-mc">FREE MC</h6>
+                      <span
+                        v-show="tableSectionId !== 13"
+                        class="text-before-5pm"
+                        >BEFORE 5PM</span
+                      >
+                    </div>
                     <h6
                       v-else
                       class="price mb-0"

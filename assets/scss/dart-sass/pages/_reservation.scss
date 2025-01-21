@@ -1371,6 +1371,15 @@
           .icon-angle {
             font-size: 1.5rem;
           }
+          .container-free-mc {
+            .text-free-mc {
+              text-align: end;
+            }
+            .text-before-5pm {
+              color: var(--gray-400);
+              font-size: 12px;
+            }
+          }
         }
       }
     }
