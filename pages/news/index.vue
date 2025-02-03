@@ -32,8 +32,6 @@ const newsData = await newsStore.getAllNews(
   category.value
 )
 
-console.log("newsData", newsData)
-
 useSeoMeta({
   title: pagedata?.meta_title,
   description: pagedata?.meta_description,

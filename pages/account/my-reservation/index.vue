@@ -324,7 +324,7 @@ onClickOutside(sortRef, () => (sortDropdown.value = false))
                   </div>
                   <div
                     class="reservation-info"
-                    v-if="item?.details[0]?.table_price?.group?.name"
+                    v-if="item?.details[0]?.table_price?.name"
                   >
                     <div class="pr-2">
                       <NuxtImg
@@ -336,10 +336,10 @@ onClickOutside(sortRef, () => (sortDropdown.value = false))
                     </div>
                     <div>
                       <p class="mb-0">
-                        {{ item?.details[0]?.table_price?.group?.name }}
-                        ({{ item?.details[0]?.table_price?.group?.start_time }}
+                        {{ item?.details[0]?.table_price?.name }}
+                        ({{ item?.details[0]?.table_price?.start_time }}
                         -
-                        {{ item?.details[0]?.table_price?.group?.end_time }})
+                        {{ item?.details[0]?.table_price?.end_time }})
                       </p>
                       <!-- <p class="mb-0 text-gray-500 font-size-14px">
                         Special Performance: R3HAB (dummy)

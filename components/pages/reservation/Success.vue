@@ -54,8 +54,7 @@ onMounted(async () => {
                 : "Atlas Super Club",
             item_list_id: localStorage.getItem("item_reserve"), // booking_from_header_reserve, etc
             item_list_name: localStorage.getItem("item_name"), // Booking From Header Reserve, etc
-            item_variant:
-              getOrder?.details[0]?.table_price?.group?.name || null,
+            item_variant: getOrder?.details[0]?.table_price?.name || null,
             price: getOrder?.payment?.amount, //'without quotation mark & plain number without 1000 separator',
             quantity: 1, //'without quotation mark'
           },
@@ -171,16 +170,16 @@ onMounted(async () => {
                     class="img-fluid"
                   />
                   <p class="mb-0">
-                    {{ data?.details[0]?.table_price?.group?.name }}
+                    {{ data?.details[0]?.table_price?.name }}
                     ({{
                       convertTo12HourFormat(
-                        data?.details[0]?.table_price?.group?.start_time
+                        data?.details[0]?.table_price?.start_time
                       )
                     }}
                     -
                     {{
                       convertTo12HourFormat(
-                        data?.details[0]?.table_price?.group?.end_time
+                        data?.details[0]?.table_price?.end_time
                       )
                     }})
                   </p>

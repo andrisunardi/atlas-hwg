@@ -92,7 +92,7 @@ const submitForm = () => {
               : "Atlas Super Club",
           item_list_id: localStorage.getItem("item_reserve"), // booking_from_header_reserve, etc
           item_list_name: localStorage.getItem("item_name"), // Booking From Header Reserve, etc
-          item_variant: store.selectedTime.group.name,
+          item_variant: store.selectedTime.name,
           price:
             store.selectedTime.price +
             parseInt(store.selectedPackage.price || 0), //'without quotation mark & plain number without 1000 separator',
@@ -147,8 +147,8 @@ onMounted(async () => {
 })
 
 watchEffect(() => {
-  if (store.selectedTime?.group?.start_time && !currentForm.eta) {
-    const [hours, minutes] = store.selectedTime?.group?.start_time
+  if (store.selectedTime?.start_time && !currentForm.eta) {
+    const [hours, minutes] = store.selectedTime?.start_time
       .split(":")
       .map(Number)
 

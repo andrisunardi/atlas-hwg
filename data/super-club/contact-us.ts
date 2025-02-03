@@ -1,3 +1,12 @@
+type ContactUsInstagramData = {
+  galleryData: Array<string>
+  instagramUsername: string
+}
+type ContactUsListData = {
+  facebookUsername: string
+  waNumber: string
+}
+
 export const contactUsHeaderData = (data: any) => {
   return {
     title: data.title,
@@ -28,32 +37,63 @@ export const contactUsLocationData = () => {
   }
 }
 
-export const contactUsInstagramData = () => {
+// export const contactUsInstagramData = () => {
+//   return {
+//     username: "@atlassuperclub",
+//     link: "https://www.instagram.com/atlassuperclub/",
+//     gallery: [
+//       "/img/contact-us/img_contactus-instagram-1.jpg",
+//       "/img/contact-us/img_contactus-instagram-2.jpg",
+//       "/img/contact-us/img_contactus-instagram-3.jpg",
+//       "/img/contact-us/img_contactus-instagram-4.jpg",
+//     ],
+//   }
+// }
+export const contactUsInstagramData = ({
+  galleryData,
+  instagramUsername,
+}: ContactUsInstagramData) => {
   return {
-    username: "@atlassuperclub",
+    username: instagramUsername,
     link: "https://www.instagram.com/atlassuperclub/",
-    gallery: [
-      "/img/contact-us/img_contactus-instagram-1.jpg",
-      "/img/contact-us/img_contactus-instagram-2.jpg",
-      "/img/contact-us/img_contactus-instagram-3.jpg",
-      "/img/contact-us/img_contactus-instagram-4.jpg",
-    ],
+    gallery: galleryData,
   }
 }
 
-export const contactUsListData = () => {
+// export const contactUsListData = () => {
+//   return {
+//     list: [
+//       {
+//         title: "Facebook",
+//         username: "/atlassuperclub",
+//         link: "https://www.facebook.com/people/Atlas-Super-Club/100088709696030/?refid=13",
+//         icon: "facebook",
+//       },
+//       {
+//         title: "Whatsapp",
+//         username: "+6281119171168",
+//         link: "https://wa.me/6281119171168",
+//         icon: "whatsapp",
+//       },
+//     ],
+//   }
+// }
+export const contactUsListData = ({
+  facebookUsername,
+  waNumber,
+}: ContactUsListData) => {
   return {
     list: [
       {
         title: "Facebook",
-        username: "/atlassuperclub",
+        username: facebookUsername,
         link: "https://www.facebook.com/people/Atlas-Super-Club/100088709696030/?refid=13",
         icon: "facebook",
       },
       {
         title: "Whatsapp",
-        username: "+6281119171168",
-        link: "https://wa.me/6281119171168",
+        username: `+${waNumber}`,
+        link: `https://wa.me/${waNumber}`,
         icon: "whatsapp",
       },
     ],

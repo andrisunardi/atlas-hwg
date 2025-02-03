@@ -1,3 +1,12 @@
+type ContactUsInstagramData = {
+  galleryData: Array<string>
+  instagramUsername: string
+}
+type ContactUsListData = {
+  facebookUsername: string
+  waNumber: string
+}
+
 export const contactUsHeaderData = (data: any) => {
   return {
     title: data.title,
@@ -28,32 +37,65 @@ export const contactUsLocationData = () => {
   }
 }
 
-export const contactUsInstagramData = () => {
+// export const contactUsInstagramData = () => {
+//   return {
+//     username: "@atlasbeachclub",
+//     link: "https://www.instagram.com/atlasbeachclub/",
+//     gallery: [
+//       "/img/contact-us/img_contactus-instagram-1.jpg",
+//       "/img/contact-us/img_contactus-instagram-2.jpg",
+//       "/img/contact-us/img_contactus-instagram-3.jpg",
+//       "/img/contact-us/img_contactus-instagram-4.jpg",
+//     ],
+//   }
+// }
+// galleryData: Array<string>, instagramUsername:string
+export const contactUsInstagramData = ({
+  galleryData,
+  instagramUsername,
+}: ContactUsInstagramData) => {
   return {
-    username: "@atlasbeachclub",
+    username: instagramUsername,
     link: "https://www.instagram.com/atlasbeachclub/",
-    gallery: [
-      "/img/contact-us/img_contactus-instagram-1.jpg",
-      "/img/contact-us/img_contactus-instagram-2.jpg",
-      "/img/contact-us/img_contactus-instagram-3.jpg",
-      "/img/contact-us/img_contactus-instagram-4.jpg",
-    ],
+    gallery: galleryData,
   }
 }
 
-export const contactUsListData = () => {
+// export const contactUsListData = () => {
+//   return {
+//     list: [
+//       {
+//         title: "Facebook",
+//         username: "/atlasbeachclub",
+//         link: "https://www.facebook.com/atlasbeachclub/",
+//         icon: "facebook",
+//       },
+//       {
+//         title: "Whatsapp",
+//         username: "+6281119082168",
+//         link: "https://api.whatsapp.com/send?fbclid=PAAaaSUYuChoj1zFQ38F5ZVeYebmoBh8Zf5PxCvvfGY9wGzOa0s4Ykyp22kmo_aem_Abzfd1qPBBF33tFX-jU1EZ2pvVaYTZUkIRCdp3ujEOgf68AYLOF-jTr-pYwQMnfH5cI&phone=6281119082168",
+//         icon: "whatsapp",
+//       },
+//     ],
+//   }
+// }
+
+export const contactUsListData = ({
+  facebookUsername,
+  waNumber,
+}: ContactUsListData) => {
   return {
     list: [
       {
         title: "Facebook",
-        username: "/atlasbeachclub",
+        username: facebookUsername,
         link: "https://www.facebook.com/atlasbeachclub/",
         icon: "facebook",
       },
       {
         title: "Whatsapp",
-        username: "+6281119082168",
-        link: "https://api.whatsapp.com/send?fbclid=PAAaaSUYuChoj1zFQ38F5ZVeYebmoBh8Zf5PxCvvfGY9wGzOa0s4Ykyp22kmo_aem_Abzfd1qPBBF33tFX-jU1EZ2pvVaYTZUkIRCdp3ujEOgf68AYLOF-jTr-pYwQMnfH5cI&phone=6281119082168",
+        username: `+${waNumber}`,
+        link: `https://api.whatsapp.com/send?fbclid=PAAaaSUYuChoj1zFQ38F5ZVeYebmoBh8Zf5PxCvvfGY9wGzOa0s4Ykyp22kmo_aem_Abzfd1qPBBF33tFX-jU1EZ2pvVaYTZUkIRCdp3ujEOgf68AYLOF-jTr-pYwQMnfH5cI&phone=${waNumber}`,
         icon: "whatsapp",
       },
     ],

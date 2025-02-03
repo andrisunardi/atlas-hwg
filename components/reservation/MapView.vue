@@ -11,7 +11,6 @@ const props = defineProps<{
   liveMap?: boolean
 }>()
 
-const page = usePage()
 const store = useReservation()
 const emit = defineEmits(["chooseTable", "resetMap"])
 
@@ -20,10 +19,12 @@ const isSuperClub = computed(() => route.path.includes("super-club"))
 
 const map = ref<HTMLDivElement | null>(null)
 const panzoom = ref<PanzoomObject | null>(null)
-const lockScreen = ref(false)
 
 const tables = computed(() => props.layout.maps)
 const areaMap = computed(() => props.layout.background)
+
+const mapRefContainer = ref<any>(null)
+const fullscreenStatus = ref(false)
 
 function setupPanzoom() {
   if (map.value) {
@@ -40,46 +41,6 @@ function setupPanzoom() {
     })
   }
 }
-
-// function setX(area: TableMap) {
-//   const tableId = area.tableId
-//   const coordinateX = parseInt(area.coordinates[0])
-
-//   const mappedCoordinates: any = {
-//     1: coordinateX,
-//     2: coordinateX + 80,
-//     3: coordinateX - 120,
-//     4: coordinateX - 80,
-//     5: coordinateX + 240,
-//     6: coordinateX + 160,
-//     7: coordinateX + 160,
-//   }
-
-//   return mappedCoordinates?.[tableId] ?? coordinateX
-// }
-
-// function setY(area: TableMap) {
-//   const tableId = area.tableId
-//   const coordinateY = parseInt(area.coordinates[1])
-
-//   const mappedCoordinates: any = {
-//     1: coordinateY + 170,
-//     2: coordinateY + 275,
-//     3: coordinateY + 240,
-//     4: coordinateY + 270,
-//     5: coordinateY + 190,
-//     6: coordinateY - 350,
-//     7: coordinateY + 85,
-//   }
-
-//   return mappedCoordinates?.[tableId] ?? coordinateY
-// }
-
-// function rotateText(area: TableMap) {
-//   if (area.tableId == 5 || area.tableId == 7) return ""
-//   if (area.tableId == 6) return "transform: rotate(17deg)"
-//   return "transform: rotate(-16deg)"
-// }
 
 function setStrokeWidth(area: TableMap): number {
   if (area.tableId == 24492 || area.tableId == 24495)
@@ -99,128 +60,180 @@ function removeStyle(event: any) {
   event.target.classList.remove("table-hover")
 }
 
+function handleFullscreen() {
+  if (fullscreenStatus.value) {
+    if (document.exitFullscreen) {
+      document.exitFullscreen()
+    } else if (document.webkitExitFullscreen) {
+      document.webkitExitFullscreen() /* Safari */
+    } else if (document.msExitFullscreen) {
+      document.msExitFullscreen() /* IE11 */
+    }
+
+    // fullscreenStatus.value = false
+  } else {
+    if (mapRefContainer.value.requestFullscreen) {
+      mapRefContainer.value.requestFullscreen()
+    } else if (mapRefContainer.value.webkitRequestFullscreen) {
+      mapRefContainer.value.webkitRequestFullscreen() /* Safari */
+    } else if (mapRefContainer.value.msRequestFullscreen) {
+      mapRefContainer.value.msRequestFullscreen() /* IE11 */
+    }
+    // fullscreenStatus.value = true
+  }
+}
+
+function handleFullscreenChange() {
+  if (
+    !document.fullscreenElement &&
+    !document.webkitFullscreenElement &&
+    !document.msFullscreenElement
+  ) {
+    fullscreenStatus.value = false
+  } else {
+    fullscreenStatus.value = true
+  }
+}
+
+function handleChooseSpot(data: any) {
+  if (fullscreenStatus.value) handleFullscreen()
+
+  emit("chooseTable", data)
+}
+
 onMounted(() => {
+  // Add event listener for keydown event
+  document.addEventListener("fullscreenchange", handleFullscreenChange)
   setupPanzoom()
+})
+
+onUnmounted(() => {
+  // Remove event listener for fullscreenchange event
+  document.removeEventListener("fullscreenchange", handleFullscreenChange)
 })
 </script>
 
 <template>
-  <div id="map-view" class="position-relative">
+  <div id="map-view-container" ref="mapRefContainer">
     <div
-      class="map-controller"
-      :class="store.fullscreen ? 'controller-fullscreen' : ''"
+      class="position-relative"
+      :class="fullscreenStatus ? 'fullscreen-mode' : ''"
     >
-      <div class="map-ctrl"></div>
-      <div class="map-ctrl">
-        <button type="button" class="btn-map-ctrl" @click="panzoom?.reset">
-          <i class="air ai-redo" />
-        </button>
-        <button type="button" class="btn-map-ctrl" @click="panzoom?.zoomIn">
-          <i class="air ai-plus" />
-        </button>
-        <button type="button" class="btn-map-ctrl" @click="panzoom?.zoomOut">
-          <i class="air ai-minus" />
-        </button>
-      </div>
-    </div>
-
-    <div class="map-body" :class="store.fullscreen ? 'map-fullscreen' : ''">
-      <div ref="map" class="map-view">
-        <div class="position-relative">
-          <div v-if="!isLoading" class="map-layout">
-            <svg :viewBox="props.layout.ratio" preserveAspectRatio="none">
-              <template v-for="(table, index) in tables" :key="index">
-                <polygon
-                  v-if="table.shape == 'polygon'"
-                  stroke="#000"
-                  :stroke-width="setStrokeWidth(table)"
-                  :name="`table-${table.tableId}`"
-                  :points="table.coordinates"
-                  class="polygon"
-                  :data-atlasid="setCypressId(table)"
-                  :class="table.tableColor"
-                  @click="emit('chooseTable', table)"
-                  @mouseenter="changeStyle"
-                  @mouseout="removeStyle"
-                />
-                <path
-                  v-else-if="table.shape == 'path'"
-                  stroke="#000"
-                  :stroke-width="setStrokeWidth(table)"
-                  :name="`table-${table.tableId}`"
-                  :d="table.coordinates"
-                  class="polygon"
-                  :data-atlasid="setCypressId(table)"
-                  :class="table.tableColor"
-                  @click="emit('chooseTable', table)"
-                  @mouseenter="changeStyle"
-                  @mouseout="removeStyle"
-                />
-                <circle
-                  v-else-if="table.shape == 'circle'"
-                  stroke="#000"
-                  :stroke-width="setStrokeWidth(table)"
-                  :cx="table.coordinates[0]"
-                  :cy="table.coordinates[1]"
-                  :r="table.coordinates[2]"
-                  class="polygon"
-                  :data-atlasid="setCypressId(table)"
-                  :class="table.tableColor"
-                  @click="emit('chooseTable', table)"
-                  @mouseenter="changeStyle"
-                  @mouseout="removeStyle"
-                />
-
-                <text
-                  v-if="table.area"
-                  :x="table?.textCoordinates[0]"
-                  :y="table?.textCoordinates[1]"
-                  class="cursor-pointer font-courgette-r"
-                  font-size="22"
-                  fill="rgba(24, 24, 24, 0.6)"
-                  text-anchor="middle"
-                  :style="table.style"
-                  style="stroke: #1d1d1d; stroke-width: 0.5px"
-                  @click="emit('chooseTable', table)"
-                >
-                  {{ table.area }}
-                </text>
-              </template>
-            </svg>
-          </div>
-          <div v-if="isLoading" class="atlas-loading-wrapper">
-            <div class="atlas-loading">
-              <img
-                src="/img/navbar/img_navbar-primary.svg"
-                class="img-fluid img-loading"
-                alt="logo"
-              />
-            </div>
-          </div>
-          <img id="base" :src="areaMap" class="img-fluid" />
+      <div class="map-controller">
+        <div class="map-ctrl"></div>
+        <div class="map-ctrl">
+          <button type="button" class="btn-map-ctrl" @click="panzoom?.reset">
+            <i class="air ai-redo" />
+          </button>
+          <button type="button" class="btn-map-ctrl" @click="panzoom?.zoomIn">
+            <i class="air ai-plus" />
+          </button>
+          <button type="button" class="btn-map-ctrl" @click="panzoom?.zoomOut">
+            <i class="air ai-minus" />
+          </button>
         </div>
       </div>
-    </div>
 
-    <div
-      class="map-controller alt"
-      :class="store.fullscreen ? 'controller-fullscreen' : ''"
-    >
-      <div></div>
-      <div class="map-ctrl">
-        <!-- <button
-          type="button"
-          class="btn-map-ctrl"
-          @click="store.fullscreenMode"
-        >
-          <i class="air ai-expand" />
-        </button> -->
+      <div class="map-body">
+        <div ref="map" class="map-view">
+          <div class="position-relative">
+            <div v-if="!isLoading" class="map-layout">
+              <svg :viewBox="props.layout.ratio" preserveAspectRatio="none">
+                <template v-for="(table, index) in tables" :key="index">
+                  <polygon
+                    v-if="table.shape == 'polygon'"
+                    stroke="#000"
+                    :stroke-width="setStrokeWidth(table)"
+                    :name="`table-${table.tableId}`"
+                    :points="table.coordinates"
+                    class="polygon"
+                    :data-atlasid="setCypressId(table)"
+                    :class="table.tableColor"
+                    @click="handleChooseSpot(table)"
+                    @mouseenter="changeStyle"
+                    @mouseout="removeStyle"
+                  />
+                  <path
+                    v-else-if="table.shape == 'path'"
+                    stroke="#000"
+                    :stroke-width="setStrokeWidth(table)"
+                    :name="`table-${table.tableId}`"
+                    :d="table.coordinates"
+                    class="polygon"
+                    :data-atlasid="setCypressId(table)"
+                    :class="table.tableColor"
+                    @click="handleChooseSpot(table)"
+                    @mouseenter="changeStyle"
+                    @mouseout="removeStyle"
+                  />
+                  <circle
+                    v-else-if="table.shape == 'circle'"
+                    stroke="#000"
+                    :stroke-width="setStrokeWidth(table)"
+                    :cx="table.coordinates[0]"
+                    :cy="table.coordinates[1]"
+                    :r="table.coordinates[2]"
+                    class="polygon"
+                    :data-atlasid="setCypressId(table)"
+                    :class="table.tableColor"
+                    @click="handleChooseSpot(table)"
+                    @mouseenter="changeStyle"
+                    @mouseout="removeStyle"
+                  />
+
+                  <text
+                    v-if="table.area"
+                    :x="table?.textCoordinates[0]"
+                    :y="table?.textCoordinates[1]"
+                    class="cursor-pointer font-courgette-r"
+                    font-size="22"
+                    fill="rgba(24, 24, 24, 0.6)"
+                    text-anchor="middle"
+                    :style="table.style"
+                    style="stroke: #1d1d1d; stroke-width: 0.5px"
+                    @click="handleChooseSpot(table)"
+                  >
+                    {{ table.area }}
+                  </text>
+                </template>
+              </svg>
+            </div>
+            <div v-if="isLoading" class="atlas-loading-wrapper">
+              <div class="atlas-loading">
+                <img
+                  src="/img/navbar/img_navbar-primary.svg"
+                  class="img-fluid img-loading"
+                  alt="logo"
+                />
+              </div>
+            </div>
+            <img id="base" :src="areaMap" class="img-fluid" />
+          </div>
+        </div>
+      </div>
+
+      <div class="map-controller alt d-sm-none">
+        <div class="map-ctrl">
+          <button type="button" class="btn-map-ctrl" @click="handleFullscreen">
+            <i class="air ai-expand" />
+          </button>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <style lang="css" scoped>
+.fullscreen-mode {
+  transform: rotate(90deg);
+  transform-origin: left top;
+  left: 100%;
+  width: 100vh;
+  height: 100vw;
+  /* aspect-ratio: 16 / 9; */
+  overflow: auto;
+}
+
 .polygon {
   transform: scale(1, 1);
   cursor: pointer;

@@ -35,8 +35,6 @@ const transformedPrice = getPrice.map((pkg: any) => {
 })
 
 const activeTab = ref("benefits")
-
-console.log("transformedPrice", transformedPrice)
 </script>
 
 <template>

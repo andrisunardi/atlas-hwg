@@ -84,14 +84,10 @@ const isSuperClub = computed(() => route.path.includes("super-club"))
           />
 
           <p class="mb-0">
-            {{ reservation.selectedTime.group.name }}
-            ({{
-              convertTo12HourFormat(reservation.selectedTime.group.start_time)
-            }}
+            {{ reservation.selectedTime.name }}
+            ({{ convertTo12HourFormat(reservation.selectedTime.start_time) }}
             -
-            {{
-              convertTo12HourFormat(reservation.selectedTime.group.end_time)
-            }})
+            {{ convertTo12HourFormat(reservation.selectedTime.end_time) }})
           </p>
         </div>
       </div>

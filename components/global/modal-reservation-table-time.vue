@@ -42,7 +42,7 @@ const handleSelect = async (selectedTime: any) => {
     event: "choose_spot_time",
     spot_visit: data.category.name,
     spot_place: data.name,
-    button_click: selectedTime.group.name,
+    button_click: selectedTime.name,
   })
   // meta
   dataLayer({
@@ -297,18 +297,20 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                     ? 'disabled'
                     : '',
                   data?.category?.announcement ? 'disabled' : '',
-                  item?.group?.is_reserved ? '' : 'disabled',
+                  item?.is_reserved ? '' : 'disabled',
                 ]"
                 :style="{
                   borderColor: item.group.border_color || item?.group?.color,
                   backgroundColor: item?.group?.background_color,
+                  borderColor: item.border_color || item?.color,
+                  backgroundColor: item?.background_color,
                 }"
                 @click="
                   () => {
                     if (
                       item.status === TABLE_MAP_STATUS.Available &&
                       !data?.category?.announcement &&
-                      item?.group?.is_reserved
+                      item?.is_reserved
                     )
                       handleSelect(item)
                   }
@@ -316,15 +318,12 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                 :key="i"
               >
                 <div class="type-col-left">
-                  <span class="label">{{ item?.group?.name }}</span>
-                  <span
-                    v-if="item?.group?.start_time && item?.group?.end_time"
-                    class="time"
-                  >
-                    ({{ convertTo12HourFormat(item?.group?.start_time) }} -
-                    {{ convertTo12HourFormat(item?.group?.end_time) }})
+                  <span class="label">{{ item?.name }}</span>
+                  <span v-if="item?.start_time && item?.end_time" class="time">
+                    ({{ convertTo12HourFormat(item?.start_time) }} -
+                    {{ convertTo12HourFormat(item?.end_time) }})
                   </span>
-                  <span v-else> item?.group?.description </span>
+                  <span v-else> item?.description </span>
                 </div>
                 <div class="type-col-right">
                   <div>
@@ -345,6 +344,7 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                       class="price mb-0"
                       :style="{
                         color: item?.group?.text_color || item?.group?.color,
+                        color: item?.text_color || item?.color,
                       }"
                     >
                       {{ currencyConverter(item.price, store.currency) }}
@@ -361,7 +361,7 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                       }}
                     </h6>
                   </div>
-                  <span v-if="item?.group?.is_reserved" class="pl-2">
+                  <span v-if="item?.is_reserved" class="pl-2">
                     <i class="ail ai-angle-right icon-angle" />
                   </span>
                 </div>

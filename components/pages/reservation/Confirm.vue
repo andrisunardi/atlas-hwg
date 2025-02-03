@@ -146,7 +146,7 @@ const handleSubmit = async () => {
                   : "Atlas Super Club",
               item_list_id: localStorage.getItem("item_reserve"), // booking_from_header_reserve, etc
               item_list_name: localStorage.getItem("item_name"), // Booking From Header Reserve, etc
-              item_variant: store.selectedTime.group.name,
+              item_variant: store.selectedTime.name,
               price:
                 store.selectedTime.price +
                 parseInt(store.selectedPackage.price || 0), //'without quotation mark & plain number without 1000 separator',
@@ -255,9 +255,7 @@ onMounted(() => {
                   />
                   <p class="mb-0">
                     Atlas
-                    {{
-                      outlet_id === NIGHT_CLUB_OUTLET_ID ? "Super" : "Beach"
-                    }}
+                    {{ outlet_id === NIGHT_CLUB_OUTLET_ID ? "Super" : "Beach" }}
                     Club
                   </p>
                 </div>
@@ -296,10 +294,10 @@ onMounted(() => {
                     class="img-fluid"
                   />
                   <p class="mb-0">
-                    {{ selectedTime.group.name }}
-                    ({{ convertTo12HourFormat(selectedTime.group.start_time) }}
+                    {{ selectedTime.name }}
+                    ({{ convertTo12HourFormat(selectedTime.start_time) }}
                     -
-                    {{ convertTo12HourFormat(selectedTime.group.end_time) }})
+                    {{ convertTo12HourFormat(selectedTime.end_time) }})
                   </p>
                 </div>
               </div>

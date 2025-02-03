@@ -98,7 +98,6 @@ export const useNews = defineStore("news", {
         const { data } = await api.get({
           url: `/api/v1/news/${slug}`,
         })
-        console.log({ data })
 
         const contentData: any = {
           content: data?.body,

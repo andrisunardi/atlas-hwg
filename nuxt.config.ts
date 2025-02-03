@@ -1,5 +1,9 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  // devServer: {
+  //   host: "172.16.30.167",
+  //   port: 3000,
+  // },
   ssr: false,
   css: [
     "~/assets/scss/node-sass/anti.css",
@@ -45,6 +49,12 @@ export default defineNuxtConfig({
       baseUrl: process.env.NUXT_PUBLIC_BASE_URL,
       // baseUrl: "https://customer.atlasbeachfest.com",
       rootUrl: process.env.ROOT_URL,
+      beachClubInstagramToken: process.env.BEACH_CLUB_INSTAGRAM_ACCESS_TOKEN,
+      beachClubAppClientSecret: process.env.BEACH_CLUB_APP_CLIENT_SECRET,
+      beachClubAppClientId: process.env.BEACH_CLUB_APP_CLIENT_ID,
+      superClubInstagramToken: process.env.SUPER_CLUB_INSTAGRAM_ACCESS_TOKEN,
+      superClubAppClientSecret: process.env.SUPER_CLUB_APP_CLIENT_SECRET,
+      superClubAppClientId: process.env.SUPER_CLUB_APP_CLIENT_ID,
     },
     googleClientId: process.env.GOOGLE_CLIENT_ID,
   },
