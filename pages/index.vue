@@ -26,10 +26,6 @@ const data = [
     heading: "ATLAS BEACH CLUB BALI",
     background: "/img/landing/img_landing-banner-beach-club-new.jpg",
     video: "/video/landing-page/video-landing-beach-club-new.mp4",
-    iframeSrc:
-      "https://streamable.com/e/jpte7s?autoplay=1&muted=1&nocontrols=1",
-    iframeStopSrc:
-      "https://streamable.com/e/jpte7s?autoplay=0&muted=1&nocontrols=1",
     logo: "/img/navbar/img_navbar-white-2.png",
     title: ["THE BIGGEST", "BEACH CLUB", "IN THE WORLD"],
     description: "CHILL BY DAY, PARTY BY NIGHT",
@@ -90,10 +86,6 @@ const data = [
     heading: "ATLAS SUPER CLUB BALI",
     background: "/img/landing/img_landing-banner-super-club-new.jpg",
     video: "/video/landing-page/video-landing-super-club-new.mp4",
-    iframeSrc:
-      "https://www.youtube.com/embed/yabDCV4ccQs?autoplay=1&loop=1&playlist=yabDCV4ccQs&vq=hd1080&mute=1",
-    iframeStopSrc:
-      "https://www.youtube.com/embed/yabDCV4ccQs?autoplay=0&loop=1&playlist=yabDCV4ccQs&vq=hd1080&mute1",
     logo: "/img/navbar/img_navbar-super.png",
     title: ["THE BIGGEST", "NIGHT CLUB", "IN BALI"],
     description: "EXPERIENCE CLUBBING LIKE NEVER BEFORE!",
@@ -157,16 +149,14 @@ function onSwiper(swiper) {
   swiperRef.value = swiper
 }
 
-const handleVideoHover = (id, src) => {
+const handleVideoHover = (id) => {
   const vid = document.getElementById(id)
-  // vid?.play()
-  vid.src = src
+  vid?.play()
 }
 
-const handleVideoUnhover = (id, src) => {
+const handleVideoUnhover = (id) => {
   const vid = document.getElementById(id)
-  vid.src = src
-  // vid?.pause()
+  vid?.pause()
 }
 
 const onSlideChange = (slide) => {
@@ -233,15 +223,11 @@ onBeforeUnmount(() => clearInterval(videoChangeLoop))
       <div
         v-for="(item, i) in data"
         class="col-lg-6 landing-col"
-        @mouseenter="
-          handleVideoHover(`landing-video-desktop-${i}`, item.iframeSrc)
-        "
-        @mouseleave="
-          handleVideoUnhover(`landing-video-desktop-${i}`, item.iframeStopSrc)
-        "
+        @mouseenter="handleVideoHover(`landing-video-desktop-${i}`)"
+        @mouseleave="handleVideoUnhover(`landing-video-desktop-${i}`)"
         :key="i"
       >
-        <!-- <video
+        <video
           :id="`landing-video-desktop-${i}`"
           class="landing-video"
           muted
@@ -250,21 +236,7 @@ onBeforeUnmount(() => clearInterval(videoChangeLoop))
           playsinline
         >
           <source :src="item.video" type="video/mp4" />
-        </video> -->
-        <!-- <iframe
-          :id="`landing-video-desktop-${i}`"
-          class="landing-video"
-          allow="fullscreen;autoplay"
-          allowfullscreen
-          src="https://streamable.com/e/ly8z5b?autoplay=1&muted=1&nocontrols=1"
-        ></iframe> -->
-        <iframe
-          :id="`landing-video-desktop-${i}`"
-          class="landing-video"
-          allow="fullscreen;autoplay"
-          allowfullscreen
-          :src="item.iframeSrc"
-        ></iframe>
+        </video>
         <div class="cover-landing">
           <NuxtImg
             preload
