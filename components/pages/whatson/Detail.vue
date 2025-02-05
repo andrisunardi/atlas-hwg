@@ -173,7 +173,7 @@ const selectedButton = stickyButtonList.find((x) => x.id === data.button_sticky)
                 v-if="data.img"
                 :src="data.img"
                 alt="Image Thumbnail"
-                ratio="r-1-1"
+                ratio=""
                 class="img-fluid my-3 my-md-0"
               />
             </div>

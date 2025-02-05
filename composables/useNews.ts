@@ -30,7 +30,8 @@ export const useNews = defineStore("news", {
     async getAllNews(
       outlet_id: number,
       page: number,
-      news_category_id: number
+      news_category_id: number,
+      linkUrl: string
     ) {
       const api = useApi()
       try {
@@ -51,7 +52,7 @@ export const useNews = defineStore("news", {
             id: item?.id,
             title: item?.title,
             img: item.image_url,
-            link: `/news/${item?.slug}`,
+            link: `${linkUrl}/${item?.slug}`,
             text: item?.meta_description,
             date: moment(item?.created_at).format("ddd DD MMMM YYYY"),
           }
@@ -106,11 +107,13 @@ export const useNews = defineStore("news", {
           thumbnail: data?.image_url,
           scriptFaq: data?.html_box,
           categories: data?.category?.id,
+          writer: data?.writer,
           // thumbnail: "/img/bg_default.jpg",
           seo: {
             title: data?.meta_title,
             description: data?.meta_description,
             image: data?.image_url,
+            keywords: data?.keywords,
             // image: "/img/bg_default.jpg",
           },
         }
@@ -153,10 +156,10 @@ export const useNews = defineStore("news", {
         })
 
         const listTabData = data.map((data: any) => {
-          return { name: data.name, target: data.id }
+          return { name: data.name, target: data.id, slug: data.slug }
         })
 
-        return [{ name: "All", target: 0 }, ...listTabData]
+        return [{ name: "All", target: 0, slug: "all" }, ...listTabData]
       } catch (error) {
         api.handleError(error)
       }

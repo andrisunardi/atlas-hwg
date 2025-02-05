@@ -68,7 +68,7 @@ const HeadingCover = props.customHeading || "h2"
     ref="target"
   >
     <div v-if="breadcrumb" class="breadcrumb-wrapper">
-      <AntiBreadcrumb :path="props.breadcrumb" />
+      <AntiBreadcrumb :path="props.breadcrumb" homePathDefault="/beach-club" />
     </div>
     <div :class="['cover-bg-wrapper', anim(1)]">
       <!-- Image responsive for MD Up -->

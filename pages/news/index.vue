@@ -16,7 +16,9 @@ const _page = usePage()
 
 const page = ref(Number(route.query.page || 1))
 const newsList: any = ref({ total: 0, data: [] })
-const category = ref(Number(route.query.category) || 0)
+// const category = ref(Number(route.query.category) || 0)
+const category = ref(5)
+const pathUrl = ref(route.path.split("?")[0])
 
 const pagedata = await _page.getPage(BEACH_CLUB_OUTLET_ID, "news")
 // const newsData = await newsStore.getAllNews(
@@ -29,7 +31,8 @@ const listTabData = await newsStore.getListTabCategory()
 const newsData = await newsStore.getAllNews(
   BEACH_CLUB_OUTLET_ID,
   page.value,
-  category.value
+  category.value,
+  pathUrl.value
 )
 
 useSeoMeta({
@@ -45,8 +48,8 @@ const handlePagination = (data: any) => {
   router.push({ query: { page: data, category: category.value } })
 }
 
-const handleCategory = (data: any) => {
-  router.push({ query: { page: 1, category: data } })
+const handleCategory = (data: any, slug: any) => {
+  router.push({ path: slug, query: { page: 1, category: data } })
 }
 
 onBeforeMount(() => {
@@ -63,7 +66,8 @@ watch(
       const newsData = await newsStore.getAllNews(
         BEACH_CLUB_OUTLET_ID,
         Number(val.page),
-        Number(val.category)
+        Number(val.category),
+        route.path.split("?")[0]
       )
 
       newsList.value = newsData
@@ -74,7 +78,10 @@ watch(
 
 <template>
   <div>
-    <PagesNewsBanner v-if="pagedata" :data="newsBannerData(pagedata)" />
+    <PagesNewsBanner
+      v-if="pagedata"
+      :data="newsBannerData(pagedata, pathUrl)"
+    />
     <PagesNewsTab
       :data="listTabData"
       :active="category"

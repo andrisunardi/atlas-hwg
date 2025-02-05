@@ -4,7 +4,7 @@
       <AntiButton variant="link" :link="homeLink">Home</AntiButton>
     </li>
     <template v-if="isObjectPath">
-      <li v-for="(item, i) in path" :key="i" class="breadcrumb-item">
+      <li v-for="(item, i) in path" :key="i">
         <template v-if="i + 1 === path.length">
           <span>{{ item.title }}</span>
         </template>
@@ -25,9 +25,9 @@
         <template v-else>
           <AntiButton
             variant="link"
-            :link="`${noRootUrl ? '' : homeLink}/${defaultPathItems
-              .slice(0, i + 1)
-              .join('/')}`"
+            :link="`${
+              noRootUrl || homePathDefault ? '' : homeLink
+            }/${defaultPathItems.slice(0, i + 1).join('/')}`"
           >
             {{ item.replaceAll("-", " ") }}
           </AntiButton>
@@ -49,6 +49,7 @@ export default {
     className: String,
     theme: String,
     noRootUrl: boolean,
+    homePathDefault: String,
   },
   setup(props) {
     const router = useRouter()
@@ -64,7 +65,7 @@ export default {
       } else if (rootpath.includes("beach-club")) {
         return "/beach-club"
       }
-      return ""
+      return props.homePathDefault ?? ""
     }
 
     const homeLink = breadcrumbHome()
@@ -74,6 +75,7 @@ export default {
       isObjectPath,
       defaultPathItems,
       noRootUrl: props.noRootUrl,
+      homePathDefault: props.homePathDefault,
     }
   },
 }

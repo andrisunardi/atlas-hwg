@@ -5,6 +5,7 @@ const { data } = defineProps({
     required: true,
   },
 })
+const route = useRoute()
 
 const newsStore = useNews()
 
@@ -15,6 +16,8 @@ const listTabData = await newsStore.getListTabCategory()
 //   { name: "Press Release", target: 125 },
 //   { name: "Article", target: 132 },
 // ]
+const pathUrl = route.path
+const segments = pathUrl.split("/").filter((segment) => segment !== "")
 
 const listSEO = [
   { id: 6289, event: "View_Banner_1D" },
@@ -51,8 +54,9 @@ onMounted(() => {
     <div class="container">
       <AntiBreadcrumb
         noRootUrl
+        homePathDefault="/beach-club"
         class="pt-md-5 pb-md-3"
-        :path="`/news/${data.title}`"
+        :path="`/${segments[0]}/${data.title}`"
       />
     </div>
     <div class="container mw-lg">
@@ -65,6 +69,7 @@ onMounted(() => {
         {{ data?.title }}
       </h1>
       <p :class="['news-detail-main__label']">
+        {{ data?.writer }} •
         {{ listTabData?.find((x) => x.target === data?.categories)?.name }} •
         <span v-if="data?.date">{{ data?.date }}</span>
       </p>

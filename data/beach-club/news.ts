@@ -1,4 +1,4 @@
-export const newsBannerData = (data: any) => {
+export const newsBannerData = (data: any, pathUrl: any) => {
   return {
     section_component: "SectionCover",
     type: "fullscreen",
@@ -9,7 +9,8 @@ export const newsBannerData = (data: any) => {
       showArrow: false,
       data: [
         {
-          breadcrumb: "/news",
+          // breadcrumb: "/news",
+          breadcrumb: pathUrl,
           img: data.image_url,
           label: "",
           imgOverlay: "radial",

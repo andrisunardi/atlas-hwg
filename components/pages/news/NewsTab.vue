@@ -27,7 +27,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
               <button
                 class="nav-link text-uppercase"
                 :class="active === item.target ? 'active' : ''"
-                @click="handleClick(item.target)"
+                @click="handleClick(item.target, item.slug)"
               >
                 {{ item.name }}
               </button>

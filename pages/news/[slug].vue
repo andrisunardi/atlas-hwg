@@ -10,6 +10,10 @@ const slug = router.params.slug.toString()
 const config = useRuntimeConfig()
 const newsDetailData = await newsStore.getNewsDetail(slug)
 
+const keywords = newsDetailData?.seo?.keywords
+  ?.map((keyword: string) => keyword.trim())
+  .join(", ")
+
 useHead({
   link: [
     {
@@ -25,6 +29,7 @@ useHead({
 })
 
 useHead({
+  meta: [{ name: "keywords", content: keywords }],
   script: [
     {
       type: "application/ld+json",

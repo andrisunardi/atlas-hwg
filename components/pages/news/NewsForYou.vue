@@ -19,7 +19,6 @@ const clickCard = (data: any) => {
   <section class="sc-news-news-for-you">
     <SectionGeneral
       v-bind="data"
-      :onClick="clickCard"
       :viewDataLayer="
         () => dataLayer({ event: 'view_news', content_title: data.title })
       "
