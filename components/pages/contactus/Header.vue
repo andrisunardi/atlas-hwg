@@ -98,17 +98,19 @@ const listSubject = computed(() => [
   })),
 ])
 
-watch(
-  () => listSubject.value,
-  (val) => {
-    const subject_contact_id = route.query.subject_contact_id
-    const get_subject = val.find(
+watchEffect(() => {
+  const subject_contact_id = route.query.subject_contact_id
+
+  if (subject_contact_id) {
+    const get_subject = listSubject.value.find(
       (x: any) => x.code === parseInt(subject_contact_id)
     )
 
-    if (get_subject) formData.subject = get_subject
+    if (get_subject) {
+      formData.subject = get_subject
+    }
   }
-)
+})
 </script>
 <template>
   <section class="sc-contactus-header pb-main">
@@ -211,10 +213,10 @@ watch(
                 <div class="input-wrapper">
                   <vSelect
                     v-model="formData.subject"
-                    :options="listSubject"
                     id="subject"
                     name="subject"
                     placeholder="Subject"
+                    :options="listSubject"
                     :searchable="false"
                     :clearable="false"
                     :class="{ error: v$.subject.$errors.length }"

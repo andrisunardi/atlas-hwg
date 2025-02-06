@@ -76,7 +76,7 @@ export const beachClubFooter = [
   // },
   {
     title: "News",
-    link: "/beach-club/news",
+    link: "/news",
   },
   {
     title: "Contact",
@@ -104,7 +104,7 @@ export const superClubFooter = [
   // },
   {
     title: "News",
-    link: "/super-club/news",
+    link: "/news",
   },
   {
     title: "Contact",

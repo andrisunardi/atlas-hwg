@@ -37,12 +37,14 @@ const { data } = defineProps({
         class="instagram-slider"
       >
         <swiper-slide v-for="(item, i) in data.gallery" :key="i">
-          <AntiRatioImage
-            ratio="r-1-1"
-            :src="item"
-            alt="instagram"
-            :quality="100"
-          />
+          <NuxtLink :href="item?.permalink" target="_blank">
+            <AntiRatioImage
+              ratio="r-1-1"
+              :src="item?.reel"
+              alt="instagram"
+              :quality="100"
+            />
+          </NuxtLink>
         </swiper-slide>
       </swiper>
       <!-- <div class="row">

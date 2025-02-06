@@ -10,6 +10,7 @@ type Props = {
   imgHeight?: string
   imgOverlay?: any
   video?: any
+  videoType?: any
   videoMd?: any
   label?: string
   labelClassName?: string
@@ -103,6 +104,7 @@ const HeadingCover = props.customHeading || "h2"
           v-if="video && targetIsVisible"
           :videoSrc="props.video"
           :poster="props.img"
+          :videoType="props.videoType"
         />
       </div>
     </div>

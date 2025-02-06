@@ -13,6 +13,7 @@ type CoverProps = {
   imgHeight?: string
   imgOverlay?: any
   video?: any
+  videoType?: any
   videoMd?: any
   label?: string
   labelClassName?: string
@@ -108,6 +109,7 @@ const slideToPrevSlide = () => {
           :imgHeight="item.imgHeight"
           :imgOverlay="item.imgOverlay"
           :video="item.video"
+          :video-type="item.videoType"
           :videoMd="item.videoMd"
           :title="item.title"
           :logo="item.logo"

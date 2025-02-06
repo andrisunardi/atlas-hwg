@@ -9,7 +9,7 @@ type Props = {
   preload?: string
   playsInline?: boolean
   className?: string
-  type?: string
+  videoType?: string
   videoSrc: string
 }
 
@@ -21,7 +21,7 @@ const props = withDefaults(defineProps<Props>(), {
   muted: true,
   playsInline: true,
   preload: "auto",
-  type: "video/mp4",
+  videoType: "video/mp4",
 })
 </script>
 
@@ -38,7 +38,7 @@ const props = withDefaults(defineProps<Props>(), {
     :preload="props.preload"
     :playsinline="props.playsInline"
   >
-    <source :src="props.videoSrc" :type="props.type" />
+    <source :src="props.videoSrc" :type="props.videoType" />
     <track kind="captions" />
   </video>
 </template>

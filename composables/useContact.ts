@@ -113,7 +113,7 @@ export const useContact = defineStore("contact", {
         ? publicEnv.superClubAppClientSecret
         : publicEnv.beachClubAppClientSecret
 
-      const fields = "media_type,media_url,thumbnail_url"
+      const fields = "media_type,media_url,thumbnail_url,permalink"
       const instagramUrl = `https://graph.instagram.com/me/media`
 
       // Function to refresh the access token
@@ -209,9 +209,9 @@ export const useContact = defineStore("contact", {
           data.value?.data?.slice(0, 4).map((post: any) => {
             // Check the media_type and return the appropriate URL
             if (post.media_type === "VIDEO") {
-              return post.thumbnail_url // Return thumbnail_url for videos
+              return { reel: post.thumbnail_url, permalink: post.permalink } // Return thumbnail_url for videos
             } else {
-              return post.media_url // Return media_url for other types
+              return { reel: post.media_url, permalink: post.permalink } // Return media_url for other types
             }
           }) || []
         )

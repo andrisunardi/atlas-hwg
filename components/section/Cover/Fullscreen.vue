@@ -8,6 +8,7 @@ type CoverProps = {
   imgHeight?: string
   imgOverlay?: any
   video?: any
+  videoType?: any
   videoMd?: any
   label?: string
   labelClassName?: string
