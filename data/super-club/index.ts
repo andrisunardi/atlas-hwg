@@ -9,6 +9,7 @@ export const homeBannerData = (data: any) => {
       data: [
         {
           video: data.video_url, // editable
+          videoType: "video/webm",
           img:
             data.image_url || "/img/landing/img_landing-banner-super-club.jpg",
           label: data.title,
