@@ -158,8 +158,8 @@ export const useNews = defineStore("news", {
         const listTabData = data.map((data: any) => {
           return { name: data.name, target: data.id, slug: data.slug }
         })
-
-        return [{ name: "All", target: 0, slug: "all" }, ...listTabData]
+        return listTabData
+        // return [{ name: "All", target: 0, slug: "all" }, ...listTabData]
       } catch (error) {
         api.handleError(error)
       }
