@@ -65,6 +65,7 @@ const getDate = store.selectedDate.date
 
 const chooseTable = async (table: any) => {
   const getDetail = await store.getTableView(table.table.id, getDate)
+
   if (
     table.status === TABLE_MAP_STATUS.Reservation ||
     table.status === TABLE_MAP_STATUS.Choosen

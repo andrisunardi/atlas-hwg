@@ -318,8 +318,13 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                 :key="i"
               >
                 <div class="type-col-left">
-                  <span class="label">{{ item?.name }}</span>
-                  <span v-if="item?.start_time && item?.end_time" class="time">
+                  <span class="label text-gray-400__dart">{{
+                    item?.name
+                  }}</span>
+                  <span
+                    v-if="item?.start_time && item?.end_time"
+                    class="time text-gray-400__dart"
+                  >
                     ({{ convertTo12HourFormat(item?.start_time) }} -
                     {{ convertTo12HourFormat(item?.end_time) }})
                   </span>
@@ -332,11 +337,13 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                       v-if="item.minimum_cost <= 0"
                       class="container-free-mc"
                     >
-                      <h6 class="text-secondary mb-0 text-free-mc">FREE MC</h6>
+                      <h6 class="mb-0 text-free-mc text-gray-400__dart">
+                        FREE MC
+                      </h6>
                       <span
-                        v-show="tableSectionId !== 13"
-                        class="text-before-5pm"
-                        >BEFORE 5PM</span
+                        v-show="item?.description"
+                        class="text-before-5pm text-gray-400__dart"
+                        >{{ item?.description }}</span
                       >
                     </div>
                     <h6
@@ -362,7 +369,9 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                     </h6>
                   </div>
                   <span v-if="item?.is_reserved" class="pl-2">
-                    <i class="ail ai-angle-right icon-angle" />
+                    <i
+                      class="ail ai-angle-right icon-angle text-gray-400__dart"
+                    />
                   </span>
                 </div>
               </li>

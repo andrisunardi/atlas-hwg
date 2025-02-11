@@ -1372,11 +1372,16 @@
             font-size: 1.5rem;
           }
           .container-free-mc {
+            display: flex;
+            justify-content: end;
+            flex-direction: column;
+            gap: 5px;
             .text-free-mc {
+              color: var(--secondary);
               text-align: end;
             }
             .text-before-5pm {
-              color: var(--gray-400);
+              align-self: flex-end;
               font-size: 12px;
             }
           }
@@ -1510,6 +1515,9 @@
 
   .text-secondary {
     color: var(--secondary) !important;
+  }
+  .text-gray-400__dart {
+    color: var(--gray-400) !important;
   }
   .date-wrapper {
     .date-number {
