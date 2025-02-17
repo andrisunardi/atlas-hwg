@@ -122,7 +122,7 @@ const clickLink = (data: any) => {
                     })
                 "
               >
-                +62 361 3007 222 (Free of Charge)
+                +62 361 3007 222
               </a>
             </p>
             <p>

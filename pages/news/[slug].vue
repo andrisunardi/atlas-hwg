@@ -31,10 +31,12 @@ useHead({
 useHead({
   meta: [{ name: "keywords", content: keywords }],
   script: [
-    {
-      type: "application/ld+json",
-      children: JSON.stringify(newsDetailData?.scriptTag ?? ""),
-    },
+    newsDetailData?.scriptTag
+      ? {
+          type: "application/ld+json",
+          children: JSON.stringify(newsDetailData?.scriptTag),
+        }
+      : {},
   ],
 })
 
@@ -48,6 +50,7 @@ useHead({
 //   twitterDescription: newsDetailData[0]?.seo?.description,
 //   twitterImage: newsDetailData[0]?.seo?.image,
 // })
+
 useSeoMeta({
   title: newsDetailData?.seo?.title,
   ogTitle: newsDetailData?.seo?.title,

@@ -58,7 +58,7 @@ export const hotelcontactUsData = (data: any) => {
     contactList: [
       {
         label: "Hotline",
-        text: "+62 361 3007 222 (Free of Charge)",
+        text: "+62 361 3007 222",
         url: "https://atlasbeachfest-id.scan-jkt.miitel.app/scancall/13603905e9773bfe",
       },
       {
