@@ -30,14 +30,14 @@ useHead({
 
 useHead({
   meta: [{ name: "keywords", content: keywords }],
-  script: [
-    newsDetailData?.scriptTag
-      ? {
+  script: newsDetailData?.scriptFaq
+    ? [
+        {
           type: "application/ld+json",
-          children: JSON.stringify(newsDetailData?.scriptTag),
-        }
-      : {},
-  ],
+          innerHTML: JSON.stringify(newsDetailData.scriptFaq),
+        },
+      ]
+    : [],
 })
 
 // useSeoMeta({
