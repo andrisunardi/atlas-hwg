@@ -8,7 +8,7 @@ useSeoMeta({
   <div>
     <PagesDiscountBanner
       image-path="/img/discount/img_discount-banner-dark.jpg"
-      description="Enjoy the ultimate night club experience with 50% OFF on your next day sofa booking. Hurry! This exclusive offer ends soon!"
+      description="Elevate your nightlife experience! Get 50% OFF on your next-day sofa booking & selected bottles for a limited time—while stocks last. Don’t miss out!"
     />
     <PagesDiscountForm />
   </div>
