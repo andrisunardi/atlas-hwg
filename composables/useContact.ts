@@ -116,37 +116,6 @@ export const useContact = defineStore("contact", {
       const fields = "media_type,media_url,thumbnail_url,permalink"
       const instagramUrl = `https://graph.instagram.com/me/media`
 
-      // Function to refresh the access token
-      const refreshAccessToken = async (
-        currentAccessToken: string
-      ): Promise<string | null> => {
-        try {
-          const response: any = await useFetch(
-            `https://graph.instagram.com/refresh_access_token`,
-            {
-              method: "GET",
-              params: {
-                grant_type: "ig_refresh_token",
-                access_token: currentAccessToken,
-                client_id: clientId, // Include client ID
-                client_secret: clientSecret, // Include client secret
-              },
-            }
-          )
-          const accessToken = response.data.value.access_token
-          if (accessToken) {
-            console.log("Token refreshed successfully:", accessToken)
-            return accessToken // Return the new access token
-          } else {
-            console.error("Failed to refresh token. Response:", response.data)
-            return null // Return null if refresh fails
-          }
-        } catch (error) {
-          console.error("Error refreshing token:", error)
-          return null // Return null if an error occurs
-        }
-      }
-
       // Fetch media data
       let { data, error } = await useFetch<any>(instagramUrl, {
         method: "GET",
@@ -160,14 +129,12 @@ export const useContact = defineStore("contact", {
 
       // Check if there was an error in the response
       if (error.value) {
-        if (
-          error.value.message.includes("Error validating access token") ||
-          error.value.message
-        ) {
-          console.error("Access token has expired or is invalid.")
-
+        if (error.value.statusCode) {
           // Attempt to refresh the token
-          const newAccessToken = await refreshAccessToken(instagramAccessToken)
+          const newAccessToken = await this.refreshAccessToken(
+            instagramAccessToken,
+            isSuperClub
+          )
 
           if (newAccessToken) {
             instagramAccessToken = newAccessToken
@@ -219,39 +186,46 @@ export const useContact = defineStore("contact", {
 
       return mediaUrls.value // Return the array of media URLs
     },
-    // async refreshAccessToken(
-    //   currentAccessToken: string
-    // ): Promise<string | null> {
-    //   const config = useRuntimeConfig()
+    // Function to refresh the access token
+    async refreshAccessToken(
+      currentAccessToken: string,
+      isSuperClub: boolean
+    ): Promise<string | null> {
+      const config = useRuntimeConfig()
+      const publicEnv = config.public
 
-    //   let clientId = config.public.beachClubAppClientId
-    //   let clientSecret = config.public.beachClubAppClientSecret
+      let clientId = isSuperClub
+        ? publicEnv.superClubAppClientId
+        : publicEnv.beachClubAppClientId
+      let clientSecret = isSuperClub
+        ? publicEnv.superClubAppClientSecret
+        : publicEnv.beachClubAppClientSecret
 
-    //   try {
-    //     const response: any = await useFetch(
-    //       `https://graph.instagram.com/refresh_access_token`,
-    //       {
-    //         method: "GET",
-    //         params: {
-    //           grant_type: "ig_refresh_token",
-    //           access_token: currentAccessToken,
-    //           client_id: clientId, // Include client ID
-    //           client_secret: clientSecret, // Include client secret
-    //         },
-    //       }
-    //     )
-    //     const accessToken = response.data.value.access_token
-    //     if (accessToken) {
-    //       console.log("Token refreshed successfully:", accessToken)
-    //       return accessToken // Return the new access token
-    //     } else {
-    //       console.error("Failed to refresh token. Response:", response.data)
-    //       return null // Return null if refresh fails
-    //     }
-    //   } catch (error) {
-    //     console.error("Error refreshing token:", error)
-    //     return null // Return null if an error occurs
-    //   }
-    // },
+      try {
+        const response: any = await useFetch(
+          `https://graph.instagram.com/refresh_access_token`,
+          {
+            method: "GET",
+            params: {
+              grant_type: "ig_refresh_token",
+              access_token: currentAccessToken,
+              client_id: clientId, // Include client ID
+              client_secret: clientSecret, // Include client secret
+            },
+          }
+        )
+        const accessToken = response.data.value.access_token
+        if (accessToken) {
+          console.log("Token refreshed successfully:", accessToken)
+          return accessToken // Return the new access token
+        } else {
+          console.error("Failed to refresh token. Response:", response.data)
+          return null // Return null if refresh fails
+        }
+      } catch (error) {
+        console.error("Error refreshing token:", error)
+        return null // Return null if an error occurs
+      }
+    },
   },
 })
