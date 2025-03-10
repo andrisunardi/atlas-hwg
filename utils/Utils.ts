@@ -212,12 +212,30 @@ export function formatGoogleDate(dateObject: any) {
   return `${year}-${formattedMonth}-${formattedDay}`
 }
 
+// export const handleCountryChange = (
+//   country: CountryInfo,
+//   formData: any,
+//   field: string
+// ) => {
+
+//   formData[field] = `${country.dialCode}`.replace(/\D/g, "")
+// }
+
 export const handleCountryChange = (
   country: CountryInfo,
   formData: any,
   field: string
 ) => {
-  formData[field] = `${country.dialCode}`.replace(/\D/g, "")
+  const newDialCode = country.dialCode.replace(/\D/g, "")
+  const currentNumber = formData.mobileNumber
+
+  const mobileNumber = currentNumber.startsWith(newDialCode)
+    ? currentNumber
+    : currentNumber.startsWith(0)
+    ? "62" + currentNumber.substring(1)
+    : newDialCode
+
+  formData[field] = mobileNumber
 }
 
 export const handleVueTelInput = (formData: any, field: string) => {

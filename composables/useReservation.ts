@@ -87,6 +87,16 @@ export const useReservation = defineStore("reservation", {
     },
   },
   actions: {
+    resetReservation() {
+      this.selectedDate = {} as any
+      this.selectedSection = {} as any
+      this.selectedSpot = {} as any
+      this.selectedTime = {} as any
+      this.selectedPackage = {} as any
+      this.paymentInfo = {}
+      this.formData = {} as any
+      this.reservation_id = null
+    },
     async getSchedule(outlet_id: number) {
       const api = useApi()
       try {

@@ -280,7 +280,7 @@ onMounted(() => {
                       v-if="store.selectedDate.event"
                       class="mb-0 text-muted text-uppercase font-size-14px"
                     >
-                      Special Performance: {{ store.selectedDate.event.title }}
+                      Special Performance: {{ store.selectedDate.event.name }}
                     </p>
                   </div>
                 </div>

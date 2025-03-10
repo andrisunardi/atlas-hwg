@@ -51,7 +51,9 @@ const { open: openWarning, close: closeWarning } = useModal({
       },
       onContinue() {
         isWarning.value = false
-        store.$reset()
+        // store.$reset()
+        store.resetReservation()
+        router.go(0)
         closeWarning()
       },
     }

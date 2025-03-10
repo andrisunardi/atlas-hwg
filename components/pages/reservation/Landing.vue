@@ -55,6 +55,7 @@ const v$ = useVuelidate(rules, formData)
 // ==================== DEFINE FORM ====================
 
 // ==================== DEFINE FUNCTION ====================
+const isBeachClub = outlet_id === BEACH_CLUB_OUTLET_ID
 const submitForm = () => {
   v$.value.$touch() // Trigger validation
 
@@ -78,18 +79,12 @@ const submitForm = () => {
         {
           item_id: store.selectedTime.id,
           item_name: `${store.selectedSection.name} (${store.selectedSpot.name})`,
-          affiliation:
-            outlet_id === BEACH_CLUB_OUTLET_ID
-              ? "Atlas Beach Club"
-              : "Atlas Super Club",
+          affiliation: isBeachClub ? "Atlas Beach Club" : "Atlas Super Club",
           coupon: "None",
           currency: "IDR",
           discount: "None", //'without quotation mark',
           index: 1, //'increase for each item in list',
-          item_brand:
-            outlet_id === BEACH_CLUB_OUTLET_ID
-              ? "Atlas Beach Club"
-              : "Atlas Super Club",
+          item_brand: isBeachClub ? "Atlas Beach Club" : "Atlas Super Club",
           item_list_id: localStorage.getItem("item_reserve"), // booking_from_header_reserve, etc
           item_list_name: localStorage.getItem("item_name"), // Booking From Header Reserve, etc
           item_variant: store.selectedTime.name,
@@ -134,7 +129,9 @@ onMounted(async () => {
             value: accountInfo?.value?.nationality.name,
           }
         : "",
-      eta: "",
+      eta: isBeachClub
+        ? { hours: 10, minutes: 0, seconds: 0 }
+        : { hours: 21, minutes: 0, seconds: 0 },
       message: "",
     }
 
@@ -175,9 +172,7 @@ watchEffect(() => {
             </h2>
             <p :class="anim(2)" class="mb-0">
               You are one step away from partying at Atlas
-              {{
-                outlet_id === BEACH_CLUB_OUTLET_ID ? "Beach Club" : "Super Club"
-              }}
+              {{ isBeachClub ? "Beach Club" : "Super Club" }}
             </p>
           </div>
           <div class="col-lg-6 position-relative">

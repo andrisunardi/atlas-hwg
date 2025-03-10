@@ -300,8 +300,6 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                   item?.is_reserved ? '' : 'disabled',
                 ]"
                 :style="{
-                  borderColor: item.group.border_color || item?.group?.color,
-                  backgroundColor: item?.group?.background_color,
                   borderColor: item.border_color || item?.color,
                   backgroundColor: item?.background_color,
                 }"
@@ -350,7 +348,6 @@ const handleShowMore = () => (showMore.value = !showMore.value)
                       v-else
                       class="price mb-0"
                       :style="{
-                        color: item?.group?.text_color || item?.group?.color,
                         color: item?.text_color || item?.color,
                       }"
                     >
