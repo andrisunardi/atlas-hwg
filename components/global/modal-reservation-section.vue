@@ -89,6 +89,9 @@ const { open: openSpot, close: closeSpot } = useModal({
       onConfirm() {
         closeSpot()
       },
+      onClose() {
+        closeSpot()
+      },
       onSelect() {
         store.clickSection(tempTable.value)
         closeSpot()
@@ -170,7 +173,8 @@ const chooseTable = async (table: any) => {
 
     tempSpot.value = table.table
     getTableData.value = getDetail
-    if (table.table.category.with_kids && !store?.selectedDate?.event?.age) {
+
+    if (table.table.category.with_kids) {
       router.push({
         query: {
           ck: route.query.ck,

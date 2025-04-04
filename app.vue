@@ -44,7 +44,10 @@ async function changeTheme() {
     document.documentElement.style.setProperty("--cyan-light", "#F3F9FA")
     document.documentElement.style.setProperty("--bd-wrapper", "#ffffff")
 
-    if (route.fullPath.includes("reservation"))
+    if (
+      route.fullPath.includes("reservation") ||
+      route.fullPath.includes("purchase")
+    )
       document.querySelector("body").classList.add("bd-reservation")
     else document.querySelector("body").classList.remove("bd-reservation")
   }

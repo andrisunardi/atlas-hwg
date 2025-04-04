@@ -58,12 +58,12 @@ watchEffect(() => {
 </script>
 
 <template>
-  <section class="sc-reservation-landing sc-reservation-confirm" ref="target">
+  <section class="sc-purchase-landing sc-purchase-confirm" ref="target">
     <ReservationStep :active="2" :class="['d-md-none', anim(1)]" />
     <div class="container">
       <div class="row">
         <div class="col-lg-6">
-          <h1 :class="['reservation-title', anim(2)]">PAYMENT</h1>
+          <h1 :class="['purchase-title', anim(2)]">PAYMENT</h1>
         </div>
         <div class="col-lg-6 position-relative">
           <ReservationStep

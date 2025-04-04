@@ -96,6 +96,7 @@ export const useReservation = defineStore("reservation", {
       this.paymentInfo = {}
       this.formData = {} as any
       this.reservation_id = null
+      this.calendar = [{}]
     },
     async getSchedule(outlet_id: number) {
       const api = useApi()

@@ -11,6 +11,7 @@ const store = useReservation()
 const router = useRouter()
 const isWarning = ref(false)
 const isSuperClub = computed(() => route.path.includes("super-club"))
+const isTicketPage = computed(() => route.path.includes("ticket"))
 
 let intervalId = null // Track the interval ID
 
@@ -96,6 +97,7 @@ const { open: openModal, close: closeModal } = useModal({
 })
 
 const startCountdown = () => {
+  if (isTicketPage) return
   if (intervalId) return // Prevent multiple intervals
 
   intervalId = setInterval(() => {

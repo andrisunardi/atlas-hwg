@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   // devServer: {
-  //   host: "172.16.30.167",
+  //   host: "172.16.23.203",
   //   port: 3000,
   // },
   ssr: false,

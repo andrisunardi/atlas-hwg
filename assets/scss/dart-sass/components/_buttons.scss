@@ -5,6 +5,9 @@
   &.btn-primary {
     background: var(--primary) !important;
   }
+  &.btn-disabled {
+    background: var(--primary) !important;
+  }
   &.btn-danger {
     background: var(--red) !important;
   }

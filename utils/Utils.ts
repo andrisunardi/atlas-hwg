@@ -70,8 +70,16 @@ export function countWords(text: string) {
   return words.length
 }
 
-export function formatPrice(value: number | string) {
-  if (value) return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+export function formatPrice(value: number | string, currency: string) {
+  if (value)
+    if (currency === "IDR") {
+      return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+    } else {
+      return value
+        .toFixed(2)
+        .toString()
+        .replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+    }
 
   return ""
 }
@@ -86,7 +94,10 @@ export function currencyConverter(value: number, currency: string) {
   const selectCurrency: any = CURRENCY_LIST.find((x) => x.currency === currency)
   const newValue = value ? value * selectCurrency.rate : 0
 
-  return `${selectCurrency.currency} ${formatPrice(newValue)}`
+  return `${selectCurrency.currency} ${formatPrice(
+    newValue,
+    selectCurrency.currency
+  )}`
 }
 
 export function convertTo12HourFormat(time24: string) {
