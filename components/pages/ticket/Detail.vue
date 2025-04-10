@@ -69,7 +69,7 @@ const handleSeeOurMenu = ({ data }: { data: TicketContentDetail }) => {
   )
 
   if (data?.content?.buttonLink) {
-    window.open("https://menu.atlasbeachfest.com/", "_blank")
+    window.open(data?.content?.buttonLink, "_blank")
     return
   }
   if (data?.menus[0]) {
