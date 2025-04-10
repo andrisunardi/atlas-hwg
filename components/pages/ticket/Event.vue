@@ -15,7 +15,7 @@ const pathname = route.path.replace(/\/$/, "")
 
 const handleDatalayer = (title: any, price: any) => {
   dataLayer({
-    event: "click_offer_book_now",
+    event: "click_ticket_book_now",
     content_title: title,
     content_price: price,
   })
@@ -57,7 +57,7 @@ const { stop } = useIntersectionObserver(
                 <h6 class="text-muted text-uppercase">Terms & Conditions</h6>
                 <ul class="list-benefit">
                   <li
-                    v-for="(item, i) in data?.content?.tnc"
+                    v-for="(item, i) in ticketContentData?.content?.tnc"
                     class="benefit-item"
                     :key="i"
                   >
@@ -69,7 +69,7 @@ const { stop } = useIntersectionObserver(
                 <h6 class="text-muted text-uppercase">INCLUSIONS:</h6>
                 <ul class="list-benefit">
                   <li
-                    v-for="(item, i) in data?.content?.inclusions"
+                    v-for="(item, i) in ticketContentData?.content?.inclusions"
                     class="benefit-item"
                     :key="i"
                   >

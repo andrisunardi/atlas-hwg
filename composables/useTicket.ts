@@ -129,8 +129,9 @@ export const useTicket = defineStore("ticket", {
             title: responseDetailData?.name,
             description: responseDetailData?.description,
             slug: responseContentData?.slug,
-            // inclusions: responseDetailData?.inclusions,
             inclusions: null,
+            buttonName: responseDetailData?.button_name,
+            buttonLink: responseDetailData?.button_link,
           },
           menu: {
             id: responseDetailData?.id,

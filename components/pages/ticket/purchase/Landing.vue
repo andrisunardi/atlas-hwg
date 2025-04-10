@@ -101,53 +101,10 @@ const submitForm = async () => {
     window.open(submitForm.payment.invoice_url, "_blank")
     router.go(0)
   }
-  // ecomDataLayer({
-  //   event: "add_to_cart",
-  //   date_visit: store.selectedDate.date,
-  //   spot_visit: `${store.selectedSection.name} (${store.selectedSpot.name})`,
-  //   addon_package: store.selectedPackage.name || undefined,
-  //   ecommerce: {
-  //     currency: "IDR",
-  //     value:
-  //       store.selectedTime.price + parseInt(store.selectedPackage.price || 0),
-  //     coupon: "None",
-  //     userEmail: store.formData.email,
-  //     items: [
-  //       {
-  //         item_id: store.selectedTime.id,
-  //         item_name: `${store.selectedSection.name} (${store.selectedSpot.name})`,
-  //         affiliation:
-  //           outlet_id === BEACH_CLUB_OUTLET_ID
-  //             ? "Atlas Beach Club"
-  //             : "Atlas Super Club",
-  //         coupon: "None",
-  //         currency: "IDR",
-  //         discount: "None", //'without quotation mark',
-  //         index: 1, //'increase for each item in list',
-  //         item_brand:
-  //           outlet_id === BEACH_CLUB_OUTLET_ID
-  //             ? "Atlas Beach Club"
-  //             : "Atlas Super Club",
-  //         item_list_id: localStorage.getItem("item_reserve"), // booking_from_header_reserve, etc
-  //         item_list_name: localStorage.getItem("item_name"), // Booking From Header Reserve, etc
-  //         item_variant: store.selectedTime.group.name,
-  //         price:
-  //           store.selectedTime.price +
-  //           parseInt(store.selectedPackage.price || 0), //'without quotation mark & plain number without 1000 separator',
-  //         quantity: 1, //'without quotation mark'
-  //       },
-  //     ],
-  //   },
-  // })
-  // meta
-  dataLayer({
-    event: "add_to_cart_477594907087579",
-    meta_event: "Add_To_Cart",
-  })
-  // tiktok
-  dataLayer({
-    event: "add_to_cart_7246300868616716289",
-    tiktok_trigger_event: "add_to_cart",
+
+  ecomDataLayer({
+    event: "book_ticket",
+    ...sendData,
   })
 }
 // ==================== DEFINE FUNCTION ====================

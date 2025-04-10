@@ -165,11 +165,23 @@ const isSuperClub = computed(() => route.path.includes("super-club"))
 
       <!-- Event credit description -->
       <div
-        v-if="reservation.selectedDate?.event?.credit_description"
-        class="credit-info"
+        v-if="
+          reservation.selectedDate?.event?.credit_description ||
+          reservation.selectedDate?.event?.credit
+        "
+        class="credit-info mt-3"
       >
         <i class="air ai-info-circle mr-1" />
         <span v-html="reservation.selectedDate?.event?.credit_description" />
+        <span
+          v-if="
+            !reservation.selectedDate?.event?.credit_description &&
+            reservation.selectedDate?.event?.credit
+          "
+        >
+          Your payment is {{ reservation?.selectedDate?.event?.credit }}%
+          credited during your visit.
+        </span>
       </div>
     </div>
   </div>

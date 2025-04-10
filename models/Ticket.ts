@@ -19,6 +19,8 @@ export interface TicketContentData {
   img: string
   title: string
   description: string
+  buttonLink: string
+  buttonName: string
 }
 
 // Interface for the meta object
@@ -81,6 +83,8 @@ export interface TicketContentDetailApi {
   ticket_template: TicketTemplate
   id: number
   image_url: string
+  button_link: string
+  button_name: string
   inclusions: string[]
   is_active: boolean
   name: string

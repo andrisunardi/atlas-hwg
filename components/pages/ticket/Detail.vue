@@ -3,7 +3,7 @@ import { useIntersectionObserver } from "@vueuse/core"
 import { useModal } from "vue-final-modal"
 import { dataLayer } from "~/utils/Utils"
 import ModalMenuTicket from "../../global/modal-menu-ticket.vue"
-import type { TicketContentDetail } from "~/models/Ticket"
+import type { TicketContentData, TicketContentDetail } from "~/models/Ticket"
 
 const { ticketDetailData } = defineProps<{
   ticketDetailData?: TicketContentDetail
@@ -23,9 +23,9 @@ const slug = route.params.slug
 const segments = pathname.split("/")
 const basePath = segments.slice(0, 3).join("/")
 
-const handleDatalayer = (title: any, price: any) => {
+const handleDatalayer = (eventName: string, title: string, price: number) => {
   dataLayer({
-    event: "click_ticket_book_now",
+    event: eventName,
     content_title: title,
     content_price: price,
   })
@@ -40,7 +40,7 @@ const { stop } = useIntersectionObserver(
 )
 
 const attrs = computed(() => ({
-  data: ticketDetailData,
+  data: ticketDetailData!,
   onConfirm() {
     closeSection()
   },
@@ -57,8 +57,24 @@ const { open: openMenuTicket, close: closeSection } = useModal({
 const handeAddProduct = (data: TicketContentDetail) => {
   if (data) {
     ticketStore.addProduct(data?.menu)
-    handleDatalayer(data?.menu?.title, data?.menu?.price)
+    handleDatalayer("add_to_cart_ticket", data?.menu?.title, data?.menu?.price)
     router.push(`/ticket/purchase/${data?.content?.slug}`)
+  }
+}
+const handleSeeOurMenu = ({ data }: { data: TicketContentDetail }) => {
+  handleDatalayer(
+    "click_see_our_menu",
+    ticketDetailData?.menu?.name ?? "",
+    ticketDetailData?.menu?.price ?? 0
+  )
+
+  if (data?.content?.buttonLink) {
+    window.open("https://menu.atlasbeachfest.com/", "_blank")
+    return
+  }
+  if (data?.menus[0]) {
+    openMenuTicket()
+    return
   }
 }
 </script>
@@ -111,28 +127,33 @@ const handeAddProduct = (data: TicketContentDetail) => {
                 </ul>
               </div>
               <div class="row mb-4" ref="target">
-                <div class="col-6 col-md-6">
+                <div
+                  class="col-6 col-md-6"
+                  v-if="ticketDetailData?.content?.buttonName"
+                >
                   <AntiButton
                     variant="primary"
                     class="btn-block"
                     @click="
                       () => {
-                        openMenuTicket()
-                        handleDatalayer(
-                          ticketDetailData?.menu?.name,
-                          ticketDetailData?.menu?.price
-                        )
+                        handleSeeOurMenu({ data: ticketDetailData })
                       }
                     "
                   >
-                    SEE OUR MENU
+                    {{ ticketDetailData?.content?.buttonName }}
                   </AntiButton>
                 </div>
-                <div class="col-6 col-md-6">
+                <div
+                  :class="[
+                    ticketDetailData?.content?.buttonName
+                      ? 'col-6 col-md-6'
+                      : 'col-12 col-md-12',
+                  ]"
+                >
                   <AntiButton
                     variant="primary"
                     class="btn-block"
-                    @click="handeAddProduct(ticketDetailData)"
+                    @click="handeAddProduct(ticketDetailData!)"
                   >
                     BOOK NOW
                   </AntiButton>
@@ -155,7 +176,14 @@ const handeAddProduct = (data: TicketContentDetail) => {
                     variant="primary"
                     class="btn-block mb-3"
                     :link="`${basePath}/${data?.slug}`"
-                    @click="() => handleDatalayer(data?.name, data?.price)"
+                    @click="
+                      () =>
+                        handleDatalayer(
+                          'click_ticket_book_now',
+                          data?.name,
+                          data?.price
+                        )
+                    "
                   >
                     {{ data?.name }}
                   </AntiButton>
@@ -175,11 +203,7 @@ const handeAddProduct = (data: TicketContentDetail) => {
             class="btn-block"
             @click="
               () => {
-                openMenuTicket()
-                handleDatalayer(
-                  ticketDetailData?.menu?.name,
-                  ticketDetailData?.menu?.price
-                )
+                handleSeeOurMenu({ data: ticketDetailData! })
               }
             "
           >
@@ -190,7 +214,7 @@ const handeAddProduct = (data: TicketContentDetail) => {
           <AntiButton
             variant="primary"
             class="btn-block"
-            @click="handeAddProduct(ticketDetailData)"
+            @click="handeAddProduct(ticketDetailData!)"
           >
             BOOK NOW
           </AntiButton>
