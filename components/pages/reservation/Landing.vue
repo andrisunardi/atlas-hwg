@@ -14,6 +14,7 @@ import { isEmpty } from "lodash"
 // ==================== DEFINE STATE ====================
 const [target, anim] = useScrollAnim("fadeInUp")
 
+const config = useRuntimeConfig()
 const router = useRouter()
 const route = useRoute()
 const store = useReservation()
@@ -114,13 +115,21 @@ const submitForm = () => {
 
 // ==================== DEFINE LIFESYCLE ====================
 onMounted(async () => {
+  const defaultDate = new Date(
+    new Date().setFullYear(
+      new Date().getFullYear() - parseInt(config.public.dateAgeRestrictions)
+    )
+  )
+
   renderMenu.value = true
 
   if (accountInfo.value && isEmpty(currentForm)) {
     const getFormData = {
       name: accountInfo?.value?.name || "",
       mobileNumber: accountInfo?.value?.phone || "",
-      date: new Date(accountInfo?.value?.date_of_birth) || "",
+      date: accountInfo?.value?.date_of_birth
+        ? new Date(accountInfo?.value?.date_of_birth)
+        : defaultDate,
       email: accountInfo?.value?.email || "",
       nationality: accountInfo?.value?.nationality
         ? {

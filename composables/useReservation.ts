@@ -39,6 +39,7 @@ export const useReservation = defineStore("reservation", {
     currency: <string>"IDR",
     nationality: <NationalityDisplay[]>[],
     counterMessage: <string>"",
+    isLoading: <boolean>false,
     timer: {
       active: false,
       value: 6 * 60,
@@ -279,6 +280,7 @@ export const useReservation = defineStore("reservation", {
       this.formData = postData
     },
     async handleProceed(postData: any) {
+      this.isLoading = true
       const api = useApi()
 
       try {
@@ -329,6 +331,8 @@ export const useReservation = defineStore("reservation", {
         } else {
           api.handleError(error)
         }
+      } finally {
+        this.isLoading = false
       }
     },
     async handleVerifyPayment(id: number) {

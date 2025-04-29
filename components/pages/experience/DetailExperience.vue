@@ -101,7 +101,7 @@ onMounted(() => {
           <div class="row row-0 header-content">
             <div v-if="data.price" class="col-6">
               <h2 class="label">Start From</h2>
-              <p class="mb-0">IDR{{ formatPrice(data.price) }}</p>
+              <p class="mb-0">IDR{{ formatPrice(data.price, "IDR") }}</p>
             </div>
             <div v-if="data.maximum_capacity" class="col-6">
               <h2 class="label">Perfect For</h2>

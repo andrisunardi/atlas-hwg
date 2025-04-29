@@ -25,6 +25,7 @@ export const useTicket = defineStore("ticket", {
     formData: <FormDisplay>{},
     nationality: <NationalityDisplay[]>[],
     ticketItems: <TicketMenu[]>[],
+    isLoading: <boolean>false,
     currency: <string>"IDR",
     paymentInfo: <PaymentInfoDetailApi>{},
   }),
@@ -232,6 +233,7 @@ export const useTicket = defineStore("ticket", {
       }
     },
     async handleProceed(postData: any) {
+      this.isLoading = true
       const api = useApi()
       try {
         const { data } = await api.post({
@@ -280,6 +282,8 @@ export const useTicket = defineStore("ticket", {
         } else {
           api.handleError(error)
         }
+      } finally {
+        this.isLoading = false
       }
     },
   },

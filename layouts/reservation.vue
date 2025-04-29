@@ -97,7 +97,7 @@ const { open: openModal, close: closeModal } = useModal({
 })
 
 const startCountdown = () => {
-  if (isTicketPage) return
+  if (isTicketPage.value) return
   if (intervalId) return // Prevent multiple intervals
 
   intervalId = setInterval(() => {

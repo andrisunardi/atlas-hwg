@@ -50,7 +50,7 @@ const clickCard = (data: any) => {
             :title="item.title"
           >
             <div class="position-relative w-100">
-              <h5>IDR{{ formatPrice(item.price) }}</h5>
+              <h5>IDR{{ formatPrice(item.price, "IDR") }}</h5>
               <div v-if="data.type === 'hotel'" class="d-flex mb-3">
                 <NuxtImg
                   loading="lazy"

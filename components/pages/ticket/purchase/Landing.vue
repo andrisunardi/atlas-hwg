@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { useVuelidate } from "@vuelidate/core"
-import { required, email, minLength, maxLength } from "@vuelidate/validators"
+import {
+  required,
+  email,
+  minLength,
+  maxLength,
+  helpers as vuelidateHelpers,
+} from "@vuelidate/validators"
 
 import { useScrollAnim } from "@/hooks/useScrollAnim"
 
@@ -16,12 +22,16 @@ const { ticketContentData } = defineProps<{
 // ==================== DEFINE STATE ====================
 const [target, anim] = useScrollAnim("fadeInUp")
 
+const toast = useNuxtApp()?.$toast
+
 const router = useRouter()
 const ticketStore = useTicket()
 const authApi = useAuth()
 
 const renderMenu = ref(false)
 const accountInfo = computed(() => authApi.accountInfo)
+
+const { withMessage } = vuelidateHelpers
 
 await ticketStore.getNationality()
 
@@ -41,19 +51,45 @@ const formData = reactive({
 })
 
 const rules = {
-  name: { required, minLength: minLength(6), maxLength: maxLength(50) },
-  mobileNumber: {
-    required,
-    minLength: minLength(10),
-    maxLength: maxLength(20),
+  name: {
+    required: withMessage("Name is required", required),
+    minLength: withMessage("Name must be at least 6 characters", minLength(6)),
+    maxLength: withMessage(
+      "Name must be shorter than 50 characters",
+      maxLength(50)
+    ),
   },
-  date: { required },
-  email: { required, email },
-  nationality: { required },
-  eta: { required },
-  message: { maxLength: maxLength(300) },
+  mobileNumber: {
+    required: withMessage("Mobile number is required", required),
+    minLength: withMessage(
+      "Mobile number must be at least 10 digits",
+      minLength(10)
+    ),
+    maxLength: withMessage(
+      "Mobile number must be at most 20 digits",
+      maxLength(20)
+    ),
+  },
+  date: {
+    required: withMessage("Date is required", required),
+  },
+  email: {
+    required: withMessage("Email is required", required),
+    email: withMessage("Must be a valid email address", email),
+  },
+  nationality: {
+    required: withMessage("Nationality is required", required),
+  },
+  eta: {
+    required: withMessage("ETA is required", required),
+  },
+  message: {
+    maxLength: withMessage(
+      "Message can’t exceed 300 characters",
+      maxLength(300)
+    ),
+  },
 }
-
 const v$ = useVuelidate(rules, formData)
 // ==================== DEFINE FORM ====================
 
@@ -61,11 +97,14 @@ const v$ = useVuelidate(rules, formData)
 const handleSaveFormInput = () => {
   ticketStore.submitForm(formData)
 }
+
 const submitForm = async () => {
   v$.value.$touch() // Trigger validation
 
   if (v$.value.$pending || v$.value.$error) {
-    // If there are pending validations or errors, don't submit the form
+    const [firstError] = v$.value.$errors
+
+    toast.error(`<b>${firstError.$message}</b>`)
     return
   }
 
@@ -98,8 +137,10 @@ const submitForm = async () => {
 
   if (submitForm.payment.invoice_url) {
     ticketStore.$reset()
-    window.open(submitForm.payment.invoice_url, "_blank")
-    router.go(0)
+    window.location.href = submitForm.payment.invoice_url
+    setTimeout(() => {
+      router.go(0)
+    }, 1000)
   }
 
   ecomDataLayer({

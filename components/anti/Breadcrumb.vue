@@ -25,9 +25,9 @@
         <template v-else>
           <AntiButton
             variant="link"
-            :link="`${
-              noRootUrl || homePathDefault ? '' : homeLink
-            }/${defaultPathItems.slice(0, i + 1).join('/')}`"
+            :link="`${noRootUrl ? '' : homeLink}${defaultPathItems
+              .slice(0, i + 1)
+              .join('/')}`"
           >
             {{ item.replaceAll("-", " ") }}
           </AntiButton>
@@ -61,11 +61,11 @@ export default {
       const rootpath = router.currentRoute.value.path
 
       if (rootpath.includes("super-club")) {
-        return "/super-club"
+        return "/super-club/"
       } else if (rootpath.includes("beach-club")) {
-        return "/beach-club"
+        return "/beach-club/"
       }
-      return props.homePathDefault ?? ""
+      return "/"
     }
 
     const homeLink = breadcrumbHome()

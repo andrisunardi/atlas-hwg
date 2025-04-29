@@ -37,6 +37,8 @@ const reservation = useReservation()
             <AntiButton
               variant="primary"
               class-name="btn-block text-nowrap"
+              :disabled="reservation.isLoading"
+              :class="reservation.isLoading ? 'loading' : ''"
               @click="props.submitForm"
             >
               Check Out

@@ -59,6 +59,7 @@ export const useHotel = defineStore("hotel", {
             max_capacity: item.max_capacity,
             type_text: item.type_text,
             type: item.type,
+            tnc: item.terms_and_conditions,
           }
         })
 

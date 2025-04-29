@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   // devServer: {
-  //   host: "172.16.23.203",
+  //   host: "172.16.8.135",
   //   port: 3000,
   // },
   ssr: false,
@@ -47,6 +47,7 @@ export default defineNuxtConfig({
     enviroment: "DEVELOPMENT",
     public: {
       baseUrl: process.env.NUXT_PUBLIC_BASE_URL,
+      dateAgeRestrictions: process.env.NUXT_PUBLIC_DATE_AGE_RESTRICTIONS,
       rootUrl: process.env.ROOT_URL,
       beachClubInstagramToken: process.env.BEACH_CLUB_INSTAGRAM_ACCESS_TOKEN,
       beachClubAppClientSecret: process.env.BEACH_CLUB_APP_CLIENT_SECRET,
@@ -86,5 +87,5 @@ export default defineNuxtConfig({
     layoutTransition: { name: "layout", mode: "out-in" },
   },
 
-  compatibilityDate: "2024-12-12",
+  compatibilityDate: "2025-04-18",
 })

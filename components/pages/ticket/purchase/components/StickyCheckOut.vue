@@ -10,6 +10,7 @@ const [target, anim] = useScrollAnim("fadeInUp")
 
 // Keep useReservation as a reactive object without destructuring
 const ticketStore = useTicket()
+
 const reservation = useReservation()
 </script>
 
@@ -38,6 +39,8 @@ const reservation = useReservation()
               variant="primary"
               class-name="btn-block text-nowrap"
               @click="props.submitForm"
+              :disabled="ticketStore.isLoading"
+              :class="ticketStore.isLoading ? 'loading' : ''"
             >
               Check Out
             </AntiButton>

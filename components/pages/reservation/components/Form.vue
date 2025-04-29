@@ -12,6 +12,8 @@ import {
   handleCountryChange,
 } from "@/utils/Utils"
 
+const config = useRuntimeConfig()
+
 const { validate, formData, submitForm } = defineProps<{
   validate?: any
   formData?: any
@@ -155,7 +157,14 @@ watchEffect(() => {
               format="dd-MM-yyyy"
               auto-apply
               :enable-time-picker="false"
-              :max-date="new Date()"
+              :max-date="
+                new Date(
+                  new Date().setFullYear(
+                    new Date().getFullYear() -
+                      parseInt(config.public.dateAgeRestrictions)
+                  )
+                )
+              "
             />
             <div
               class="input-errors"

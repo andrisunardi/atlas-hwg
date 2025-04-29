@@ -122,7 +122,7 @@ const handledatalayer = (data: any) => {
               <div class="row row-0 body-wrapper">
                 <div class="col-6">
                   <h4>Start From</h4>
-                  <p class="mb-0">IDR{{ formatPrice(item.price) }}</p>
+                  <p class="mb-0">IDR{{ formatPrice(item.price, "IDR") }}</p>
                 </div>
                 <div class="col-6">
                   <h4>Capacity</h4>

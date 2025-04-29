@@ -520,6 +520,8 @@ onMounted(() => {
             variant="primary"
             :class-name="['btn-block mb-5', anim(10)]"
             @click="handleSubmit"
+            :disabled="store.isLoading"
+            :class="store.isLoading ? 'loading' : ''"
           >
             <span v-if="!isSubmiting">Proceed to Payment</span>
             <div v-if="isSubmiting" class="ai-spin-anim">

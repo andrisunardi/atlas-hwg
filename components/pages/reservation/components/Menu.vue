@@ -148,6 +148,8 @@ const menuList = computed(() => [
       ? store?.selectedSection?.table_section?.name
       : "Pick your spot to enjoy the view & party",
     func: () => {
+      console.log("llklll")
+
       openSection()
       router.push({ query: { ck: "popup-choose-section" } })
       dataLayer({
@@ -207,7 +209,7 @@ onMounted(async () => {
   if (route.query.section) {
     setTimeout(() => {
       openSection()
-    }, 150)
+    }, 1000)
   }
 })
 

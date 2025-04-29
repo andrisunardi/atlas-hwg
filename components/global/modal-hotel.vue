@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { VueFinalModal } from "vue-final-modal"
-
+import { Swiper, SwiperSlide } from "swiper/vue"
+import { EffectFade, Navigation, Pagination, Autoplay } from "swiper/modules"
 import { formatPrice } from "~/utils/Utils"
 
 const emit = defineEmits<{
@@ -9,14 +10,19 @@ const emit = defineEmits<{
 
 const { selectedHotel, clickForm } = useHotel()
 
-const switchTab = ref({ type: "inclusions", list: selectedHotel.inclusions })
+const switchTab = ref({
+  type: "inclusions",
+  list: selectedHotel.inclusions,
+})
 
 function switchTabClick(data: any) {
   switchTab.value = data
 }
 
+const modules = [EffectFade, Navigation, Pagination, Autoplay]
 const router = useRouter()
 const route = useRoute()
+
 const isSuperClub = computed(() => route.path.includes("super-club"))
 
 const dataLayer = () => {
@@ -59,19 +65,43 @@ const handleRouter = (url: string) => {
       <div class="container h-100">
         <div class="row row-5 h-100">
           <div class="col-md-5 col-left">
-            <AntiRatioImage
-              :src="selectedHotel.img"
-              :alt="selectedHotel.title"
-              ratio="r-3-4"
-              class="img-fluid mb-4 mb-md-0"
-            />
+            <swiper
+              :spaceBetween="30"
+              :effect="'fade'"
+              :navigation="true"
+              :autoplay="{
+                delay: 3000, // 3s between transitions
+                disableOnInteraction: false,
+              }"
+              :pagination="{
+                clickable: true,
+              }"
+              :modules="modules"
+              class="mySwiper"
+            >
+              <swiper-slide>
+                <AntiRatioImage
+                  :src="selectedHotel.img"
+                  :alt="selectedHotel.title"
+                  ratio="r-3-4"
+                  class="img-fluid mb-4 mb-md-0"
+                />
+              </swiper-slide>
+            </swiper>
           </div>
           <div class="col-md-7 col-right">
-            <h2 class="events-title mb-0">{{ selectedHotel.title }}</h2>
+            <h2 class="events-title mb-2">{{ selectedHotel.title }}</h2>
+            <div
+              v-if="selectedHotel?.description"
+              v-html="selectedHotel?.description"
+              class="mb-4"
+            />
             <div class="row row-0 header-content">
               <div v-if="selectedHotel.price" class="col-6">
                 <span>Price</span>
-                <p class="mb-0">IDR{{ formatPrice(selectedHotel.price) }}</p>
+                <p class="mb-0">
+                  IDR{{ formatPrice(selectedHotel.price, "IDR") }}
+                </p>
               </div>
               <div v-if="selectedHotel.max_capacity" class="col-6">
                 <span>Up To</span>
@@ -94,6 +124,7 @@ const handleRouter = (url: string) => {
                       switchTabClick({
                         type: 'inclusions',
                         list: selectedHotel.inclusions,
+                        description: null,
                       })
                     "
                   >
@@ -108,6 +139,7 @@ const handleRouter = (url: string) => {
                       switchTabClick({
                         type: 'benefits',
                         list: selectedHotel.benefits,
+                        description: null,
                       })
                     "
                   >
@@ -115,7 +147,7 @@ const handleRouter = (url: string) => {
                   </li>
                 </ul>
               </div>
-              <ul class="list-benefit">
+              <ul class="list-benefit" v-if="!switchTab?.tnc">
                 <li
                   v-for="(item, i) in switchTab.list"
                   class="benefit-item"
@@ -124,6 +156,21 @@ const handleRouter = (url: string) => {
                   {{ item }}
                 </li>
               </ul>
+              <!-- <div v-if="switchTab?.tnc" v-html="switchTab?.tnc" class="mb-4" /> -->
+              <div v-if="selectedHotel?.tnc">
+                <h6 class="text-secondary text-uppercase">
+                  Terms & Conditions
+                </h6>
+                <ul class="list-benefit">
+                  <li
+                    v-for="(item, i) in selectedHotel?.tnc"
+                    class="benefit-item"
+                    :key="i"
+                  >
+                    {{ item }}
+                  </li>
+                </ul>
+              </div>
               <AntiButton
                 variant="primary"
                 class="btn-block mb-3"
@@ -144,3 +191,12 @@ const handleRouter = (url: string) => {
     </div>
   </VueFinalModal>
 </template>
+
+<style scoped>
+/* any extra styling you had in style.css */
+.mySwiper {
+  width: 100%;
+  height: max-content;
+  --swiper-navigation-top-offset: 50%;
+}
+</style>
