@@ -53,6 +53,7 @@ export const useHotel = defineStore("hotel", {
             title: item.name,
             description: item.description,
             img: item.picture,
+            images: item?.images,
             price: item.price,
             inclusions: item.inclusions,
             benefits: item.benefits,

@@ -3,6 +3,7 @@ import { VueFinalModal } from "vue-final-modal"
 import { Swiper, SwiperSlide } from "swiper/vue"
 import { EffectFade, Navigation, Pagination, Autoplay } from "swiper/modules"
 import { formatPrice } from "~/utils/Utils"
+import "swiper/css/effect-fade"
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -68,6 +69,7 @@ const handleRouter = (url: string) => {
             <swiper
               :spaceBetween="30"
               :effect="'fade'"
+              :loop="true"
               :navigation="true"
               :autoplay="{
                 delay: 3000, // 3s between transitions
@@ -79,10 +81,13 @@ const handleRouter = (url: string) => {
               :modules="modules"
               class="mySwiper"
             >
-              <swiper-slide>
+              <swiper-slide
+                v-for="(item, index) in selectedHotel?.images"
+                :key="index"
+              >
                 <AntiRatioImage
-                  :src="selectedHotel.img"
-                  :alt="selectedHotel.title"
+                  :src="item.image_url"
+                  :alt="selectedHotel?.title"
                   ratio="r-3-4"
                   class="img-fluid mb-4 mb-md-0"
                 />
