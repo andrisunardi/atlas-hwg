@@ -4,6 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/vue"
 import { EffectFade, Navigation, Pagination, Autoplay } from "swiper/modules"
 import { formatPrice } from "~/utils/Utils"
 import "swiper/css/effect-fade"
+import "swiper/css/pagination"
 
 const emit = defineEmits<{
   (e: "confirm"): void
@@ -64,8 +65,9 @@ const handleRouter = (url: string) => {
         alt="gfx"
       />
       <div class="container h-100">
-        <div class="row row-5 h-100">
-          <div class="col-md-5 col-left">
+        <div class="row row-5 h-100 py-5">
+          <div class="col-md-1"></div>
+          <div class="col-md-10 mb-5">
             <swiper
               :spaceBetween="30"
               :effect="'fade'"
@@ -88,13 +90,14 @@ const handleRouter = (url: string) => {
                 <AntiRatioImage
                   :src="item.image_url"
                   :alt="selectedHotel?.title"
-                  ratio="r-3-4"
+                  ratio=""
                   class="img-fluid mb-4 mb-md-0"
                 />
               </swiper-slide>
             </swiper>
           </div>
-          <div class="col-md-7 col-right">
+          <div class="col-md-1"></div>
+          <div class="col-md-7 without-col-right">
             <h2 class="events-title mb-2">{{ selectedHotel.title }}</h2>
             <div
               v-if="selectedHotel?.description"
@@ -116,8 +119,23 @@ const handleRouter = (url: string) => {
             <!-- <div class="date-wrapper">
               <h4 class="date">IDR{{ formatPrice(selectedHotel.price) }}</h4>
             </div> -->
+            <div v-if="selectedHotel?.tnc">
+              <h6 class="text-secondary text-uppercase mt-4">
+                Terms & Conditions
+              </h6>
+              <ul class="list-benefit">
+                <li
+                  v-for="(item, i) in selectedHotel?.tnc"
+                  class="benefit-item"
+                  :key="i"
+                >
+                  {{ item }}
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-5">
             <div class="body-wrapper">
-              <!-- <div v-html="selectedHotel.description" /> -->
               <div class="atlas-switch-wrapper">
                 <ul :class="['atlas-switch']">
                   <li
@@ -161,21 +179,7 @@ const handleRouter = (url: string) => {
                   {{ item }}
                 </li>
               </ul>
-              <!-- <div v-if="switchTab?.tnc" v-html="switchTab?.tnc" class="mb-4" /> -->
-              <div v-if="selectedHotel?.tnc">
-                <h6 class="text-secondary text-uppercase">
-                  Terms & Conditions
-                </h6>
-                <ul class="list-benefit">
-                  <li
-                    v-for="(item, i) in selectedHotel?.tnc"
-                    class="benefit-item"
-                    :key="i"
-                  >
-                    {{ item }}
-                  </li>
-                </ul>
-              </div>
+
               <AntiButton
                 variant="primary"
                 class="btn-block mb-3"
