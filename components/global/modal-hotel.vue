@@ -104,18 +104,6 @@ const handleRouter = (url: string) => {
               v-html="selectedHotel?.description"
               class="mb-4"
             />
-            <div class="row row-0 header-content">
-              <div v-if="selectedHotel.price" class="col-6">
-                <span>Price</span>
-                <p class="mb-0">
-                  IDR{{ formatPrice(selectedHotel.price, "IDR") }}
-                </p>
-              </div>
-              <div v-if="selectedHotel.max_capacity" class="col-6">
-                <span>Up To</span>
-                <p class="mb-0">{{ selectedHotel.max_capacity }} Persons</p>
-              </div>
-            </div>
             <!-- <div class="date-wrapper">
               <h4 class="date">IDR{{ formatPrice(selectedHotel.price) }}</h4>
             </div> -->
@@ -179,7 +167,18 @@ const handleRouter = (url: string) => {
                   {{ item }}
                 </li>
               </ul>
-
+              <div class="row row-0 header-content mb-3">
+                <div v-if="selectedHotel.price" class="col-6">
+                  <span>Price</span>
+                  <p class="mb-0">
+                    IDR{{ formatPrice(selectedHotel.price, "IDR") }}
+                  </p>
+                </div>
+                <div v-if="selectedHotel.max_capacity" class="col-6">
+                  <span>Up To</span>
+                  <p class="mb-0">{{ selectedHotel.max_capacity }} Persons</p>
+                </div>
+              </div>
               <AntiButton
                 variant="primary"
                 class="btn-block mb-3"
