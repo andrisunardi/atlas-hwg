@@ -21,8 +21,27 @@ const { validate, formData, submitForm } = defineProps<{
 }>()
 
 const store = useReservation()
+const page = usePage()
 const [target, anim] = useScrollAnim("fadeInUp")
+
 const showTooltip = ref(false)
+
+const outlet_id = page.getOutletId
+
+// make this reactive so it updates if outlet_id ever changes
+const isBeachClub = computed(() => outlet_id === BEACH_CLUB_OUTLET_ID)
+
+// now define your min/max as COMPUTEDs
+const minTime = computed(() =>
+  isBeachClub.value ? { hours: 10, minutes: 0 } : { hours: 21, minutes: 0 }
+)
+
+const maxTime = computed(() =>
+  isBeachClub.value
+    ? { hours: 23, minutes: 0 }
+    : // note: times “past midnight” get tricky; see below
+      { hours: 2, minutes: 0 }
+)
 
 const handleFieldDataLayer = (name: string, type: string) => {
   dataLayer({

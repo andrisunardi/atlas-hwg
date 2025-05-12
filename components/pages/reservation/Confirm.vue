@@ -86,6 +86,8 @@ const handleSubmit = async () => {
       })
     }
 
+    const etaMinuteLength = store.formData.eta?.minutes?.toString().length
+
     const sendData = {
       date: moment(store.selectedDate.date).format("YYYY-MM-DD"),
       outlet_id,
@@ -106,7 +108,11 @@ const handleSubmit = async () => {
       phone: store.formData.mobileNumber,
       email: store.formData.email,
       nationality_id: store.formData.nationality.id,
-      eta: `${store.formData.eta?.hours}:${store.formData.eta?.minutes}`,
+      eta: `${store.formData.eta?.hours}:${
+        etaMinuteLength === 1
+          ? `0${store.formData.eta?.minutes}`
+          : store.formData.eta?.minutes
+      }`,
       notes: store.formData.message,
     }
 

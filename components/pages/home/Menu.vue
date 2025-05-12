@@ -14,6 +14,12 @@ const { data } = defineProps({
   },
 })
 
+const route = useRoute()
+const pathname = route.path
+
+const segments = pathname.split("/")
+const basePath = segments.slice(0, 2).join("/")
+
 const { width } = useWindowSize()
 const [target, anim] = useScrollAnim()
 const activeSlide = ref(0)
@@ -83,7 +89,7 @@ onMounted(() => {
           :id="`btn-view-events`"
           size=""
           :class-name="['py-0', anim(2)]"
-          :link="data.button.link"
+          :link="`/menu/${data.button.link}`"
         >
           {{ data.button.title }}
         </AntiButton>
@@ -109,7 +115,7 @@ onMounted(() => {
                 activeSlide === i ? 'active' : '',
                 !item.video_url ? 'no-video' : '',
               ]"
-              :to="item.link"
+              :href="`${basePath}/menu/${item.link}`"
               target="_blank"
               @mouseenter="handleVideoHover(`menu-video-${i}`)"
               @mouseleave="handleVideoUnhover(`menu-video-${i}`)"

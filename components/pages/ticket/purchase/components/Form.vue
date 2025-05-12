@@ -203,10 +203,10 @@ watchEffect(() => {
         <div class="col-md-12">
           <div class="input-wrapper">
             <Datepicker
-              v-model="formData.eta"
               :teleport="true"
-              placeholder="Estimated Time Arrival"
               :is24="false"
+              v-model="formData.eta"
+              placeholder="Estimated Time Arrival"
               time-picker
             />
             <div

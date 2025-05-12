@@ -1,0 +1,111 @@
+import type { AtlasMenuData } from "../../models/foodMenu"
+
+export const atlasMenusData = () => {
+  const atlasMenu: AtlasMenuData = {
+    menuButtons: [
+      {
+        color: "text-[#faffff]",
+        bgColor: "bg-[#4abcbd]",
+        bgColorInline: "#4abcbd",
+        activeBgColorInline: "#39449b",
+        colorInline: "#faffff",
+        activeBgColor: "active:bg-[#4abcbd]",
+        text: "RICE DADDY",
+        href: "ricedaddy",
+      },
+      {
+        color: "text-[#faffff]",
+        bgColor: `bg-[#4abcbd]`,
+        bgColorInline: "#4abcbd",
+        activeBgColorInline: "#39449b",
+        colorInline: "#faffff",
+        activeBgColor: "active:bg-[#4abcbd]",
+        text: "SU CASA MEXICIAN",
+        href: "sucasamexician",
+      },
+      {
+        color: "text-[#faffff]",
+        bgColor: "bg-[#4abcbd]",
+        bgColorInline: "#4abcbd",
+        activeBgColorInline: "#39449b",
+        colorInline: "#faffff",
+        activeBgColor: "active:bg-[#4abcbd]",
+        text: "GIORGIO'S PIZZA",
+        href: "giorgiospizza",
+      },
+      {
+        color: "text-[#faffff]",
+        bgColor: "bg-[#4abcbd]",
+        bgColorInline: "#4abcbd",
+        activeBgColorInline: "#39449b",
+        colorInline: "#faffff",
+        activeBgColor: "active:bg-[#4abcbd]",
+        text: "SUSHI BAR",
+        href: "sushibar",
+      },
+      {
+        color: "text-[#faffff]",
+        bgColor: "bg-[#4abcbd]",
+        bgColorInline: "#4abcbd",
+        activeBgColorInline: "#39449b",
+        colorInline: "#faffff",
+        activeBgColor: "active:bg-[#4abcbd]",
+        text: "MUMBAI KITCHEN",
+        href: "mumbaikitchen",
+      },
+      {
+        color: "text-[#faffff]",
+        bgColor: "bg-[#4abcbd]",
+        bgColorInline: "#4abcbd",
+        activeBgColorInline: "#39449b",
+        colorInline: "#faffff",
+        activeBgColor: "active:bg-[#4abcbd]",
+        text: "BONDI",
+        href: "bondi",
+      },
+      {
+        color: "text-[#faffff]",
+        bgColor: "bg-[#4abcbd]",
+        bgColorInline: "#4abcbd",
+        activeBgColorInline: "#39449b",
+        colorInline: "#faffff",
+        activeBgColor: "active:bg-[#4abcbd]",
+        text: "KIDS / SIDES / DESSERTS",
+        href: "kids",
+      },
+      {
+        color: "text-[#faffff]",
+        bgColor: "bg-[#4abcbd]",
+        bgColorInline: "#4abcbd",
+        activeBgColorInline: "#39449b",
+        colorInline: "#faffff",
+        activeBgColor: "active:bg-[#4abcbd]",
+        text: "DRINK MENU",
+        href: "drinkmenu",
+      },
+    ],
+    menus: [
+      {
+        menuImages: ["/menu/rice-daddy-menu.jpg"],
+        label: {
+          text: "RICE DADDY",
+          bgColor: "bg-[#4abcbd]",
+          bgColorInline: "#4abcbd",
+          colorInline: "#faffff",
+        },
+        name: "ricedaddy",
+      },
+      {
+        menuImages: ["/menu/kids-menu.jpg"],
+        label: {
+          text: "KIDS / SIDES / DESSERTS",
+          bgColor: "bg-[#4abcbd]",
+          bgColorInline: "#4abcbd",
+          colorInline: "#faffff",
+        },
+        name: "kids",
+      },
+    ],
+  }
+  return atlasMenu
+}

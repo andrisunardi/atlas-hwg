@@ -273,8 +273,7 @@ const selectedButton = stickyButtonList.find((x) => x.id === data.button_sticky)
                   <i class="air ai-info-circle mr-1" />
                   <span v-html="data?.credit_description" />
                   <span v-if="!data?.credit_description && data?.credit">
-                    Your payment is {{ data?.credit }}% credited during your
-                    visit.
+                    credit desc with {{ data?.credit }}% credit
                   </span>
                 </div>
                 <div ref="target" class="row mb-3 mt-4">

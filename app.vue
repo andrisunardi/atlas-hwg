@@ -81,6 +81,7 @@ watch(
 )
 
 onMounted(() => {
+  document.querySelector("body").classList.add("enable-sticky")
   changeTheme()
 })
 </script>

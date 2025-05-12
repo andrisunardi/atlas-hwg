@@ -10,6 +10,12 @@ const { data } = defineProps({
 })
 
 const [target, anim] = useScrollAnim()
+const route = useRoute()
+
+const pathname = route.path
+
+const segments = pathname.split("/")
+const basePath = segments.slice(0, 2).join("/")
 
 const handleVideoHover = (id: string) => {
   const vid = document.getElementById(id)
@@ -61,7 +67,7 @@ const handleVideoUnhover = (id: string) => {
             <nuxt-link
               class="menu-card-new"
               :class="[!item.video_url ? 'no-video' : '']"
-              :to="item.link"
+              :href="`${basePath}/menu/${item.link}`"
               target="_blank"
               @mouseenter="handleVideoHover(`menu-video-${i}`)"
               @mouseleave="handleVideoUnhover(`menu-video-${i}`)"

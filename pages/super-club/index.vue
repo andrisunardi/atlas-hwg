@@ -30,7 +30,11 @@ const announcementData: any = await _home.getAnnoncement(NIGHT_CLUB_OUTLET_ID)
 const sectionData: any = await _section.getSection(NIGHT_CLUB_OUTLET_ID, true)
 const eventData: any = await _event.getFeatured(NIGHT_CLUB_OUTLET_ID)
 const offerData: any = await _offer.getFeatured(NIGHT_CLUB_OUTLET_ID)
-const menuData: any = await _menu.getMenuFeatured(NIGHT_CLUB_OUTLET_ID)
+const menusData: any = await _menu.getMenuFeatured({
+  outlet_id: NIGHT_CLUB_OUTLET_ID,
+  is_bar: 0,
+  is_visible_web: 1,
+})
 
 useSeoMeta({
   title: pagedata?.meta_title,
@@ -86,7 +90,7 @@ watchEffect(() => {
       theme="dark"
     />
     <!-- <PagesAboutMap :data="homeMapData()" /> -->
-    <PagesHomeMenu v-if="menuData" :data="homeMenuData(menuData)" />
+    <PagesHomeMenu v-if="menusData" :data="homeMenuData(menusData)" />
     <PagesHomeHwStore />
     <PagesHomeAccess v-if="dayPassData" :data="homeAccessData(dayPassData)" />
     <!-- <PagesHomeGallery :data="homeGalleryData()" /> -->

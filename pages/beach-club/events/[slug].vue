@@ -12,6 +12,7 @@ const eventData: any = await _controller.getEventDetail(
   slug,
   BEACH_CLUB_OUTLET_ID
 )
+console.log({ eventData })
 
 const metaTag = {
   title:

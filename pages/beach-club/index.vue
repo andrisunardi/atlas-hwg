@@ -28,7 +28,12 @@ const announcementData: any = await _home.getAnnoncement(BEACH_CLUB_OUTLET_ID)
 const sectionData: any = await _section.getSection(BEACH_CLUB_OUTLET_ID, true)
 const eventData: any = await _event.getFeatured(BEACH_CLUB_OUTLET_ID)
 const offerData: any = await _offer.getFeatured(BEACH_CLUB_OUTLET_ID)
-const menuData: any = await _menu.getMenuFeatured(BEACH_CLUB_OUTLET_ID)
+const menusData: any = await _menu.getMenuFeatured({
+  outlet_id: BEACH_CLUB_OUTLET_ID,
+  is_bar: 0,
+  is_visible_web: 1,
+})
+
 // ======================== FETCH DATA ===========================
 
 // ======================== SEO ===========================
@@ -79,7 +84,7 @@ watchEffect(() => {
     />
     <PagesHomeRsvp v-if="sectionData" :data="homeRsvpData(sectionData)" />
     <!-- <PagesAboutMap :data="homeMapData()" /> -->
-    <PagesHomeMenu v-if="menuData" :data="homeMenuData(menuData)" />
+    <PagesHomeMenu v-if="menusData" :data="homeMenuData(menusData)" />
     <PagesHomeHwStore />
     <PagesHomeAccess v-if="dayPassData" :data="homeAccessData(dayPassData)" />
     <!-- <PagesHomeGallery :data="homeGalleryData()" /> -->

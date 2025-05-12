@@ -36,10 +36,10 @@ const dataLayer = () => {
 }
 
 const handleRouter = (url: string) => {
-  emit("confirm")
   dataLayer()
   clickForm()
   router.push(url)
+  // emit("confirm")
 }
 </script>
 
