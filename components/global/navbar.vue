@@ -76,7 +76,7 @@ const { open: openLogout, close } = useModal({
 
 onMounted(() => {
   handleTimeInterval()
-  if (isMenu) {
+  if (isMenu.value) {
     store.navbarScrolled = true
     return
   }
