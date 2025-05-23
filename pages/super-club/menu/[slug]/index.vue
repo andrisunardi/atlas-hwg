@@ -3,11 +3,13 @@
 import { useRouteHook } from "~/hooks/useRouteHook"
 import type { AtlasMenuData } from "~/models/FoodMenu"
 
-// ** Models
-
 useSeoMeta({
   title: "Super Club | Menu | Atlas Beach Fest",
   description: "Menu Super Club",
+})
+
+definePageMeta({
+  layout: "default-alt",
 })
 
 const route = useRoute()

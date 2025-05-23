@@ -116,7 +116,6 @@ onMounted(() => {
                 !item.video_url ? 'no-video' : '',
               ]"
               :href="`${basePath}/menu/${item.link}`"
-              target="_blank"
               @mouseenter="handleVideoHover(`menu-video-${i}`)"
               @mouseleave="handleVideoUnhover(`menu-video-${i}`)"
             >

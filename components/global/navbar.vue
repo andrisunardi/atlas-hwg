@@ -35,7 +35,6 @@ const navState = computed(() => {
   return store // Access the global state
 })
 const isSuperClub = computed(() => route.path.includes("super-club"))
-const isMenu = computed(() => route.path.includes("/menu"))
 
 const time = ref("")
 
@@ -76,10 +75,6 @@ const { open: openLogout, close } = useModal({
 
 onMounted(() => {
   handleTimeInterval()
-  if (isMenu.value) {
-    store.navbarScrolled = true
-    return
-  }
   window.addEventListener("scroll", handleScroll)
 })
 

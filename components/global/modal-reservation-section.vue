@@ -3,7 +3,7 @@ import moment from "moment-timezone"
 import { VueFinalModal, useModal } from "vue-final-modal"
 
 import { Swiper, SwiperSlide } from "swiper/vue"
-import { FreeMode } from "swiper/modules"
+import { Mousewheel, Navigation } from "swiper/modules"
 
 import ModalAge from "@/components/global/modal-reservation-age.vue"
 import ModalSpot from "@/components/global/modal-reservation-spot.vue"
@@ -261,7 +261,7 @@ watch(
           <i class="ail ai-times" />
         </AntiButton>
       </div>
-      <div class="container border-bottom pb-3 mb-3">
+      <div class="container border-bottom pb-3">
         <h2 class="h1 modal-title mb-2">Choose Section</h2>
         <div class="d-lg-flex justify-content-between">
           <p>
@@ -279,11 +279,13 @@ watch(
 
       <div class="container">
         <swiper
-          class="section-list pb-3"
+          class="section-list pb-3 tab-section"
           :space-between="10"
           slidesPerView="auto"
           :freeMode="true"
-          :modules="[FreeMode]"
+          :navigation="true"
+          :mousewheel="{ forceToAxis: true }"
+          :modules="[Navigation, Mousewheel]"
         >
           <swiper-slide
             v-for="item in store.getLayout.listTab"
